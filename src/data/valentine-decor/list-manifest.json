@@ -1,0 +1,213 @@
+{
+  "list_name": "Valentine Decor",
+  "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/LDOGE44G9WL4",
+  "list_url_tag": "crystalpalino-20",
+  "list_item_count": 8,
+  "verified": "2026-11-23",
+  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day",
+  "affiliate_tag_on_product_links": "crystalcost09-20",
+  "house_gates": {
+    "min_star_rating": 4.3,
+    "buy_box_required": true,
+    "review_count_bar": 100,
+    "rounding": "none, numbers read as shown",
+    "price_source": "buy box price, cross-checked against the page display price on the same fetch",
+    "season_date": "2027-02-14",
+    "season_gate": "in stock and shipping well before Valentine's Day 2027, delivery promise read on the same fetch",
+    "year_rule": "no piece may read the outgoing year 2026 on its title, bullets or artwork"
+  },
+  "summary": {
+    "verified": 8,
+    "meets_star_and_buy_box_gates": 8,
+    "usable_on_page": 8,
+    "no_rating_on_listing": 0,
+    "below_4_3_stars": 0,
+    "no_buy_box": 0,
+    "under_100_reviews": 0
+  },
+  "items": [
+    {
+      "asin": "B0HHMPC4CG",
+      "title": "Pink Tulle Table Runner with Red Hearts, 10 Feet",
+      "title_length": 48,
+      "listing_title": "Valentines Day Decorations - Pink Sheer Tulle Table Runner with Red Hearts",
+      "star_rating": 4.5,
+      "review_count": 665,
+      "price": "$6.39",
+      "price_usd": 6.39,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0HHMPC4CG?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: hot pink sheer gauze with red hearts, high saturation party decor rather than the warm neutral palette",
+        "room fit: table, belongs on a Valentine table without argument"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81Zdzrox1DL._AC_SL1500_.jpg",
+      "image_alt": "Pink Tulle Table Runner with Red Hearts, 10 Feet, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B07Q1N1QMK",
+      "title": "Gold Mercury Glass Votive Holders, Set of 36",
+      "title_length": 44,
+      "listing_title": "LETINE Gold Votive Candle Holders Set of 36 - Speckled Mercury Gold Glass Candle Holder Bulk - Ideal Spring Summer Decor for Wedding Centerpiece Table，Valentine's Day Decorations Indoor",
+      "star_rating": 4.8,
+      "review_count": 3878,
+      "price": "$49.99",
+      "price_usd": 49.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B07Q1N1QMK?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "room fit: table or console, gold mercury glass sits inside the palette"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81PyI7K9c+L._AC_SL1500_.jpg",
+      "image_alt": "Gold Mercury Glass Votive Holders, Set of 36, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B0CRDRVSFV",
+      "title": "Pink Heart Neon Lights, Set of 2",
+      "title_length": 32,
+      "listing_title": "2 Pack Pink Heart Neon Signs Battery Operated or USB Powered Heart Lights",
+      "star_rating": 4.5,
+      "review_count": 2906,
+      "price": "$19.99",
+      "price_usd": 19.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0CRDRVSFV?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: hot pink neon, the strongest off brand look on the list, dorm and party rather than editorial",
+        "room fit: a shelf or wall in a teen or guest room, not a living room scene"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71NaeCS9isL._AC_SL1500_.jpg",
+      "image_alt": "Pink Heart Neon Lights, Set of 2, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B0FXM3NVV2",
+      "title": "Cream Faux Fur Heart Pillow Covers, 18 Inch, Set of 2",
+      "title_length": 53,
+      "listing_title": "DFXSZ Valentines Pillow Covers 18x18 Inch Set of 2 Beige Heart",
+      "star_rating": 4.5,
+      "review_count": 419,
+      "price": "$13.99",
+      "price_usd": 13.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0FXM3NVV2?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "room fit: living room or bedroom, the neutral colorway carries the heart motif quietly"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71tkUXrqDsL._AC_SL1500_.jpg",
+      "image_alt": "Cream Faux Fur Heart Pillow Covers, 18 Inch, Set of 2, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B0B39J6BDW",
+      "title": "Faux Rose Vine Garland, 26 Feet, Set of 4",
+      "title_length": 41,
+      "listing_title": "Teldrassil 4Pcs(26 FT) Artificial Rose Vine Fake Flower Garland Fake Silk Rose Hanging Vine for Wedding Party Background Arch Garden Background Decoration (Purplish Red)",
+      "star_rating": 4.6,
+      "review_count": 1956,
+      "price": "$22.99",
+      "price_usd": 22.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "Only 4 left in stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0B39J6BDW?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: faux silk roses in purplish red, the item most likely to read artificial up close",
+        "room fit: a garland belongs on a mantel, arch or table edge"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71Q5gTuDqML._AC_SL1500_.jpg",
+      "image_alt": "Faux Rose Vine Garland, 26 Feet, Set of 4, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B0CN94DTNZ",
+      "title": "Blush Pink Taper Candles, 10 Inch, Set of 8",
+      "title_length": 43,
+      "listing_title": "Kemladio 8 pcs 10 inch Taper Candles,Burning Unscented Tapered 7.5 hrs,Fancy Dinner,Tall Candle Sticks, Halloween Party Decorations (8pcs, Pink)",
+      "star_rating": 4.4,
+      "review_count": 1161,
+      "price": "$9.40",
+      "price_usd": 9.4,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0CN94DTNZ?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: the listing title leads with Halloween decorations, so the card title and copy must not repeat it",
+        "room fit: dining table, taper candles are the most editorial piece on this list"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71EW77hbnwL._AC_SL1500_.jpg",
+      "image_alt": "Blush Pink Taper Candles, 10 Inch, Set of 8, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B07PKMDDLF",
+      "title": "Birch Effect Flameless Pillar Candles, Set of 9",
+      "title_length": 47,
+      "listing_title": "Flameless Candles Battery Operated Candles Birch Effect 4\" 5\" 6\" 7\" 8\" 9\" Set of 9 Real Wax Pillar LED Candles with 10-Key Remote Control 2/4/6/8 Hours Timer",
+      "star_rating": 4.5,
+      "review_count": 24998,
+      "price": "$39.99",
+      "price_usd": 39.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "Only 14 left in stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B07PKMDDLF?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: birch effect plastic pillars with a remote, utility over looks next to real tapers",
+        "room fit: living room or mantel, kept as the no open flame option"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/61MhXz35GML._AC_SL1500_.jpg",
+      "image_alt": "Birch Effect Flameless Pillar Candles, Set of 9, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B0G2XV5NZD",
+      "title": "Valentine Wreath with Pink Forsythia and Heart Berries",
+      "title_length": 54,
+      "listing_title": "Sggvecsy 20in Valentine's Day Wreath Artificial Pink Red Forsythia Spring Summer Fake Silk Wreath with Heart Berries Green Leaves for Gifts Festival Front Door Window Wall Farmhouse Decor",
+      "star_rating": 4.5,
+      "review_count": 202,
+      "price": "$25.99",
+      "price_usd": 25.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "Only 20 left in stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0G2XV5NZD?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: faux floral wreath, craft store pink and red, the least editorial piece here",
+        "review base: 202 reviews, the thinnest on this list and still above the 100 bar",
+        "room fit: front door or entry wall"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81WdT3sGqPL._AC_SL1500_.jpg",
+      "image_alt": "Valentine Wreath with Pink Forsythia and Heart Berries, from our Valentine Decor list at Evergreen House"
+    }
+  ]
+}

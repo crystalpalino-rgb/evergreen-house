@@ -1,0 +1,212 @@
+{
+  "list_name": "Self-Care Gifts for Her",
+  "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/3Q4TGQ17XFL5Y",
+  "list_url_tag": "crystalpalino-20",
+  "list_item_count": 8,
+  "verified": "2026-11-23",
+  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day",
+  "affiliate_tag_on_product_links": "crystalcost09-20",
+  "house_gates": {
+    "min_star_rating": 4.3,
+    "buy_box_required": true,
+    "review_count_bar": 100,
+    "rounding": "none, numbers read as shown",
+    "price_source": "buy box price, cross-checked against the page display price on the same fetch",
+    "season_date": "2027-02-14",
+    "season_gate": "in stock and shipping well before Valentine's Day 2027, delivery promise read on the same fetch",
+    "year_rule": "no piece may read the outgoing year 2026 on its title, bullets or artwork"
+  },
+  "summary": {
+    "verified": 8,
+    "meets_star_and_buy_box_gates": 8,
+    "usable_on_page": 8,
+    "no_rating_on_listing": 0,
+    "below_4_3_stars": 0,
+    "no_buy_box": 0,
+    "under_100_reviews": 0
+  },
+  "items": [
+    {
+      "asin": "B09BCPD376",
+      "title": "Jade Roller and Gua Sha Set in Blue",
+      "title_length": 35,
+      "listing_title": "BAIMEI IcyMe Gua Sha & Jade Face Roller Set,Facial Beauty Skin Care Tools",
+      "star_rating": 4.6,
+      "review_count": 54373,
+      "price": "$16.99",
+      "price_usd": 16.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B09BCPD376?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: blue stone with rose gold hardware, cool toned against a warm neutral palette",
+        "room fit: bathroom or vanity, a self care tool not a room piece"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71+g8HYhhIL._SL1500_.jpg",
+      "image_alt": "Jade Roller and Gua Sha Set in Blue, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "B0158EQJSY",
+      "title": "Sherpa Fleece Throw Blanket in Gray, 50 by 60 Inches",
+      "title_length": 52,
+      "listing_title": "Bedsure GentleSoft Sherpa Fleece Throw Blanket for Couch, Non-Heated, Thick & Warm Cozy Comfort Christmas Blanket for Winter Fall, Soft Fuzzy Plush Throw Gifts for Women Room Decor, Grey, 50x60 Inches",
+      "star_rating": 4.7,
+      "review_count": 98641,
+      "price": "$15.99",
+      "price_usd": 15.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0158EQJSY?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "also on the Christmas season /secret-santa page, accepted reuse across seasons",
+        "room fit: living room or bedroom, grey is the safest colorway in the set"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/91pivOofzNL._AC_SL1500_.jpg",
+      "image_alt": "Sherpa Fleece Throw Blanket in Gray, 50 by 60 Inches, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "8883701127",
+      "title": "Moleskine Classic Ruled Notebook, Large, Black",
+      "title_length": 46,
+      "listing_title": "Moleskine Classic Notebook, Large, Ruled, Black, Hard Cover (5 x 8.25)",
+      "star_rating": 4.8,
+      "review_count": 12158,
+      "price": "$24.95",
+      "price_usd": 24.95,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/8883701127?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "room fit: desk or bedside, a classic rather than a seasonal piece"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81GN73tZ+aL._SL1500_.jpg",
+      "image_alt": "Moleskine Classic Ruled Notebook, Large, Black, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "B0065JA1IQ",
+      "title": "Hot Cinnamon Spice Black Tea, 30 Sachets in a Tin",
+      "title_length": 49,
+      "listing_title": "Harney & Sons Hot Cinnamon Spice Black Tea, 30 Sachets in Tin",
+      "star_rating": 4.7,
+      "review_count": 15307,
+      "price": "$12.31",
+      "price_usd": 12.31,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0065JA1IQ?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "room fit: kitchen or a tea tray, consumable rather than decor"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81I28ylGX5L._SL1500_.jpg",
+      "image_alt": "Hot Cinnamon Spice Black Tea, 30 Sachets in a Tin, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "B07GH691SQ",
+      "title": "Serenity and Calm Lavender Thyme Jar Candle",
+      "title_length": 43,
+      "listing_title": "Chesapeake Bay Candle Medium Jar Scented Candle Serenity + Calm (Lavender Thyme) Home Décor Orange Gifting Idea Burn Time of 50 Hours",
+      "star_rating": 4.4,
+      "review_count": 5222,
+      "price": "$14.99",
+      "price_usd": 14.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B07GH691SQ?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "room fit: bathroom, bedroom or bath tray, the jar reads calm and neutral"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/51z8CP0+oJL._AC_SL1500_.jpg",
+      "image_alt": "Serenity and Calm Lavender Thyme Jar Candle, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "B0722LVW3B",
+      "title": "Korean Sheet Mask Variety Pack, 24 Masks",
+      "title_length": 40,
+      "listing_title": "DERMAL Korean Sheet Mask Variety Pack, 24 Unique Collagen Essence Masks",
+      "star_rating": 4.6,
+      "review_count": 26294,
+      "price": "$12.59",
+      "price_usd": 12.59,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B0722LVW3B?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: bright retail sachets, color heavy packaging against the editorial palette",
+        "room fit: bathroom, a consumable gift rather than a room piece"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81qEikvaoHL._SL1500_.jpg",
+      "image_alt": "Korean Sheet Mask Variety Pack, 24 Masks, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "B08616PS69",
+      "title": "Satin Pillowcases in Beige, Queen, Set of 2",
+      "title_length": 43,
+      "listing_title": "Bedsure Satin Pillowcases Queen Set of 2, Similar to Silk Pillow Case, 100% Polyester, Reduces Hair Frizz & Skin Friction, Decorative Covers, Gifts for Women, Envelope Closure, 20\" x 30\", Beige",
+      "star_rating": 4.5,
+      "review_count": 323845,
+      "price": "$6.83",
+      "price_usd": 6.83,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B08616PS69?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "room fit: bedroom, beige satin sits inside the palette"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81q1ZzJPW8L._AC_SL1500_.jpg",
+      "image_alt": "Satin Pillowcases in Beige, Queen, Set of 2, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "B01MFGN8S5",
+      "title": "Bath Bomb Gift Set, 12 Fizzies",
+      "title_length": 30,
+      "listing_title": "LifeAround2Angels Bath Bombs Gift Set 12 USA made Fizzies, Shea & Coco Butter Dry Skin Moisturize, Perfect for Bubble Spa Bath. Handmade Birthday Mothers day Gifts idea For Her/Him, wife, girlfriend",
+      "star_rating": 4.8,
+      "review_count": 46544,
+      "price": "$24.36",
+      "price_usd": 24.36,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-23",
+      "url": "https://www.amazon.com/dp/B01MFGN8S5?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: rainbow bath bombs, the brightest item on any of the three lists",
+        "duplicate: also on Galentine's Day Gifts, the one product on two of the three lists",
+        "also on the Christmas season /stocking-teen-girls page",
+        "room fit: bathroom, a consumable gift rather than a room piece"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/91dSs7Lcs4L._AC_SL1500_.jpg",
+      "image_alt": "Bath Bomb Gift Set, 12 Fizzies, from our Self-Care Gifts for Her list at Evergreen House"
+    }
+  ]
+}

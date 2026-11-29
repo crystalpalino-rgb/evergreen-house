@@ -245,12 +245,42 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      loc: "/valentine-decor",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
+      loc: "/self-care-gifts",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
+      loc: "/galentines-day-gifts",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
       loc: "/blog/the-reset-list-17-finds",
       priority: "0.7",
       changefreq: "monthly",
     },
     {
       loc: "/blog/closet-organization-ideas",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
+      loc: "/blog/valentine-decor-ideas",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
+      loc: "/blog/self-care-gifts-for-her",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
+      loc: "/blog/galentines-day-gifts",
       priority: "0.7",
       changefreq: "monthly",
     },

@@ -62,6 +62,27 @@ const EDITOR_PICKS: Array<{
   date: string;
 }> = [
   {
+    title: "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
+    description:
+      "Eight pieces from my own Valentine list, read on their live listings on November 23, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
+    href: "/blog/valentine-decor-ideas",
+    date: "November 29, 2026",
+  },
+  {
+    title: "Self-Care Gifts for Her: Eight Pieces for an Evening Bath",
+    description:
+      "Eight self-care gifts from my own list, read on their live listings on November 23, 2026. The test was not whether they look like a present. It was whether they are still in use in April.",
+    href: "/blog/self-care-gifts-for-her",
+    date: "November 29, 2026",
+  },
+  {
+    title: "Galentine's Day Gifts: Nine Pieces for a Table of Friends",
+    description:
+      "Nine gifts from my own Galentine's list, read on their live listings on November 23, 2026. A gift that needs no explaining, costs less than dinner, and is still in a bag in March.",
+    href: "/blog/galentines-day-gifts",
+    date: "November 29, 2026",
+  },
+  {
     title: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy",
     description:
       "Eight pieces from my own closet list, read on their live listings on November 23, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
