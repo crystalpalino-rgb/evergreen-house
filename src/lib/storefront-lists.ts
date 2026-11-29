@@ -168,6 +168,38 @@ export const PANTRY_ORGANIZATION_LIST: StorefrontList = {
   pageHref: "/pantry-organization",
 };
 
+/**
+ * The three Valentine-season lists, one page each (owner decision 61, 2026-11-22;
+ * pages built 2026-11-29). The list URLs and tags come from the merchandiser's
+ * manifests for those lists (curation/valentine-2026-11-23), byte for byte, and
+ * each line is that page's own approved list_card_line.
+ */
+export const VALENTINE_DECOR_LIST: StorefrontList = {
+  key: "valentine-decor",
+  name: "Valentine Decor",
+  line: "Eight Valentine decor pieces for a warm blush room, every rating and price read and dated on November 23, 2026.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/LDOGE44G9WL4?tag=crystalpalino-20",
+  pageHref: "/valentine-decor",
+};
+
+/** Self-Care Gifts for Her, built in the same pass. */
+export const SELF_CARE_GIFTS_LIST: StorefrontList = {
+  key: "self-care-gifts",
+  name: "Self-Care Gifts for Her",
+  line: "Eight self-care gifts chosen for the evening they belong to, every rating and price read and dated on November 23, 2026.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/3Q4TGQ17XFL5Y?tag=crystalpalino-20",
+  pageHref: "/self-care-gifts",
+};
+
+/** Galentine's Day Gifts, nine pieces, built in the same pass. */
+export const GALENTINES_DAY_GIFTS_LIST: StorefrontList = {
+  key: "galentines-day-gifts",
+  name: "Galentine's Day Gifts",
+  line: "Nine Galentine's Day gifts for a table of friends, every rating and price read and dated on November 23, 2026.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/1PYCU02KUM65N?tag=crystalpalino-20",
+  pageHref: "/galentines-day-gifts",
+};
+
 /** Heritage Nativity and Mantel Gifts. */
 export const HERITAGE_NATIVITY_LIST: StorefrontList = {
   key: "heritage-nativity",
@@ -354,6 +386,25 @@ export const LIST_IMAGES: Record<string, StorefrontListImage> = {
     src: "/images/january-pantry-organization-hero-card.jpg",
     webp: "/images/january-pantry-organization-hero-card.webp",
     alt: "Plain glass jars of rice, oats, beans and pasta on pale oak pantry shelves, with a lazy susan of tins, a stack of clear containers and a woven basket of root vegetables below, in warm daylight.",
+    aspect: "portrait",
+  },
+  /*
+   * The three Valentine-season lists: each page's own 4:5 card crop, cut from
+   * the same scene its hero opens on, so the list card and the page agree.
+   */
+  [VALENTINE_DECOR_LIST.key]: {
+    src: "/images/valentine-decor-hero-card.jpg",
+    alt: "A cream plaster mantel with a stoneware vase of pale blush roses, two lit tapers in brass candlesticks, a stack of books with a brass bowl and a knitted cream throw over the arm of a chair.",
+    aspect: "portrait",
+  },
+  [SELF_CARE_GIFTS_LIST.key]: {
+    src: "/images/self-care-gifts-hero-card.jpg",
+    alt: "A stone bath ledge with a stack of folded waffle towels, a pillar candle in a brass dish, a stoneware tray holding a glass jar of bath salts and a folded linen cloth, and an olive branch beside it.",
+    aspect: "portrait",
+  },
+  [GALENTINES_DAY_GIFTS_LIST.key]: {
+    src: "/images/galentines-day-gifts-hero-card.jpg",
+    alt: "An oak table in late afternoon light with a linen runner, three wine glasses, a stoneware bowl of blush roses and a plate of cheese and figs.",
     aspect: "portrait",
   },
 };

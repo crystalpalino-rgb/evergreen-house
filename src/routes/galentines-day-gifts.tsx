@@ -1,0 +1,100 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import {
+  StockingGiftGuide,
+  type StockingCardCopy,
+  type StockingGuide,
+  type StockingManifest,
+} from "~/components/StockingGiftGuide";
+import { generateStaticMetadata } from "~/lib/seo";
+import { GALENTINES_DAY_GIFTS_LIST, getListImage } from "~/lib/storefront-lists";
+import listManifest from "~/data/galentines-day-gifts/list-manifest.json";
+import cardCopy from "~/data/galentines-day-gifts/card-copy.json";
+
+/**
+ * Valentine-season list page: "Galentine's Day Gifts", nine pieces (owner
+ * decision 61, 2026-11-22; page built 2026-11-29). Same storefront-list template
+ * as the January pages. Every product fact comes from
+ * src/data/galentines-day-gifts/list-manifest.json, the merchandiser's live read
+ * of the list on 2026-11-23; the lines come from card-copy.json, keyed by ASIN.
+ *
+ * The bath bomb set B01MFGN8S5 also sits on /self-care-gifts by Crystal's ruling
+ * of 2026-11-27. Both pages carry it, each in that page's own words.
+ */
+
+const PAGE_PATH = "/galentines-day-gifts";
+const HERO_JPG = "/images/galentines-day-gifts-hero-band.jpg";
+const HERO_WEBP = "/images/galentines-day-gifts-hero-band.webp";
+const HERO_ALT =
+  "An oak table in late afternoon light with a linen runner, three empty wine glasses, a stoneware bowl of blush roses and olive leaves, and a plate of cheese, figs and crackers, with window light falling across the wall behind.";
+
+const copy = cardCopy as unknown as StockingCardCopy;
+
+const guide: StockingGuide = {
+  pagePath: PAGE_PATH,
+  eyebrow: "The Valentine Season",
+  breadcrumbParent: {
+    label: "The Journal",
+    href: "/blog",
+  },
+  heroJpg: HERO_JPG,
+  heroWebp: HERO_WEBP,
+  heroAlt: HERO_ALT,
+  verifiedDate: "2026-11-23",
+  verifiedDateLabel: "November 23, 2026",
+  analyticsContext: "guide:galentines-day-gifts",
+  analyticsPrefix: "galentines-day-gifts",
+  list: { ...GALENTINES_DAY_GIFTS_LIST, line: copy.list_card_line },
+  listImage: getListImage(GALENTINES_DAY_GIFTS_LIST.key),
+  manifest: listManifest as unknown as StockingManifest,
+  copy,
+  related: {
+    heading: "The rest of the Valentine season",
+    body: "Two more lists for February, and the two posts behind them.",
+    links: [
+      {
+        label: "Valentine Decor",
+        href: "/valentine-decor",
+        line: "Eight decor pieces for a warm blush room, read and dated the same day.",
+      },
+      {
+        label: "Self-Care Gifts for Her",
+        href: "/self-care-gifts",
+        line: "Eight pieces for the evening after the day, read and dated the same day.",
+      },
+      {
+        label:
+          "Galentine's Day Gifts: Nine Pieces for a Table of Friends",
+        href: "/blog/galentines-day-gifts",
+        line: "The companion post: why nine, which three carry thin numbers, and what to leave off the table.",
+      },
+      {
+        label:
+          "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
+        href: "/blog/valentine-decor-ideas",
+        line: "The decor companion post, for the mantel that carries the season.",
+      },
+    ],
+  },
+};
+
+export const Route = createFileRoute("/galentines-day-gifts")({
+  head: () => {
+    const seo = generateStaticMetadata(
+      copy.seo_title,
+      copy.seo_description,
+      PAGE_PATH,
+      {
+        image: HERO_JPG,
+        imageWidth: 1600,
+        imageHeight: 533,
+      },
+    );
+    return { meta: seo.meta, links: seo.links };
+  },
+  component: GalentinesDayGiftsPage,
+});
+
+function GalentinesDayGiftsPage() {
+  return <StockingGiftGuide guide={guide} />;
+}
