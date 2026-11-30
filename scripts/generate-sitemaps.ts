@@ -170,14 +170,17 @@ async function main() {
   console.log("Wrote sitemap.xml (index)");
 
   // ── 2. Static Pages Sitemap ──
+  // Three URLs are deliberately absent (owner brief, 2026-11-30): /styles
+  // answers a permanent redirect to /collections (decision 37), so it is not a
+  // page we want indexed; /search and /seasonal are thin utility pages, still
+  // live and still reachable, but now carrying `noindex` on the page itself.
+  // None of the three may be added back here.
   const staticPages = [
     { loc: "/", priority: "1.0", changefreq: "daily" },
     { loc: "/rooms", priority: "0.9", changefreq: "weekly" },
     { loc: "/apparel", priority: "0.8", changefreq: "weekly" },
-    { loc: "/styles", priority: "0.9", changefreq: "weekly" },
     { loc: "/collections", priority: "0.9", changefreq: "weekly" },
     { loc: "/editors-picks", priority: "0.8", changefreq: "daily" },
-    { loc: "/search", priority: "0.7", changefreq: "weekly" },
     { loc: "/about", priority: "0.6", changefreq: "monthly" },
     { loc: "/contact", priority: "0.5", changefreq: "monthly" },
     { loc: "/terms", priority: "0.4", changefreq: "monthly" },
@@ -364,7 +367,6 @@ async function main() {
       priority: "0.7",
       changefreq: "monthly",
     },
-    { loc: "/seasonal", priority: "0.7", changefreq: "weekly" },
   ];
   // Shop the Edit landing pages: /collections/<edit-slug>, one per published
   // edit row, in curated order.
