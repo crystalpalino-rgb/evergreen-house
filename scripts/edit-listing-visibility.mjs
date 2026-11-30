@@ -4,9 +4,11 @@
  * Takes the three Thanksgiving edit cards off the /collections listing while
  * their pages stay live. This is a listing hide, never a retire: the edits stay
  * published, so /collections/<slug> still renders and returns 200, and the
- * homepage row and the related strip keep them. The one thing this writes is
- * `src/data/edits/listing-hidden.json`, which `src/routes/collections.tsx`
- * filters on through `src/lib/edit-listing.ts`.
+ * related strip keeps them. Since 2026-11-30 the homepage Shop the Edits row
+ * filters on the same file through the same helper, so the cards come off
+ * there too. The one thing this writes is
+ * `src/data/edits/listing-hidden.json`, which `src/routes/collections.tsx` and
+ * `src/routes/index.tsx` filter on through `src/lib/edit-listing.ts`.
  *
  * Usage:
  *   bun run scripts/edit-listing-visibility.mjs            # hide the three

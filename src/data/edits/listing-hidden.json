@@ -1,5 +1,5 @@
 {
-  "note": "Edits whose card comes off the /collections listing only. The edit page itself stays published and returns 200, and the edit keeps its place in the homepage row and in the related strip. Listing-level hide, never a retire: add a slug back here to put the card on /collections again. Written by scripts/edit-listing-visibility.mjs.",
+  "note": "Edits whose card comes off the /collections listing and off the homepage Shop the Edits row (owner 2026-11-30). The edit page itself stays published and returns 200, and the edit keeps its place in the related strip. Listing-level hide, never a retire: add a slug back here to put the card back on both. Written by scripts/edit-listing-visibility.mjs.",
   "hidden": [
     {
       "slug": "moody-thanksgiving-edit",
