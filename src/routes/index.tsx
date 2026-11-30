@@ -20,6 +20,7 @@ import {
 import { generateHomeMetadata } from "~/lib/seo";
 import { getOrganizationSchema, getWebSiteSchema, SITE_URL } from "~/lib/schema";
 import { getEditSummaries, type EditCardData, type EditProduct } from "~/lib/edits";
+import { hideListedEdits } from "~/lib/edit-listing";
 import {
   orderFeaturedEdits,
   resolveHomepage,
@@ -63,15 +64,19 @@ export const Route = createFileRoute("/")({
     const season: HomepageSeason = resolveHomepage();
 
     /* The SHOP THE EDITS row is database-backed (collection admin, phase 1).
-       The season decides its order and what is off it; a failed edits read
-       degrades to an empty row the way the two curated grids below already
-       do. */
+       The season decides its order and what is off it, and the listing-hidden
+       list takes the out-of-season cards off this row too (owner 2026-11-30,
+       same file and same helper as /collections: their pages stay live). A
+       failed edits read degrades to an empty row the way the two curated grids
+       below already do. */
     let edits: EditCardData[] = [];
     try {
-      edits = orderFeaturedEdits(
-        await getEditSummaries(),
-        season.leadEdits,
-        season.excludedEdits,
+      edits = hideListedEdits(
+        orderFeaturedEdits(
+          await getEditSummaries(),
+          season.leadEdits,
+          season.excludedEdits,
+        ),
       );
     } catch (err) {
       console.error("Edits loader error:", err);
