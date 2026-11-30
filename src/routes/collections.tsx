@@ -4,6 +4,7 @@ import { Footer } from "~/components/Footer";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { EditCard } from "~/components/EditCard";
 import { getEditSummaries, type EditCardData } from "~/lib/edits";
+import { hideListedEdits } from "~/lib/edit-listing";
 import { getAllCollections, getCollectionVisibleProductCount } from "~/lib/intelligence";
 import { collectionPageHref, RETIRED_COLLECTION_SLUGS } from "~/lib/legacy-redirects";
 import { generateStaticMetadata } from "~/lib/seo";
@@ -33,7 +34,11 @@ export const Route = createFileRoute("/collections")({
        leaves the edits row on the page, and vice versa. */
     let edits: EditCardData[] = [];
     try {
-      edits = await getEditSummaries();
+      /* Cards the listing hides (src/data/edits/listing-hidden.json) come off
+         here and only here. The edit page stays published and returns 200, and
+         the homepage row and the related strip keep it: this is a listing-level
+         hide, never a retire. */
+      edits = hideListedEdits(await getEditSummaries());
     } catch (err) {
       console.error("Edits loader error:", err);
     }
