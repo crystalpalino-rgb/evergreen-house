@@ -1,0 +1,25 @@
+{
+  "reason": "Homepage section hide: the fall table runner card comes off The Current Edit only",
+  "file": "src/data/homepage/hidden-items.json",
+  "applied_at": "2026-11-30T03:31:54.418Z",
+  "action": "hide",
+  "hidden_before": [],
+  "hidden_after": [
+    {
+      "section": "current_edit",
+      "id": 415,
+      "asin": "B09WXZWSN3",
+      "hidden_at": "2026-11-30",
+      "reason": "The fall table runner is the last Thanksgiving trace in The Current Edit: the card comes off the homepage section, the product row and every other page keep it."
+    }
+  ],
+  "product_row": {
+    "id": 415,
+    "name": "Fall Table Runner Terracotta Cheesecloth Boho Wedding Thanksgiving Decor",
+    "amazon_url": "https://www.amazon.com/dp/B09WXZWSN3?tag=crystalcost09-20",
+    "room": "fall",
+    "price": "8.99",
+    "price_checked_at": "2026-11-04",
+    "is_active": true
+  }
+}
