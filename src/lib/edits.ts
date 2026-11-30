@@ -68,6 +68,10 @@ export interface EditCollection {
   art_note: string;
   hero_image: string;
   card_image: string;
+  /** Optional eyebrow over the hero title. Absent means the template's own
+   *  "Shop the Edit", so every edit published before the Cozy Bedroom build
+   *  renders exactly as it did. */
+  kicker?: string;
   /** Optional edit-authored related list, in strip order. The two Thanksgiving
    *  edits name each other plus the holiday hosting edit; the older edits leave
    *  it unset and fall back to the first three published edits. */
@@ -119,6 +123,7 @@ export interface SnapshotCollection {
   art_note: string;
   hero_image: string;
   card_image: string;
+  kicker?: string;
   related?: string[];
   items: SnapshotItem[];
 }
@@ -198,6 +203,7 @@ function toEdit(snapshot: SnapshotCollection): EditCollection {
     card_image: snapshot.card_image ?? "",
     items: (snapshot.items ?? []).map(toItem),
   };
+  if (snapshot.kicker) edit.kicker = snapshot.kicker;
   /* Key order matters: the manifest dump writes `related` between `card_image`
      and `items`, exactly as the original file had it. */
   if (snapshot.related && snapshot.related.length > 0) edit.related = snapshot.related;
