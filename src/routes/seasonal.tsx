@@ -37,13 +37,18 @@ const seasonalCollections = [
 ];
 
 export const Route = createFileRoute("/seasonal")({
+  /* A thin season index, not a landing page: noindex, and out of
+     sitemap-pages.xml (2026-11-30). The seasons themselves live in the Edits. */
   head: () => {
     const seo = generateStaticMetadata(
       "Shop by Season",
       "Curated seasonal collections throughout the year - spring refresh, summer living, autumn warmth, and the Christmas shop.",
       "/seasonal"
     );
-    return { meta: seo.meta, links: seo.links };
+    return {
+      meta: [...seo.meta, { name: "robots", content: "noindex, follow" }],
+      links: seo.links,
+    };
   },
   component: SeasonalPage,
 });

@@ -43,16 +43,21 @@ function buildFiltersFromParams(params: Record<string, string>): { filters: PFil
 }
 
 export const Route = createFileRoute("/search")({
-  /* /search is in sitemap-pages.xml, so it needs its own canonical and og:url;
-     without them it inherited the root og:url (the homepage). Filter and page
-     query params are deliberately dropped: one canonical for the search page. */
+  /* A utility page, not a landing page: noindex, and out of sitemap-pages.xml
+     (2026-11-30) so it is not advertised for indexing. It still needs its own
+     canonical and og:url; without them it inherited the root og:url (the
+     homepage). Filter and page query params are deliberately dropped: one
+     canonical for the search page. */
   head: () => {
     const seo = generateStaticMetadata(
       "Search",
       "Search our curated collection of timeless home finds.",
       "/search"
     );
-    return { meta: seo.meta, links: seo.links };
+    return {
+      meta: [...seo.meta, { name: "robots", content: "noindex, follow" }],
+      links: seo.links,
+    };
   },
   component: SearchPage,
 });
