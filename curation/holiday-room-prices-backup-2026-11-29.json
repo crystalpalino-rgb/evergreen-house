@@ -1,0 +1,62 @@
+{
+  "reason": "Holiday room price refresh: live Amazon reads of 2026-11-29 applied to /room/holiday cards",
+  "source": "/home/team/shared/curation/under50-2026-11-29/under50-build-sheet-2026-11-29.csv",
+  "applied_at": "2026-11-30T02:13:04.238Z",
+  "price_checked_at": "2026-11-29",
+  "rows": [
+    {
+      "id": 482,
+      "asin": "B00E8HTRZ0",
+      "name": "Lenox Holiday Porcelain Dinner Plates, Set of 6",
+      "price": "147.94",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "119.00",
+      "newPriceCheckedAt": "2026-11-29"
+    },
+    {
+      "id": 515,
+      "asin": "B00HZFCQL4",
+      "name": "Marquis by Waterford Markham Old Fashioned Glasses, Set of 4",
+      "price": "42.28",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "60.00",
+      "newPriceCheckedAt": "2026-11-29"
+    },
+    {
+      "id": 518,
+      "asin": "B0C53ZPTX2",
+      "name": "Reed and Barton Silverplate Serving Tray, 16 Inch",
+      "price": "92.76",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "130.00",
+      "newPriceCheckedAt": "2026-11-29"
+    },
+    {
+      "id": 517,
+      "asin": "B06XHB31HQ",
+      "name": "Creative Co-Op Hammered Metal Serving Bowl, Gold Finish",
+      "price": "17.27",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "26.99",
+      "newPriceCheckedAt": "2026-11-29"
+    },
+    {
+      "id": 491,
+      "asin": "B00YPP2LBM",
+      "name": "Thymes Frasier Fir Pine Needle Candle",
+      "price": "33.30",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "37.00",
+      "newPriceCheckedAt": "2026-11-29"
+    },
+    {
+      "id": 78,
+      "asin": "B07TZL35QZ",
+      "name": "Eddie Bauer Throw Blanket Brushed Fleece",
+      "price": "25.86",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "24.10",
+      "newPriceCheckedAt": "2026-11-29"
+    }
+  ]
+}
