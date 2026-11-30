@@ -1,0 +1,37 @@
+{
+  "reason": "Stale card prices: live Amazon reads of 2026-11-30 applied to every card that prints these three rows",
+  "applied_at": "2026-11-30T03:31:56.780Z",
+  "price_checked_at": "2026-11-30",
+  "rows": [
+    {
+      "id": 36,
+      "asin": "B0BS9PDNRV",
+      "name": "Bedsure Cotton Duvet Cover Queen 100%",
+      "room": "bedroom",
+      "price": "89.99",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "69.99",
+      "newPriceCheckedAt": "2026-11-30"
+    },
+    {
+      "id": 453,
+      "asin": "1441339701",
+      "name": "A Christmas Carol Deluxe Gift Edition",
+      "room": "holiday",
+      "price": "4.50",
+      "price_checked_at": "2026-11-04",
+      "newPrice": "10.24",
+      "newPriceCheckedAt": "2026-11-30"
+    },
+    {
+      "id": 491,
+      "asin": "B00YPP2LBM",
+      "name": "Thymes Frasier Fir Pine Needle Candle",
+      "room": "holiday",
+      "price": "37.00",
+      "price_checked_at": "2026-11-29",
+      "newPrice": "37.00",
+      "newPriceCheckedAt": "2026-11-30"
+    }
+  ]
+}

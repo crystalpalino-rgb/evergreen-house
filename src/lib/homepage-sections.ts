@@ -1,4 +1,5 @@
 import { getCuratedProducts, type EditProduct } from "~/lib/edits";
+import homepageHiddenFile from "~/data/homepage/hidden-items.json";
 
 /**
  * The two curated homepage merchandising sections that follow the SHOP THE EDITS
@@ -147,9 +148,37 @@ export const CURRENT_EDIT: HomepageSection = {
   ],
 };
 
+/**
+ * A section-level hide list (owner request 2026-11-30). An item listed for a
+ * section in `src/data/homepage/hidden-items.json` loses its card in that one
+ * section and nothing else: the product row is untouched, so the same product
+ * keeps its room card, its edit cards and its own page, and the cards that stay
+ * keep their curated order. This is deliberately not a delete and not a park.
+ * Removing the row from the data file puts the card back.
+ *
+ * The data file is written by scripts/homepage-section-visibility-2026-11-30.mjs,
+ * which takes --dry-run and --revert.
+ */
+type HiddenItemRow = {
+  section: string;
+  id: number;
+  asin?: string;
+  hidden_at?: string;
+  reason?: string;
+};
+
+/** Item ids kept off one homepage section, matched on the section key. */
+export function hiddenSectionItemIds(key: string): Set<number> {
+  const rows = homepageHiddenFile.hidden as HiddenItemRow[];
+  return new Set(
+    rows.filter((row) => row.section === key).map((row) => Number(row.id)),
+  );
+}
+
 /** Live product rows for one homepage section, in curated order. */
 export async function getSectionProducts(
   section: HomepageSection,
 ): Promise<EditProduct[]> {
-  return getCuratedProducts(section.items);
+  const hidden = hiddenSectionItemIds(section.key);
+  return getCuratedProducts(section.items.filter((item) => !hidden.has(item.id)));
 }

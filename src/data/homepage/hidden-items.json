@@ -1,0 +1,12 @@
+{
+  "note": "Product cards kept off one homepage merchandising section only. Section-level hide, never a delete: the product row stays exactly as it is and keeps every other card on the site, and the other cards in the section keep their order. Remove a row here to put the card back. Written by scripts/homepage-section-visibility-2026-11-30.mjs.",
+  "hidden": [
+    {
+      "section": "current_edit",
+      "id": 415,
+      "asin": "B09WXZWSN3",
+      "hidden_at": "2026-11-30",
+      "reason": "The fall table runner is the last Thanksgiving trace in The Current Edit: the card comes off the homepage section, the product row and every other page keep it."
+    }
+  ]
+}
