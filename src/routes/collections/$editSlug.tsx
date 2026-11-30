@@ -251,7 +251,7 @@ function EditPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/50 to-midnight/15" />
           <div className="relative mx-auto flex min-h-[264px] max-w-7xl flex-col justify-center px-4 py-6 sm:min-h-[340px] sm:px-6 sm:py-10 lg:min-h-[420px] lg:px-8">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-antique-gold">
-              Shop the Edit
+              {edit.kicker || "Shop the Edit"}
             </p>
             <h1 className="mt-2.5 max-w-[26rem] font-serif text-[1.75rem] font-semibold leading-[1.1] text-soft-white sm:mt-3 sm:text-4xl lg:text-5xl">
               {edit.title}

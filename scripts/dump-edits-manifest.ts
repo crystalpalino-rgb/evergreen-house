@@ -51,6 +51,7 @@ interface SnapshotRow {
     art_note: string;
     hero_image: string;
     card_image: string;
+    kicker?: string;
     related?: string[];
     items: SnapshotItemRow[];
   };
@@ -106,6 +107,7 @@ async function main() {
       hero_image: edit.hero_image ?? "",
       card_image: edit.card_image ?? "",
     };
+    if (edit.kicker) out.kicker = edit.kicker;
     if (edit.related && edit.related.length > 0) out.related = edit.related;
     out.items = items;
     return out;

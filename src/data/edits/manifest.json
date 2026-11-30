@@ -1236,8 +1236,8 @@
       "headline": "Washed linen, dark charcoal and warm wood, layered the way a bedroom should feel",
       "intro": "A bed built in layers: white washed linen underneath, a dark charcoal coverlet from mid bed to the foot, camel chunky knit over the end, and cream pillows stacked in front. Everything else is quiet enough to let that bed be the room.",
       "art_note": "Bedroom in late morning light, king bed with a white washed linen duvet, a charcoal cotton coverlet folded from the middle of the bed to the foot, a camel chunky knit throw across the foot, two large white linen shams against a charcoal upholstered headboard, cream textured pillow covers and a long cream lumbar in front, a ceramic table lamp with a cream shade on one walnut nightstand, framed neutral abstract art above the bed, a faded beige vintage rug on a wood floor, linen and wool textures, warm neutral palette, real lived-in room, no people, no text.",
-      "hero_image": "/images/timeless-bedroom-hero",
-      "card_image": "/images/timeless-bedroom-hero",
+      "hero_image": "/images/timeless-bedroom-hero-v2",
+      "card_image": "/images/timeless-bedroom-card-v2",
       "items": [
         {
           "id": 629,
@@ -1327,8 +1327,8 @@
       "headline": "The pieces that look like they came down from the attic, not off a shelf",
       "intro": "Vintage Christmas is not a color scheme. It is glass that catches the light, tin that has already lived a few decades and paper that smells faintly of an old book. These nine pieces carry that feeling, chosen to sit together on a tree, a table and a hallway without one thing looking new.",
       "art_note": "Christmas tree corner in late afternoon light, an old fashioned tree with warm white lights and vintage glass ornaments in gold and green, a small framed nutcracker print and a framed vintage stamp village print on the wall behind, a weathered green tin bowl on a dark wood side table holding keys and candy canes, a green tree print runner rug on the wood floor, two cotton tea towels folded over a chair back, an open illustrated Christmas book on the table, warm neutral and evergreen palette, real lived-in room, no people, no text.",
-      "hero_image": "/images/vintage-christmas-hero",
-      "card_image": "/images/vintage-christmas-hero-card",
+      "hero_image": "/images/vintage-christmas-hero-v2",
+      "card_image": "/images/vintage-christmas-card-v2",
       "items": [
         {
           "id": 636,
@@ -1400,6 +1400,98 @@
           "name": "Framed Christmas Nutcracker Canvas Wall Art 8x10 in",
           "display_title": "YUBOJIA Framed Christmas Nutcracker Canvas, 8 x 10",
           "hook": "A small framed nutcracker, the print that finishes a narrow wall above a bench.",
+          "raw_name": false
+        }
+      ]
+    },
+    {
+      "slug": "cozy-bedroom-edit",
+      "title": "The Cozy Bedroom Edit",
+      "headline": "soft, warm bedroom layers for any month, from a white comforter set to a dimmable glass lamp",
+      "intro": "A bedroom built to be lived in: soft cotton, warm texture and a bed you want to fall into, layered the way we would do it.",
+      "art_note": "Bedroom in soft morning light, a bed dressed in white and cream washed linen with a chunky knit throw folded across the foot, cream pillows and a long lumbar in front, an oak nightstand with a ceramic table lamp and a small vase of dried stems, sheer curtains at a bright window, warm neutral palette, real lived-in room, no people, no text.",
+      "hero_image": "/images/edit-cozy-bedroom-hero-linen-morning",
+      "card_image": "/images/edit-cozy-bedroom-hero-linen-morning",
+      "kicker": "COZY BEDROOM",
+      "items": [
+        {
+          "id": 645,
+          "slug": "bedsure-7-piece-king-comforter-set-white",
+          "name": "Bedsure 7 Piece King Comforter Set, White",
+          "display_title": "Bedsure 7 Piece King Comforter Set, White",
+          "hook": "Comforter, sheets, shams and a bed skirt in one bag. The whole bed, dressed in one go.",
+          "raw_name": false
+        },
+        {
+          "id": 36,
+          "slug": "bedsure-cotton-duvet-cover-queen-100",
+          "name": "Bedsure Cotton Duvet Cover Queen 100%",
+          "display_title": "Bedsure Cotton Duvet Cover, Sage Green, Queen",
+          "hook": "Cotton that breathes, in a sage soft enough to read calm rather than sweet.",
+          "raw_name": true
+        },
+        {
+          "id": 413,
+          "slug": "trendy-queen-women-s-2-piece-2026-fall-fashion-lounge-set-with-pockets",
+          "name": "Trendy Queen Women's 2 Piece 2026 Fall Fashion Lounge Set with Pockets",
+          "display_title": "Trendy Queen Two Piece Lounge Set, Oatmeal",
+          "hook": "What you change into at the end of the day. Soft enough to sleep in and not think twice.",
+          "raw_name": true
+        },
+        {
+          "id": 27,
+          "slug": "utopia-bedding-bed-pillows-for-sleeping",
+          "name": "Utopia Bedding Bed Pillows for Sleeping",
+          "display_title": "Utopia Bedding Gusset Bed Pillows, Standard, Set of 2",
+          "hook": "Pillows that hold their shape, so the bed still looks made on the mornings you skip it.",
+          "raw_name": true
+        },
+        {
+          "id": 44,
+          "slug": "nathan-james-mina-rattan-wood",
+          "name": "Nathan James Mina Rattan Wood",
+          "display_title": "Nathan James Mina Rattan Nightstand, Oak",
+          "hook": "A rattan front on an oak frame, sized to sit beside a king without crowding it.",
+          "raw_name": true
+        },
+        {
+          "id": 646,
+          "slug": "spaceaid-bed-sheet-organizers-8-pack-beige",
+          "name": "SpaceAid Bed Sheet Organizers, 8 Pack, Beige",
+          "display_title": "SpaceAid Bed Sheet Organizers, 8 Pack, Beige",
+          "hook": "Sheets and duvet covers live folded and labeled, so the linen closet stays calm.",
+          "raw_name": false
+        },
+        {
+          "id": 631,
+          "slug": "evergracehome-chunky-chenille-knit-throw-blanket-camel-brown",
+          "name": "EVERGRACEHOME Chunky Chenille Knit Throw Blanket, Camel Brown, 50 x 60",
+          "display_title": "Chunky Chenille Knit Throw, Camel Brown, 50 x 60",
+          "hook": "Chunky, warm and long enough to actually cover you, folded at the foot of the bed.",
+          "raw_name": true
+        },
+        {
+          "id": 43,
+          "slug": "miulee-set-of-2-throw-pillow",
+          "name": "MIULEE Set of 2 Throw Pillow",
+          "display_title": "Throw Pillow Inserts, 12 x 20, Set of 2",
+          "hook": "Inserts that hold a lumbar cover upright instead of slumping flat against the shams.",
+          "raw_name": true
+        },
+        {
+          "id": 52,
+          "slug": "industrial-table-lamp-for-bedroom",
+          "name": "Industrial Table Lamp for Bedroom",
+          "display_title": "Dimmable Glass Table Lamp, Set of 2, Gold Base",
+          "hook": "Clear glass and a gold base, dimmable down to the low light you want at bedtime.",
+          "raw_name": true
+        },
+        {
+          "id": 478,
+          "slug": "cozy-earth-bubble-cuddle-faux-fur-throw",
+          "name": "Cozy Earth Bubble Cuddle Faux Fur Throw",
+          "display_title": "Cozy Earth Bubble Cuddle Faux Fur Throw",
+          "hook": "Faux fur with real weight to it, the last layer that makes a made bed look finished.",
           "raw_name": false
         }
       ]
