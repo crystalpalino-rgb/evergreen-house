@@ -79,7 +79,7 @@ const roomPhotos: Record<string, string> = {
   office: "/images/home-office.jpg",
   "dining-room": "/images/dining-room.jpg",
   storage: "/images/organization.jpg",
-  entryway: "/images/living-room.jpg",
+  entryway: "/images/edit-entryway-edit-hero-hallway.jpg",
   laundry: "/images/organization.jpg",
   pantry: "/images/kitchen.jpg",
   /* The seasonal and organizing rooms reuse the collection art they are

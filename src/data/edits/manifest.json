@@ -1595,6 +1595,98 @@
           "raw_name": false
         }
       ]
+    },
+    {
+      "slug": "entryway-edit",
+      "title": "The Entryway Edit",
+      "headline": "a hall tree, a shoe bench, a narrow console, a round mirror and woven baskets for the smallest room",
+      "intro": "The smallest room in the house does the most work: somewhere to sit, a hook for the coat, a top for the keys and a place the shoes disappear into, in brown, black and warm jute.",
+      "art_note": "A bright entryway seen wide: a light wood bench with woven baskets beneath it, cream and olive pillows and a fringed throw, brass hooks holding a sherpa coat, an olive jacket and a canvas tote, an arched mirror and a black front door at the far end, a stoneware jug of greenery and a lit candle on the bench, a jute rug on pale wood floor, warm daylight, editorial home photography, no people, no text.",
+      "hero_image": "/images/edit-entryway-edit-hero-hallway",
+      "card_image": "/images/edit-entryway-edit-card-bench",
+      "kicker": "THE ENTRYWAY EDIT",
+      "items": [
+        {
+          "id": 659,
+          "slug": "hall-tree-with-shoe-bench-9-hooks-rustic-brown-and-black",
+          "name": "Hall Tree with Shoe Bench, 9 Hooks, Rustic Brown and Black",
+          "display_title": "Hall Tree with Shoe Bench, 9 Hooks, Rustic Brown and Black",
+          "hook": "Bench, hooks and shoe shelf in one narrow footprint, for the wall that does all the work.",
+          "raw_name": false
+        },
+        {
+          "id": 660,
+          "slug": "classic-console-table-46-inch-blonde",
+          "name": "Classic Console Table, 46 Inch, Blonde",
+          "display_title": "Classic Console Table, 46 Inch, Blonde",
+          "hook": "A long blonde top that finally gives the keys, the mail and a lamp somewhere to land.",
+          "raw_name": false
+        },
+        {
+          "id": 661,
+          "slug": "round-wall-mirror-37-inch-black",
+          "name": "Round Wall Mirror, 37 Inch, Black",
+          "display_title": "Round Wall Mirror, 37 Inch, Black",
+          "hook": "Round and generous, hung low enough to check the whole coat on the way out the door.",
+          "raw_name": false
+        },
+        {
+          "id": 662,
+          "slug": "songmics-shoe-bench-with-cushion-3-tier-black",
+          "name": "SONGMICS Shoe Bench with Cushion, 3 Tier, Black",
+          "display_title": "SONGMICS Shoe Bench with Cushion, 3 Tier, Black",
+          "hook": "A padded seat for pulling boots on, with three tiers of shelf underneath for the shoes.",
+          "raw_name": false
+        },
+        {
+          "id": 663,
+          "slug": "narrow-entryway-console-table-47-inch-rustic-brown-and-black",
+          "name": "Narrow Entryway Console Table, 47 Inch, Rustic Brown and Black",
+          "display_title": "Narrow Entryway Console Table, 47 Inch, Rustic Brown and Black",
+          "hook": "Deep enough for a lamp and a bowl, shallow enough to leave the hallway walkable.",
+          "raw_name": false
+        },
+        {
+          "id": 664,
+          "slug": "bornoon-shoe-storage-cabinet-3-flip-drawers-gray",
+          "name": "BORNOON Shoe Storage Cabinet, 3 Flip Drawers, Gray",
+          "display_title": "BORNOON Shoe Storage Cabinet, 3 Flip Drawers, Gray",
+          "hook": "Three flip drawers that hide a hallway's worth of shoes behind one flat gray front.",
+          "raw_name": false
+        },
+        {
+          "id": 665,
+          "slug": "indressme-90l-woven-jute-basket-white",
+          "name": "INDRESSME 90L Woven Jute Basket, White",
+          "display_title": "INDRESSME 90L Woven Jute Basket, White",
+          "hook": "The basket that swallows the shoes by the door, in jute that warms the whole hall.",
+          "raw_name": false
+        },
+        {
+          "id": 621,
+          "slug": "best-choice-products-handwoven-seagrass-baskets-set-of-4",
+          "name": "Best Choice Products Handwoven Seagrass Baskets, Set of 4",
+          "display_title": "Handwoven Seagrass Storage Baskets, Set of 4",
+          "hook": "Nests four deep, then splits up: shoes under the bench, gloves and hats up top.",
+          "raw_name": true
+        },
+        {
+          "id": 46,
+          "slug": "umbra-sticks-wall-mounted-coat-rack",
+          "name": "Umbra Sticks Wall Mounted Coat Rack",
+          "display_title": "Wall Mounted Coat Rack, 5 Retractable Hooks, Black",
+          "hook": "Five hooks that fold flat against the wall when the hallway is empty.",
+          "raw_name": true
+        },
+        {
+          "id": 276,
+          "slug": "black-beige-striped-rug-3-x5-front-door-rugs-outdoor-washable-area-rug-for-front-porch-spring-summer-welcome-mats-outdoo",
+          "name": "Black Beige Striped Rug -3'x5' Front Door Rugs Outdoor, Washable Area Rug for Front Porch, Spring Summer Welcome Mats Outdoor Indoor, Doormat for Entryway Porch Entrance",
+          "display_title": "Striped Washable Front Door Rug, 3 x 5, Light Beige",
+          "hook": "Low pile, machine washable, and the first thing anyone steps on coming in.",
+          "raw_name": true
+        }
+      ]
     }
   ]
 }

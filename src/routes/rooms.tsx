@@ -66,7 +66,7 @@ const roomCards: RoomCard[] = [
     name: "Entryway",
     slug: "entryway",
     description: "First impressions matter - a collected, welcoming way in",
-    image: "/images/living-room.jpg",
+    image: "/images/edit-entryway-edit-hero-hallway.jpg",
   },
   {
     name: "Pantry",
