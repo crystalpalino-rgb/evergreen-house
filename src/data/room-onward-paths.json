@@ -9,6 +9,12 @@
         "href": "/collections/cozy-bedroom-edit",
         "label": "The Cozy Bedroom Edit"
       }
+    ],
+    "stories": [
+      {
+        "href": "/blog/cozy-bedroom-ideas",
+        "label": "Cozy Bedroom Ideas: Ten Pieces for a Bed You Want to Fall Into"
+      }
     ]
   },
   "kitchen": {
@@ -16,6 +22,12 @@
       {
         "href": "/collections/kitchen-organization-edit",
         "label": "The Kitchen Organization Edit"
+      }
+    ],
+    "stories": [
+      {
+        "href": "/blog/kitchen-organization-ideas",
+        "label": "Kitchen Organization Ideas: Eleven Pieces That Give Every Cabinet a System"
       }
     ]
   },
@@ -30,6 +42,20 @@
       {
         "href": "/blog/pantry-organization-ideas",
         "label": "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible"
+      }
+    ]
+  },
+  "entryway": {
+    "edits": [
+      {
+        "href": "/collections/entryway-edit",
+        "label": "The Entryway Edit"
+      }
+    ],
+    "stories": [
+      {
+        "href": "/blog/entryway-ideas",
+        "label": "Entryway Ideas: Ten Pieces That Turn a Drop Zone Into a System"
       }
     ]
   }
