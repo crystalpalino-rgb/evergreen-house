@@ -196,3 +196,63 @@ export const RETIRED_COLLECTION_SLUGS: readonly string[] = [
 ]
   .filter((path) => path.startsWith("/collection/"))
   .map((path) => path.slice("/collection/".length));
+
+/**
+ * Retired duplicate product listings, and the live twin each one lands on.
+ *
+ * A product row that was imported twice, or re-imported under a new slug, leaves
+ * its first slug behind. Deactivating the duplicate takes it off every page, but
+ * the old /product/<slug> URL then answers 404 while old links, pins and indexed
+ * results keep arriving on it.
+ *
+ * Every entry below was read from the live database on 2026-12-01: the retired
+ * row is `is_active = false`, its live twin is `is_active = true`, and the two
+ * rows carry the same Amazon ASIN, so the redirect lands the shopper on the same
+ * product and never on a near neighbor. A pair that shares no ASIN, or whose
+ * live twin is not unique, is left out of this map on purpose.
+ *
+ * Read by `src/routes/product/$slug.tsx` in its loader (the dev server and any
+ * request that reaches the app), by `LEGACY_REDIRECTS` in `serve.ts`, and by the
+ * redirects block in `vercel.json` and `build-vercel.sh`. Every target is the
+ * canonical slug of a live row, so no entry here redirects to another redirect.
+ */
+export const RETIRED_PRODUCT_REDIRECTS: Record<string, string> = {
+  /* Organization batch: the same product imported a second time under a
+     "-organization" slug, which is now the inactive row. */
+  // ASIN B08KGXM179, DWËLLZA KITCHEN cereal containers.
+  "/product/dwllza-kitchen-cereal-containers-storage-organization":
+    "/product/dwllza-kitchen-cereal-containers-storage",
+  // ASIN B00AYUMB4O, iDesign clear plastic egg holder.
+  "/product/idesign-clear-plastic-egg-holder-organization":
+    "/product/idesign-clear-plastic-egg-holder",
+  /* Seasonal duplicates: the fall and summer copies of a product that already
+     had a room page. The seasonal row is inactive, the year-round row is live. */
+  // ASIN B0D3LL9T12, Bedsure oversized queen duvet cover.
+  "/product/bedsure-duvet-cover-oversized-queen-fall":
+    "/product/bedsure-duvet-cover-oversized-queen",
+  // ASIN B0CDJS8CZG, Hyde Lane faux rabbit fur throw.
+  "/product/hyde-lane-soft-faux-rabbit-fall":
+    "/product/hyde-lane-soft-faux-rabbit",
+  // ASIN B0BYMDX598, Foindtower camel boucle pillow covers.
+  "/product/foindtower-pack-of-2-textured-boucle-fall":
+    "/product/foindtower-pack-of-2-textured-boucle-78oc",
+  // ASIN B0BN5VRGS6, MIULEE 12x20 pillow insert.
+  "/product/miulee-pillow-insert-12x20-inch-decorative-fall":
+    "/product/miulee-pillow-insert-12x20-inch-decorative-c2w7",
+  // ASIN B0B4D8S5XL, portable mini handheld rechargeable fan.
+  "/product/portable-mini-handheld-fan-small-rechargeable":
+    "/product/portable-mini-handheld-fan-small-rechargeable-summer",
+  // ASIN B098YP7M5L, YETI Rambler 20 oz.
+  "/product/yeti-rambler-20-oz-stainless-steel-summer":
+    "/product/yeti-rambler-20-oz-stainless-steel",
+  /* Spring and kitchen leftovers from the same re-import passes. */
+  // ASIN B0DRLD15K8, gold bunny figurines, set of 3.
+  "/product/easter-decorations-for-home-3pcs-gold":
+    "/product/easter-decorations-for-home-3pcs-gold-jqxu",
+  // ASIN B00S1TC442, Utopia Bedding queen comforter duvet insert.
+  "/product/utopia-bedding-queen-comforter-duvet-insert":
+    "/product/utopia-bedding-queen-comforter-duvet-insert-3d2v",
+  // ASIN B0BXYFFXZ6, spill-free flexible cocktail funnel.
+  "/product/durable-flexible-easy-to-use-spill-dining-room":
+    "/product/durable-flexible-easy-to-use-spill",
+};

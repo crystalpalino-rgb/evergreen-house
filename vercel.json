@@ -201,6 +201,61 @@
       "source": "/evergreen-house/privacy",
       "destination": "/privacy",
       "permanent": true
+    },
+    {
+      "source": "/product/dwllza-kitchen-cereal-containers-storage-organization",
+      "destination": "/product/dwllza-kitchen-cereal-containers-storage",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/idesign-clear-plastic-egg-holder-organization",
+      "destination": "/product/idesign-clear-plastic-egg-holder",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bedsure-duvet-cover-oversized-queen-fall",
+      "destination": "/product/bedsure-duvet-cover-oversized-queen",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hyde-lane-soft-faux-rabbit-fall",
+      "destination": "/product/hyde-lane-soft-faux-rabbit",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/foindtower-pack-of-2-textured-boucle-fall",
+      "destination": "/product/foindtower-pack-of-2-textured-boucle-78oc",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/miulee-pillow-insert-12x20-inch-decorative-fall",
+      "destination": "/product/miulee-pillow-insert-12x20-inch-decorative-c2w7",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/portable-mini-handheld-fan-small-rechargeable",
+      "destination": "/product/portable-mini-handheld-fan-small-rechargeable-summer",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/yeti-rambler-20-oz-stainless-steel-summer",
+      "destination": "/product/yeti-rambler-20-oz-stainless-steel",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/easter-decorations-for-home-3pcs-gold",
+      "destination": "/product/easter-decorations-for-home-3pcs-gold-jqxu",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/utopia-bedding-queen-comforter-duvet-insert",
+      "destination": "/product/utopia-bedding-queen-comforter-duvet-insert-3d2v",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/durable-flexible-easy-to-use-spill-dining-room",
+      "destination": "/product/durable-flexible-easy-to-use-spill",
+      "statusCode": 301
     }
   ],
   "headers": [

@@ -24,6 +24,7 @@ import {
 import { sql } from "~/db";
 import type { Product } from "~/lib/types";
 import { canonicalProductSlug, productNameToSlug } from "~/lib/product-slug";
+import { RETIRED_PRODUCT_REDIRECTS } from "~/lib/legacy-redirects";
 import { trackAffiliateClick, trackViewItem } from "~/lib/analytics";
 import { useEffect } from "react";
 
@@ -48,6 +49,15 @@ export const Route = createFileRoute("/product/$slug")({
       const product = allProducts.find((p) => canonicalSlugOf(p) === slug);
 
       if (!product) {
+        // ── Retired duplicate listings: 301 to the live twin, never a 404 ──
+        // An inactive row whose ASIN also sits on an active row (the map in
+        // src/lib/legacy-redirects.ts, the same one serve.ts and vercel.json
+        // answer from). Checked first because the retired slug is exact.
+        const retiredTarget = RETIRED_PRODUCT_REDIRECTS[`/product/${slug}`];
+        if (retiredTarget) {
+          throw redirect({ href: retiredTarget, statusCode: 301 });
+        }
+
         // ── Legacy URL rescue: 301 instead of 404 so old indexed links keep working ──
         // 1. Legacy numeric product IDs, e.g. /product/233 -> canonical slug URL.
         if (/^\d+$/.test(slug)) {
