@@ -39,9 +39,10 @@ import type { Product } from "~/lib/types";
    2026-12-01, nav batch item 4). One checked-in map, src/data/room-onward-paths.json,
    so a room with no edit or no story renders no link rather than a dead one.
    Only destinations confirmed 200 on 2026-12-01 are in it:
-   - bedroom: the two bedroom edits (no companion post is published yet).
-   - kitchen: the Kitchen Organization edit (its companion post is still a draft).
+   - bedroom: the two bedroom edits and the Cozy Bedroom Ideas post.
+   - kitchen: the Kitchen Organization edit and its companion post.
    - pantry: the pantry list page and its companion post.
+   - entryway: The Entryway Edit and the Entryway Ideas post.
    /room/closet and /room/holiday carry no entry because neither is a room page:
    /room/closet 404s (no closet room stock) and /room/holiday 301s to
    /collection/holiday, which already links the Christmas edits itself. */
