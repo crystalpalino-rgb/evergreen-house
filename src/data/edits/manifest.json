@@ -1495,6 +1495,106 @@
           "raw_name": false
         }
       ]
+    },
+    {
+      "slug": "kitchen-organization-edit",
+      "title": "The Kitchen Organization Edit",
+      "headline": "bamboo drawer dividers, airtight containers, a bakeware rack and the pieces that hold a cabinet together",
+      "intro": "The kitchen put back in order: drawers that hold their shape, shelves that stack, pans that lift out one at a time. An organization edit for the cabinets you gave up on.",
+      "art_note": "An open kitchen drawer lined in bamboo, spring loaded dividers holding cutlery and utensils in tidy rows, a second drawer of spice jars lying flat, a warm neutral counter above with a stoneware jar and folded linen, natural daylight from a window at the side, editorial home photography, no people, no text.",
+      "hero_image": "/images/edit-kitchen-organization-hero-bamboo-drawer",
+      "card_image": "/images/edit-kitchen-organization-hero-bamboo-drawer",
+      "kicker": "KITCHEN ORGANIZATION",
+      "items": [
+        {
+          "id": 648,
+          "slug": "bameos-bamboo-drawer-dividers-spring-loaded-set-of-4",
+          "name": "BAMEOS Bamboo Drawer Dividers, Spring Loaded, Set of 4",
+          "display_title": "BAMEOS Bamboo Drawer Dividers, Spring Loaded, Set of 4",
+          "hook": "Bamboo dividers that press to fit, so the spoons have a place and the rest of the drawer has a place.",
+          "raw_name": false
+        },
+        {
+          "id": 649,
+          "slug": "vtopmart-airtight-food-storage-containers-24-piece-black",
+          "name": "Vtopmart Airtight Food Storage Containers, 24 Piece, Black",
+          "display_title": "Vtopmart Airtight Food Storage Containers, 24 Piece, Black",
+          "hook": "One lid, one square footprint, so the pantry shelves line up instead of fighting each other.",
+          "raw_name": false
+        },
+        {
+          "id": 650,
+          "slug": "youcopia-storemore-bakeware-rack-adjustable-dividers",
+          "name": "YouCopia StoreMore Bakeware Rack, Adjustable Dividers",
+          "display_title": "YouCopia StoreMore Bakeware Rack, Adjustable Dividers",
+          "hook": "Sheet pans and muffin tins stand on edge, and you stop unstacking the cupboard to reach one.",
+          "raw_name": false
+        },
+        {
+          "id": 651,
+          "slug": "roll-up-dish-drying-rack-17-5-x-11-8-inch-stainless",
+          "name": "Roll Up Dish Drying Rack, 17.5 x 11.8 Inch, Stainless",
+          "display_title": "Roll Up Dish Drying Rack, 17.5 x 11.8 Inch, Stainless",
+          "hook": "It rolls over the sink when you need it and lies flat when you do not, and the counter comes back.",
+          "raw_name": false
+        },
+        {
+          "id": 652,
+          "slug": "songmics-cabinet-organizer-shelf-set-of-2-ink-black",
+          "name": "SONGMICS Cabinet Organizer Shelf, Set of 2, Ink Black",
+          "display_title": "SONGMICS Cabinet Organizer Shelf, Set of 2, Ink Black",
+          "hook": "A shelf that stacks and expands, turning one tall cupboard into two useful levels of small things.",
+          "raw_name": false
+        },
+        {
+          "id": 653,
+          "slug": "simple-houseware-2-tier-pull-out-under-sink-drawer-black",
+          "name": "Simple Houseware 2 Tier Pull-Out Under Sink Drawer, Black",
+          "display_title": "Simple Houseware 2 Tier Pull-Out Under Sink Drawer, Black",
+          "hook": "Two baskets that slide out from under the sink, so the back of the cabinet stops swallowing bottles.",
+          "raw_name": false
+        },
+        {
+          "id": 654,
+          "slug": "non-skid-lazy-susan-turntables-10-inch-set-of-4",
+          "name": "Non-Skid Lazy Susan Turntables, 10 Inch, Set of 4",
+          "display_title": "Non-Skid Lazy Susan Turntables, 10 Inch, Set of 4",
+          "hook": "Turntables that bring the back of every shelf around to the front with one turn of the wrist.",
+          "raw_name": false
+        },
+        {
+          "id": 655,
+          "slug": "jindowin-expandable-bamboo-spice-rack-3-tier",
+          "name": "JinDoWin Expandable Bamboo Spice Rack, 3 Tier",
+          "display_title": "JinDoWin Expandable Bamboo Spice Rack, 3 Tier",
+          "hook": "Three tiers that step up and expand, so the spice jars read at a glance instead of hiding in a row.",
+          "raw_name": false
+        },
+        {
+          "id": 656,
+          "slug": "spaceaid-bamboo-spice-drawer-organizer-expandable",
+          "name": "SpaceAid Bamboo Spice Drawer Organizer, Expandable",
+          "display_title": "SpaceAid Bamboo Spice Drawer Organizer, Expandable",
+          "hook": "Spice jars lie flat in a drawer, labeled and findable, and the counter gets one thing back.",
+          "raw_name": false
+        },
+        {
+          "id": 657,
+          "slug": "delamu-2-tier-under-sink-organizer-white-set-of-2",
+          "name": "Delamu 2 Tier Under Sink Organizer, White, Set of 2",
+          "display_title": "Delamu 2 Tier Under Sink Organizer, White, Set of 2",
+          "hook": "Two tiers with movable dividers, made for the awkward space around the pipes where nothing fits.",
+          "raw_name": false
+        },
+        {
+          "id": 658,
+          "slug": "expandable-pots-and-pans-organizer-10-dividers",
+          "name": "Expandable Pots and Pans Organizer, 10 Dividers",
+          "display_title": "Expandable Pots and Pans Organizer, 10 Dividers",
+          "hook": "Dividers that hold the pans on edge under the cabinet, so lifting one out no longer means moving the rest.",
+          "raw_name": false
+        }
+      ]
     }
   ]
 }
