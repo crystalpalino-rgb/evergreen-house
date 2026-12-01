@@ -163,7 +163,7 @@ export const CLOSET_ORGANIZATION_LIST: StorefrontList = {
 export const PANTRY_ORGANIZATION_LIST: StorefrontList = {
   key: "pantry-organization",
   name: "Pantry Organization Ideas",
-  line: "Seven pantry organizers chosen to make a shelf legible, all read and dated on November 23, 2026.",
+  line: "Eight pantry organizers chosen to make a shelf legible, read and dated November 23 and November 30, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/56861249GMTD?tag=crystalpalino-20",
   pageHref: "/pantry-organization",
 };

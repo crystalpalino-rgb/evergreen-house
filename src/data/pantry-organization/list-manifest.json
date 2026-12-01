@@ -2,9 +2,9 @@
   "list_name": "Pantry Organization Ideas",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/56861249GMTD",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 7,
+  "list_item_count": 8,
   "verified": "2026-11-23",
-  "source": "live Amazon product pages read on 2026-11-23, plain urllib with a desktop user agent, no browser; list contents read from the list page itself on the same day",
+  "source": "live Amazon product pages read on 2026-11-23 for the first seven and on 2026-11-30 for the labels (each item carries its own verified date), plain urllib with a desktop user agent, no browser; list contents read from the list page itself on the same day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,9 +14,9 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 7,
-    "meets_star_and_buy_box_gates": 7,
-    "usable_on_page": 7,
+    "verified": 8,
+    "meets_star_and_buy_box_gates": 8,
+    "usable_on_page": 8,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -170,6 +170,28 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/91bjAGUssQL._AC_SL1500_.jpg",
       "image_alt": "Spice Rack Organizer with 24 Jars, from our Pantry Organization Ideas list at Evergreen House"
+    },
+    {
+      "asin": "B08NH1TYW1",
+      "title": "Talented Kitchen Food Storage Labels, 158 Pieces",
+      "title_length": 48,
+      "listing_title": "Talented Kitchen 158 Food Container Labels - Durable Waterproof Adhesive - Clear Script Sticker Design for Pantry & Fridge - Freezer Labels & Symbol Stickers - Clear & Black Laminated Paper",
+      "star_rating": 4.7,
+      "review_count": 3237,
+      "price": "$9.99",
+      "price_usd": 9.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-11-30",
+      "url": "https://www.amazon.com/dp/B08NH1TYW1?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "review count read 3,237 on 2026-11-30 against the 20,809 given at intake; the page prints the live read"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71phtnIqdWL._AC_SL1500_.jpg",
+      "image_alt": "Talented Kitchen food storage labels, 158 pieces, from our Pantry Organization Ideas list at Evergreen House"
     }
   ]
 }

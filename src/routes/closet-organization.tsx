@@ -59,7 +59,7 @@ const guide: StockingGuide = {
       {
         label: "Pantry Organization Ideas",
         href: "/pantry-organization",
-        line: "Seven pantry organizers chosen to make a shelf legible, read and dated the same day.",
+        line: "Eight pantry organizers chosen to make a shelf legible, read and dated November 23 and November 30, 2026.",
       },
       {
         label: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy",
