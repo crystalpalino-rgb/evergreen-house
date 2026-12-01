@@ -36,10 +36,10 @@ const DATE_PUBLISHED = "2026-11-23";
 const DATE_PUBLISHED_LABEL = "November 23, 2026";
 const AUTHOR_NAME = "Crystal Costa";
 
-const HERO_JPG = "/images/january-pantry-organization-hero.jpg";
-const HERO_WEBP = "/images/january-pantry-organization-hero.webp";
+const HERO_JPG = "/images/blog-pantry-organization-v3.jpg";
+const HERO_WEBP = "/images/blog-pantry-organization-v3.webp";
 const HERO_ALT =
-  "Plain glass jars of rice, oats, beans and pasta on pale oak pantry shelves, with a lazy susan of tins, a stack of clear containers and a woven basket of root vegetables below, in warm daylight.";
+  "Pale oak pantry shelves lined with glass jars of pasta, rice, oats, beans and flour under wooden lids, a woven basket of oranges, a potted herb, stacked white bowls and woven baskets below, with a plant trailing down the left.";
 
 /** Day every rating, review count and price below was read on Amazon. */
 const VERIFIED_DATE = "2026-11-23";

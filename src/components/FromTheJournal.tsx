@@ -33,9 +33,9 @@ const POSTS: JournalPost[] = [
     href: "/blog/valentine-decor-ideas",
     excerpt:
       "Eight pieces from my own Valentine list, read on their live listings on November 23, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
-    image: "/images/valentine-decor-hero.jpg",
+    image: "/images/blog-valentine-decor-v3.jpg",
     imageAlt:
-      "A cream plaster mantel holding a stoneware vase of pale blush roses and eucalyptus, two lit tapers in brass candlesticks, a stack of books with a small brass bowl on top, and a knitted cream throw over the arm of a chair, in warm light against a plaster wall.",
+      "A cream paneled mantel with a gold mirror above it, a cream pitcher of blush roses and eucalyptus, four lit pillar candles, a woven wicker heart and a felt heart garland strung across the shelf, a lit fireplace below and a cream chair with blush cushions and a knit throw at the left.",
     date: "November 29, 2026",
   },
   {
@@ -44,9 +44,9 @@ const POSTS: JournalPost[] = [
     href: "/blog/self-care-gifts-for-her",
     excerpt:
       "Eight self-care gifts from my own list, read on their live listings on November 23, 2026. The test was not whether they look like a present. It was whether they are still in use in April.",
-    image: "/images/self-care-gifts-hero.jpg",
+    image: "/images/blog-self-care-gifts-v3.jpg",
     imageAlt:
-      "A stone bath ledge in warm lamplight with a stack of folded waffle towels, a pillar candle in a brass dish, a stoneware tray holding a glass jar of bath salts and a folded linen cloth, and a single olive branch laid beside it.",
+      "A pale oak bathroom shelf holding a speckled stoneware vase of eucalyptus, a lit candle in a glass, a glass jar of pink bath salts with a wooden scoop and a stack of cream waffle towels, with a white bath and a window of greenery behind.",
     date: "November 29, 2026",
   },
   {
@@ -55,9 +55,9 @@ const POSTS: JournalPost[] = [
     href: "/blog/galentines-day-gifts",
     excerpt:
       "Nine gifts from my own Galentine's list, read on their live listings on November 23, 2026. A gift that needs no explaining, costs less than dinner, and is still in a bag in March.",
-    image: "/images/galentines-day-gifts-hero.jpg",
+    image: "/images/blog-galentines-day-v3.jpg",
     imageAlt:
-      "An oak table in late afternoon light with a linen runner, three empty wine glasses, a stoneware bowl of blush roses and olive leaves, and a plate of cheese, figs and crackers, with window light falling across the wall behind.",
+      "A pale oak table in daylight with a cream linen runner, woven placemats, cream plates with blush linen napkins in brass rings, gold flatware, glasses of rose and a glass vase of blush and deep pink roses with eucalyptus, with lit votives and a hydrangea arrangement behind.",
     date: "November 29, 2026",
   },
   {
@@ -66,9 +66,9 @@ const POSTS: JournalPost[] = [
     href: "/blog/closet-organization-ideas",
     excerpt:
       "Eight pieces from my own closet list, read on their live listings on November 23, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
-    image: "/images/january-closet-organization-hero.jpg",
+    image: "/images/blog-closet-organization-v3.jpg",
     imageAlt:
-      "Two woven baskets and folded oatmeal linens on the top shelf of a pale oak closet, with a row of matching wooden hangers, a stack of sweaters and a shoe rack below, in warm morning light.",
+      "A bright walk-in closet with a pale oak dresser below a rod of cream and sage knit sweaters on wooden hangers, folded knit throws on white open shelves, woven baskets overhead and a plant trailing down, with a window and a vase of hydrangeas at the left.",
     date: "November 23, 2026",
   },
   {
@@ -77,9 +77,9 @@ const POSTS: JournalPost[] = [
     href: "/blog/pantry-organization-ideas",
     excerpt:
       "Seven pieces from my own pantry list, read on their live listings on November 23, 2026. It is a short list on purpose: once you can see everything you own, the eighth organizer is just another thing to move.",
-    image: "/images/january-pantry-organization-hero.jpg",
+    image: "/images/blog-pantry-organization-v3.jpg",
     imageAlt:
-      "Plain glass jars of rice, oats, beans and pasta on pale oak pantry shelves, with a lazy susan of tins, a stack of clear containers and a woven basket of root vegetables below, in warm daylight.",
+      "Pale oak pantry shelves lined with glass jars of pasta, rice, oats, beans and flour under wooden lids, a woven basket of oranges, a potted herb, stacked white bowls and woven baskets below, with a plant trailing down the left.",
     date: "November 23, 2026",
   },
 ];

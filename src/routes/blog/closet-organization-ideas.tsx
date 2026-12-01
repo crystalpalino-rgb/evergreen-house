@@ -36,10 +36,10 @@ const DATE_PUBLISHED = "2026-11-23";
 const DATE_PUBLISHED_LABEL = "November 23, 2026";
 const AUTHOR_NAME = "Crystal Costa";
 
-const HERO_JPG = "/images/january-closet-organization-hero.jpg";
-const HERO_WEBP = "/images/january-closet-organization-hero.webp";
+const HERO_JPG = "/images/blog-closet-organization-v3.jpg";
+const HERO_WEBP = "/images/blog-closet-organization-v3.webp";
 const HERO_ALT =
-  "Two woven baskets and folded oatmeal linens on the top shelf of a pale oak closet, with a row of matching wooden hangers, a stack of sweaters and a shoe rack below, in warm morning light.";
+  "A bright walk-in closet with a pale oak dresser below a rod of cream and sage knit sweaters on wooden hangers, folded knit throws on white open shelves, woven baskets overhead and a plant trailing down, with a window and a vase of hydrangeas at the left.";
 
 /** Day every rating, review count and price below was read on Amazon. */
 const VERIFIED_DATE = "2026-11-23";
