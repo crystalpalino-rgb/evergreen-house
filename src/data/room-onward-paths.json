@@ -1,0 +1,36 @@
+{
+  "bedroom": {
+    "edits": [
+      {
+        "href": "/collections/timeless-bedroom-edit",
+        "label": "The Timeless Bedroom Edit"
+      },
+      {
+        "href": "/collections/cozy-bedroom-edit",
+        "label": "The Cozy Bedroom Edit"
+      }
+    ]
+  },
+  "kitchen": {
+    "edits": [
+      {
+        "href": "/collections/kitchen-organization-edit",
+        "label": "The Kitchen Organization Edit"
+      }
+    ]
+  },
+  "pantry": {
+    "edits": [
+      {
+        "href": "/pantry-organization",
+        "label": "Pantry Organization Ideas: Eight Finds for a Shelf You Can Read"
+      }
+    ],
+    "stories": [
+      {
+        "href": "/blog/pantry-organization-ideas",
+        "label": "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible"
+      }
+    ]
+  }
+}

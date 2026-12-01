@@ -25,6 +25,15 @@ import type { Collection } from "~/lib/types";
 const SEASON_SLUGS: readonly string[] = ["fall", "spring", "summer", "holiday"];
 const ESSENTIALS_SLUGS: readonly string[] = ["home-essentials"];
 
+/* A season earns a tile in the By Season row only once it holds a real set
+   (owner request 2026-12-01, nav batch item 2). Spring Refresh and Summer
+   Living each hold 3 products, and a thin page is part of what AdSense called
+   low value, so the row shows collections of 8 or more and nothing else. The
+   slugs stay in SEASON_SLUGS rather than being deleted, so a season comes back
+   on its own the moment it has real substance. The collections themselves stay
+   published and reachable at their own URLs either way. */
+const MIN_SEASON_PRODUCTS = 8;
+
 type CollectionWithCount = Collection & { productCount: number };
 
 export const Route = createFileRoute("/collections")({
@@ -72,7 +81,10 @@ export const Route = createFileRoute("/collections")({
       );
       const seasonCollections = SEASON_SLUGS.map((slug) =>
         live.find((c) => c.slug === slug)
-      ).filter((c): c is CollectionWithCount => Boolean(c));
+      ).filter(
+        (c): c is CollectionWithCount =>
+          c !== undefined && c.productCount >= MIN_SEASON_PRODUCTS
+      );
       const essentialsCollections = live.filter((c) =>
         ESSENTIALS_SLUGS.includes(c.slug)
       );
