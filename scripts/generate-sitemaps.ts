@@ -170,14 +170,18 @@ async function main() {
   console.log("Wrote sitemap.xml (index)");
 
   // ── 2. Static Pages Sitemap ──
-  // Three URLs are deliberately absent (owner brief, 2026-11-30): /styles
-  // answers a permanent redirect to /collections (decision 37), so it is not a
-  // page we want indexed; /search and /seasonal are thin utility pages, still
-  // live and still reachable, but now carrying `noindex` on the page itself.
-  // None of the three may be added back here.
+  // Two URLs are deliberately absent (owner brief, 2026-11-30): /styles answers
+  // a permanent redirect to /collections (decision 37), so it is not a page we
+  // want indexed, and /search is a thin utility page still carrying `noindex`
+  // on the page itself. Neither may be added back here.
+  //
+  // /seasonal is back in this list as of 2026-12-01: rebuilt as the January
+  // Reset landing page it is a real page with its own hero, its `noindex` gone
+  // (src/routes/seasonal.tsx), and the Rooms hub carries a tile pointing at it.
   const staticPages = [
     { loc: "/", priority: "1.0", changefreq: "daily" },
     { loc: "/rooms", priority: "0.9", changefreq: "weekly" },
+    { loc: "/seasonal", priority: "0.9", changefreq: "weekly" },
     { loc: "/apparel", priority: "0.8", changefreq: "weekly" },
     { loc: "/collections", priority: "0.9", changefreq: "weekly" },
     { loc: "/editors-picks", priority: "0.8", changefreq: "daily" },
