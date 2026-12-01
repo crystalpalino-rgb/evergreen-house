@@ -39,7 +39,7 @@ const rooms = [
     name: "Entryway",
     href: "/room/entryway",
     description: "A first impression that feels like home",
-    image: "/images/living-room.jpg",
+    image: "/images/edit-entryway-edit-hero-hallway.jpg",
   },
   {
     name: "Outdoor",
