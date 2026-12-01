@@ -60,7 +60,33 @@ const EDITOR_PICKS: Array<{
   description: string;
   href: string;
   date: string;
+  /** The live edit's own hero, used as the card image where there is one. */
+  image?: string;
 }> = [
+  {
+    title: "Entryway Ideas: Ten Pieces That Turn a Drop Zone Into a System",
+    description:
+      "Ten pieces from my own entryway list, read on their live listings on November 30, 2026. The test was not whether the entry photographs well. It was whether the shoes are still off the floor in February.",
+    href: "/blog/entryway-ideas",
+    date: "December 1, 2026",
+    image: "/images/edit-entryway-edit-hero-hallway.jpg",
+  },
+  {
+    title: "Kitchen Organization Ideas: Eleven Pieces That Give Every Cabinet a System",
+    description:
+      "Eleven pieces from my own kitchen organization list, read on their live listings on November 30, 2026. Not one of them is decorative, and that is exactly why the kitchen still works in February.",
+    href: "/blog/kitchen-organization-ideas",
+    date: "December 1, 2026",
+    image: "/images/edit-kitchen-organization-hero-bamboo-drawer.jpg",
+  },
+  {
+    title: "Cozy Bedroom Ideas: Ten Pieces for a Bed You Want to Fall Into",
+    description:
+      "Ten pieces from my own cozy bedroom edit, read on their live listings in November 2026. The test was not whether the bed photographs well. It was whether it still feels like the calmest room in the house on a Wednesday night in February.",
+    href: "/blog/cozy-bedroom-ideas",
+    date: "December 1, 2026",
+    image: "/images/edit-cozy-bedroom-hero-linen-morning.jpg",
+  },
   {
     title: "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
     description:
@@ -276,6 +302,17 @@ function BlogIndex() {
                   href={post.href}
                   className="group block overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
+                  {post.image && (
+                    <img
+                      src={post.image}
+                      alt=""
+                      width={2000}
+                      height={667}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                  )}
                   <div className="p-6 sm:p-7">
                     <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark transition-colors group-hover:text-terracotta">
                       {post.title}
