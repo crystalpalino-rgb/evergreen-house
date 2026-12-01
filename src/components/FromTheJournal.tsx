@@ -1,8 +1,17 @@
 /**
- * Homepage FROM THE JOURNAL strip: the four most recent hand-authored
+ * Homepage FROM THE JOURNAL strip: the five most recent hand-authored
  * editorial posts, image-led and short. These are static route files under
- * src/routes/blog/, not generated copy, so the titles and dates here are the
- * same ones the Journal index lists (src/routes/blog/index.tsx).
+ * src/routes/blog/, not generated copy, so every title, date, excerpt, hero
+ * file and alt line here is the post's own (Site Standard rule 8: a blog card
+ * matches the post's current hero). The order is newest first and, where two
+ * posts share a date, the order the Journal index lists them in.
+ *
+ * The five, all live on 2026-12-01 (owner request, nav batch item 3):
+ * - /blog/valentine-decor-ideas            src/data/valentine-posts/valentine-decor-ideas.json
+ * - /blog/self-care-gifts-for-her          src/data/valentine-posts/self-care-gifts-for-her.json
+ * - /blog/galentines-day-gifts             src/data/valentine-posts/galentines-day-gifts.json
+ * - /blog/closet-organization-ideas        src/routes/blog/closet-organization-ideas.tsx
+ * - /blog/pantry-organization-ideas        src/routes/blog/pantry-organization-ideas.tsx
  *
  * Deliberately tight: no long excerpts, no per-card schema blocks. The posts
  * themselves carry the Article schema.
@@ -19,49 +28,59 @@ type JournalPost = {
 
 const POSTS: JournalPost[] = [
   {
-    category: "Sunday Reset",
-    title: "The Sunday Reset: Meal Plan + Tidy House in 2 Hours",
-    href: "/blog/sunday-reset-meal-plan-tidy",
+    category: "Valentine's Day",
+    title: "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
+    href: "/blog/valentine-decor-ideas",
     excerpt:
-      "Two hours, one block: five dinners planned, the kitchen reset and the house back in order before Monday.",
-    image: "/images/blog-sunday-reset-v2.jpg",
+      "Eight pieces from my own Valentine list, read on their live listings on November 23, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
+    image: "/images/valentine-decor-hero.jpg",
     imageAlt:
-      "An open weekly planner with a gold pen and a latte on a marble kitchen island, with autumn blooms, a woven tray and a lit amber candle beside it",
-    date: "October 18, 2026",
+      "A cream plaster mantel holding a stoneware vase of pale blush roses and eucalyptus, two lit tapers in brass candlesticks, a stack of books with a small brass bowl on top, and a knitted cream throw over the arm of a chair, in warm light against a plaster wall.",
+    date: "November 29, 2026",
   },
   {
-    category: "Meal Planning",
-    title:
-      "How to Cut Your Grocery Bill by $200 a Month Without Clipping a Single Coupon",
-    href: "/blog/cut-grocery-bill-200",
+    category: "Gifting",
+    title: "Self-Care Gifts for Her: Eight Pieces for an Evening Bath",
+    href: "/blog/self-care-gifts-for-her",
     excerpt:
-      "Nine strategies, no coupons: the list-first system that quietly moves $200 a month back into your budget.",
-    image: "/images/blog-cut-grocery-bill-v2.jpg",
+      "Eight self-care gifts from my own list, read on their live listings on November 23, 2026. The test was not whether they look like a present. It was whether they are still in use in April.",
+    image: "/images/self-care-gifts-hero.jpg",
     imageAlt:
-      "A tablet showing a meal plan for the week on a marble counter with a gold pen, butternut squash and brussels sprouts on a wooden board, a cream Dutch oven and a lit candle",
-    date: "October 18, 2026",
+      "A stone bath ledge in warm lamplight with a stack of folded waffle towels, a pillar candle in a brass dish, a stoneware tray holding a glass jar of bath salts and a folded linen cloth, and a single olive branch laid beside it.",
+    date: "November 29, 2026",
   },
   {
-    category: "Home Reset",
-    title: "The 20-Minute ADHD Home Reset That Actually Works",
-    href: "/blog/20-minute-adhd-home-reset",
+    category: "Galentine's Day",
+    title: "Galentine's Day Gifts: Nine Pieces for a Table of Friends",
+    href: "/blog/galentines-day-gifts",
     excerpt:
-      "Four rounds, five minutes each, one visible timer: the reset built for the brain you actually have.",
-    image: "/images/blog-adhd-home-reset-v2.jpg",
+      "Nine gifts from my own Galentine's list, read on their live listings on November 23, 2026. A gift that needs no explaining, costs less than dinner, and is still in a bag in March.",
+    image: "/images/galentines-day-gifts-hero.jpg",
     imageAlt:
-      "A cream visual timer beside a woven basket of keys on an oak coffee table, with a candle, eucalyptus and a sofa behind",
-    date: "October 18, 2026",
+      "An oak table in late afternoon light with a linen runner, three empty wine glasses, a stoneware bowl of blush roses and olive leaves, and a plate of cheese, figs and crackers, with window light falling across the wall behind.",
+    date: "November 29, 2026",
   },
   {
-    category: "Home Reset",
-    title: "10 Cleaning Systems Designed for ADHD Brains",
-    href: "/blog/cleaning-systems-adhd-brains",
+    category: "Organization",
+    title: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy",
+    href: "/blog/closet-organization-ideas",
     excerpt:
-      "Body doubling, landing pads and a ten-thing pickup: ten systems that work with the way you clean.",
-    image: "/images/blog-cleaning-systems-adhd-v2.jpg",
+      "Eight pieces from my own closet list, read on their live listings on November 23, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
+    image: "/images/january-closet-organization-hero.jpg",
     imageAlt:
-      "A spray bottle of clear cleaner and a dish of keys on an oak island, with open shelving, a bench with a tote and the door in the background",
-    date: "October 18, 2026",
+      "Two woven baskets and folded oatmeal linens on the top shelf of a pale oak closet, with a row of matching wooden hangers, a stack of sweaters and a shoe rack below, in warm morning light.",
+    date: "November 23, 2026",
+  },
+  {
+    category: "Organization",
+    title: "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible",
+    href: "/blog/pantry-organization-ideas",
+    excerpt:
+      "Seven pieces from my own pantry list, read on their live listings on November 23, 2026. It is a short list on purpose: once you can see everything you own, the eighth organizer is just another thing to move.",
+    image: "/images/january-pantry-organization-hero.jpg",
+    imageAlt:
+      "Plain glass jars of rice, oats, beans and pasta on pale oak pantry shelves, with a lazy susan of tins, a stack of clear containers and a woven basket of root vegetables below, in warm daylight.",
+    date: "November 23, 2026",
   },
 ];
 
@@ -80,7 +99,9 @@ export function FromTheJournal() {
             All stories
           </a>
         </div>
-        <div className="mt-6 grid gap-6 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Five posts. Two up on small screens, three on large and a single
+            clean row of five at xl, so the strip never drops a card. */}
+        <div className="mt-6 grid gap-6 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {POSTS.map((post) => (
             <article key={post.href} className="group">
               <a
