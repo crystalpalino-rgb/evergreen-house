@@ -1,54 +1,86 @@
 import { createFileRoute } from "@tanstack/react-router";
+
 import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
+import { EmailSignup } from "~/components/EmailSignup";
 import { generateStaticMetadata } from "~/lib/seo";
-import { collectionPageHref } from "~/lib/legacy-redirects";
 
-const seasonalCollections = [
+/**
+ * /seasonal, rebuilt as the January Reset landing page (2026-12-01).
+ *
+ * The page used to be a four-gradient season index with no hero of its own and
+ * a `noindex, follow` tag, kept out of sitemap-pages.xml. It is now a real
+ * landing page: one 3:1 hero band, a kicker, one intro and one card per
+ * destination, then the email capture. The copy, the card order and the SEO
+ * title and description come from
+ * /home/team/shared/copy/seasonal-january-reset-2026-12-01.md and are used
+ * word for word. Every card label is the destination page's own name, so cards
+ * and pages agree.
+ *
+ * The card links are internal page links, so this page carries no Amazon
+ * disclosure and no product figures of any kind.
+ */
+
+const PAGE_PATH = "/seasonal";
+const HERO_JPG = "/images/january-reset-hero-2026-12-01.jpg";
+const HERO_WEBP = "/images/january-reset-hero-2026-12-01.webp";
+const HERO_ALT =
+  "A pale oak bench against a warm plaster wall, holding a stack of folded linen, three stoneware vessels, a brass candlestick with one taper and a eucalyptus stem in a stoneware jug, with a linen curtain and a sunlit window at the right.";
+
+/** The day every destination below was opened on the working site and answered
+ * 200 (copy file, 2026-12-01). Each card prints it, in words. */
+const CHECKED_LABEL = "December 1, 2026";
+
+const INTRO =
+  "January is the month that asks you to start again, and most of us answer with a list we cannot keep. This is the quieter version. Four small lists, each one a single part of the house: the shelves, the kitchen, the corner where you move, the evening you finally rest. Two more pages sit alongside them, one for the room that has been waiting to be sorted, one for the night the year turns. Choose the page that matches the week you are having, and start there.";
+
+const DESTINATIONS = [
   {
-    name: "Christmas",
-    slug: "holiday",
-    description: "Tartan, garland and candlelight for a Christmas worth gathering at.",
-    gradient: "linear-gradient(135deg, #8a8a8a 0%, #6b5e55 50%, #3d322c 100%)",
-    light: true,
+    label: "New Year, Organized Home",
+    href: "/new-year-organized-home",
+    line: "The January page to start with: containers, labels and drawers that make the shelves finally make sense.",
   },
   {
-    name: "Fall",
-    slug: "fall",
-    description: "Cozy layers, warm amber tones, and textures that invite you to slow down",
-    gradient: "linear-gradient(135deg, #d4b896 0%, #c49a6c 50%, #c2784a 100%)",
-    light: true,
+    label: "Meal Prep Kitchen Reset",
+    href: "/meal-prep-kitchen-reset",
+    line: "Glass from oven to fridge, a peeler that makes carrots quick, and the tools that make a weeknight easier.",
   },
   {
-    name: "Spring",
-    slug: "spring",
-    description: "Light layers, fresh greenery, and pieces that welcome the new season",
-    gradient: "linear-gradient(135deg, #dce8d0 0%, #c8d9b2 50%, #a8c98a 100%)",
-    light: false,
+    label: "Small Space Home Fitness",
+    href: "/small-space-home-fitness",
+    line: "Gear that stores away, for the room that has to be a living room again by six in the evening.",
   },
   {
-    name: "Summer",
-    slug: "summer",
-    description: "Breezy textures, outdoor entertaining, and sun-washed tones",
-    gradient: "linear-gradient(135deg, #f5ecd7 0%, #ecd9a2 50%, #e0c370 100%)",
-    light: false,
+    label: "Wellness at Home",
+    href: "/wellness-at-home",
+    line: "Light that comes up slowly, weight on the body at night, and the quiet pieces the month actually asks for.",
+  },
+  {
+    label: "Organization",
+    href: "/room/organization",
+    line: "The room that holds everything else: baskets, bins and hooks, sorted by the part of the house they tame.",
+  },
+  {
+    label: "New Year's Eve at Home",
+    href: "/new-years-eve",
+    line: "Black and gold, one night only: a grown-up countdown at home, with the year where you can see it.",
   },
 ];
 
 export const Route = createFileRoute("/seasonal")({
-  /* A thin season index, not a landing page: noindex, and out of
-     sitemap-pages.xml (2026-11-30). The seasons themselves live in the Edits. */
   head: () => {
     const seo = generateStaticMetadata(
-      "Shop by Season",
-      "Curated seasonal collections throughout the year - spring refresh, summer living, autumn warmth, and the Christmas shop.",
-      "/seasonal"
+      "The January Reset: Four Lists, One Home",
+      "Four January reset lists: the shelves, the kitchen, the corner where you move, the evening you rest, plus the room to sort and the night the year turns.",
+      PAGE_PATH,
+      {
+        image: HERO_JPG,
+        imageWidth: 1600,
+        imageHeight: 533,
+      }
     );
-    return {
-      meta: [...seo.meta, { name: "robots", content: "noindex, follow" }],
-      links: seo.links,
-    };
+    return { meta: seo.meta, links: seo.links };
   },
   component: SeasonalPage,
 });
@@ -59,90 +91,59 @@ function SeasonalPage() {
       <Header />
       <main>
         <Breadcrumbs
-          items={[{ label: "Home", href: "/" }, { label: "Seasons" }]}
+          items={[{ label: "Home", href: "/" }, { label: "The January Reset" }]}
         />
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: "url(/images/seasonal-finds.jpg)",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          />
-          <div className="absolute inset-0 bg-white/60" />
-          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
-            <a
-              href="/"
-              className="inline-flex items-center gap-1.5 text-sm text-taupe transition-colors hover:text-terracotta mb-6"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="19" y1="12" x2="5" y2="12" />
-                <polyline points="12 19 5 12 12 5" />
-              </svg>
-              Back to Home
-            </a>
-            <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-6xl">
-              Shop by Season
-            </h1>
-            <p className="mt-4 text-lg text-warm-gray">
-              Curated collections throughout the year
-            </p>
-          </div>
-        </section>
+        <div className="bg-cream py-8 sm:py-12">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <header>
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
+                The January Reset
+              </p>
+              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+                Four Lists, One Home
+              </h1>
+              <picture>
+                <source srcSet={HERO_WEBP} type="image/webp" />
+                <img
+                  src={HERO_JPG}
+                  alt={HERO_ALT}
+                  width={1600}
+                  height={533}
+                  loading="eager"
+                  decoding="async"
+                  className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                />
+              </picture>
+              <p className="mt-7 text-lg leading-relaxed text-warm-gray">
+                {INTRO}
+              </p>
+            </header>
 
-        {/* Seasonal cards grid */}
-        <section className="py-8 sm:py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {seasonalCollections.map((season) => (
-                <a
-                  key={season.name}
-                  href={collectionPageHref(season.slug)}
-                  className="group relative overflow-hidden rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-                  style={{ background: season.gradient }}
-                >
-                  {/* Subtle texture overlay */}
-                  <div
-                    className="absolute inset-0 opacity-[0.06]"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle at 30% 40%, #ffffff 1px, transparent 1px)",
-                      backgroundSize: "30px 30px",
-                    }}
-                  />
-                  <div className="relative flex h-52 flex-col justify-end p-6 sm:h-56">
-                    <h3
-                      className={`font-serif text-xl font-semibold leading-snug ${
-                        season.light ? "text-cream" : "text-warm-dark"
-                      }`}
-                    >
-                      {season.name}
-                    </h3>
-                    <p
-                      className={`mt-1.5 text-sm leading-relaxed ${
-                        season.light ? "text-cream/80" : "text-warm-gray/70"
-                      }`}
-                    >
-                      {season.description}
+            <section className="mt-10">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {DESTINATIONS.map((destination) => (
+                  <a
+                    key={destination.href}
+                    href={destination.href}
+                    className="group flex flex-col rounded-2xl border border-beige/40 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                  >
+                    <h2 className="font-serif text-xl font-semibold leading-snug text-warm-dark">
+                      {destination.label}
+                    </h2>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-warm-gray">
+                      {destination.line}
                     </p>
-                  </div>
-                </a>
-              ))}
-            </div>
+                    <p className="mt-5 text-xs uppercase tracking-[0.18em] text-taupe">
+                      {`Checked live ${CHECKED_LABEL}`}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </section>
           </div>
-        </section>
+        </div>
+
+        <EmailSignup />
       </main>
       <Footer />
     </>

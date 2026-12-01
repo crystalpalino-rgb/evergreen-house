@@ -5,7 +5,18 @@ import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { generateStaticMetadata } from "~/lib/seo";
 import { isRoomPublic } from "~/lib/room-visibility";
 
-const roomCards = [
+type RoomCard = {
+  name: string;
+  slug: string;
+  description: string;
+  image: string;
+  /** Set when the tile points somewhere other than /room/<slug>. The January
+   * Reset tile is the one such card: it is a landing page at /seasonal, not a
+   * room, so it carries its own href. */
+  href?: string;
+};
+
+const roomCards: RoomCard[] = [
   {
     name: "Living Room",
     slug: "living-room",
@@ -66,10 +77,14 @@ const roomCards = [
   /* Seasonal rooms. These are the pages the Pinterest pins point at, so they
      need a link from the rooms index, not only from the nav (2026-11-04). */
   {
-    name: "Fall",
-    slug: "fall",
-    description: "Warm garlands, terracotta linen, and the amber light of the season",
-    image: "/images/fall.jpg",
+    /* The Fall tile came off on 2026-12-01 and the January Reset tile took its
+       place: the season hub is now a landing page at /seasonal, so this card
+       carries its own href instead of /room/<slug>. */
+    name: "January Reset",
+    slug: "seasonal",
+    href: "/seasonal",
+    description: "Four small lists for the month that asks you to start again: the shelves, the kitchen, the corner where you move, the evening you rest",
+    image: "/images/january-reset-hero-2026-12-01.jpg",
   },
   {
     name: "Holiday",
@@ -95,7 +110,11 @@ function RoomsPage() {
   // Only rooms the owner has approved are listed. The filter reads the single
   // public room list in src/lib/room-visibility.ts, so a hidden room can never be
   // surfaced here even if a card is added to the array above.
-  const publicRoomCards = roomCards.filter((room) => isRoomPublic(room.slug));
+  // A card with its own href is not a room page (the January Reset tile), so it
+  // is never filtered by the room visibility list.
+  const publicRoomCards = roomCards.filter(
+    (room) => room.href !== undefined || isRoomPublic(room.slug)
+  );
   return (
     <>
       <Header />
@@ -156,7 +175,7 @@ function RoomsPage() {
               {publicRoomCards.map((room) => (
                 <a
                   key={room.slug}
-                  href={`/room/${room.slug}`}
+                  href={room.href ?? `/room/${room.slug}`}
                   className="group relative overflow-hidden rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
                   <div
