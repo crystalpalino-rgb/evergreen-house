@@ -19,8 +19,10 @@ import cardCopy from "~/data/pantry-organization/card-copy.json";
  * card-copy.json, keyed by ASIN, which is the page copy's card_hook block
  * lifted as-is. Nothing below is typed by hand.
  *
- * Seven pieces, and seven is the number the page states everywhere: the copy
- * must not be edited upward (build note in the copy folder).
+ * Eight pieces, and eight is the number the page states everywhere: the copy
+ * must not be edited upward or downward without the manifest (build note in
+ * the copy folder). The labels joined the list on 2026-11-30 and carry their
+ * own verified date, which is why each card prints the date it was read.
  */
 
 const PAGE_PATH = "/pantry-organization";

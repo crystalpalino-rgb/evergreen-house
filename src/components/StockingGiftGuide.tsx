@@ -128,6 +128,25 @@ export type StockingGuide = {
 /** House gates: 4.3 stars or better, a live buy box, no padding. */
 const MIN_STARS = 4.3;
 
+/**
+ * The date a card's figures were read, in words: "2026-11-30" becomes
+ * "November 30, 2026". A manifest whose items were all read on the page's own
+ * date keeps printing the page label, so nothing changes on those pages; a
+ * page that took one piece in a later pass prints the later date on that card
+ * only, because the date on a card is a claim about that card.
+ */
+function verifiedLabel(iso: string | undefined, fallback: string): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return fallback;
+  const date = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return fallback;
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** The cards, in the merchandiser's order. */
 function cardsFor(manifest: StockingManifest): ManifestItem[] {
   return manifest.items.filter(
@@ -222,7 +241,7 @@ function GiftCard({
           </span>
         </div>
         <p className="mt-1 text-xs text-taupe">
-          {`Verified ${guide.verifiedDateLabel}`}
+          {`Verified ${verifiedLabel(item.verified, guide.verifiedDateLabel)}`}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
           {note}
@@ -268,6 +287,13 @@ function GiftCard({
 export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   const { copy, manifest } = guide;
   const cards = cardsFor(manifest);
+  // When every card was read on one date the footer keeps the page's own date.
+  // A page that took one piece in a later pass points at the card instead.
+  const readDates = new Set(
+    cards.map((item) => verifiedLabel(item.verified, guide.verifiedDate)),
+  );
+  const readOn =
+    readDates.size > 1 ? "the date shown on each card" : guide.verifiedDateLabel;
 
   /** The hero frame: the 3:1 banner unless the page's own art is another shape. */
   const customHero =
@@ -384,7 +410,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
           />
 
           <p className="mt-12 border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe">
-            {`Prices and ratings above were read on Amazon on ${guide.verifiedDateLabel} and can change.`}
+            {`Prices and ratings above were read on Amazon on ${readOn} and can change.`}
           </p>
 
           {guide.related ? (
