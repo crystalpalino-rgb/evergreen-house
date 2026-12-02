@@ -27,6 +27,7 @@ import {
   type HomepageSeason,
 } from "~/lib/homepage-season";
 import { getListsByKey, type StorefrontList } from "~/lib/storefront-lists";
+import { HOMEPAGE_SCHEDULE } from "~/data/homepage-schedule";
 
 type HomeSearch = { hero?: "b" | "c" | "reset" };
 
@@ -110,6 +111,15 @@ function Home() {
   const { edits, shopTheLook, currentEdit, season } = Route.useLoaderData();
   const { hero } = Route.useSearch();
   const heroConcept = hero ?? season.hero.concept;
+  /* ?hero=reset is the owner's preview of the 2026-12-26 flip: the art AND the
+     four lines of copy that row sets, so she judges the hero as it will read on
+     the day. Everything below the hero stays today's page; only the hero block
+     previews. No param, or b/c, leaves the hero exactly as the season resolved. */
+  const flipHero =
+    hero === "reset"
+      ? HOMEPAGE_SCHEDULE.find((row) => row.hero?.concept === "reset")?.hero
+      : undefined;
+  const heroCopy = flipHero ?? season.hero;
 
   /* Storefront list cards under THE CURRENT EDIT, named by the season. Not
      products, so they never enter the view_item_list payload. A season can name
@@ -162,7 +172,7 @@ function Home() {
             table), 4 the current edit, 5 explore by room, 6 from the journal,
             7 email signup. Sections 3 and 4 are curated from the checked-in
             homepage merchandising file, so no row on this page is query-picked. */}
-        <Hero concept={heroConcept} copy={season.hero} />
+        <Hero concept={heroConcept} copy={heroCopy} />
         <ShopTheEdits edits={edits} />
         <ShopTheLook products={shopTheLook} />
         <TheCurrentEdit
