@@ -1,6 +1,6 @@
-/* Homepage hero with three owner-reviewable art directions.
-   The concept is switched with the ?hero=a|b|c query param (default a), so all
-   three can be compared on the same preview URL, desktop and mobile.
+/* Homepage hero with four owner-reviewable art directions.
+   The concept is switched with the ?hero=a|b|c|reset query param (default a), so
+   all four can be compared on the same preview URL, desktop and mobile.
 
    Art direction and text placement per concept come from the designer's brief in
    /home/team/shared/design/hero-concepts/README.md:
@@ -10,7 +10,12 @@
                           shaft of light stays visible, left third upper half
                           desktop, upper third mobile.
      C Timeless Lifestyle dark warm charcoal text over a very light scrim, left
-                          third upper 2/3 desktop, upper wall mobile. */
+                          third upper 2/3 desktop, upper wall mobile.
+     reset January Reset  dark warm charcoal text over a very light scrim, the
+                          same treatment as C, on the designer's new bright
+                          January scene (linen sofa, oak shelf, baskets, winter
+                          light). An owner-review preview only: the dated season
+                          table in ~/data/homepage-schedule does not use it yet. */
 
 import type { HeroCopy } from "~/data/homepage-schedule";
 
@@ -18,7 +23,7 @@ type HeroTone = "light" | "dark";
 type HeroScrim = "light" | "none";
 
 interface HeroConcept {
-  id: "a" | "b" | "c";
+  id: "a" | "b" | "c" | "reset";
   /* Immutable one year image cache: these filenames are new, nothing here
      overwrites the previous holiday-edit-hero-2026 art. */
   desktopWebp: string;
@@ -60,6 +65,16 @@ const HERO_CONCEPTS: Record<string, HeroConcept> = {
     tone: "dark",
     scrim: "light",
     alt: "Sun-washed timeless living room with a washed linen sofa, travertine console, dried grasses in a ceramic vase and a stone archway into softly lit rooms",
+  },
+  reset: {
+    id: "reset",
+    desktopWebp: "/images/hero-reset-january-desktop.webp",
+    desktopJpg: "/images/hero-reset-january-desktop.jpg",
+    mobileWebp: "/images/hero-reset-january-mobile.webp",
+    mobileJpg: "/images/hero-reset-january-mobile.jpg",
+    tone: "dark",
+    scrim: "light",
+    alt: "Bright January living room with a linen sofa, olive green cushions, a knit throw, an oak shelf of baskets and books, a eucalyptus vase and winter light through tall windows",
   },
 };
 
