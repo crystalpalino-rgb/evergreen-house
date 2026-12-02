@@ -480,6 +480,48 @@ export function cardVerifiedMonth(date: string | Date | null | undefined): strin
 }
 
 /**
+ * "November and December 2026" from every price_checked_at date behind the
+ * cards on one page. A page whose cards were read on different days names each
+ * month present rather than printing one month that only half the page agrees
+ * with. One month when they all match, "November 2026 and January 2027" when
+ * the page straddles a year. Null when nothing was ever verified.
+ */
+export function cardVerifiedMonths(
+  dates: Array<string | Date | null | undefined> | null | undefined,
+): string | null {
+  if (!dates || dates.length === 0) return null;
+  const seen = new Map<string, { month: number; year: number }>();
+  for (const date of dates) {
+    if (!date) continue;
+    const d = date instanceof Date ? date : new Date(String(date));
+    if (Number.isNaN(d.getTime())) continue;
+    const month = d.getUTCMonth();
+    const year = d.getUTCFullYear();
+    seen.set(`${year}-${month}`, { month, year });
+  }
+  if (seen.size === 0) return null;
+  const points = [...seen.values()].sort((a, b) => a.year - b.year || a.month - b.month);
+  const monthName = (month: number) =>
+    new Date(Date.UTC(2026, month, 1)).toLocaleDateString("en-US", {
+      month: "long",
+      timeZone: "UTC",
+    });
+  const years = new Set(points.map((point) => point.year));
+  if (years.size === 1) {
+    const names = points.map((point) => monthName(point.month));
+    return `${joinAnd(names)} ${points[0].year}`;
+  }
+  return joinAnd(points.map((point) => `${monthName(point.month)} ${point.year}`));
+}
+
+/** "A", "A and B", "A, B and C" - the page reads as a sentence, not a list. */
+function joinAnd(parts: string[]): string {
+  if (parts.length === 1) return parts[0];
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`;
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
+/**
  * "Nov 5, 2026" from the day the owner typed a price on a card.
  *
  * A typed price is not a verified one, so it prints with the exact day it was
