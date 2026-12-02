@@ -10,7 +10,10 @@
                           shaft of light stays visible, left third upper half
                           desktop, upper third mobile.
      C Timeless Lifestyle dark warm charcoal text over a very light scrim, left
-                          third upper 2/3 desktop, upper wall mobile. */
+                          third upper 2/3 desktop, upper wall mobile.
+     reset January Reset    the owner's own living room photograph, cream text
+                          over a light dark scrim (the mobile top third is a
+                          bright window). */
 
 import type { HeroCopy } from "~/data/homepage-schedule";
 
@@ -18,7 +21,7 @@ type HeroTone = "light" | "dark";
 type HeroScrim = "light" | "none";
 
 interface HeroConcept {
-  id: "a" | "b" | "c";
+  id: "a" | "b" | "c" | "reset";
   /* Immutable one year image cache: these filenames are new, nothing here
      overwrites the previous holiday-edit-hero-2026 art. */
   desktopWebp: string;
@@ -60,6 +63,20 @@ const HERO_CONCEPTS: Record<string, HeroConcept> = {
     tone: "dark",
     scrim: "light",
     alt: "Sun-washed timeless living room with a washed linen sofa, travertine console, dried grasses in a ceramic vase and a stone archway into softly lit rooms",
+  },
+  /* Owner's own living room photograph, cut to the two hero crops by the
+     designer (2026-12-02). Tone light because the room is daylight bright, and
+     the light scrim keeps the cream type readable over the window in the mobile
+     top third. */
+  reset: {
+    id: "reset",
+    desktopWebp: "/images/hero-reset-january-desktop.webp",
+    desktopJpg: "/images/hero-reset-january-desktop.jpg",
+    mobileWebp: "/images/hero-reset-january-mobile.webp",
+    mobileJpg: "/images/hero-reset-january-mobile.jpg",
+    tone: "light",
+    scrim: "light",
+    alt: "Bright living room with a linen sofa, green pillows, an oak shelf and winter light through tall windows",
   },
 };
 

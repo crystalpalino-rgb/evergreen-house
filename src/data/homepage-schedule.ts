@@ -53,7 +53,7 @@ export interface HeroCopy {
    * Art direction, by key: see HERO_CONCEPTS in ~/components/Hero. A new season
    * points at art that already exists; no row invents an image.
    */
-  concept: "a" | "b" | "c";
+  concept: "a" | "b" | "c" | "reset";
 }
 
 /** The announcement strip above the hero. */
@@ -123,9 +123,9 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
   },
   {
     /* Owner decision 47: the Christmas hero comes down the day after Christmas
-       and the Reset hero goes up the same day. The art is the timeless concept
-       the designer already shipped (sun-washed room, no holiday styling), which
-       is the Reset look without inventing a new image. */
+       and the Reset hero goes up the same day. Since 2026-12-02 the art is the
+       owner's own living room photograph, cut to the hero crops by the designer
+       (the "reset" concept), so one scene carries the flip. */
     from: "2026-12-26",
     note: "Christmas hero down, Reset hero up, holiday strip to the Reset List, Under $19 card off.",
     announcement: {
@@ -139,7 +139,7 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
       sub: "Calm, considered finds for a home that runs itself.",
       ctaLabel: "READ THE RESET LIST",
       ctaHref: "/blog/the-reset-list-17-finds",
-      concept: "c",
+      concept: "reset",
     },
     featuredLists: ["reset-list"],
   },
