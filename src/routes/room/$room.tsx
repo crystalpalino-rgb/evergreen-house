@@ -433,9 +433,13 @@ function RoomPage() {
                     <StorefrontListCard list={roomStorefrontList} level={2} />
                   </div>
                 )}
-                {/* One disclosure for the whole page (Room Card Standard). */}
+                {/* One disclosure for the whole page (Room Card Standard).
+                    The stamp reads the price_checked_at of the cards actually on
+                    this page, so a room whose cards were read in different months
+                    names each one ("November and December 2026") instead of
+                    printing a month half the page disagrees with. */}
                 <div className="mt-8">
-                  <AmazonDisclosure />
+                  <AmazonDisclosure dates={products.map((product) => product.price_checked_at)} />
                 </div>
               </>
             ) : (
