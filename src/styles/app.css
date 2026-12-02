@@ -25,6 +25,12 @@
   --color-antique-gold: #c5a16b;
   --color-soft-white: #f6f3ee;
   --color-muted-pink: #dca6b5;
+  /* Warm stone is the January Reset hero CTA (owner, 2026-12-02): the holiday
+     burgundy is a December signal, so the 12-26 flip's button reads soft neutral
+     instead. Cream text on #6e675c is 5.0:1 (passes AA for normal text); the
+     hover tone is 7.1:1. */
+  --color-warm-stone: #6e675c;
+  --color-warm-stone-deep: #575147;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }

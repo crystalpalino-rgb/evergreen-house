@@ -30,6 +30,11 @@ interface HeroConcept {
   mobileJpg: string;
   tone: HeroTone;
   scrim: HeroScrim;
+  /* The CTA colour follows the art, not the season alone (owner, 2026-12-02):
+     burgundy is the holiday signal and stays on the Christmas concepts, while
+     the January Reset art takes a warm stone button so the flip does not carry
+     December's oxblood into January. */
+  ctaTone: "burgundy" | "stone";
   alt: string;
 }
 
@@ -42,6 +47,7 @@ const HERO_CONCEPTS: Record<string, HeroConcept> = {
     mobileJpg: "/images/hero-d-heritage-mobile.jpg",
     tone: "light",
     scrim: "light",
+    ctaTone: "burgundy",
     alt: "Bright Christmas living room with a garlanded sideboard, brass candlesticks, a red-berry arrangement, a lit fireplace and a decorated tree",
   },
   b: {
@@ -52,6 +58,7 @@ const HERO_CONCEPTS: Record<string, HeroConcept> = {
     mobileJpg: "/images/hero-b-modern-mobile.jpg",
     tone: "light",
     scrim: "none",
+    ctaTone: "burgundy",
     alt: "Modern editorial room with a sculptural oxblood velvet chair, dark green marble plinth, olive tree and a diagonal shaft of golden light across charcoal walls",
   },
   c: {
@@ -62,6 +69,7 @@ const HERO_CONCEPTS: Record<string, HeroConcept> = {
     mobileJpg: "/images/hero-c-timeless-mobile.jpg",
     tone: "dark",
     scrim: "light",
+    ctaTone: "burgundy",
     alt: "Sun-washed timeless living room with a washed linen sofa, travertine console, dried grasses in a ceramic vase and a stone archway into softly lit rooms",
   },
   /* Owner's own living room photograph, cut to the two hero crops by the
@@ -76,6 +84,7 @@ const HERO_CONCEPTS: Record<string, HeroConcept> = {
     mobileJpg: "/images/hero-reset-january-mobile.jpg",
     tone: "light",
     scrim: "light",
+    ctaTone: "stone",
     alt: "Bright living room with a linen sofa, green pillows, an oak shelf and winter light through tall windows",
   },
 };
@@ -135,6 +144,14 @@ export function Hero({
   const scrimSideClass = light
     ? "absolute inset-0 hidden bg-gradient-to-r from-midnight/65 via-midnight/20 to-transparent sm:block"
     : "absolute inset-0 hidden bg-gradient-to-r from-soft-white/45 via-soft-white/15 to-transparent sm:block";
+
+  /* CTA colour follows the concept: oxblood on the Christmas art, warm stone on
+     the January Reset art, both with cream text. Written out in full so Tailwind
+     generates the utilities. */
+  const ctaClass =
+    art.ctaTone === "stone"
+      ? "bg-warm-stone hover:bg-warm-stone-deep"
+      : "bg-burgundy hover:bg-burgundy-deep";
 
   const eyebrowClass = light ? "text-antique-gold" : "text-burgundy";
   const headlineClass = light ? "text-soft-white" : "text-midnight";
@@ -212,7 +229,7 @@ export function Hero({
           <div className="mt-5 sm:mt-7">
             <a
               href={copy.ctaHref}
-              className="inline-block w-full rounded-full bg-burgundy px-8 py-3.5 text-center text-sm font-semibold uppercase tracking-[0.12em] text-soft-white shadow-sm transition-colors hover:bg-burgundy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-midnight sm:w-auto"
+              className={`inline-block w-full rounded-full px-8 py-3.5 text-center text-sm font-semibold uppercase tracking-[0.12em] text-soft-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-midnight sm:w-auto ${ctaClass}`}
             >
               {copy.ctaLabel}
             </a>
