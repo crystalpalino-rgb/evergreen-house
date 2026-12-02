@@ -28,14 +28,17 @@ import {
 } from "~/lib/homepage-season";
 import { getListsByKey, type StorefrontList } from "~/lib/storefront-lists";
 
-type HomeSearch = { hero?: "b" | "c" };
+type HomeSearch = { hero?: "b" | "c" | "reset" };
 
 export const Route = createFileRoute("/")({
-  /* ?hero=a|b|c selects one of the three owner-reviewable hero directions.
+  /* ?hero=a|b|c|reset selects one of the owner-reviewable hero directions.
+     `reset` is the owner's own living room photograph, the art the 2026-12-26
+     flip row uses, so she can see that hero before the flip happens; it changes
+     the art only, never the copy, which stays whatever the day's row sets.
      Anything else (including no param) falls back to the season's own art. */
   validateSearch: (search: Record<string, unknown>): HomeSearch => {
     const raw = typeof search.hero === "string" ? search.hero.toLowerCase() : "";
-    if (raw === "b" || raw === "c") return { hero: raw };
+    if (raw === "b" || raw === "c" || raw === "reset") return { hero: raw };
     return {};
   },
   head: ({ match }) => {

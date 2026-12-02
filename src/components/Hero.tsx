@@ -1,6 +1,6 @@
-/* Homepage hero with three owner-reviewable art directions.
-   The concept is switched with the ?hero=a|b|c query param (default a), so all
-   three can be compared on the same preview URL, desktop and mobile.
+/* Homepage hero with four owner-reviewable art directions.
+   The concept is switched with the ?hero=a|b|c|reset query param (default a), so
+   all four can be compared on the same preview URL, desktop and mobile.
 
    Art direction and text placement per concept come from the designer's brief in
    /home/team/shared/design/hero-concepts/README.md:
