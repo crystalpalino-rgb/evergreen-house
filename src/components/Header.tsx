@@ -46,7 +46,7 @@ const SHOP_CATEGORIES: ShopCategory[] = [
     category: "By Season",
     items: [
       { label: "Holiday", href: "/collection/holiday" },
-      { label: "Fall", href: "/room/fall" },
+      { label: "January Reset", href: "/seasonal" },
       { label: "Spring", href: "/collection/spring" },
       { label: "Summer", href: "/collection/summer" },
     ],
