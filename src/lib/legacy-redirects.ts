@@ -14,7 +14,7 @@
  * - `LEGACY_REDIRECTS` at the top of `serve.ts`, which covers the published
  *   server before the app is reached.
  *
- * The same eight redirects are also written into the "redirects" block of
+ * The same thirteen redirects are also written into the "redirects" block of
  * `vercel.json` and of `.vercel/output/config.json` (build-vercel.sh), so
  * production answers them at the edge, before any function runs.
  */
@@ -33,6 +33,15 @@ export const LEGACY_COLLECTION_REDIRECTS: Record<string, string> = {
      this short path goes straight to Entryway instead of taking a second hop
      through the edit page below. */
   "/collections/thanksgiving-welcome": "/room/entryway",
+  /* 2026-12-02: five more short paths that were still answering 404 while pins
+     and old links pointed at them, including the Kitchen Organization pin sent
+     that day. Every target is the published edit page, read live on 12-02. */
+  "/collections/kitchen-organization":
+    "/collections/kitchen-organization-edit",
+  "/collections/cozy-bedroom": "/collections/cozy-bedroom-edit",
+  "/collections/entryway": "/collections/entryway-edit",
+  "/collections/timeless-bedroom": "/collections/timeless-bedroom-edit",
+  "/collections/vintage-christmas": "/collections/vintage-christmas-edit",
 };
 
 /**

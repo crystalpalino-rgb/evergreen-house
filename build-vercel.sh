@@ -182,6 +182,31 @@ cat > .vercel/output/config.json <<'JSON'
       "statusCode": 301
     },
     {
+      "source": "/collections/kitchen-organization",
+      "destination": "/collections/kitchen-organization-edit",
+      "statusCode": 301
+    },
+    {
+      "source": "/collections/cozy-bedroom",
+      "destination": "/collections/cozy-bedroom-edit",
+      "statusCode": 301
+    },
+    {
+      "source": "/collections/entryway",
+      "destination": "/collections/entryway-edit",
+      "statusCode": 301
+    },
+    {
+      "source": "/collections/timeless-bedroom",
+      "destination": "/collections/timeless-bedroom-edit",
+      "statusCode": 301
+    },
+    {
+      "source": "/collections/vintage-christmas",
+      "destination": "/collections/vintage-christmas-edit",
+      "statusCode": 301
+    },
+    {
       "source": "/collection/bedroom",
       "destination": "/room/bedroom",
       "statusCode": 301
