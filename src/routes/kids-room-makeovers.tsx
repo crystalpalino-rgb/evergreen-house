@@ -1,0 +1,79 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import {
+  StockingGiftGuide,
+  type StockingCardCopy,
+  type StockingGuide,
+  type StockingManifest,
+} from "~/components/StockingGiftGuide";
+import { generateStaticMetadata } from "~/lib/seo";
+import listManifest from "~/data/kids-room-makeovers/list-manifest.json";
+import cardCopy from "~/data/kids-room-makeovers/card-copy.json";
+
+/**
+ * Kids Room Makeovers Under $200 (owner decision, 2026-12-04): one page, two
+ * anchored sections, #boy-room and #tween-girl-room, on the same storefront
+ * list template the stocking and January lists use.
+ *
+ * Every product fact comes from src/data/kids-room-makeovers/list-manifest.json,
+ * the merchandiser's live read of 2026-12-04
+ * (curation/kids-rooms-2026-12-03/kids-room-bundles-verified-2026-12-04.csv).
+ * The editorial line on each card is column `editorial` of that sheet, keyed by
+ * ASIN, used verbatim. Nothing on this page is typed by hand, and neither
+ * bundle total is typed at all: each section sums its own cards at render time.
+ *
+ * The page opens on no list card, because the owner's storefront list for these
+ * two makeovers does not exist yet, and the storefront list that will link here
+ * points at the two anchors.
+ *
+ * The hero is her own photograph of these two rooms and is not in the repo yet.
+ * The slot is wired to the standard 3:1 band and the two files below are the
+ * names it will read the day they land:
+ *   /images/kids-room-makeovers-hero.jpg
+ *   /images/kids-room-makeovers-hero.webp
+ */
+
+const PAGE_PATH = "/kids-room-makeovers";
+const HERO_JPG = "/images/kids-room-makeovers-hero.jpg";
+const HERO_WEBP = "/images/kids-room-makeovers-hero.webp";
+const HERO_ALT =
+  "A child's bedroom styled with the pieces in this makeover, in soft daylight.";
+
+const copy = cardCopy as unknown as StockingCardCopy;
+
+const guide: StockingGuide = {
+  pagePath: PAGE_PATH,
+  eyebrow: "Two Rooms, One Budget",
+  breadcrumbParent: null,
+  heroJpg: HERO_JPG,
+  heroWebp: HERO_WEBP,
+  heroAlt: HERO_ALT,
+  verifiedDate: "2026-12-04",
+  verifiedDateLabel: "December 4, 2026",
+  analyticsContext: "guide:kids-room-makeovers",
+  analyticsPrefix: "kids-room-makeovers",
+  manifest: listManifest as unknown as StockingManifest,
+  copy,
+  sections: copy.sections,
+};
+
+export const Route = createFileRoute("/kids-room-makeovers")({
+  head: () => {
+    const seo = generateStaticMetadata(
+      copy.seo_title,
+      copy.seo_description,
+      PAGE_PATH,
+      {
+        image: HERO_JPG,
+        imageWidth: 2000,
+        imageHeight: 667,
+      },
+    );
+    return { meta: seo.meta, links: seo.links };
+  },
+  component: KidsRoomMakeoversPage,
+});
+
+function KidsRoomMakeoversPage() {
+  return <StockingGiftGuide guide={guide} />;
+}

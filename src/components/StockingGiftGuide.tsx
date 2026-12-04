@@ -5,6 +5,7 @@ import { EmailSignup } from "~/components/EmailSignup";
 import { PrintableDownload } from "~/components/PrintableDownload";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import { trackAffiliateClick } from "~/lib/analytics";
+import { cardPrice } from "~/lib/card-copy";
 import { SITE_URL } from "~/lib/schema";
 import type {
   StorefrontList,
@@ -65,8 +66,35 @@ export type StockingCardCopy = {
   intro: string;
   seo_title: string;
   seo_description: string;
+  /** The list card's own line, on the pages that open on a list card. */
   list_card_line: string;
   cards: Record<string, string>;
+  /**
+   * A second line on a single card, for the one thing that has to be said on
+   * that card rather than in the intro (the tween vanity ships with its chair).
+   */
+  card_notes?: Record<string, string>;
+  /** Section copy, when the page is built in anchored sections instead of one grid. */
+  sections?: GuideSection[];
+};
+
+/**
+ * One anchored section of a multi-section list page: a real id on its heading,
+ * its own cards in its own order, and its own bundle total computed from those
+ * cards at render time. The first page to use this is /kids-room-makeovers
+ * (owner decision, 2026-12-04), whose two sections each print under $200.
+ */
+export type GuideSection = {
+  /** The anchor id, on the section heading. A storefront list links to it. */
+  id: string;
+  heading: string;
+  intro?: string;
+  /** An honest note printed under the cards, never hidden. */
+  note?: string;
+  /** The ASINs on this section, in the order they print. */
+  asins: string[];
+  /** The section's printed budget promise, in whole dollars, when it has one. */
+  budget_usd?: number;
 };
 
 /** The page's own crumb, between Home and this page. */
@@ -84,8 +112,8 @@ export type StockingGuide = {
   pagePath: string;
   /** Small caps line above the h1. Defaults to "Gift Guide". */
   eyebrow?: string;
-  /** The crumb above this page. Defaults to the Stocking Stuffers hub. */
-  breadcrumbParent?: GuideCrumb;
+  /** The crumb above this page. Defaults to the Stocking Stuffers hub; pass null for none. */
+  breadcrumbParent?: GuideCrumb | null;
   /**
    * The links block under the cards. Defaults to the line pointing at the
    * Stocking Stuffers hub; a page outside the stocking set passes its own.
@@ -108,7 +136,17 @@ export type StockingGuide = {
   /** GA4 context and event id prefix for the affiliate clicks on this page. */
   analyticsContext: string;
   analyticsPrefix: string;
-  list: StorefrontList;
+  /**
+   * The page's own storefront list card. Left off, the page opens on its cards
+   * with no list card, which is the shape of a page built in sections.
+   */
+  list?: StorefrontList;
+  /**
+   * Anchored sections, when the page is two makeovers rather than one list.
+   * Each section prints its own heading with a real id, its own cards in its
+   * own order, and its own bundle total computed from those cards.
+   */
+  sections?: GuideSection[];
   /**
    * The list's own art for the list card at the top of the page, when the page
    * has one (owner, 2026-11-22). Left off, the card stays text-only exactly as
@@ -186,12 +224,19 @@ function RatingStars({ rating }: { rating: number }) {
 function GiftCard({
   item,
   note,
+  cardNote,
+  headingLevel = 2,
   guide,
 }: {
   item: ManifestItem;
   note: string | undefined;
+  /** A second line on this card only, when the page passes one. */
+  cardNote?: string;
+  /** 2 in a single grid under the h1, 3 inside an anchored section. */
+  headingLevel?: 2 | 3;
   guide: StockingGuide;
 }) {
+  const CardTitle = headingLevel === 2 ? "h2" : "h3";
   return (
     <div
       id={`gift-${item.asin}`}
@@ -216,9 +261,9 @@ function GiftCard({
         </div>
       )}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h2 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+        <CardTitle className="font-serif text-lg font-semibold leading-snug text-warm-dark">
           {item.title}
-        </h2>
+        </CardTitle>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           {item.star_rating !== null ? (
             <>
@@ -246,6 +291,9 @@ function GiftCard({
         <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
           {note}
         </p>
+        {cardNote ? (
+          <p className="mt-2 text-sm leading-relaxed text-taupe">{cardNote}</p>
+        ) : null}
         <a
           href={item.url}
           target="_blank"
@@ -284,9 +332,102 @@ function GiftCard({
   );
 }
 
+/**
+ * One anchored section of a sectioned page: a real id on the heading (a
+ * storefront list links straight to it), the section's own cards in its own
+ * order, a bundle total summed from those cards at render time, and its honest
+ * note printed under the grid rather than hidden.
+ */
+function SectionBlock({
+  section,
+  items,
+  copy,
+  guide,
+  first,
+}: {
+  section: GuideSection;
+  items: ManifestItem[];
+  copy: StockingCardCopy;
+  guide: StockingGuide;
+  /** The first section sits under the disclosure; later ones get a rule above. */
+  first: boolean;
+}) {
+  const totalCents = items.reduce(
+    (sum, item) => sum + Math.round(item.price_usd * 100),
+    0,
+  );
+  const total = cardPrice(totalCents / 100);
+  const budgetCents =
+    section.budget_usd === undefined
+      ? null
+      : Math.round(section.budget_usd * 100);
+  const remaining =
+    budgetCents === null ? null : cardPrice((budgetCents - totalCents) / 100);
+  const pieceCount = items.length === 1 ? "One piece" : `${items.length} pieces`;
+
+  return (
+    <section className={first ? "mt-10" : "mt-14 border-t border-beige/30 pt-10"}>
+      <h2
+        id={section.id}
+        className="scroll-mt-24 font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
+      >
+        {section.heading}
+      </h2>
+      {section.intro ? (
+        <p className="mt-4 text-base leading-relaxed text-warm-gray sm:text-lg">
+          {section.intro}
+        </p>
+      ) : null}
+
+      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {items.map((item) => (
+          <GiftCard
+            key={item.asin}
+            item={item}
+            note={copy.cards[item.asin]}
+            cardNote={copy.card_notes?.[item.asin]}
+            headingLevel={3}
+            guide={guide}
+          />
+        ))}
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-beige/30 bg-white/70 p-5 sm:p-6">
+        <p className="font-serif text-xl font-semibold text-warm-dark">
+          {`Bundle total ${total ?? ""}`.trim()}
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-warm-gray">
+          {remaining && section.budget_usd !== undefined
+            ? `${pieceCount}, ${remaining} under the $${section.budget_usd} promise.`
+            : `${pieceCount}.`}
+        </p>
+      </div>
+
+      {section.note ? (
+        <p className="mt-5 text-sm leading-relaxed text-taupe sm:text-base">
+          {section.note}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
 export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   const { copy, manifest } = guide;
-  const cards = cardsFor(manifest);
+  const pageCards = cardsFor(manifest);
+  /**
+   * A page built in sections prints each section's own cards in the section's
+   * own order. Every card still comes from the manifest and still passes the
+   * same house gates, so a piece that falls under 4.3 or loses its buy box
+   * leaves the page and leaves that section's total with it.
+   */
+  const sections = guide.sections?.map((section) => ({
+    section,
+    items: section.asins
+      .map((asin) => pageCards.find((item) => item.asin === asin))
+      .filter((item): item is ManifestItem => Boolean(item)),
+  }));
+  const cards = sections ? sections.flatMap((entry) => entry.items) : pageCards;
   // When every card was read on one date the footer keeps the page's own date.
   // A page that took one piece in a later pass points at the card instead.
   const readDates = new Set(
@@ -301,14 +442,14 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   const heroWidth = guide.heroWidth ?? 2000;
   const heroHeight = guide.heroHeight ?? 667;
 
-  const parent: GuideCrumb = guide.breadcrumbParent ?? {
-    label: "Stocking Stuffers",
-    href: "/stocking-stuffers",
-  };
+  const parent: GuideCrumb | null =
+    guide.breadcrumbParent === undefined
+      ? { label: "Stocking Stuffers", href: "/stocking-stuffers" }
+      : guide.breadcrumbParent;
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: parent.label, href: parent.href },
+    ...(parent ? [{ label: parent.label, href: parent.href }] : []),
     { label: copy.h1 },
   ];
 
@@ -366,33 +507,55 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             </p>
           </header>
 
-          {/* The page's single body disclosure, before the first shoppable link. */}
+          {/* The page's single body disclosure, before the first shoppable link.
+              A page built in sections names every month its own cards were read
+              in, exactly as the room pages do, so the stamp never claims one
+              month for a card read in another. */}
           <div className="mt-6 border-t border-beige/30 pt-5">
-            <AmazonDisclosure variant="inline" checked={guide.verifiedDate} />
+            <AmazonDisclosure
+              variant="inline"
+              checked={guide.verifiedDate}
+              dates={sections ? cards.map((item) => item.verified) : undefined}
+            />
           </div>
 
           {/* The list card comes first: one name, one line, one link out. */}
-          <section className="mt-10">
-            <StorefrontListCard
-              list={guide.list}
-              level={2}
-              toPage={false}
-              image={guide.listImage}
-            />
-          </section>
+          {guide.list ? (
+            <section className="mt-10">
+              <StorefrontListCard
+                list={guide.list}
+                level={2}
+                toPage={false}
+                image={guide.listImage}
+              />
+            </section>
+          ) : null}
 
-          <section className="mt-10">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {cards.map((item) => (
-                <GiftCard
-                  key={item.asin}
-                  item={item}
-                  note={copy.cards[item.asin]}
-                  guide={guide}
-                />
-              ))}
-            </div>
-          </section>
+          {sections ? (
+            sections.map(({ section, items }, index) => (
+              <SectionBlock
+                key={section.id}
+                section={section}
+                items={items}
+                copy={copy}
+                guide={guide}
+                first={index === 0}
+              />
+            ))
+          ) : (
+            <section className="mt-10">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {cards.map((item) => (
+                  <GiftCard
+                    key={item.asin}
+                    item={item}
+                    note={copy.cards[item.asin]}
+                    guide={guide}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
 
           {guide.printable ? (
             <PrintableDownload className="mt-12" />
@@ -440,7 +603,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                 ))}
               </ul>
             </section>
-          ) : (
+          ) : sections ? null : (
             <p className="mt-6 text-sm leading-relaxed text-warm-gray">
               The other stocking lists, and the Under $19 guide, are all on the{" "}
               <a

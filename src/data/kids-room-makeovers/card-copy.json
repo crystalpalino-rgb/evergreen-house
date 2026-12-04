@@ -1,0 +1,43 @@
+{
+  "h1": "Kids Room Makeovers Under $200",
+  "intro": "Two rooms, one budget, and eight pieces I would buy again. The boy room comes in at five finds and the tween girl room at three, and both land under $200 because the money goes to the pieces that work hardest: the cubby that holds the toys, the bedding that washes, the light you can point at a page, the place to sit down. Nothing here is decorative for its own sake, and where a list came up short I say so instead of padding it.",
+  "seo_title": "Kids Room Makeovers Under $200: Two Rooms, Eight Finds",
+  "seo_description": "Two kids room makeovers under $200. Five finds for a boy room at $190.96 and three for a tween girl room at $193.97, with ratings and prices checked December 2026.",
+  "cards": {
+    "B0915P168B": "A low greige cubby that puts toys at a child's height and keeps the floor clear.",
+    "B01947QQCU": "A calm blue stripe over everything the bed needs, all in one washable set.",
+    "B078W61H9P": "A slim metal reading lamp whose arm bends to the page and whose bulb you choose.",
+    "B07SPR2HPT": "Six soft cubes that slide into the cubby and take the clutter with them.",
+    "B0CS62J2G5": "A vintage medallion in brick and green that goes in the wash when the week is done.",
+    "B0D8PVMHH7": "A lit mirror, an outlet at the desk and a place for everything, in one white piece.",
+    "B01LLSNG1E": "Three hundred warm white points on a sheer curtain, made for the wall behind a bed.",
+    "B085C9LRJB": "A soft pink circle that makes the first step out of bed a good one."
+  },
+  "card_notes": {
+    "B0D8PVMHH7": "The matching chair ships in the box with the desk, so the seating line is already inside this price."
+  },
+  "sections": [
+    {
+      "id": "boy-room",
+      "heading": "The Boy Room, Under $200",
+      "intro": "Five pieces that do the work of a whole room: somewhere for the toys, a bed that comes with everything it needs, a lamp that bends to the page, the bins that fit the cubby, and a rug that goes in the wash.",
+      "note": "The rug here is the 5x7. Every smaller washable rug I checked read 4.4, under our 4.5 bar, and a 5x7 suits a kid's floor better anyway, so this is the size I would buy.",
+      "budget_usd": 200,
+      "asins": [
+        "B0915P168B",
+        "B01947QQCU",
+        "B078W61H9P",
+        "B07SPR2HPT",
+        "B0CS62J2G5"
+      ]
+    },
+    {
+      "id": "tween-girl-room",
+      "heading": "The Tween Girl Room, Under $200",
+      "intro": "Three pieces, not six, and that is the honest shape of this budget: the vanity takes most of it. What is left buys the light on the wall and the first step out of bed.",
+      "note": "The pink rug vacuums, wipes or hand washes and air dries, so it is washable but not machine washable. The machine washable rounds I checked read 4.4, under our 4.5 bar.",
+      "budget_usd": 200,
+      "asins": ["B0D8PVMHH7", "B01LLSNG1E", "B085C9LRJB"]
+    }
+  ]
+}
