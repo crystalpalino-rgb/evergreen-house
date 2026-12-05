@@ -97,6 +97,12 @@ export type GuideSection = {
   imageJpg?: string;
   imageWebp?: string;
   imageAlt?: string;
+  /**
+   * One line printed under the band, saying what the photograph is (owner,
+   * 2026-12-05). The room art is a styled scene in the same palette, not a
+   * photograph of the cards, and the page says so rather than implying it.
+   */
+  imageCaption?: string;
   intro?: string;
   /** An honest note printed under the cards, never hidden. */
   note?: string;
@@ -384,20 +390,27 @@ function SectionBlock({
       {/* The section's own photograph, in the same 3:1 band the page heroes use,
           above the section heading so the section opens on its room. */}
       {section.imageJpg ? (
-        <picture>
-          {section.imageWebp ? (
-            <source srcSet={section.imageWebp} type="image/webp" />
+        <figure className="mb-8">
+          <picture>
+            {section.imageWebp ? (
+              <source srcSet={section.imageWebp} type="image/webp" />
+            ) : null}
+            <img
+              src={section.imageJpg}
+              alt={section.imageAlt ?? section.heading}
+              width={2000}
+              height={667}
+              loading={first ? "eager" : "lazy"}
+              decoding="async"
+              className="aspect-[3/1] w-full rounded-2xl object-cover"
+            />
+          </picture>
+          {section.imageCaption ? (
+            <figcaption className="mt-3 text-sm italic text-warm-gray">
+              {section.imageCaption}
+            </figcaption>
           ) : null}
-          <img
-            src={section.imageJpg}
-            alt={section.imageAlt ?? section.heading}
-            width={2000}
-            height={667}
-            loading={first ? "eager" : "lazy"}
-            decoding="async"
-            className="mb-8 aspect-[3/1] w-full rounded-2xl object-cover"
-          />
-        </picture>
+        </figure>
       ) : null}
       <h2
         id={section.id}

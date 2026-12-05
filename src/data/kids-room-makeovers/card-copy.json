@@ -32,7 +32,8 @@
       ],
       "imageJpg": "/images/kids-room-makeovers-boy.jpg",
       "imageWebp": "/images/kids-room-makeovers-boy.webp",
-      "imageAlt": "A boy's bedroom in soft daylight: a twin bed with blue and white bedding, a wooden shelf of books and a globe, white cubbies holding grey fabric bins, and a woven basket on the floor."
+      "imageAlt": "A boy's bedroom in soft daylight: a twin bed with blue and white bedding, a wooden shelf of books and a globe, white cubbies holding grey fabric bins, and a woven basket on the floor.",
+      "imageCaption": "Styled in the same palette as the finds below."
     },
     {
       "id": "tween-girl-room",
@@ -47,7 +48,8 @@
       ],
       "imageJpg": "/images/kids-room-makeovers-tween.jpg",
       "imageWebp": "/images/kids-room-makeovers-tween.webp",
-      "imageAlt": "A tween girl's bedroom in soft daylight: a white vanity with an arched mirror and a woven chair with a pink throw, a white bed with a blush blanket, and a woven basket on the floor."
+      "imageAlt": "A tween girl's bedroom in soft daylight: a white vanity with an arched mirror and a woven chair with a pink throw, a white bed with a blush blanket, and a woven basket on the floor.",
+      "imageCaption": "Styled in the same palette as the finds below."
     }
   ]
 }
