@@ -1,33 +1,34 @@
 {
   "h1": "Kids Room Makeovers Under $200",
-  "intro": "Two rooms, one budget, and eight pieces I would buy again. The boy room comes in at five finds and the tween girl room at three, and both land under $200 because the money goes to the pieces that work hardest: the cubby that holds the toys, the bedding that washes, the light you can point at a page, the place to sit down. Nothing here is decorative for its own sake, and where a list came up short I say so instead of padding it.",
-  "seo_title": "Kids Room Makeovers Under $200: Two Rooms, Eight Finds",
-  "seo_description": "Two kids room makeovers under $200. Five finds for a boy room at $189.25 and three for a tween girl room at $193.97, with ratings and prices checked December 2026.",
+  "intro": "Two rooms, one budget, and eleven pieces I would buy again. The boy room is now a teen industrial room and takes six of them; the tween girl room is coquette and takes five. Both land under $200 because the money goes to the pieces that carry the room: the bedding that washes, the rug that hides a week of it, the seat that swivels, the mirror that lights a face. Nothing here is decorative for its own sake.",
+  "seo_title": "Kids Room Makeovers Under $200: Two Rooms, Eleven Finds",
+  "seo_description": "Two kids room makeovers under $200. Five coquette finds for a tween girl room at $186.20 and six teen industrial finds for a boy room at $191.44, with ratings and prices checked December 2026.",
   "cards": {
-    "B0915P168B": "A low greige cubby that puts toys at a child's height and keeps the floor clear.",
-    "B01947QQCU": "A calm blue stripe over everything the bed needs, all in one washable set.",
-    "B078W61H9P": "A slim metal reading lamp whose arm bends to the page and whose bulb you choose.",
-    "B07SPR2HPT": "Six soft cubes that slide into the cubby and take the clutter with them.",
-    "B0D8PVMHH7": "A lit mirror, an outlet at the desk and a place for everything, in one white piece.",
-    "B01LLSNG1E": "Three hundred warm white points on a sheer curtain, made for the wall behind a bed.",
-    "B085C9LRJB": "A soft pink circle that makes the first step out of bed a good one.",
-    "B0F943JCQS": "A moonlit jungle underfoot that goes in the machine when the week is done."
-  },
-  "card_notes": {
-    "B0D8PVMHH7": "The matching chair ships in the box with the desk, so the seating line is already inside this price."
+    "B0CKZ2GP9K": "The white Hollywood mirror that makes a small room feel lit from within.",
+    "B09HC3F2JT": "Pink velvet and a low swivel back, the one seat a tween actually turns to.",
+    "B0BR728TB6": "Ivory chenille that drapes over the chair back and softens every hard edge.",
+    "B001892AX2": "A warm pink glow on the shelf, and the model 1002 the room was planned around.",
+    "B09HGSSF3H": "One rose pink bubble on the vanity tray, and the only pink the room needs.",
+    "B0BWLTB63B": "Black stripes on a set that washes, so the bed still looks made on a school morning.",
+    "B0DPQP639F": "A black and ivory chevron that hides a teenager's week and goes in the wash.",
+    "B0GTWHRGWY": "Square, firm and low, the seat that doubles as a footrest and a controller perch.",
+    "B0BXP35GZQ": "Two hundred feet of light he can point at the wall and change his mind about.",
+    "B0CM2WCQLV": "Four white ledges at eye height, the shelf run a teen actually fills.",
+    "B08QJL66SY": "The ball that goes from the driveway to the gym without changing its grip."
   },
   "sections": [
     {
       "id": "boy-room",
       "heading": "The Boy Room, Under $200",
-      "intro": "Five pieces that do the work of a whole room: somewhere for the toys, a bed that comes with everything it needs, a lamp that bends to the page, the bins that fit the cubby, and a rug that goes in the wash.",
+      "intro": "Six pieces that read teen industrial: charcoal and slate bedding that washes, a black and ivory chevron underfoot, a dark grey pouf that doubles as a footrest, two hundred feet of light he can steer from a remote, a run of white ledges at eye height, and a ball that lives between the driveway and the gym.",
       "budget_usd": 200,
       "asins": [
-        "B0915P168B",
-        "B01947QQCU",
-        "B078W61H9P",
-        "B07SPR2HPT",
-        "B0F943JCQS"
+        "B0BWLTB63B",
+        "B0DPQP639F",
+        "B0GTWHRGWY",
+        "B0BXP35GZQ",
+        "B0CM2WCQLV",
+        "B08QJL66SY"
       ],
       "imageJpg": "/images/kids-room-makeovers-boy.jpg",
       "imageWebp": "/images/kids-room-makeovers-boy.webp",
@@ -37,13 +38,14 @@
     {
       "id": "tween-girl-room",
       "heading": "The Tween Girl Room, Under $200",
-      "intro": "Three pieces, not six, and that is the honest shape of this budget: the vanity takes most of it. What is left buys the light on the wall and the first step out of bed.",
-      "note": "The pink rug vacuums, wipes or hand washes and air dries, so it is washable but not machine washable. The machine washable rounds I checked read 4.4, under our 4.5 bar.",
+      "intro": "Five pieces in white and cream, blush pink and champagne gold: the Hollywood mirror that lights the whole vanity wall, the pink velvet chair that swivels to it, an ivory chenille throw over the chair back, a warm salt lamp on the shelf and one rose pink candle on the tray. Coquette, and still under the cap.",
       "budget_usd": 200,
       "asins": [
-        "B0D8PVMHH7",
-        "B01LLSNG1E",
-        "B085C9LRJB"
+        "B0CKZ2GP9K",
+        "B09HC3F2JT",
+        "B0BR728TB6",
+        "B001892AX2",
+        "B09HGSSF3H"
       ],
       "imageJpg": "/images/kids-room-makeovers-tween.jpg",
       "imageWebp": "/images/kids-room-makeovers-tween.webp",
