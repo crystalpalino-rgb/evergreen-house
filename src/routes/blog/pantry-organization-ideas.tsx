@@ -19,7 +19,7 @@ import listManifest from "~/data/pantry-organization/list-manifest.json";
  *
  * Every product fact (title, stars, review count, price, URL) is read from
  * src/data/pantry-organization/list-manifest.json, the merchandiser's live read of the list
- * on 2026-11-23, so no number is retyped here. The per-piece notes below are the
+ * on 2026-12-05, so no number is retyped here. The per-piece notes below are the
  * draft's own paragraphs, keyed by ASIN, in the draft's order.
  *
  * The storefront list card opens the list itself (toPage={false}) so the post
@@ -31,7 +31,7 @@ const BLOG_PATH = `/blog/${BLOG_SLUG}`;
 const BLOG_TITLE =
   "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible";
 const BLOG_DESCRIPTION =
-  "Seven pieces from my own pantry list, read on their live listings on November 23, 2026. It is a short list on purpose. Once you can see everything you own, the eighth organizer is just another thing to move.";
+  "Seven pieces from my own pantry list, read on their live listings on December 5, 2026. It is a short list on purpose. Once you can see everything you own, the eighth organizer is just another thing to move.";
 const DATE_PUBLISHED = "2026-11-23";
 const DATE_PUBLISHED_LABEL = "November 23, 2026";
 const AUTHOR_NAME = "Crystal Costa";
@@ -42,8 +42,8 @@ const HERO_ALT =
   "Pale oak pantry shelves lined with glass jars of pasta, rice, oats, beans and flour under wooden lids, a woven basket of oranges, a potted herb, stacked white bowls and woven baskets below, with a plant trailing down the left.";
 
 /** Day every rating, review count and price below was read on Amazon. */
-const VERIFIED_DATE = "2026-11-23";
-const VERIFIED_DATE_LABEL = "November 23, 2026";
+const VERIFIED_DATE = "2026-12-05";
+const VERIFIED_DATE_LABEL = "December 5, 2026";
 
 const GUIDE_PATH = "/pantry-organization";
 const GUIDE_LABEL = "the pantry edit";
@@ -83,8 +83,8 @@ const WHY_PARAGRAPHS = [
 ];
 
 const CHECKS_PARAGRAPHS = [
-  "Every piece was read on its live Amazon listing on November 23, 2026: star rating, review count, price and buy box. All seven came back at 4.3 stars or better with a live buy box. The review counts run from 4,717 to 61,072 and the prices run from $8.99 to $33.59. Nothing is rounded, and every card on the page carries the number that was on the listing that day with the date beside it.",
-  "The thinnest sample here is the door organizer at 4,717 ratings. The largest is the three tier spice rack at 61,072. Both pass the same bar, but they are not the same kind of certainty, and I would rather the card said so than smoothed it over.",
+  "Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All seven came back at 4.3 stars or better with a live buy box. The review counts run from 4,738 to 63,464 and the prices run from $8.99 to $41.99. Nothing is rounded, and every card on the page carries the number that was on the listing that day with the date beside it.",
+  "The thinnest sample here is the door organizer at 4,738 ratings. The largest is the three tier spice rack at 63,464. Both pass the same bar, but they are not the same kind of certainty, and I would rather the card said so than smoothed it over.",
 ];
 
 /**

@@ -19,7 +19,7 @@ import listManifest from "~/data/closet-organization/list-manifest.json";
  *
  * Every product fact (title, stars, review count, price, URL) is read from
  * src/data/closet-organization/list-manifest.json, the merchandiser's live read of the list
- * on 2026-11-23, so no number is retyped here. The per-piece notes below are the
+ * on 2026-12-05, so no number is retyped here. The per-piece notes below are the
  * draft's own paragraphs, keyed by ASIN, in the draft's order.
  *
  * The storefront list card opens the list itself (toPage={false}) so the post
@@ -31,7 +31,7 @@ const BLOG_PATH = `/blog/${BLOG_SLUG}`;
 const BLOG_TITLE =
   "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy";
 const BLOG_DESCRIPTION =
-  "Eight pieces from my own closet list, read on their live listings on November 23, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.";
+  "Eight pieces from my own closet list, read on their live listings on December 5, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.";
 const DATE_PUBLISHED = "2026-11-23";
 const DATE_PUBLISHED_LABEL = "November 23, 2026";
 const AUTHOR_NAME = "Crystal Costa";
@@ -42,8 +42,8 @@ const HERO_ALT =
   "A bright walk-in closet with a pale oak dresser below a rod of cream and sage knit sweaters on wooden hangers, folded knit throws on white open shelves, woven baskets overhead and a plant trailing down, with a window and a vase of hydrangeas at the left.";
 
 /** Day every rating, review count and price below was read on Amazon. */
-const VERIFIED_DATE = "2026-11-23";
-const VERIFIED_DATE_LABEL = "November 23, 2026";
+const VERIFIED_DATE = "2026-12-05";
+const VERIFIED_DATE_LABEL = "December 5, 2026";
 
 const GUIDE_PATH = "/closet-organization";
 const GUIDE_LABEL = "the closet edit";
@@ -84,8 +84,8 @@ const WHY_PARAGRAPHS = [
 ];
 
 const CHECKS_PARAGRAPHS = [
-  "Every piece was read on its live Amazon listing on November 23, 2026: star rating, review count, price and buy box. All eight came back at 4.3 stars or better with a live buy box. The review counts run from 571 to 239,815 and the prices run from $9.47 to $33.99. Nothing is rounded up, and the card on the page carries the number that was on the listing that day, with the date beside it.",
-  "Two numbers on this list are worth naming plainly. The shoe rack sits at exactly 4.3 stars from 18,563 ratings, which is the floor, and it passes by nothing. The jewelry organizer carries 571 reviews, the thinnest sample here, which is still well above the bar we work to but is a smaller room than the hangers' 239,815. Both are on the page because both are honest purchases. I would just rather you knew which number you were standing on.",
+  "Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All eight came back at 4.3 stars or better with a live buy box. The review counts run from 574 to 240,426 and the prices run from $9.97 to $44.69. Nothing is rounded up, and the card on the page carries the number that was on the listing that day, with the date beside it.",
+  "Two numbers on this list are worth naming plainly. The shoe rack sits at exactly 4.3 stars from 18,700 ratings, which is the floor, and it passes by nothing. The jewelry organizer carries 574 reviews, the thinnest sample here, which is still well above the bar we work to but is a smaller room than the hangers' 240,426. Both are on the page because both are honest purchases. I would just rather you knew which number you were standing on.",
 ];
 
 /**
@@ -112,7 +112,7 @@ const FIND_NOTES: Record<string, string> = {
 };
 
 const LAST_PARAGRAPHS = [
-  "Do not buy all eight. Pick the part of the closet that is actually failing. If the floor is a heap, that is the shoe rack, and it costs $9.47. If the shelf is collapsing stacks, that is the dividers. If the drawer is a layer of things you cannot identify, that is the bins. If the rail is so full that nothing comes out easily, start with the hangers and see how much of the rest you no longer need.",
+  "Do not buy all eight. Pick the part of the closet that is actually failing. If the floor is a heap, that is the shoe rack, and it costs $12.99. If the shelf is collapsing stacks, that is the dividers. If the drawer is a layer of things you cannot identify, that is the bins. If the rail is so full that nothing comes out easily, start with the hangers and see how much of the rest you no longer need.",
   "Then measure the door before you buy anything that hangs on it, and measure the rail before you hang six shelves from it. That is the step people skip, and it is the reason a good purchase ends up in a bag in the garage.",
 ];
 

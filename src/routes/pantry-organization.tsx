@@ -15,14 +15,14 @@ import cardCopy from "~/data/pantry-organization/card-copy.json";
  * January list page: "Pantry Organization Ideas" (owner decision 54,
  * 2026-11-22). Same storefront-list template as the four January lists. Every
  * product fact comes from src/data/pantry-organization/list-manifest.json, the
- * merchandiser's live read of the list on 2026-11-23; the lines come from
+ * merchandiser's live read of the list on 2026-12-05; the lines come from
  * card-copy.json, keyed by ASIN, which is the page copy's card_hook block
  * lifted as-is. Nothing below is typed by hand.
  *
  * Eight pieces, and eight is the number the page states everywhere: the copy
  * must not be edited upward or downward without the manifest (build note in
- * the copy folder). The labels joined the list on 2026-11-30 and carry their
- * own verified date, which is why each card prints the date it was read.
+ * the copy folder). The labels joined the list on 2026-11-30 and were re-read
+ * with the rest of the list on 2026-12-05, so every card prints that date.
  */
 
 const PAGE_PATH = "/pantry-organization";
@@ -43,8 +43,8 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-11-23",
-  verifiedDateLabel: "November 23, 2026",
+  verifiedDate: "2026-12-05",
+  verifiedDateLabel: "December 5, 2026",
   analyticsContext: "guide:pantry-organization",
   analyticsPrefix: "pantry-organization",
   list: { ...PANTRY_ORGANIZATION_LIST, line: copy.list_card_line },
