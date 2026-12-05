@@ -1,6 +1,19 @@
 import { useState } from "react";
 
-export function EmailSignup() {
+/**
+ * The site-wide email capture. The heading and the line default to the house
+ * copy every page already carries; a page with its own approved pair (the Gifts
+ * for Her guide, owner 2026-12-05) passes them and nothing else changes.
+ */
+export function EmailSignup({
+  heading = "Join the Journal",
+  line = "New finds, styling notes and seasonal edits, once a week.",
+}: {
+  /** The section heading. */
+  heading?: string;
+  /** The one line under it. */
+  line?: string;
+} = {}) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
@@ -78,11 +91,9 @@ export function EmailSignup() {
         ) : (
           <>
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              Join the Journal
+              {heading}
             </h2>
-            <p className="mt-2.5 text-sm text-warm-gray sm:text-base">
-              New finds, styling notes and seasonal edits, once a week.
-            </p>
+            <p className="mt-2.5 text-sm text-warm-gray sm:text-base">{line}</p>
             <form
               onSubmit={handleSubmit}
               className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center"

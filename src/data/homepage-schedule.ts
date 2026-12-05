@@ -137,6 +137,18 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
          flips. Nothing in this table takes it off. */
     },
     featuredLists: ["under19", "reset-list"],
+    /* The holiday gifting area is where the Gifts for Her guide sits (owner,
+       2026-12-05): a page card under the two list cards, since the page is on
+       this site and carries no affiliate tag. The 2026-12-26 row clears it. */
+    featuredPages: [
+      {
+        key: "gifts-for-her",
+        title: "Gifts for Her",
+        line: "Pieces chosen for the rooms she actually lives in, not for the moment of unwrapping.",
+        href: "/gifts-for-her",
+        ctaLabel: "See the gift guide",
+      },
+    ],
   },
   {
     /* Owner decision 47: the Moody Thanksgiving Edit comes off the homepage on
@@ -170,6 +182,10 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
       concept: "reset",
     },
     featuredLists: ["reset-list"],
+    /* The holiday gifting area goes with the Christmas hero: the Gifts for Her
+       page card comes off the row on this day and the page itself stays live
+       and in the sitemap. De-featured here, not by editing a component. */
+    featuredPages: [],
   },
   {
     /* Owner decisions 48 and 49: the four January list pages go live this day
