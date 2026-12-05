@@ -10,6 +10,7 @@ import { generateStaticMetadata } from "~/lib/seo";
 import { GALENTINES_DAY_GIFTS_LIST, getListImage } from "~/lib/storefront-lists";
 import listManifest from "~/data/galentines-day-gifts/list-manifest.json";
 import cardCopy from "~/data/galentines-day-gifts/card-copy.json";
+import { GALENTINES_PARTY_NIGHT_IN_CARD } from "~/data/galentines-day-gifts/party-list";
 
 /**
  * Valentine-season list page: "Galentine's Day Gifts", nine pieces (owner
@@ -20,6 +21,13 @@ import cardCopy from "~/data/galentines-day-gifts/card-copy.json";
  *
  * The bath bomb set B01MFGN8S5 also sits on /self-care-gifts by Crystal's ruling
  * of 2026-11-27. Both pages carry it, each in that page's own words.
+ *
+ * A SECOND list, Galentine's Party Night In, sits below the card grid under its
+ * own label (owner, 2026-12-05). The gifts list above is for the friends and
+ * the party list below is for the night itself, so the page keeps the gifts
+ * card where it opens and gives the party card its own placement rather than
+ * opening on two cards. The block lives in its own file so it can move to a
+ * party page later without touching the gifts card.
  */
 
 const PAGE_PATH = "/galentines-day-gifts";
@@ -46,6 +54,7 @@ const guide: StockingGuide = {
   analyticsPrefix: "galentines-day-gifts",
   list: { ...GALENTINES_DAY_GIFTS_LIST, line: copy.list_card_line },
   listImage: getListImage(GALENTINES_DAY_GIFTS_LIST.key),
+  secondList: GALENTINES_PARTY_NIGHT_IN_CARD,
   manifest: listManifest as unknown as StockingManifest,
   copy,
   related: {
