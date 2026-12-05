@@ -208,6 +208,28 @@ export const HERITAGE_NATIVITY_LIST: StorefrontList = {
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1Y71DS50M16G8?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
 };
 
+/**
+ * The shopping home behind the Kitchen Organization edit (owner, 2026-12-05).
+ * Ten finds. The owner built the list herself and gave this link byte for byte.
+ */
+export const KITCHEN_ORGANIZATION_LIST: StorefrontList = {
+  key: "kitchen-organization",
+  name: "Kitchen Organization Finds That Actually Work",
+  line: "Ten pieces that earn their drawer space, chosen for a kitchen that has to work on a weekday.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/2R57LZ7S4VZD6?tag=crystalpalino-20",
+};
+
+/**
+ * The shopping home behind the Cozy Bedroom edit (owner, 2026-12-05).
+ * The owner built the list herself and gave this link byte for byte.
+ */
+export const COZY_BEDROOM_LIST: StorefrontList = {
+  key: "cozy-bedroom",
+  name: "Cozy Bedroom Layers: Bedding, Throws and Blackout Curtains",
+  line: "Bedding, throws and blackout curtains that make the same room sleep darker and softer.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/5P17KZ2G0B6M?tag=crystalpalino-20",
+};
+
 /** The Reset List. Not seasonal: it stays up all year. */
 export const RESET_LIST: StorefrontList = {
   key: "reset-list",
@@ -268,6 +290,8 @@ export function getListsByKey(keys: string[]): StorefrontList[] {
  */
 export const EDIT_STOREFRONT_LISTS: Record<string, StorefrontList> = {
   "heritage-christmas-edit": HERITAGE_NATIVITY_LIST,
+  "kitchen-organization-edit": KITCHEN_ORGANIZATION_LIST,
+  "cozy-bedroom-edit": COZY_BEDROOM_LIST,
 };
 
 /**
