@@ -38,7 +38,8 @@ import type { Product } from "~/lib/types";
    2026-12-01, nav batch item 4). One checked-in map, src/data/room-onward-paths.json,
    so a room with no edit or no story renders no link rather than a dead one.
    Only destinations confirmed 200 on 2026-12-01 are in it:
-   - bedroom: the two bedroom edits and the Cozy Bedroom Ideas post.
+   - bedroom: the two bedroom edits, the Cozy Bedroom Ideas post and the
+     Gifts for Her guide (owner, 2026-12-05).
    - kitchen: the Kitchen Organization edit and its companion post.
    - pantry: the pantry list page and its companion post.
    - entryway: The Entryway Edit and the Entryway Ideas post.
@@ -46,7 +47,16 @@ import type { Product } from "~/lib/types";
    /room/closet 404s (no closet room stock) and /room/holiday 301s to
    /collection/holiday, which already links the Christmas edits itself. */
 type OnwardLink = { href: string; label: string };
-type OnwardPath = { edits?: OnwardLink[]; stories?: OnwardLink[] };
+type OnwardPath = {
+  edits?: OnwardLink[];
+  stories?: OnwardLink[];
+  /**
+   * A gift guide page for this room, when one exists (owner, 2026-12-05: the
+   * bedroom sends readers on to /gifts-for-her). It is a guide, not a
+   * collection, so it gets its own label rather than the edit label.
+   */
+  guides?: OnwardLink[];
+};
 
 const ONWARD_PATHS = roomOnwardPaths as unknown as Record<string, OnwardPath>;
 
@@ -269,6 +279,7 @@ function RoomPage() {
   const onwardPath = ONWARD_PATHS[room] ?? null;
   const onwardEdits = onwardPath?.edits ?? [];
   const onwardStories = onwardPath?.stories ?? [];
+  const onwardGuides = onwardPath?.guides ?? [];
   /* The room's storefront list card, from the room to list map in
      ~/lib/storefront-lists. Not seasonal: one flag per list, no switch-off date.
      A list is not a product, so it sits outside the room's AnalyticsList payload
@@ -448,10 +459,12 @@ function RoomPage() {
           </div>
         </section>
 
-        {/* Onward path, straight under the grid: the room's edit and its
-            story. Both come from the checked-in map, so a room with neither
-            renders no block and never a dead link. */}
-        {(onwardEdits.length > 0 || onwardStories.length > 0) && (
+        {/* Onward path, straight under the grid: the room's edit, its story and
+            its gift guide. All come from the checked-in map, so a room with
+            none of them renders no block and never a dead link. */}
+        {(onwardEdits.length > 0 ||
+          onwardStories.length > 0 ||
+          onwardGuides.length > 0) && (
           <section
             aria-labelledby="onward-heading"
             className="border-t border-beige/20 bg-cream-dark/40 py-8 sm:py-10"
@@ -499,6 +512,24 @@ function RoomPage() {
                     </h3>
                     <p className="mt-3 text-sm font-medium text-terracotta transition-colors group-hover:text-terracotta-dark">
                       Read the post{" "}
+                      <span aria-hidden="true">{"\u2192"}</span>
+                    </p>
+                  </a>
+                ))}
+                {onwardGuides.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="group flex flex-col justify-between rounded-2xl border border-beige/20 bg-white p-6 shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                  >
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-taupe">
+                      Shop the gift guide
+                    </p>
+                    <h3 className="mt-2 font-serif text-lg font-semibold leading-snug text-warm-dark transition-colors group-hover:text-burgundy-deep">
+                      {link.label}
+                    </h3>
+                    <p className="mt-3 text-sm font-medium text-terracotta transition-colors group-hover:text-terracotta-dark">
+                      Browse the guide{" "}
                       <span aria-hidden="true">{"\u2192"}</span>
                     </p>
                   </a>

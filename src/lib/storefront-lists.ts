@@ -279,6 +279,33 @@ export const DINING_ROOM_REFRESH_LIST: StorefrontList = {
   href: "https://www.amazon.com/shop/evergreenhouseco/list/SXMAJ2N41EGT?tag=crystalpalino-20",
 };
 
+/**
+ * Gift Baskets for Her, the list card behind /gifts-for-her (owner, 2026-12-05).
+ *
+ * The list URL is not in hand yet: it is not among the lists on the owner's
+ * storefront index today and she is being asked for it, so `href` is empty
+ * rather than guessed, invented or re-tagged. The card is wired with its key,
+ * its name, its line and its page, and isListReady() keeps it out of what the
+ * page renders until the link arrives. Filling `href` with the link the owner
+ * sends, byte for byte, is the whole follow-up.
+ */
+export const GIFT_BASKETS_FOR_HER_LIST: StorefrontList = {
+  key: "gift-baskets-for-her",
+  name: "Gift Baskets for Her: Build a Basket She Will Actually Keep",
+  line: "Our running list of the small pieces worth tucking in, one at a time.",
+  href: "",
+  pageHref: "/gifts-for-her",
+};
+
+/**
+ * Whether a list can be rendered at all. A list with no href is a list whose
+ * link the owner has not sent yet: rendering it would put an empty anchor, or a
+ * guessed one, in front of a shopper.
+ */
+export function isListReady(list: StorefrontList): boolean {
+  return list.href.trim().length > 0;
+}
+
 /** The Reset List. Not seasonal: it stays up all year. */
 export const RESET_LIST: StorefrontList = {
   key: "reset-list",
