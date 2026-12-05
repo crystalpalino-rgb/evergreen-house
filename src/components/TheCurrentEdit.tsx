@@ -1,8 +1,10 @@
 import type { EditProduct } from "~/lib/edits";
+import type { HomepagePageCard as HomepagePageCardData } from "~/data/homepage-schedule";
 import { CURRENT_EDIT, type HomepageSection } from "~/lib/homepage-sections";
 import { getListImage, type StorefrontList } from "~/lib/storefront-lists";
 import { AnalyticsList } from "./AnalyticsList";
 import { EditProductCard } from "./EditProductCard";
+import { HomepagePageCard } from "./HomepagePageCard";
 import { StorefrontListCard } from "./StorefrontListCard";
 
 /**
@@ -23,6 +25,7 @@ export function TheCurrentEdit({
   products,
   section = CURRENT_EDIT,
   storefrontLists = [],
+  featurePages = [],
 }: {
   products: EditProduct[];
   section?: HomepageSection;
@@ -32,6 +35,11 @@ export function TheCurrentEdit({
    * view_item_list stay exactly the six cards.
    */
   storefrontLists?: StorefrontList[];
+  /**
+   * Optional cards for this site's own pages, under the list cards. Same rule:
+   * no product data, and outside the view_item_list payload.
+   */
+  featurePages?: HomepagePageCardData[];
 }) {
   const { eyebrow, title, subcopy } = section;
   const analyticsItems = products.map((p) => ({ id: p.id, name: p.title }));
@@ -68,6 +76,13 @@ export function TheCurrentEdit({
             list={list}
             level={3}
             image={getListImage(list.key)}
+            className="mt-6 sm:mt-8"
+          />
+        ))}
+        {featurePages.map((page) => (
+          <HomepagePageCard
+            key={page.key}
+            page={page}
             className="mt-6 sm:mt-8"
           />
         ))}

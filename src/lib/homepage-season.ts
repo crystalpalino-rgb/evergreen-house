@@ -2,6 +2,7 @@ import {
   HOMEPAGE_SCHEDULE,
   type Announcement,
   type HeroCopy,
+  type HomepagePageCard,
 } from "~/data/homepage-schedule";
 import type { EditCardData } from "~/lib/edits";
 
@@ -53,6 +54,11 @@ export interface HomepageSeason {
   excludedEdits: string[];
   /** Storefront list keys under THE CURRENT EDIT, in order. */
   featuredLists: string[];
+  /**
+   * Page cards under THE CURRENT EDIT, in order, after the list cards. A page
+   * of this site, not a storefront list: no affiliate tag, no list key.
+   */
+  featuredPages: HomepagePageCard[];
 }
 
 /**
@@ -72,6 +78,7 @@ export function resolveHomepage(now: Date = new Date()): HomepageSeason {
   let hero: HeroCopy | null = null;
   let leadEdits: string[] = [];
   let featuredLists: string[] = [];
+  let featuredPages: HomepagePageCard[] = [];
   const excluded = new Set<string>();
 
   for (const row of active) {
@@ -88,6 +95,9 @@ export function resolveHomepage(now: Date = new Date()): HomepageSeason {
        until a later row puts it back by naming it in `lead`. */
     for (const slug of row.featuredEdits?.exclude ?? []) excluded.add(slug);
     if (row.featuredLists) featuredLists = row.featuredLists;
+    /* Page cards are replaced whole, the same rule as the list cards, and are
+       a separate field so a page can join the row without a list slot. */
+    if (row.featuredPages) featuredPages = row.featuredPages;
   }
 
   const last = active[active.length - 1];
@@ -100,6 +110,7 @@ export function resolveHomepage(now: Date = new Date()): HomepageSeason {
     leadEdits,
     excludedEdits: [...excluded],
     featuredLists,
+    featuredPages,
   };
 }
 

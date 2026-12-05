@@ -25,6 +25,11 @@
  *                  so no exclusion can hold a card off for good.
  *   featuredLists  replaced whole (the storefront list cards under THE CURRENT
  *                  EDIT), by list key
+ *   featuredPages  replaced whole (the page cards under THE CURRENT EDIT), by
+ *                  href. A page is not a list: a storefront list card links out
+ *                  to Amazon on the owner's tag, a page card is a link to one of
+ *                  this site's own pages and carries no product data at all, so
+ *                  the two live in separate fields rather than one shared slot.
  *
  * What a row can never do is retire a page. `exclude` only decides what the
  * homepage features: the edit keeps its URL, keeps its card in /collections and
@@ -63,6 +68,27 @@ export interface Announcement {
   href: string;
 }
 
+/**
+ * A card for one of this site's own pages, under THE CURRENT EDIT.
+ *
+ * Same restraint as a storefront list card (Room Card Standard): one heading,
+ * one line, one link. No stars, no review count, no price, no "Price set by
+ * hand" label. The difference is the destination: a page card stays on this
+ * site, so its link carries no affiliate tag and no sponsored rel.
+ */
+export interface HomepagePageCard {
+  /** Stable key, used for the element id and nothing else. */
+  key: string;
+  /** The card heading: the page's own name, never a truncated title. */
+  title: string;
+  /** One editorial line under the heading. */
+  line: string;
+  /** The page's own path on this site. */
+  href: string;
+  /** The one link's text. */
+  ctaLabel: string;
+}
+
 export interface HomepageChange {
   /** First US Eastern day this change is live, YYYY-MM-DD. */
   from: string;
@@ -78,6 +104,8 @@ export interface HomepageChange {
   };
   /** Storefront list cards under THE CURRENT EDIT, by key, in order. */
   featuredLists?: string[];
+  /** Page cards under THE CURRENT EDIT, in order, after the list cards. */
+  featuredPages?: HomepagePageCard[];
 }
 
 export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
@@ -150,12 +178,24 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
        exists it is skipped and the Reset List card stays in place, and the
        January card appears the day the list is defined with no code change. */
     from: "2026-12-28",
-    note: "January season: New Year, Organized Home featured in the list slot, January strip.",
+    note: "January season: New Year, Organized Home featured in the list slot, Kids Room Makeovers card under the lists, January strip.",
     announcement: {
       text: "The January Reset is here. Organized home finds lead the season.",
       label: "Shop the Reset List",
       href: "/blog/the-reset-list-17-finds",
     },
     featuredLists: ["new-year-organized-home", "reset-list"],
+    /* Owner, 2026-12-05: Kids Room Makeovers is a page, not a storefront list,
+       so it gets a page card of its own under the two list cards and leaves
+       them exactly as they stand. It stays on the row from this day on. */
+    featuredPages: [
+      {
+        key: "kids-room-makeovers",
+        title: "Kids Room Makeovers Under $200",
+        line: "Two rooms, one budget, eleven finds, and both rooms land under $200. Every piece was checked live December 5, 2026.",
+        href: "/kids-room-makeovers",
+        ctaLabel: "See the room makeovers",
+      },
+    ],
   },
 ];
