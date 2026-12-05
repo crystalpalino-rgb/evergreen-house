@@ -23,6 +23,15 @@
       }
     ]
   },
+  "bathroom": {
+    "guides": [
+      {
+        "href": "/small-bathroom-organization",
+        "label": "Small Bathroom Organization: Seven Finds, No Drilling",
+        "eyebrow": "Read the guide"
+      }
+    ]
+  },
   "kitchen": {
     "edits": [
       {
