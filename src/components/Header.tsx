@@ -25,13 +25,15 @@ const NAV_ITEMS = [
 const NAV_LINK_CLASS =
   "text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-colors";
 
-/* The nine rooms that have a page (shop audit item 4, 2026-11-15: the Laundry
-   Room tile and page retired into Bathroom, so the link goes with it). The
-   dropdown is the only home these need now that BY ROOM is a top level item, so
-   it must stay complete. */
+/* The ten room pages (shop audit item 4, 2026-11-15: the Laundry Room tile and
+   page retired into Bathroom, so the link goes with it). Kids Room Makeovers is
+   a room page, not a season, so it sits here for good (owner, 2026-12-05),
+   directly after Bedroom. The dropdown is the only home these need now that BY
+   ROOM is a top level item, so it must stay complete. */
 const ROOM_ITEMS: ShopSubItem[] = [
   { label: "Living Room", href: "/room/living-room" },
   { label: "Bedroom", href: "/room/bedroom" },
+  { label: "Kids Room Makeovers", href: "/kids-room-makeovers" },
   { label: "Kitchen", href: "/room/kitchen" },
   { label: "Bathroom", href: "/room/bathroom" },
   { label: "Dining Room", href: "/room/dining-room" },

@@ -178,6 +178,7 @@ function Home() {
         <TheCurrentEdit
           products={currentEdit}
           storefrontLists={currentEditLists}
+          featurePages={season.featuredPages}
         />
         {/* One Amazon Associates disclosure for the whole page, under the last
             product grid (owner Room Card Standard). The cards carry none. */}
