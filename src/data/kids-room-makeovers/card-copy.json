@@ -8,10 +8,10 @@
     "B01947QQCU": "A calm blue stripe over everything the bed needs, all in one washable set.",
     "B078W61H9P": "A slim metal reading lamp whose arm bends to the page and whose bulb you choose.",
     "B07SPR2HPT": "Six soft cubes that slide into the cubby and take the clutter with them.",
-    "B0CS62J2G5": "A vintage medallion in brick and green that goes in the wash when the week is done.",
     "B0D8PVMHH7": "A lit mirror, an outlet at the desk and a place for everything, in one white piece.",
     "B01LLSNG1E": "Three hundred warm white points on a sheer curtain, made for the wall behind a bed.",
-    "B085C9LRJB": "A soft pink circle that makes the first step out of bed a good one."
+    "B085C9LRJB": "A soft pink circle that makes the first step out of bed a good one.",
+    "B0F943JCQS": "A moonlit jungle underfoot that goes in the machine when the week is done."
   },
   "card_notes": {
     "B0D8PVMHH7": "The matching chair ships in the box with the desk, so the seating line is already inside this price."
@@ -21,14 +21,13 @@
       "id": "boy-room",
       "heading": "The Boy Room, Under $200",
       "intro": "Five pieces that do the work of a whole room: somewhere for the toys, a bed that comes with everything it needs, a lamp that bends to the page, the bins that fit the cubby, and a rug that goes in the wash.",
-      "note": "The rug here is the 5x7. Every smaller washable rug I checked read 4.4, under our 4.5 bar, and a 5x7 suits a kid's floor better anyway, so this is the size I would buy.",
       "budget_usd": 200,
       "asins": [
         "B0915P168B",
         "B01947QQCU",
         "B078W61H9P",
         "B07SPR2HPT",
-        "B0CS62J2G5"
+        "B0F943JCQS"
       ],
       "imageJpg": "/images/kids-room-makeovers-boy.jpg",
       "imageWebp": "/images/kids-room-makeovers-boy.webp",
