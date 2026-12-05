@@ -200,6 +200,20 @@ export const GALENTINES_DAY_GIFTS_LIST: StorefrontList = {
   pageHref: "/galentines-day-gifts",
 };
 
+/**
+ * The party itself, separate from the Galentine's gifts list (owner,
+ * 2026-12-05). It is the SECOND card on /galentines-day-gifts, not a swap: the
+ * gifts list stays where it is and this one gets its own labelled placement
+ * further down the page. The owner built the list herself and gave this link
+ * byte for byte.
+ */
+export const GALENTINES_PARTY_NIGHT_IN_LIST: StorefrontList = {
+  key: "galentines-party-night-in",
+  name: "Galentine's Party Night In: Decor, Drinks and Treats",
+  line: "Decor, drinks and treats for the table, for the night itself rather than the gifts.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/19M9V5R2W5FS9?tag=crystalpalino-20",
+};
+
 /** Heritage Nativity and Mantel Gifts. */
 export const HERITAGE_NATIVITY_LIST: StorefrontList = {
   key: "heritage-nativity",
