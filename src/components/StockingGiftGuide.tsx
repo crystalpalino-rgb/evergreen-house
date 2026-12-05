@@ -173,6 +173,20 @@ export type StockingGuide = {
    * it shipped.
    */
   listImage?: StorefrontListImage;
+  /**
+   * A second list for the other side of the same job (owner, 2026-12-05). The
+   * page still opens on its own list card above; this one gets its own labelled
+   * placement below the card grid, so a page never opens on two cards and a
+   * reader can see there are two lists, each for its own side of the work.
+   */
+  secondList?: {
+    /** The label that tells a reader what the second list covers. */
+    heading: string;
+    /** One line that says how the two lists sit together. */
+    line: string;
+    list: StorefrontList;
+    image?: StorefrontListImage;
+  };
   manifest: StockingManifest;
   copy: StockingCardCopy;
   /**
@@ -614,6 +628,30 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
 
           {guide.printable ? (
             <PrintableDownload className="mt-12" />
+          ) : null}
+
+          {/* The second list, when a page carries two: its own label, one line
+              saying how the two sit together, then the card. It stays below the
+              grid so the page never opens on two cards. */}
+          {guide.secondList ? (
+            <section className="mt-12 border-t border-beige/30 pt-8">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe">
+                A second list
+              </p>
+              <h2 className="mt-3 font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                {guide.secondList.heading}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-warm-gray sm:text-base">
+                {guide.secondList.line}
+              </p>
+              <StorefrontListCard
+                list={guide.secondList.list}
+                level={3}
+                toPage={false}
+                image={guide.secondList.image}
+                className="mt-6"
+              />
+            </section>
           ) : null}
 
           {/* Long-form editorial sections, keyed by page path in

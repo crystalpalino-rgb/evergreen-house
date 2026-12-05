@@ -7,7 +7,11 @@ import {
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
-import { CLOSET_ORGANIZATION_LIST, getListImage } from "~/lib/storefront-lists";
+import {
+  CLOSET_ORGANIZATION_LIST,
+  LINEN_LAUNDRY_RESET_LIST,
+  getListImage,
+} from "~/lib/storefront-lists";
 import listManifest from "~/data/closet-organization/list-manifest.json";
 import cardCopy from "~/data/closet-organization/card-copy.json";
 
@@ -24,6 +28,12 @@ import cardCopy from "~/data/closet-organization/card-copy.json";
  * line, its own 4:5 scene and one crystalpalino-20 link, and no rating, count or
  * price. The hero is the designer's 1600x533 wide scene, so the frame holds the
  * site's standard 3:1 band like every other page, with no crop.
+ *
+ * A SECOND list, Linen Closet and Laundry Room Reset, sits below the card grid
+ * under its own label (owner, 2026-12-05). The wardrobe list above and the linen
+ * and laundry list below are two sides of the same job, so the page keeps the
+ * wardrobe card where it opens and gives the second list its own placement
+ * rather than opening on two cards.
  */
 
 const PAGE_PATH = "/closet-organization";
@@ -50,6 +60,11 @@ const guide: StockingGuide = {
   analyticsPrefix: "closet-organization",
   list: { ...CLOSET_ORGANIZATION_LIST, line: copy.list_card_line },
   listImage: getListImage(CLOSET_ORGANIZATION_LIST.key),
+  secondList: {
+    heading: "The Linen Closet and the Laundry Room",
+    line: "The wardrobe list opens this page. This one is for the other side of the same job: the linen shelf, the towels and the laundry room itself.",
+    list: LINEN_LAUNDRY_RESET_LIST,
+  },
   manifest: listManifest as unknown as StockingManifest,
   copy,
   related: {
