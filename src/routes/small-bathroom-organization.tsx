@@ -1,0 +1,345 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { AmazonDisclosure } from "~/components/AmazonDisclosure";
+import { Breadcrumbs } from "~/components/Breadcrumbs";
+import { EmailSignup } from "~/components/EmailSignup";
+import { StorefrontListCard } from "~/components/StorefrontListCard";
+import { trackAffiliateClick } from "~/lib/analytics";
+import { SITE_URL } from "~/lib/schema";
+import { generateStaticMetadata } from "~/lib/seo";
+import { SMALL_BATHROOM_LIST } from "~/lib/storefront-lists";
+import listManifest from "~/data/small-bathroom-organization/list-manifest.json";
+import pageCopy from "~/data/small-bathroom-organization/page-copy.json";
+
+/**
+ * "Small Bathroom Organization" at /small-bathroom-organization (brief
+ * 2026-12-05, /home/team/shared/briefs/small-bathroom-build-2026-12-05.md).
+ *
+ * A bathroom that organizes itself with no holes in the wall: seven pieces,
+ * every one read live on 2026-12-05.
+ *
+ * Every product fact on this page comes from
+ * src/data/small-bathroom-organization/list-manifest.json, the merchandiser's
+ * live read of her storefront list that day, and the clean card title and the
+ * editorial line come from page-copy.json, keyed by ASIN. Nothing here is typed
+ * by hand and nothing is rounded.
+ *
+ * The page holds seven and never implies eight: her list carries eight and the
+ * eucalyptus came off at 3.9 stars, so the list card below the grid names no
+ * count at all.
+ *
+ * The list card is not a product card: one heading, one line, one link out to
+ * her own storefront list, byte for byte, and no rating, count or price.
+ *
+ * The hero band is cut from the site's own bathroom photograph (the 1254x836
+ * original she supplied) at a true 3:1, exported under new filenames because
+ * /images is immutable-cached. No new art was generated for this page.
+ */
+
+const PAGE_PATH = "/small-bathroom-organization";
+const HERO_JPG = "/images/small-bathroom-organization-hero.jpg";
+const HERO_WEBP = "/images/small-bathroom-organization-hero.webp";
+const HERO_ALT =
+  "A marble double vanity with black wall taps and a pair of round mirrors above it, with soap bottles and dried stems on the stone top, in warm daylight";
+const HERO_WIDTH = 1254;
+const HERO_HEIGHT = 418;
+
+/** The date every card on this page was read: December 5, 2026. */
+const VERIFIED_DATE = "2026-12-05";
+const VERIFIED_DATE_LABEL = "December 5, 2026";
+
+/** House gates: 4.3 stars or better, a live buy box, no padding. */
+const MIN_STARS = 4.3;
+
+type ManifestItem = {
+  asin: string;
+  title: string;
+  star_rating: number | null;
+  review_count: number | null;
+  price: string;
+  price_usd: number;
+  buy_box: boolean;
+  stock_note: string;
+  verified: string;
+  url: string;
+  appears_on_page: boolean;
+};
+
+type Manifest = {
+  list_name: string;
+  list_url: string;
+  verified: string;
+  items: ManifestItem[];
+};
+
+type CopyItem = {
+  asin: string;
+  title: string;
+  editorial_line: string;
+  image_alt: string;
+};
+
+type PageCopy = {
+  page_title: string;
+  eyebrow: string;
+  intro: string[];
+  grid_heading: string;
+  grid_line: string;
+  list_card: { heading: string; line: string };
+  email_capture: { heading: string; line: string };
+  seo_title: string;
+  seo_description: string;
+  items: CopyItem[];
+};
+
+const manifest = listManifest as unknown as Manifest;
+const copy = pageCopy as unknown as PageCopy;
+
+const copyByAsin = new Map(copy.items.map((item) => [item.asin, item]));
+
+/**
+ * The seven cards, in the manifest's own order: a piece with no live buy box or
+ * a rating under the house gate does not print, and a card with no approved
+ * title and line is a build failure rather than an empty card.
+ */
+const CARDS = manifest.items
+  .filter(
+    (item) =>
+      item.appears_on_page &&
+      item.buy_box &&
+      (item.star_rating === null || item.star_rating >= MIN_STARS),
+  )
+  .map((item) => {
+    const line = copyByAsin.get(item.asin);
+    if (!line) {
+      throw new Error(
+        `Small Bathroom Organization: no approved copy for ASIN ${item.asin}`,
+      );
+    }
+    return { ...item, copy: line };
+  });
+
+/** The list card: her own storefront list, on this page's own line. */
+const LIST_CARD = { ...SMALL_BATHROOM_LIST, line: copy.list_card.line };
+
+const breadcrumbItems = [
+  { label: "Home", href: "/" },
+  { label: copy.page_title },
+];
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: copy.page_title,
+  description: copy.seo_description,
+  inLanguage: "en-US",
+  numberOfItems: CARDS.length,
+  image: `${SITE_URL}${HERO_JPG}`,
+  itemListElement: CARDS.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.copy.title,
+    url: item.url,
+  })),
+};
+
+export const Route = createFileRoute("/small-bathroom-organization")({
+  head: () => {
+    const seo = generateStaticMetadata(
+      copy.seo_title,
+      copy.seo_description,
+      PAGE_PATH,
+      {
+        image: HERO_JPG,
+        imageWidth: HERO_WIDTH,
+        imageHeight: HERO_HEIGHT,
+      },
+    );
+    return { meta: seo.meta, links: seo.links };
+  },
+  component: SmallBathroomOrganizationPage,
+});
+
+/** Rating stars - same markup and styling as every other guide card. */
+function RatingStars({ rating }: { rating: number }) {
+  return (
+    <div className="flex items-center gap-1">
+      <span className="text-xs font-medium text-warm-dark">{rating}</span>
+      <div className="flex" aria-hidden="true">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <svg
+            key={i}
+            xmlns="http://www.w3.org/2000/svg"
+            width={12}
+            height={12}
+            viewBox="0 0 24 24"
+            fill={i < Math.round(rating) ? "#C9B99A" : "none"}
+            stroke="#C9B99A"
+            strokeWidth="1.5"
+          >
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        ))}
+      </div>
+      <span className="sr-only">{rating} out of 5 stars</span>
+    </div>
+  );
+}
+
+function OrganizerCard({
+  item,
+}: {
+  item: ManifestItem & { copy: CopyItem };
+}) {
+  return (
+    <div
+      id={`find-${item.asin}`}
+      className="mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
+    >
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+          {item.copy.title}
+        </h3>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {item.star_rating !== null ? (
+            <>
+              <RatingStars rating={item.star_rating} />
+              <span className="text-sm text-warm-gray">
+                {item.review_count === null
+                  ? "Review count not shown on the listing"
+                  : item.review_count === 1
+                    ? "1 rating"
+                    : `${item.review_count.toLocaleString("en-US")} ratings`}
+              </span>
+            </>
+          ) : (
+            <span className="text-sm italic text-warm-gray">
+              No star rating on the listing yet
+            </span>
+          )}
+          <span className="text-sm font-semibold text-terracotta">
+            {item.price}
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-taupe">
+          {`Verified ${VERIFIED_DATE_LABEL}`}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+          {item.copy.editorial_line}
+        </p>
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+          onClick={() =>
+            trackAffiliateClick({
+              productId: item.asin,
+              name: item.copy.title,
+              price: item.price_usd,
+              context: "guide:small-bathroom-organization",
+              destinationUrl: item.url,
+              eventId: `amz-click-small-bathroom-organization-${item.asin}`,
+            })
+          }
+        >
+          Shop on Amazon
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={13}
+            height={13}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function SmallBathroomOrganizationPage() {
+  return (
+    <main>
+      <Breadcrumbs items={breadcrumbItems} />
+      <div className="bg-cream py-8 sm:py-12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <header>
+            <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
+              {copy.eyebrow}
+            </p>
+            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+              {copy.page_title}
+            </h1>
+            <picture>
+              <source srcSet={HERO_WEBP} type="image/webp" />
+              <img
+                src={HERO_JPG}
+                alt={HERO_ALT}
+                width={HERO_WIDTH}
+                height={HERO_HEIGHT}
+                loading="eager"
+                decoding="async"
+                className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+              />
+            </picture>
+            {copy.intro.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="mt-7 text-lg leading-relaxed text-warm-gray"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </header>
+
+          {/* The seven pieces, in the manifest's order. */}
+          <section className="mt-12 border-t border-beige/30 pt-10">
+            <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+              {copy.grid_heading}
+            </h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
+              {copy.grid_line}
+            </p>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {CARDS.map((item) => (
+                <OrganizerCard key={item.asin} item={item} />
+              ))}
+            </div>
+          </section>
+
+          {/* Her storefront list, the shopping home behind this page: one
+              heading, one line, one link out to Amazon, and no product data. */}
+          <section className="mt-12">
+            <StorefrontListCard list={LIST_CARD} level={2} toPage={false} />
+          </section>
+
+          {/* The page's single Amazon Associates disclosure, at the bottom. */}
+          <div className="mt-12 border-t border-beige/30 pt-6">
+            <AmazonDisclosure variant="inline" checked={VERIFIED_DATE} />
+          </div>
+
+          <p className="mt-4 text-xs italic leading-relaxed text-taupe">
+            {`Prices and ratings above were read on Amazon on ${VERIFIED_DATE_LABEL} and can change.`}
+          </p>
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+          />
+        </div>
+      </div>
+      <EmailSignup
+        heading={copy.email_capture.heading}
+        line={copy.email_capture.line}
+      />
+    </main>
+  );
+}

@@ -280,6 +280,23 @@ export const DINING_ROOM_REFRESH_LIST: StorefrontList = {
 };
 
 /**
+ * Small Bathroom Organization, the list card and shopping home behind
+ * /small-bathroom-organization (owner, 2026-12-05). The owner built the list
+ * herself and the lead opened this link in a real browser on 2026-12-05: it
+ * opens the list itself and carries the list name. Byte for byte.
+ *
+ * The list holds eight pieces; the page holds seven, because the eucalyptus
+ * came off at 3.9 stars. Nothing on the card counts either way.
+ */
+export const SMALL_BATHROOM_LIST: StorefrontList = {
+  key: "small-bathroom",
+  name: "Small Bathroom Organization, No Drilling Required",
+  line: "The whole list, saved on her storefront, so you can keep it and come back to it.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/28WPM0ZYIN6IX?tag=crystalpalino-20",
+  pageHref: "/small-bathroom-organization",
+};
+
+/**
  * Gift Baskets for Her, the list card behind /gifts-for-her (owner, 2026-12-05).
  *
  * The list URL is not in hand yet: it is not among the lists on the owner's
