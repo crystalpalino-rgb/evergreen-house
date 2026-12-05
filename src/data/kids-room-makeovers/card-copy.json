@@ -29,7 +29,10 @@
         "B078W61H9P",
         "B07SPR2HPT",
         "B0CS62J2G5"
-      ]
+      ],
+      "imageJpg": "/images/kids-room-makeovers-boy.jpg",
+      "imageWebp": "/images/kids-room-makeovers-boy.webp",
+      "imageAlt": "A boy's bedroom with a low bed, a greige cubby of toy bins, a floor lamp bending over the reading corner and a washable rug, in soft daylight."
     },
     {
       "id": "tween-girl-room",
@@ -37,7 +40,14 @@
       "intro": "Three pieces, not six, and that is the honest shape of this budget: the vanity takes most of it. What is left buys the light on the wall and the first step out of bed.",
       "note": "The pink rug vacuums, wipes or hand washes and air dries, so it is washable but not machine washable. The machine washable rounds I checked read 4.4, under our 4.5 bar.",
       "budget_usd": 200,
-      "asins": ["B0D8PVMHH7", "B01LLSNG1E", "B085C9LRJB"]
+      "asins": [
+        "B0D8PVMHH7",
+        "B01LLSNG1E",
+        "B085C9LRJB"
+      ],
+      "imageJpg": "/images/kids-room-makeovers-tween.jpg",
+      "imageWebp": "/images/kids-room-makeovers-tween.webp",
+      "imageAlt": "A tween girl's bedroom with a vanity and its chair, a light on the wall and a pink rug at the side of the bed, in soft daylight."
     }
   ]
 }

@@ -26,18 +26,21 @@ import cardCopy from "~/data/kids-room-makeovers/card-copy.json";
  * two makeovers does not exist yet, and the storefront list that will link here
  * points at the two anchors.
  *
- * The hero is her own photograph of these two rooms and is not in the repo yet.
- * The slot is wired to the standard 3:1 band and the two files below are the
- * names it will read the day they land:
- *   /images/kids-room-makeovers-hero.jpg
- *   /images/kids-room-makeovers-hero.webp
+ * There is no page hero band (owner, 2026-12-04): the page opens on the eyebrow,
+ * the headline and the intro, and each section opens on its own photograph in
+ * the standard 3:1 band, above its heading. Her two photographs are not in the
+ * repo yet; the slots in src/data/kids-room-makeovers/card-copy.json are wired
+ * to the names they will read the day they land:
+ *   /images/kids-room-makeovers-boy.jpg    and .webp, above #boy-room
+ *   /images/kids-room-makeovers-tween.jpg  and .webp, above #tween-girl-room
  */
 
 const PAGE_PATH = "/kids-room-makeovers";
-const HERO_JPG = "/images/kids-room-makeovers-hero.jpg";
-const HERO_WEBP = "/images/kids-room-makeovers-hero.webp";
-const HERO_ALT =
-  "A child's bedroom styled with the pieces in this makeover, in soft daylight.";
+/**
+ * The page's share art: the boy room's band, the first photograph on the page.
+ * The per-section bands themselves live in card-copy.json with their alt text.
+ */
+const SHARE_IMAGE = "/images/kids-room-makeovers-boy.jpg";
 
 const copy = cardCopy as unknown as StockingCardCopy;
 
@@ -45,9 +48,6 @@ const guide: StockingGuide = {
   pagePath: PAGE_PATH,
   eyebrow: "Two Rooms, One Budget",
   breadcrumbParent: null,
-  heroJpg: HERO_JPG,
-  heroWebp: HERO_WEBP,
-  heroAlt: HERO_ALT,
   verifiedDate: "2026-12-04",
   verifiedDateLabel: "December 4, 2026",
   analyticsContext: "guide:kids-room-makeovers",
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/kids-room-makeovers")({
       copy.seo_description,
       PAGE_PATH,
       {
-        image: HERO_JPG,
+        image: SHARE_IMAGE,
         imageWidth: 2000,
         imageHeight: 667,
       },

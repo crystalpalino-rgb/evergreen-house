@@ -88,6 +88,15 @@ export type GuideSection = {
   /** The anchor id, on the section heading. A storefront list links to it. */
   id: string;
   heading: string;
+  /**
+   * The section's own 3:1 art, when a sectioned page carries one photograph per
+   * section instead of a single page hero (owner, 2026-12-04). The band sits
+   * above the section heading, so the section opens on its own room. A section
+   * with no art renders exactly as before: heading first.
+   */
+  imageJpg?: string;
+  imageWebp?: string;
+  imageAlt?: string;
   intro?: string;
   /** An honest note printed under the cards, never hidden. */
   note?: string;
@@ -119,10 +128,15 @@ export type StockingGuide = {
    * Stocking Stuffers hub; a page outside the stocking set passes its own.
    */
   related?: GuideRelated;
-  /** Hero art, one filename per page so distinct art can drop in later. */
-  heroJpg: string;
-  heroWebp: string;
-  heroAlt: string;
+  /**
+   * Hero art, one filename per page so distinct art can drop in later. Left off,
+   * the page opens on its eyebrow, headline and intro with no band, which is the
+   * shape of a page whose photographs live on its sections instead
+   * (owner, 2026-12-04).
+   */
+  heroJpg?: string;
+  heroWebp?: string;
+  heroAlt?: string;
   /**
    * The hero art's own shape. Defaults to the 3:1 banner every page before the
    * Closet and Pantry pages ships; a page whose art is a different ratio passes
@@ -367,6 +381,24 @@ function SectionBlock({
 
   return (
     <section className={first ? "mt-10" : "mt-14 border-t border-beige/30 pt-10"}>
+      {/* The section's own photograph, in the same 3:1 band the page heroes use,
+          above the section heading so the section opens on its room. */}
+      {section.imageJpg ? (
+        <picture>
+          {section.imageWebp ? (
+            <source srcSet={section.imageWebp} type="image/webp" />
+          ) : null}
+          <img
+            src={section.imageJpg}
+            alt={section.imageAlt ?? section.heading}
+            width={2000}
+            height={667}
+            loading={first ? "eager" : "lazy"}
+            decoding="async"
+            className="mb-8 aspect-[3/1] w-full rounded-2xl object-cover"
+          />
+        </picture>
+      ) : null}
       <h2
         id={section.id}
         className="scroll-mt-24 font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
@@ -453,6 +485,12 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
     { label: copy.h1 },
   ];
 
+  /**
+   * The page's share art: its own hero when it has one, otherwise the first
+   * section's photograph, so a page built in sections still shares a real room.
+   */
+  const shareImage = guide.heroJpg ?? guide.sections?.[0]?.imageJpg;
+
   const pageSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -460,7 +498,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
     description: copy.seo_description,
     inLanguage: "en-US",
     numberOfItems: cards.length,
-    image: `${SITE_URL}${guide.heroJpg}`,
+    ...(shareImage ? { image: `${SITE_URL}${shareImage}` } : {}),
     itemListElement: cards.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -481,27 +519,31 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
               {copy.h1}
             </h1>
-            <picture>
-              <source srcSet={guide.heroWebp} type="image/webp" />
-              <img
-                src={guide.heroJpg}
-                alt={guide.heroAlt}
-                width={heroWidth}
-                height={heroHeight}
-                loading="eager"
-                decoding="async"
-                className={
-                  customHero
-                    ? "mt-8 w-full rounded-2xl object-cover"
-                    : "mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
-                }
-                style={
-                  customHero
-                    ? { aspectRatio: `${heroWidth} / ${heroHeight}` }
-                    : undefined
-                }
-              />
-            </picture>
+            {guide.heroJpg ? (
+              <picture>
+                {guide.heroWebp ? (
+                  <source srcSet={guide.heroWebp} type="image/webp" />
+                ) : null}
+                <img
+                  src={guide.heroJpg}
+                  alt={guide.heroAlt ?? copy.h1}
+                  width={heroWidth}
+                  height={heroHeight}
+                  loading="eager"
+                  decoding="async"
+                  className={
+                    customHero
+                      ? "mt-8 w-full rounded-2xl object-cover"
+                      : "mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                  }
+                  style={
+                    customHero
+                      ? { aspectRatio: `${heroWidth} / ${heroHeight}` }
+                      : undefined
+                  }
+                />
+              </picture>
+            ) : null}
             <p className="mt-7 text-lg leading-relaxed text-warm-gray">
               {copy.intro}
             </p>
