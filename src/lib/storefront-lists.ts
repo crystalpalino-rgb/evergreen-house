@@ -230,6 +230,30 @@ export const COZY_BEDROOM_LIST: StorefrontList = {
   href: "https://www.amazon.com/shop/evergreenhouseco/list/5P17KZ2G0B6M?tag=crystalpalino-20",
 };
 
+/**
+ * The shopping home behind the Entryway edit (owner, 2026-12-05).
+ * The owner built the list herself and gave this link byte for byte.
+ */
+export const ENTRYWAY_RESET_LIST: StorefrontList = {
+  key: "entryway-edit",
+  name: "Entryway Reset: Consoles, Hooks, Mats and Shoe Storage",
+  line: "Consoles, hooks, mats and shoe storage for the five feet between the front door and the rest of the house.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/C6XBQF2037CQ?tag=crystalpalino-20",
+};
+
+/**
+ * The linen and laundry side of the closet job (owner, 2026-12-05). It is the
+ * SECOND card on /closet-organization, not a swap: the wardrobe list stays where
+ * it is and this one gets its own labelled placement further down the page.
+ * The owner built the list herself and gave this link byte for byte.
+ */
+export const LINEN_LAUNDRY_RESET_LIST: StorefrontList = {
+  key: "linen-laundry-reset",
+  name: "Linen Closet and Laundry Room Reset",
+  line: "For the linen shelf and the laundry room: what to keep, what to fold and where it all goes back.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/3TA8Z4WTIXA39?tag=crystalpalino-20",
+};
+
 /** The Reset List. Not seasonal: it stays up all year. */
 export const RESET_LIST: StorefrontList = {
   key: "reset-list",
@@ -292,6 +316,7 @@ export const EDIT_STOREFRONT_LISTS: Record<string, StorefrontList> = {
   "heritage-christmas-edit": HERITAGE_NATIVITY_LIST,
   "kitchen-organization-edit": KITCHEN_ORGANIZATION_LIST,
   "cozy-bedroom-edit": COZY_BEDROOM_LIST,
+  "entryway-edit": ENTRYWAY_RESET_LIST,
 };
 
 /**
