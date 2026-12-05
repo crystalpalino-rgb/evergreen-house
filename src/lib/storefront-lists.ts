@@ -254,6 +254,17 @@ export const LINEN_LAUNDRY_RESET_LIST: StorefrontList = {
   href: "https://www.amazon.com/shop/evergreenhouseco/list/3TA8Z4WTIXA39?tag=crystalpalino-20",
 };
 
+/**
+ * The shopping home behind the Dining Room page (owner, 2026-12-05).
+ * The owner built the list herself and gave this link byte for byte.
+ */
+export const DINING_ROOM_REFRESH_LIST: StorefrontList = {
+  key: "dining-room-refresh",
+  name: "Dining Room Refresh: Table, Chairs, Lighting and Storage",
+  line: "A table, chairs, lighting and storage chosen so the room feels finished before the first guest sits down.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/SXMAJ2N41EGT?tag=crystalpalino-20",
+};
+
 /** The Reset List. Not seasonal: it stays up all year. */
 export const RESET_LIST: StorefrontList = {
   key: "reset-list",
@@ -268,6 +279,27 @@ export const RESET_LIST: StorefrontList = {
  * /room/office.
  */
 export const SHOW_RESET_LIST = true;
+
+/**
+ * Placement 3, the room pages, keyed by room slug the way
+ * EDIT_STOREFRONT_LISTS is keyed by edit slug. A room with no entry renders no
+ * card, and the next room list is one line here rather than another
+ * conditional in the page.
+ *
+ * A null entry means the room's list is gated off: kitchen and office still
+ * show the Reset List, and still only while SHOW_RESET_LIST is true, exactly
+ * as the hardcoded rule did before this map existed.
+ */
+export const ROOM_STOREFRONT_LISTS: Record<string, StorefrontList | null> = {
+  kitchen: SHOW_RESET_LIST ? RESET_LIST : null,
+  office: SHOW_RESET_LIST ? RESET_LIST : null,
+  "dining-room": DINING_ROOM_REFRESH_LIST,
+};
+
+/** The list card for a room, or null when the room has none or it is gated off. */
+export function getRoomStorefrontList(room: string): StorefrontList | null {
+  return ROOM_STOREFRONT_LISTS[room] ?? null;
+}
 
 /**
  * Placement 1, the gifting area on /room/holiday. Seasonal: de-featured in
