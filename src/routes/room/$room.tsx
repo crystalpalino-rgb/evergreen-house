@@ -27,8 +27,7 @@ import { getRelatedRooms, ROOM_LABELS } from "~/lib/related";
 import { getProductGraphSchema } from "~/lib/product-jsonld";
 import { canonicalProductSlug } from "~/lib/product-slug";
 import {
-  RESET_LIST,
-  SHOW_RESET_LIST,
+  getRoomStorefrontList,
   SHOW_UNDER19_ON_HOLIDAY_ROOM,
   UNDER19_LIST,
 } from "~/lib/storefront-lists";
@@ -270,13 +269,11 @@ function RoomPage() {
   const onwardPath = ONWARD_PATHS[room] ?? null;
   const onwardEdits = onwardPath?.edits ?? [];
   const onwardStories = onwardPath?.stories ?? [];
-  /* The Reset List card, on the kitchen and office pages. Not seasonal: one
-     flag, no switch-off date. A list is not a product, so it sits outside the
-     room's AnalyticsList payload and carries no rating, review count or price. */
-  const roomStorefrontList =
-    (room === "kitchen" || room === "office") && SHOW_RESET_LIST
-      ? RESET_LIST
-      : null;
+  /* The room's storefront list card, from the room to list map in
+     ~/lib/storefront-lists. Not seasonal: one flag per list, no switch-off date.
+     A list is not a product, so it sits outside the room's AnalyticsList payload
+     and carries no rating, review count or price. */
+  const roomStorefrontList = getRoomStorefrontList(room);
   /* Product JSON-LD, built from the cards this page actually renders: a card
      with no price on it is left unmarked (Pinterest brief, item 4). Nothing
      here changes a card, a price or a layout. */
