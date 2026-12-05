@@ -154,7 +154,7 @@ export const WELLNESS_AT_HOME_LIST: StorefrontList = {
 export const CLOSET_ORGANIZATION_LIST: StorefrontList = {
   key: "closet-organization",
   name: "Closet Organization Ideas",
-  line: "Eight closet organizers chosen to keep a closet visible and easy to put back, all read and dated on November 23, 2026.",
+  line: "Eight closet organizers chosen to keep a closet visible and easy to put back, all read and dated on December 5, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/4VIW04EDDKTP?tag=crystalpalino-20",
   pageHref: "/closet-organization",
 };
@@ -163,7 +163,7 @@ export const CLOSET_ORGANIZATION_LIST: StorefrontList = {
 export const PANTRY_ORGANIZATION_LIST: StorefrontList = {
   key: "pantry-organization",
   name: "Pantry Organization Ideas",
-  line: "Eight pantry organizers chosen to make a shelf legible, read and dated November 23 and November 30, 2026.",
+  line: "Eight pantry organizers chosen to make a shelf legible, read and dated December 5, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/56861249GMTD?tag=crystalpalino-20",
   pageHref: "/pantry-organization",
 };

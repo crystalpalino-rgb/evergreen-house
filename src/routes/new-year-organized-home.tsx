@@ -15,7 +15,7 @@ import cardCopy from "~/data/new-year-organized-home/card-copy.json";
  * January list page: "New Year, Organized Home" (owner decisions 48 and 49, 2026-11-22). One of
  * the four January lists, built on the same storefront-list template as the
  * stocking pages. Every product fact comes from src/data/new-year-organized-home/list-manifest.json,
- * the merchandiser's live read of the list on 2026-11-22; the lines come from
+ * the merchandiser's live read of the list on 2026-12-05; the lines come from
  * card-copy.json, keyed by ASIN. Nothing below is typed by hand.
  *
  * The page opens on its own Amazon list card, which carries the list name, one
@@ -40,8 +40,8 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-11-22",
-  verifiedDateLabel: "November 22, 2026",
+  verifiedDate: "2026-12-05",
+  verifiedDateLabel: "December 5, 2026",
   analyticsContext: "guide:new-year-organized-home",
   analyticsPrefix: "new-year-organized-home",
   list: { ...NEW_YEAR_ORGANIZED_HOME_LIST, line: copy.list_card_line },

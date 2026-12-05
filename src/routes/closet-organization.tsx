@@ -20,7 +20,7 @@ import cardCopy from "~/data/closet-organization/card-copy.json";
  * 2026-11-22). Built on the same storefront-list template as the four January
  * lists. Every product fact comes from
  * src/data/closet-organization/list-manifest.json, the merchandiser's live read
- * of the list on 2026-11-23; the lines come from card-copy.json, keyed by ASIN,
+ * of the list on 2026-12-05; the lines come from card-copy.json, keyed by ASIN,
  * which is the page copy's card_hook block lifted as-is. Nothing below is typed
  * by hand.
  *
@@ -54,8 +54,8 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-11-23",
-  verifiedDateLabel: "November 23, 2026",
+  verifiedDate: "2026-12-05",
+  verifiedDateLabel: "December 5, 2026",
   analyticsContext: "guide:closet-organization",
   analyticsPrefix: "closet-organization",
   list: { ...CLOSET_ORGANIZATION_LIST, line: copy.list_card_line },
@@ -74,7 +74,7 @@ const guide: StockingGuide = {
       {
         label: "Pantry Organization Ideas",
         href: "/pantry-organization",
-        line: "Eight pantry organizers chosen to make a shelf legible, read and dated November 23 and November 30, 2026.",
+        line: "Eight pantry organizers chosen to make a shelf legible, read and dated December 5, 2026.",
       },
       {
         label: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy",
