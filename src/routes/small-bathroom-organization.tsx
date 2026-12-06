@@ -15,7 +15,7 @@ import pageCopy from "~/data/small-bathroom-organization/page-copy.json";
  * "Small Bathroom Organization" at /small-bathroom-organization (brief
  * 2026-12-05, /home/team/shared/briefs/small-bathroom-build-2026-12-05.md).
  *
- * A bathroom that organizes itself with no holes in the wall: seven pieces,
+ * A bathroom that organizes itself with no holes in the wall: eight pieces,
  * every one read live on 2026-12-05.
  *
  * Every product fact on this page comes from
@@ -24,9 +24,11 @@ import pageCopy from "~/data/small-bathroom-organization/page-copy.json";
  * editorial line come from page-copy.json, keyed by ASIN. Nothing here is typed
  * by hand and nothing is rounded.
  *
- * The page holds seven and never implies eight: her list carries eight and the
- * eucalyptus came off at 3.9 stars, so the list card below the grid names no
- * count at all.
+ * The page holds eight. Seven of them are hers, from the list: the eucalyptus
+ * came off at 3.9 stars and stays off. The eighth is the MR.SIGA plunger and
+ * brush set the lead read live on 2026-12-05, which is not on her list, so the
+ * list card below the grid names no count at all and the two never have to
+ * agree on one.
  *
  * The list card is not a product card: one heading, one line, one link out to
  * her own storefront list, byte for byte, and no rating, count or price.
@@ -100,7 +102,7 @@ const copy = pageCopy as unknown as PageCopy;
 const copyByAsin = new Map(copy.items.map((item) => [item.asin, item]));
 
 /**
- * The seven cards, in the manifest's own order: a piece with no live buy box or
+ * The eight cards, in the manifest's own order: a piece with no live buy box or
  * a rating under the house gate does not print, and a card with no approved
  * title and line is a build failure rather than an empty card.
  */
@@ -320,7 +322,7 @@ function SmallBathroomOrganizationPage() {
             ))}
           </header>
 
-          {/* The seven pieces, in the manifest's order. */}
+          {/* The eight pieces, in the manifest's order. */}
           <section className="mt-12 border-t border-beige/30 pt-10">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               {copy.grid_heading}

@@ -1,16 +1,16 @@
 {
   "slug": "/small-bathroom-organization",
   "source_manifest": "/home/team/shared/curation/small-bathroom-2026-12-05/list-manifest.json",
-  "page_item_count": 7,
-  "page_total_usd": 174.93,
+  "page_item_count": 8,
+  "page_total_usd": 198.92,
   "verified": "2026-12-05",
   "page_title": "Small Bathroom Organization",
   "eyebrow": "No Drilling Required",
   "intro": [
     "A small bathroom asks for storage that does not take up the floor you already do not have. A rented one asks for something more: nothing drilled into a wall you do not own, and nothing you have to undo when you move.",
-    "So this is a bathroom that works harder without a single hole in it. A rack that stands over the toilet on its own feet, sliding trays under the sink, a drawer insert that sorts the small things, and hooks and shelves that hold with adhesive instead of screws. Seven pieces, $174.93 together."
+    "So this is a bathroom that works harder without a single hole in it. A rack that stands over the toilet on its own feet, sliding trays under the sink, a drawer insert that sorts the small things, and hooks and shelves that hold with adhesive instead of screws. Eight pieces, $198.92 together."
   ],
-  "grid_heading": "The Seven Pieces",
+  "grid_heading": "The Eight Pieces",
   "grid_line": "Every piece below was checked live on 2026-12-05 and earns its place by taking pressure off a room that is already short of it.",
   "list_card": {
     "heading": "Small Bathroom Organization, No Drilling Required",
@@ -21,7 +21,7 @@
     "line": "One email, once a month, with the pieces that earned a second look in our own homes."
   },
   "seo_title": "Small Bathroom Organization, No Drilling Required",
-  "seo_description": "Seven pieces that organize a small or rented bathroom with no holes in the wall: over-the-toilet rack, under-sink trays, drawer inserts, adhesive hooks.",
+  "seo_description": "Eight no-drill pieces for a small or rented bathroom: over-the-toilet rack, under-sink trays, drawer inserts, adhesive hooks and a plunger and brush set.",
   "items": [
     {
       "asin": "B0CYZW6NZJ",
@@ -64,6 +64,13 @@
       "title": "Moforoco Adhesive Shower Caddy Set, 5 Piece, Silver",
       "editorial_line": "A shower wall is where drilling would hurt most, and this five piece set holds 40 lbs without it.",
       "image_alt": "Moforoco Adhesive Shower Caddy Set, 5 Piece, Silver, from our Small Bathroom Organization list at Evergreen House"
+    },
+    {
+      "asin": "B07XGKZ2RC",
+      "title": "MR.SIGA Toilet Plunger and Bowl Brush Combo, Black",
+      "editorial_line": "Plunger and brush in one freestanding holder, so the piece you never want to see stays tidy.",
+      "image_alt": "MR.SIGA Toilet Plunger and Bowl Brush Combo, Black, from our Small Bathroom Organization list at Evergreen House",
+      "editorial_line_source": "team"
     }
   ]
 }

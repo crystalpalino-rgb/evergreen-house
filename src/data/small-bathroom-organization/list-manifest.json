@@ -4,8 +4,8 @@
   "list_url_tag": "crystalpalino-20",
   "list_status": "live on her storefront, eight items read in the list's own order on 2026-12-05",
   "list_item_count": 8,
-  "page_item_count": 7,
-  "page_total_usd": 174.93,
+  "page_item_count": 8,
+  "page_total_usd": 198.92,
   "verified": "2026-12-05",
   "source": "live Amazon product pages and the live list page, plain urllib, desktop user agent, no browser, read on 2026-12-05",
   "affiliate_tag_on_product_links": "crystalcost09-20",
@@ -19,15 +19,15 @@
     "no_drilling": "the list promises no drilling; a piece that needs a wall fixing is flagged with the step named"
   },
   "summary": {
-    "verified": 8,
-    "meets_star_and_buy_box_gates": 7,
-    "usable_on_page": 7,
+    "verified": 9,
+    "meets_star_and_buy_box_gates": 8,
+    "usable_on_page": 8,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 1,
     "no_buy_box": 0,
     "under_100_reviews": 0,
     "flagged": 2,
-    "shortfall_note": "the page ships at seven of eight. One piece fails the star bar. Two pass with a line on the card."
+    "shortfall_note": "the page ships at eight. One piece on her list fails the star bar and stays off; the eighth card is a separate piece the lead read live on 2026-12-05 and this build took as given."
   },
   "drops": [
     {
@@ -250,6 +250,33 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/810QqLzjNML._AC_SL1500_.jpg",
       "image_alt": "Moforoco Adhesive Shower Caddy Set, 5 Piece, Silver, from our Small Bathroom Organization list at Evergreen House"
+    },
+    {
+      "asin": "B07XGKZ2RC",
+      "title": "MR.SIGA Toilet Plunger and Bowl Brush Combo, Black",
+      "title_length": 50,
+      "listing_title": "MR.SIGA Toilet Plunger and Bowl Brush Combo for Bathroom Cleaning, Black",
+      "variant_read": "Black",
+      "brand": "MR.SIGA",
+      "star_rating": 4.4,
+      "review_count": 78474,
+      "price": "$23.99",
+      "price_usd": 23.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-05",
+      "url": "https://www.amazon.com/dp/B07XGKZ2RC?tag=crystalcost09-20",
+      "image_url": "https://m.media-amazon.com/images/I/617QZaY6wHL._AC_SL1500_.jpg",
+      "image_alt": "MR.SIGA Toilet Plunger and Bowl Brush Combo, Black, from our Small Bathroom Organization list at Evergreen House",
+      "no_drilling": "pass",
+      "room_fit": "bathroom, floor beside the toilet",
+      "gate_status": "pass",
+      "verdict": "PASS",
+      "flags": [],
+      "verdict_reason": "Live 4.4 from 78,474 at $23.99, in stock, buy box live, read by the lead on 2026-12-05 and used as given. A plunger and a bowl brush in one freestanding holder, so nothing is fixed to a wall and the no-drilling promise holds. Not on her storefront list; the eighth card, added by the lead's read. Main image taken from the live listing and checked by download on 2026-12-06 (200, image/jpeg, 47KB).",
+      "appears_on_page": true,
+      "editorial_line_source": "team"
     }
   ]
 }
