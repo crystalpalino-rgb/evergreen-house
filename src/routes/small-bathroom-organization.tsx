@@ -63,6 +63,8 @@ type ManifestItem = {
   verified: string;
   url: string;
   appears_on_page: boolean;
+  image_url?: string | null;
+  image_alt?: string | null;
 };
 
 type Manifest = {
@@ -196,6 +198,24 @@ function OrganizerCard({
       id={`find-${item.asin}`}
       className="mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
     >
+      {/* The product photo, same treatment as every other list page
+          (src/components/StockingGiftGuide.tsx): square frame on soft white,
+          the listing image contained inside it, lazily loaded. The photo is
+          not a second outbound link: "Shop on Amazon" stays the card's only
+          affiliate anchor. */}
+      {item.image_url && (
+        <div className="aspect-square w-full shrink-0 bg-soft-white">
+          <img
+            src={item.image_url}
+            alt={item.image_alt ?? item.copy.image_alt ?? item.copy.title}
+            width={1000}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain p-3"
+          />
+        </div>
+      )}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
           {item.copy.title}
