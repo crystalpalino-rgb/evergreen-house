@@ -262,6 +262,11 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      loc: "/small-bathroom-organization",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
       loc: "/valentine-decor",
       priority: "0.8",
       changefreq: "weekly",

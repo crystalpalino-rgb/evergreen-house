@@ -43,10 +43,20 @@ import type { Product } from "~/lib/types";
    - kitchen: the Kitchen Organization edit and its companion post.
    - pantry: the pantry list page and its companion post.
    - entryway: The Entryway Edit and the Entryway Ideas post.
+   - bathroom: the Small Bathroom Organization guide (owner, 2026-12-05).
    /room/closet and /room/holiday carry no entry because neither is a room page:
    /room/closet 404s (no closet room stock) and /room/holiday 301s to
    /collection/holiday, which already links the Christmas edits itself. */
-type OnwardLink = { href: string; label: string };
+type OnwardLink = {
+  href: string;
+  label: string;
+  /**
+   * The small caps line on the card, when a link needs its own. A guide card
+   * defaults to "Shop the gift guide"; an organization guide says "Read the
+   * guide" instead, so the card never calls a storage page a gift guide.
+   */
+  eyebrow?: string;
+};
 type OnwardPath = {
   edits?: OnwardLink[];
   stories?: OnwardLink[];
@@ -523,7 +533,7 @@ function RoomPage() {
                     className="group flex flex-col justify-between rounded-2xl border border-beige/20 bg-white p-6 shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                   >
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-taupe">
-                      Shop the gift guide
+                      {link.eyebrow ?? "Shop the gift guide"}
                     </p>
                     <h3 className="mt-2 font-serif text-lg font-semibold leading-snug text-warm-dark transition-colors group-hover:text-burgundy-deep">
                       {link.label}
