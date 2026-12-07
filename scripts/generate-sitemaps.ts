@@ -282,6 +282,11 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      loc: "/blog/the-january-reset-room-by-room-checklist",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-reset-list-17-finds",
       priority: "0.7",
       changefreq: "monthly",

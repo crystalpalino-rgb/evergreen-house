@@ -1,0 +1,51 @@
+import { siteDate } from "~/lib/homepage-season";
+
+/**
+ * Posts that exist at their own URL before they join the Journal index.
+ *
+ * A staged post is a real page from the day it ships, and it enters the blog
+ * index by itself on its publication date, with no deploy and no manual step.
+ * The gate is the same one the homepage season rows use: the day is the SITE's
+ * day in US Eastern (`siteDate`), not the visitor's, so the post appears for
+ * everyone on the owner's morning rather than at midnight wherever the reader
+ * happens to be.
+ *
+ * The date is resolved inside the blog index loader, which runs on the server
+ * for the request, so the first paint already has the right list. Nothing here
+ * is evaluated at module load: a long-lived server instance cannot serve a list
+ * decided on the day it booted.
+ *
+ * A post leaves this file once it is live, and its card moves to EDITOR_PICKS in
+ * src/routes/blog/index.tsx like every other post.
+ */
+export interface ScheduledPost {
+  /** The day it joins the index, YYYY-MM-DD, in the site's timezone. */
+  publishDate: string;
+  title: string;
+  description: string;
+  href: string;
+  /** The card's date, in words, matching the post's own byline. */
+  dateLabel: string;
+}
+
+export const SCHEDULED_POSTS: ScheduledPost[] = [
+  {
+    publishDate: "2026-12-26",
+    title: "The January Reset: A Room-by-Room Checklist for a Calmer Home",
+    description:
+      "January is my reset month, and not in the glossy, new year new me way. The reset I actually do, one room at a time, in small pieces, with permission to stop before it is perfect.",
+    href: "/blog/the-january-reset-room-by-room-checklist",
+    dateLabel: "December 26, 2026",
+  },
+];
+
+/**
+ * The staged posts that have reached their day, newest first. Empty until the
+ * first one lands, which is what keeps a staged post out of the index.
+ */
+export function scheduledPostsLiveOn(now: Date = new Date()): ScheduledPost[] {
+  const today = siteDate(now);
+  return SCHEDULED_POSTS.filter((post) => post.publishDate <= today).sort(
+    (a, b) => (a.publishDate < b.publishDate ? 1 : -1),
+  );
+}

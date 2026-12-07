@@ -8,11 +8,18 @@ import { useState } from "react";
 export function EmailSignup({
   heading = "Join the Journal",
   line = "New finds, styling notes and seasonal edits, once a week.",
+  onSuccess,
 }: {
   /** The section heading. */
   heading?: string;
   /** The one line under it. */
   line?: string;
+  /**
+   * Called once, after the subscribe endpoint confirms. The capture slot
+   * (src/components/ChecklistSignup.tsx) uses it for its own analytics event;
+   * no other page passes it, so the site-wide signup is unchanged.
+   */
+  onSuccess?: () => void;
 } = {}) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
@@ -42,6 +49,7 @@ export function EmailSignup({
       const result = await response.json();
       if (result.success) {
         setStatus("success");
+        onSuccess?.();
         // Pinterest signup conversion
         if (typeof window !== "undefined" && "pintrk" in window) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
