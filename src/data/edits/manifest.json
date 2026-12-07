@@ -1647,6 +1647,14 @@
           "raw_name": false
         },
         {
+          "id": 668,
+          "slug": "choochoo-47-inch-entryway-console-table-with-drawers-black",
+          "name": "ChooChoo 47 Inch Entryway Console Table with Drawers, Black",
+          "display_title": "ChooChoo 47 Inch Entryway Console Table with Drawers, Black",
+          "hook": "The only console on this edit with drawers, so keys, mail and gloves land out of sight.",
+          "raw_name": false
+        },
+        {
           "id": 664,
           "slug": "bornoon-shoe-storage-cabinet-3-flip-drawers-gray",
           "name": "BORNOON Shoe Storage Cabinet, 3 Flip Drawers, Gray",
@@ -1685,6 +1693,14 @@
           "display_title": "Striped Washable Front Door Rug, 3 x 5, Light Beige",
           "hook": "Low pile, machine washable, and the first thing anyone steps on coming in.",
           "raw_name": true
+        },
+        {
+          "id": 669,
+          "slug": "buganda-moroccan-washable-doormat-grey-32x20",
+          "name": "Buganda Moroccan Washable Doormat, Grey, 32x20",
+          "display_title": "Buganda Moroccan Washable Doormat, Grey, 32x20",
+          "hook": "A grey trellis dirt mat for just inside the door, low profile and machine washable.",
+          "raw_name": false
         }
       ]
     }

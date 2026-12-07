@@ -579,12 +579,18 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
           {/* The page's single body disclosure, before the first shoppable link.
               A page built in sections names every month its own cards were read
               in, exactly as the room pages do, so the stamp never claims one
-              month for a card read in another. */}
+              month for a card read in another. A single grid does the same the
+              day one of its cards is read in a later pass; a grid whose cards
+              were all read on one day keeps the page's own full date. */}
           <div className="mt-6 border-t border-beige/30 pt-5">
             <AmazonDisclosure
               variant="inline"
               checked={guide.verifiedDate}
-              dates={sections ? cards.map((item) => item.verified) : undefined}
+              dates={
+                sections || readDates.size > 1
+                  ? cards.map((item) => item.verified)
+                  : undefined
+              }
             />
           </div>
 

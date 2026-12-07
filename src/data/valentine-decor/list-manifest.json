@@ -2,7 +2,7 @@
   "list_name": "Valentine Decor",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/LDOGE44G9WL4",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 8,
+  "list_item_count": 9,
   "verified": "2026-11-23",
   "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
@@ -17,9 +17,9 @@
     "year_rule": "no piece may read the outgoing year 2026 on its title, bullets or artwork"
   },
   "summary": {
-    "verified": 8,
-    "meets_star_and_buy_box_gates": 8,
-    "usable_on_page": 8,
+    "verified": 9,
+    "meets_star_and_buy_box_gates": 9,
+    "usable_on_page": 9,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -208,6 +208,26 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81WdT3sGqPL._AC_SL1500_.jpg",
       "image_alt": "Valentine Wreath with Pink Forsythia and Heart Berries, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B0F4XNFQ54",
+      "title": "Marsui 19 Piece White Wood Heart Set",
+      "title_length": 36,
+      "listing_title": "Marsui 19 Pcs Neutral Valentine's Day Tiered Tray Decor Set | Farmhouse Rustic White Wood Signs with Heart Be Mine, Minimalist Valentines Table Decor for Home Kitchen Living Room",
+      "star_rating": 4.4,
+      "review_count": 165,
+      "price": "$13.99",
+      "price_usd": 13.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-07",
+      "url": "https://www.amazon.com/dp/B0F4XNFQ54?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81mI2LQ3CuL._AC_SL1500_.jpg",
+      "image_alt": "Marsui 19 Piece White Wood Heart Set, from Valentine Decor at Evergreen House"
     }
   ]
 }
