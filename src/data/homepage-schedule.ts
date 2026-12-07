@@ -208,7 +208,7 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
       {
         key: "kids-room-makeovers",
         title: "Kids Room Makeovers Under $200",
-        line: "Two rooms, one budget, eleven finds, and both rooms land under $200. Every piece was checked live December 5, 2026.",
+        line: "Two rooms, one budget, twelve finds, and both rooms land under $200. Every piece was checked live December 7, 2026.",
         href: "/kids-room-makeovers",
         ctaLabel: "See the room makeovers",
       },

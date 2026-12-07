@@ -16,8 +16,9 @@ import cardCopy from "~/data/kids-room-makeovers/card-copy.json";
  * list template the stocking and January lists use.
  *
  * Every product fact comes from src/data/kids-room-makeovers/list-manifest.json,
- * the merchandiser's live read of 2026-12-05
- * (curation/kids-rooms-2026-12-03/list-manifest-final-2026-12-05.json).
+ * the merchandiser's live read of 2026-12-07, the day the owner's Option A
+ * swaps were wired into both rooms
+ * (curation/kids-rooms-2026-12-03/swaps-2026-12-05/live-reads-2026-12-07.csv).
  * The editorial line on each card is that item's `editorial_line`, used verbatim.
  * Nothing on this page is typed by hand, and neither
  * bundle total is typed at all: each section sums its own cards at render time.
@@ -48,8 +49,8 @@ const guide: StockingGuide = {
   pagePath: PAGE_PATH,
   eyebrow: "Two Rooms, One Budget",
   breadcrumbParent: null,
-  verifiedDate: "2026-12-05",
-  verifiedDateLabel: "December 5, 2026",
+  verifiedDate: "2026-12-07",
+  verifiedDateLabel: "December 7, 2026",
   analyticsContext: "guide:kids-room-makeovers",
   analyticsPrefix: "kids-room-makeovers",
   manifest: listManifest as unknown as StockingManifest,
