@@ -34,7 +34,7 @@ import {
 import { EDIT_HERO_LQIP } from "~/lib/edit-hero-lqip";
 import { generateStaticMetadata, SITE_URL } from "~/lib/seo";
 import { CARD_DATA_CHECKED_AT } from "~/components/AmazonDisclosure";
-import { cardVerifiedMonth } from "~/lib/card-copy";
+import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import { getCollectionPageSchema } from "~/lib/schema";
 import { getProductGraphSchema } from "~/lib/product-jsonld";
 
@@ -174,6 +174,16 @@ function EditPage() {
   /* GA4 view_item_list payload: id plus the display title the card shows. */
   const analyticsItems = products.map((p) => ({ id: p.id, name: p.title }));
 
+  /* The disclosure date is derived from the cards on this page, never typed
+     (Site Standard: a page's verified stamp names the months its own cards were
+     checked in). An edit whose cards were all read in one month prints that
+     month exactly as before; an edit that took pieces in a later pass names
+     both months instead of claiming one for all of them. The typed catalog
+     constant stays as the fallback for a page whose cards carry no read date. */
+  const checkedMonths =
+    cardVerifiedMonths(products.map((p) => p.priceCheckedAt)) ??
+    cardVerifiedMonth(CARD_DATA_CHECKED_AT);
+
   /* Optional storefront list card, keyed by collection slug in
      src/lib/storefront-lists.ts. It is not a product row and never enters the
      published snapshot, so it is rendered by the template instead. */
@@ -268,12 +278,12 @@ function EditPage() {
               {edit.intro}
             </p>
             {/* Affiliate disclosure: small, understated, inside the header.
-                Dated from the same constant as the page-level disclosure so the
-                edit pages never drift from the rest of the site. */}
+                Dated from this page's own cards, so a page that took a later
+                piece names both months rather than the whole page taking one. */}
             <p className="mt-4 text-[11px] leading-relaxed text-soft-white/60">
               As an Amazon Associate, Evergreen House earns from qualifying
               purchases. Prices and ratings checked{" "}
-              {cardVerifiedMonth(CARD_DATA_CHECKED_AT)} and can change.
+              {checkedMonths} and can change.
             </p>
           </div>
         </section>
