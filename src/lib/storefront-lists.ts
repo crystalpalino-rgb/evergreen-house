@@ -234,6 +234,24 @@ export const KITCHEN_ORGANIZATION_LIST: StorefrontList = {
 };
 
 /**
+ * The morning side of the same kitchen (owner, 2026-12-06). It is the SECOND
+ * card on /collections/kitchen-organization-edit, not a swap: the kitchen
+ * organization list stays where it is and this one gets its own labelled
+ * placement below the grid, because the two are different jobs.
+ *
+ * The link is hers, byte for byte, and the lead opened it in a browser on
+ * 2026-12-06: it resolves to the list itself, ten items. The name below is the
+ * name the list carries on her storefront. The card line is team-written, since
+ * she gave none for it, and is flagged as such where the card is declared.
+ */
+export const COFFEE_STATION_LIST: StorefrontList = {
+  key: "coffee-station",
+  name: "Coffee Station and Morning Kitchen",
+  line: "The whole station, saved on her storefront, so you can keep it and come back to it.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/2JGEOMTUO5Z7Z?tag=crystalpalino-20",
+};
+
+/**
  * The shopping home behind the Cozy Bedroom edit (owner, 2026-12-05).
  * The owner built the list herself and gave this link byte for byte.
  */
@@ -285,8 +303,9 @@ export const DINING_ROOM_REFRESH_LIST: StorefrontList = {
  * herself and the lead opened this link in a real browser on 2026-12-05: it
  * opens the list itself and carries the list name. Byte for byte.
  *
- * The list holds eight pieces; the page holds seven, because the eucalyptus
- * came off at 3.9 stars. Nothing on the card counts either way.
+ * The list holds eight pieces; the page holds eight too, but only seven of them
+ * are hers: the eucalyptus came off at 3.9 stars and the eighth card is a piece
+ * the lead read live on 2026-12-05. Nothing on the card counts either way.
  */
 export const SMALL_BATHROOM_LIST: StorefrontList = {
   key: "small-bathroom",
@@ -408,6 +427,45 @@ export const EDIT_STOREFRONT_LISTS: Record<string, StorefrontList> = {
   "cozy-bedroom-edit": COZY_BEDROOM_LIST,
   "entryway-edit": ENTRYWAY_RESET_LIST,
 };
+
+/**
+ * A second list inside the same Shop the Edit page, keyed by collection slug
+ * (owner, 2026-12-06). It is the same idea as `secondList` on the guide pages:
+ * the edit still opens on its own list card above the grid, and this one gets a
+ * labelled section of its own below the grid, so a page can carry two lists
+ * where they are two different jobs and neither replaces the other.
+ *
+ * The heading and the line are team-written, and `writtenBy` says so. The card
+ * itself carries no product data: no rating, count, price or image.
+ */
+export interface EditSecondStorefrontList {
+  /** The section label, telling a reader what this second list covers. */
+  heading: string;
+  /** One line that says how the two lists sit together. */
+  line: string;
+  /** Who wrote the heading and the line above. */
+  writtenBy: "team" | "owner";
+  list: StorefrontList;
+}
+
+export const EDIT_SECOND_STOREFRONT_LISTS: Record<
+  string,
+  EditSecondStorefrontList
+> = {
+  "kitchen-organization-edit": {
+    heading: "The Morning Kitchen",
+    line: "The corner of the counter that starts the day, kept to a tray and a few good tools.",
+    writtenBy: "team",
+    list: COFFEE_STATION_LIST,
+  },
+};
+
+/** The second list for an edit, or null when the edit carries only one. */
+export function getEditSecondStorefrontList(
+  slug: string,
+): EditSecondStorefrontList | null {
+  return EDIT_SECOND_STOREFRONT_LISTS[slug] ?? null;
+}
 
 /**
  * One editorial scene per list, for the placements that show one

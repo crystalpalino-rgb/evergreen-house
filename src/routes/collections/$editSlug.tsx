@@ -13,7 +13,10 @@ import { DeepSections } from "~/components/DeepSections";
 import { EditProductCard } from "~/components/EditProductCard";
 import { EditCard } from "~/components/EditCard";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
-import { EDIT_STOREFRONT_LISTS } from "~/lib/storefront-lists";
+import {
+  EDIT_SECOND_STOREFRONT_LISTS,
+  EDIT_STOREFRONT_LISTS,
+} from "~/lib/storefront-lists";
 import {
   LEGACY_COLLECTION_REDIRECTS,
   RETIRED_EDIT_REDIRECTS,
@@ -176,6 +179,11 @@ function EditPage() {
      published snapshot, so it is rendered by the template instead. */
   const storefrontList = EDIT_STOREFRONT_LISTS[edit.slug] ?? null;
 
+  /* Optional SECOND list, keyed by collection slug in the same file. It sits
+     below the grid with its own label, so the edit still opens on its own list
+     card above the cards and this one never replaces it. Not a product either. */
+  const secondList = EDIT_SECOND_STOREFRONT_LISTS[edit.slug] ?? null;
+
   /* Product JSON-LD, built from the cards this page actually renders. A card
      with no price on it is left unmarked, and a price the owner typed on a card
      is the price the card prints, so it is the price the offer carries
@@ -319,6 +327,32 @@ function EditPage() {
             )}
           </div>
         </section>
+
+        {/* A second list, when an edit carries two: its own label, one line
+            saying what it covers, then the card. Below the grid, so the page
+            still opens on its own list card and this one never replaces it. */}
+        {secondList && (
+          <section className="border-t border-beige/20 bg-soft-white pb-10 sm:pb-14">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="pt-10 sm:pt-12">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-taupe">
+                  A second list
+                </p>
+                <h2 className="mt-3 font-serif text-xl text-warm-dark sm:text-2xl">
+                  {secondList.heading}
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-warm-gray sm:text-base">
+                  {secondList.line}
+                </p>
+                <StorefrontListCard
+                  list={secondList.list}
+                  level={3}
+                  className="mt-6"
+                />
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Long-form editorial sections, keyed by page path in
             src/data/deep-sections.json: below the card grid, in the order they
