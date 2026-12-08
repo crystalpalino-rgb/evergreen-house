@@ -287,6 +287,11 @@ async function main() {
       changefreq: "monthly",
     },
     {
+      loc: "/blog/the-dining-room-we-actually-eat-in",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-reset-list-17-finds",
       priority: "0.7",
       changefreq: "monthly",

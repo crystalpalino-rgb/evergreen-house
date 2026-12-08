@@ -37,6 +37,14 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     href: "/blog/the-january-reset-room-by-room-checklist",
     dateLabel: "December 26, 2026",
   },
+  {
+    publishDate: "2026-12-29",
+    title: "The Dining Room We Actually Eat In",
+    description:
+      "Our dining room had become a very expensive storage unit with a table in it. What brought it back was light that flatters the evening, chairs that survive real kids, and a table that can be cleared in two minutes.",
+    href: "/blog/the-dining-room-we-actually-eat-in",
+    dateLabel: "December 29, 2026",
+  },
 ];
 
 /**
