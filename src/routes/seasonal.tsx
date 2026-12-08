@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
-import { EmailSignup } from "~/components/EmailSignup";
+import { ChecklistSignup } from "~/components/ChecklistSignup";
 import { generateStaticMetadata } from "~/lib/seo";
 
 /**
@@ -143,7 +143,9 @@ function SeasonalPage() {
           </div>
         </div>
 
-        <EmailSignup />
+        {/* The January Reset checklist slot: the same component the Reset post
+            renders, and the one place the owner's Kit form drops in. */}
+        <ChecklistSignup />
       </main>
       <Footer />
     </>

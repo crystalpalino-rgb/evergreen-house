@@ -4,6 +4,7 @@ import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { generateStaticMetadata } from "~/lib/seo";
 import { SITE_URL } from "~/lib/schema";
 import { getBlogPosts, deleteBlogPost, type BlogPost } from "~/lib/blog";
+import { scheduledPostsLiveOn } from "~/lib/blog-schedule";
 import { getAdminSession } from "~/lib/admin-fns";
 
 export const Route = createFileRoute("/blog/")({
@@ -19,12 +20,28 @@ export const Route = createFileRoute("/blog/")({
     // The delete control is admin only. It is shown when a real admin session
     // exists, never from a query string.
     const session = await getAdminSession();
+    // A staged post joins the index on its own day. Resolved here, on the
+    // server, for the request, so the first paint already has the right list.
+    const scheduled: EditorPickCard[] = scheduledPostsLiveOn().map((post) => ({
+      title: post.title,
+      description: post.description,
+      href: post.href,
+      date: post.dateLabel,
+    }));
     try {
       const posts = await getBlogPosts();
-      return { posts, isAdmin: session.authenticated };
+      return {
+        posts,
+        isAdmin: session.authenticated,
+        editorPicks: [...scheduled, ...EDITOR_PICKS],
+      };
     } catch (err) {
       console.error("Blog loader error:", err);
-      return { posts: [] as BlogPost[], isAdmin: session.authenticated };
+      return {
+        posts: [] as BlogPost[],
+        isAdmin: session.authenticated,
+        editorPicks: [...scheduled, ...EDITOR_PICKS],
+      };
     }
   },
   component: BlogIndex,
@@ -55,14 +72,16 @@ function formatDate(dateStr: string): string {
  * src/routes/blog/, not rows in the blog database, so they are listed here
  * explicitly to keep them reachable from the Journal index.
  */
-const EDITOR_PICKS: Array<{
+export interface EditorPickCard {
   title: string;
   description: string;
   href: string;
   date: string;
   /** The live edit's own hero, used as the card image where there is one. */
   image?: string;
-}> = [
+}
+
+const EDITOR_PICKS: EditorPickCard[] = [
   {
     title: "Entryway Ideas: Ten Pieces That Turn a Drop Zone Into a System",
     description:
@@ -242,7 +261,7 @@ const EDITOR_PICKS: Array<{
 ];
 
 function BlogIndex() {
-  const { posts: initialPosts, isAdmin } = Route.useLoaderData();
+  const { posts: initialPosts, isAdmin, editorPicks } = Route.useLoaderData();
   const [posts, setPosts] = useState(initialPosts);
   const [deleting, setDeleting] = useState<number | null>(null);
 
@@ -296,7 +315,7 @@ function BlogIndex() {
               Editor picks
             </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {EDITOR_PICKS.map((post) => (
+              {editorPicks.map((post) => (
                 <a
                   key={post.href}
                   href={post.href}
