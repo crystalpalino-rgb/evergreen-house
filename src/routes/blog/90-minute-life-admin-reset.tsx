@@ -25,6 +25,13 @@ const DATE_PUBLISHED = "2026-10-12";
 const DATE_PUBLISHED_LABEL = "October 12, 2026";
 const AUTHOR_NAME = "Crystal Costa";
 
+/** Post hero (jpg plus its WebP twin under public/images/). */
+const HERO = {
+  jpg: "/images/blog-life-admin-reset-v1.jpg",
+  webp: "/images/blog-life-admin-reset-v1.webp",
+  alt: "A sunny desk with an open notebook and gold pen, a laptop, a basket of mail, a stack of envelopes and a notepad, with a coffee mug and green plants by the window",
+};
+
 const INTRO_PARAGRAPHS = [
   "There is a special kind of stress that comes from knowing your life admin is a mess but never having a big enough chunk of time to fix it. The unopened mail pile. The 4,000 unread emails. The permission slip that's been on the counter for a week. The dentist appointment you keep meaning to book.",
   "I'm a full-time working mom of two, recently divorced, which means all of the household admin that used to be split (or at least shared) now lives entirely in my brain. And my brain has limited shelf space.",
@@ -150,6 +157,9 @@ export const Route = createFileRoute("/blog/90-minute-life-admin-reset")({
         ogType: "article",
         publishedTime: DATE_PUBLISHED,
         author: AUTHOR_NAME,
+        image: HERO.jpg,
+        imageWidth: 1600,
+        imageHeight: 900,
       }
     );
     return { meta: seo.meta, links: seo.links };
@@ -177,6 +187,18 @@ function BlogPost() {
               </span>
               <span>By {AUTHOR_NAME}</span>
             </p>
+            <picture>
+              <source srcSet={HERO.webp} type="image/webp" />
+              <img
+                src={HERO.jpg}
+                alt={HERO.alt}
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="async"
+                className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
+              />
+            </picture>
             {INTRO_PARAGRAPHS.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}

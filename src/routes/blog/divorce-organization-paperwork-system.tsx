@@ -25,6 +25,13 @@ const DATE_PUBLISHED = "2026-10-12";
 const DATE_PUBLISHED_LABEL = "October 12, 2026";
 const AUTHOR_NAME = "Crystal Costa";
 
+/** Post hero (jpg plus its WebP twin under public/images/). */
+const HERO = {
+  jpg: "/images/blog-divorce-organization-v1.jpg",
+  webp: "/images/blog-divorce-organization-v1.webp",
+  alt: "A light wood desk with an open ring planner and gold pen, a striped box of pastel file folders, stacked notebooks, a white hydrangea and a stoneware mug in morning light",
+};
+
 const INTRO_PARAGRAPHS = [
   "I'm going to be honest with you: the emotional part of divorce gets all the attention, but the paperwork almost broke me. Legal documents, financial disclosures, custody schedules, account numbers, deadlines, copies of copies of copies. All of it arriving while you're running on no sleep and trying to keep your kids' lives feeling normal.",
   "I'm a mom of two, I work full time, and I recently went through a divorce. Nobody hands you a manual. So I built my own system for keeping every piece of it organized, and I'm sharing it because I wish someone had shared it with me.",
@@ -148,6 +155,9 @@ export const Route = createFileRoute(
         ogType: "article",
         publishedTime: DATE_PUBLISHED,
         author: AUTHOR_NAME,
+        image: HERO.jpg,
+        imageWidth: 1600,
+        imageHeight: 900,
       }
     );
     return { meta: seo.meta, links: seo.links };
@@ -175,6 +185,18 @@ function BlogPost() {
               </span>
               <span>By {AUTHOR_NAME}</span>
             </p>
+            <picture>
+              <source srcSet={HERO.webp} type="image/webp" />
+              <img
+                src={HERO.jpg}
+                alt={HERO.alt}
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="async"
+                className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
+              />
+            </picture>
             {INTRO_PARAGRAPHS.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
