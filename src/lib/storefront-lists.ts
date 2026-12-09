@@ -329,7 +329,7 @@ export const GIFT_BASKETS_FOR_HER_LIST: StorefrontList = {
   key: "gift-baskets-for-her",
   name: "Gift Baskets for Her: Build a Basket She Will Actually Keep",
   line: "Our running list of the small pieces worth tucking in, one at a time.",
-  href: "",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/R556C8FXROGQ?tag=crystalpalino-20",
   pageHref: "/gifts-for-her",
 };
 
