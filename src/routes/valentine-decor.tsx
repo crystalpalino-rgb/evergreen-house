@@ -6,6 +6,7 @@ import {
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
+import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
 import { VALENTINE_DECOR_LIST, getListImage } from "~/lib/storefront-lists";
 import listManifest from "~/data/valentine-decor/list-manifest.json";
@@ -32,6 +33,21 @@ const HERO_ALT =
   "A cream plaster mantel holding a stoneware vase of pale blush roses and eucalyptus, two lit tapers in brass candlesticks, a stack of books with a small brass bowl on top, and a knitted cream throw over the arm of a chair, in warm light against a plaster wall.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
+const manifest = listManifest as unknown as StockingManifest;
+
+/**
+ * The stamp is read off the page's own cards, never typed (owner Room Card
+ * Standard): the first eight pieces were read on 2026-11-23 and the ninth on
+ * 2026-12-07, so the page names both months.
+ */
+const cardDates = manifest.items
+  .filter((item) => item.appears_on_page && item.buy_box)
+  .map((item) => item.verified);
+const verifiedDate = [...cardDates].sort().at(-1) ?? manifest.verified;
+const verifiedDateLabel =
+  cardVerifiedMonths(cardDates) ??
+  cardVerifiedMonth(manifest.verified) ??
+  "November and December 2026";
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
@@ -43,8 +59,8 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-11-23",
-  verifiedDateLabel: "November 23, 2026",
+  verifiedDate,
+  verifiedDateLabel,
   analyticsContext: "guide:valentine-decor",
   analyticsPrefix: "valentine-decor",
   list: { ...VALENTINE_DECOR_LIST, line: copy.list_card_line },
