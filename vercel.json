@@ -281,6 +281,16 @@
       "source": "/product/durable-flexible-easy-to-use-spill-dining-room",
       "destination": "/product/durable-flexible-easy-to-use-spill",
       "statusCode": 301
+    },
+    {
+      "source": "/dining-room-refresh",
+      "destination": "/room/dining-room",
+      "statusCode": 301
+    },
+    {
+      "source": "/valentines-day-decor",
+      "destination": "/valentine-decor",
+      "statusCode": 301
     }
   ],
   "headers": [
