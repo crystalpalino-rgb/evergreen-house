@@ -514,6 +514,41 @@ export function cardVerifiedMonths(
   return joinAnd(points.map((point) => `${monthName(point.month)} ${point.year}`));
 }
 
+/**
+ * The newest read date carried by a page's own cards.
+ *
+ * A page stamp is taken from here rather than typed, so a re-read that moves the
+ * cards moves the stamp with them and a page never claims a day its cards do not
+ * carry. Null when no card carries a usable date.
+ */
+export function cardReadDate(
+  dates: Array<string | Date | null | undefined> | null | undefined,
+): string | null {
+  if (!dates) return null;
+  let newest: string | null = null;
+  for (const date of dates) {
+    if (!date) continue;
+    const d = date instanceof Date ? date : new Date(String(date));
+    if (Number.isNaN(d.getTime())) continue;
+    const iso = d.toISOString().slice(0, 10);
+    if (!newest || iso > newest) newest = iso;
+  }
+  return newest;
+}
+
+/** "December 9, 2026" from a read date already taken off a page's cards. */
+export function cardReadDateLabel(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const date = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** "A", "A and B", "A, B and C" - the page reads as a sentence, not a list. */
 function joinAnd(parts: string[]): string {
   if (parts.length === 1) return parts[0];
