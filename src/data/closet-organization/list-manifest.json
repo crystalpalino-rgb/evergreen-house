@@ -3,8 +3,8 @@
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/4VIW04EDDKTP",
   "list_url_tag": "crystalpalino-20",
   "list_item_count": 8,
-  "verified": "2026-12-05",
-  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Drawer Organizer Bins for Clothes, 12 Pack, Gray, Homemaid Living Bamboo Drawer Dividers, 8 Pack), read live that day",
+  "verified": "2026-12-09",
+  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Drawer Organizer Bins for Clothes, 12 Pack, Gray, Homemaid Living Bamboo Drawer Dividers, 8 Pack), read live that day; 1 further piece added on 2026-12-09 from curation/wiring-batch-2-2026-12-09 (Pinkpum Clear Hard Shoe Storage Boxes, 12 Pack), read live that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,13 +14,14 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 10,
-    "meets_star_and_buy_box_gates": 10,
-    "usable_on_page": 10,
+    "verified": 11,
+    "meets_star_and_buy_box_gates": 11,
+    "usable_on_page": 11,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
-    "under_100_reviews": 1
+    "under_100_reviews": 1,
+    "dropped": 0
   },
   "items": [
     {
@@ -233,6 +234,29 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81y7AO5e9uL._AC_SL1500_.jpg",
       "image_alt": "Homemaid Living Bamboo Drawer Dividers, 8 Pack, from our Closet Organization Ideas list at Evergreen House"
+    },
+    {
+      "asin": "B0F848C7CM",
+      "title": "Clear Hard Shoe Storage Boxes, 12 Pack",
+      "title_length": 38,
+      "listing_title": "Upgraded Hard Shoe Storage Box 12 Pack XL Clear Shoe Organizer - Stackable, Thicken Sturdy, Fit Size 12, 7.4\" Height, Closet, Sneaker Storage Display Case Holder Bins, Magnetic Door Clear",
+      "star_rating": 4.5,
+      "review_count": 797,
+      "price": "$69.99",
+      "price_usd": 69.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-09",
+      "url": "https://www.amazon.com/dp/B0F848C7CM?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "look: clear hard plastic with a magnetic door, so a shelf reads as rows of single pairs rather than one long bin; it holds its shape where a fabric bin slumps",
+        "title: the listing's Fit Size 12 is a shoe size, not the pack count; the pack is 12 boxes, and the page prints $5.83 per count only as the listing's unit price"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/91FSw-t31QL._AC_SL1500_.jpg",
+      "image_alt": "Clear Hard Shoe Storage Boxes, 12 Pack, from our Closet Organization Ideas list at Evergreen House"
     }
   ]
 }

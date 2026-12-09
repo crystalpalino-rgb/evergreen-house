@@ -58,7 +58,7 @@ const guide: StockingGuide = {
       {
         label: "Closet Organization Ideas",
         href: "/closet-organization",
-        line: "Ten closet organizers chosen to keep a closet visible and easy to put back, read and dated December 5 and 9, 2026.",
+        line: "Eleven closet organizers chosen to keep a closet visible and easy to put back, read and dated December 5 and 9, 2026.",
       },
       {
         label:
