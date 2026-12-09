@@ -45,6 +45,14 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     href: "/blog/the-dining-room-we-actually-eat-in",
     dateLabel: "December 29, 2026",
   },
+  {
+    publishDate: "2027-01-02",
+    title: "A January Reset for the House and the Budget",
+    description:
+      "Every January I used to make two lists, one for the house and one for the money, like the two problems had never met. This year I noticed they are the same list, and both of them calm down with the same handful of boring, repeatable moves.",
+    href: "/blog/a-january-reset-for-the-house-and-the-budget",
+    dateLabel: "January 2, 2027",
+  },
 ];
 
 /**

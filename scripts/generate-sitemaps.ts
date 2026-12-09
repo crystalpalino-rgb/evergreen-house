@@ -292,6 +292,11 @@ async function main() {
       changefreq: "monthly",
     },
     {
+      loc: "/blog/a-january-reset-for-the-house-and-the-budget",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-reset-list-17-finds",
       priority: "0.7",
       changefreq: "monthly",
