@@ -25,6 +25,11 @@ import { sql } from "~/db";
 import type { Product } from "~/lib/types";
 import { canonicalProductSlug, productNameToSlug } from "~/lib/product-slug";
 import { RETIRED_PRODUCT_REDIRECTS } from "~/lib/legacy-redirects";
+import {
+  VALENTINE_PAGE_PATH,
+  getValentineProduct,
+  getValentineSiblings,
+} from "~/lib/valentine-products";
 import { trackAffiliateClick, trackViewItem } from "~/lib/analytics";
 import { useEffect } from "react";
 
@@ -86,18 +91,32 @@ export const Route = createFileRoute("/product/$slug")({
           }
         }
 
+        // ── Valentine list pieces: their figures live in the checked-in
+        //    merchandiser manifest, not in the products table, so they resolve
+        //    from src/lib/valentine-products.ts. Because there is no row, no
+        //    room grid, edit, sitemap or merchant feed can ever pick one up.
+        const valentine = getValentineProduct(slug);
+        if (valentine) {
+          return {
+            product: valentine as unknown as Product,
+            related: getValentineSiblings(slug) as unknown as Product[],
+            slug,
+            valentine: true,
+          };
+        }
+
         throw notFound();
       }
 
       const related = await getRelatedProducts(product.id, 6);
 
-      return { product, related, slug };
+      return { product, related, slug, valentine: false };
     } catch (err) {
       // Never swallow router control-flow signals (404 or 301 redirect).
       if (isNotFound(err)) throw err;
       if (isRedirect(err)) throw err;
       console.error("Product loader error:", err);
-      return { product: null, related: [], slug };
+      return { product: null, related: [], slug, valentine: false };
     }
   },
   head: ({ loaderData }) => {
@@ -117,7 +136,16 @@ export const Route = createFileRoute("/product/$slug")({
         seo_title: product.seo_title,
         seo_description: product.seo_description,
       },
-      canonicalProductSlug(product)
+      canonicalProductSlug(product),
+      // A Valentine piece carries its own listing photo and its measured size,
+      // so Pinterest reads a real product image with truthful dimensions.
+      (loaderData as any)?.valentine
+        ? {
+            image: (product as any).image_url ?? undefined,
+            imageWidth: (product as any).og_image_width ?? undefined,
+            imageHeight: (product as any).og_image_height ?? undefined,
+          }
+        : undefined,
     );
     return { meta: seo.meta, links: seo.links };
   },
@@ -133,8 +161,27 @@ function normalizeSlug(slug: string): string {
   return productNameToSlug(slug || "");
 }
 
+/**
+ * An ISO read date in words: "2026-11-23" becomes "November 23, 2026". A value
+ * that will not parse prints nothing rather than a broken date.
+ */
+function verifiedLabel(iso: string | null | undefined): string | null {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const date = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 function ProductPage() {
-  const { product, related } = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  const { product, related } = data;
+  /** A piece from the Valentine list: manifest-backed, no products-table row. */
+  const isValentine = Boolean((data as any).valentine);
 
   // view_item: one push per product page mount, client-side only.
   useEffect(() => {
@@ -187,10 +234,18 @@ function ProductPage() {
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Rooms", href: "/rooms" },
-    // The room crumb only carries a link when the room is approved as public
-    // (src/lib/room-visibility.ts). A hidden room still names the piece's space.
-    ...(isRoomPublic(p.room) ? [{ label: roomLabel, href: `/room/${p.room}` }] : []),
+    // A Valentine piece sits on a list page, not in a room, so its crumb is the
+    // list it lives on. Every other product keeps the Rooms crumb.
+    ...(isValentine
+      ? [{ label: "Valentine Decor", href: VALENTINE_PAGE_PATH }]
+      : [
+          { label: "Rooms", href: "/rooms" },
+          // The room crumb only carries a link when the room is approved as public
+          // (src/lib/room-visibility.ts). A hidden room still names the piece's space.
+          ...(isRoomPublic(p.room)
+            ? [{ label: roomLabel, href: `/room/${p.room}` }]
+            : []),
+        ]),
     { label: displayName.length > 40 ? displayName.slice(0, 40) + "..." : displayName },
   ];
 
@@ -278,6 +333,15 @@ function ProductPage() {
                     {price}
                   </p>
                 )}
+
+                {/* The date these figures were read live on Amazon. A Valentine
+                    piece carries it from the manifest; a DB row stamps its cards
+                    elsewhere, so nothing else prints here. */}
+                {verifiedLabel((p as any).verified) ? (
+                  <p className="mt-1 text-xs text-taupe">
+                    {`Verified ${verifiedLabel((p as any).verified)}`}
+                  </p>
+                ) : null}
 
                 {/* Amazon CTA */}
                 {hasAmazonUrl && (
@@ -386,7 +450,9 @@ function ProductPage() {
                 You Might Also Love
               </h2>
               <p className="mt-2 text-warm-gray">
-                Pieces that pair beautifully with this {roomLabel.toLowerCase()} find - chosen by our editors for the same timeless aesthetic.
+                {isValentine
+                  ? "The other pieces from the Valentine list, every rating, count and price read live and dated."
+                  : `Pieces that pair beautifully with this ${roomLabel.toLowerCase()} find - chosen by our editors for the same timeless aesthetic.`}
               </p>
               <AnalyticsList id="related-products" name="You Might Also Love" items={related.slice(0, 4)}>
                 <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

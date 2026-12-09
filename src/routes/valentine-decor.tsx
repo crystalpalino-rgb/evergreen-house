@@ -9,6 +9,7 @@ import {
 import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
 import { VALENTINE_DECOR_LIST, getListImage } from "~/lib/storefront-lists";
+import { valentineProductPath } from "~/lib/valentine-products";
 import listManifest from "~/data/valentine-decor/list-manifest.json";
 import cardCopy from "~/data/valentine-decor/card-copy.json";
 
@@ -67,6 +68,13 @@ const guide: StockingGuide = {
   listImage: getListImage(VALENTINE_DECOR_LIST.key),
   manifest: listManifest as unknown as StockingManifest,
   copy,
+  /**
+   * Every card links to its own piece's page on this site (owner, 2026-12-09),
+   * so a Valentine pin can be product-tagged and the shopper lands on our page.
+   * The path is read from the same manifest record the card prints, so a card
+   * can never point at a page that does not exist.
+   */
+  productHref: (item) => valentineProductPath(item.asin),
   related: {
     heading: "The rest of the Valentine season",
     body: "Two more lists for February, and the two posts behind them.",

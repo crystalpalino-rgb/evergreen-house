@@ -190,6 +190,14 @@ export type StockingGuide = {
   manifest: StockingManifest;
   copy: StockingCardCopy;
   /**
+   * A card's link to that piece's own page on this site, when the piece has one
+   * (owner decision, 2026-12-09: a Pinterest product tag can only point at our
+   * own URL, so the Valentine cards hand the shopper to our product page and the
+   * product page carries the one Amazon button). Pages that pass nothing keep
+   * the Amazon card link they shipped with, byte for byte.
+   */
+  productHref?: (item: ManifestItem) => string | null;
+  /**
    * The free Christmas Gift List printable (owner, 2026-11-23): below the card
    * grid, in the editorial area. Only the pages that carry it pass this, so
    * every other page renders exactly as it shipped.
@@ -271,6 +279,14 @@ function GiftCard({
   guide: StockingGuide;
 }) {
   const CardTitle = headingLevel === 2 ? "h2" : "h3";
+  /**
+   * The card's one link. A page that gives its pieces a product page of their
+   * own sends the card there (an internal navigation, so no affiliate event and
+   * no new tab); every other page keeps the direct Amazon link.
+   */
+  const pageHref = guide.productHref?.(item) ?? null;
+  const linkClass =
+    "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark";
   return (
     <div
       id={`gift-${item.asin}`}
@@ -329,22 +345,26 @@ function GiftCard({
           <p className="mt-2 text-sm leading-relaxed text-taupe">{cardNote}</p>
         ) : null}
         <a
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
-          onClick={() =>
-            trackAffiliateClick({
-              productId: item.asin,
-              name: item.title,
-              price: item.price_usd,
-              context: guide.analyticsContext,
-              destinationUrl: item.url,
-              eventId: `amz-click-${guide.analyticsPrefix}-${item.asin}`,
-            })
+          href={pageHref ?? item.url}
+          {...(pageHref
+            ? {}
+            : { target: "_blank", rel: "noopener noreferrer sponsored" })}
+          className={linkClass}
+          onClick={
+            pageHref
+              ? undefined
+              : () =>
+                  trackAffiliateClick({
+                    productId: item.asin,
+                    name: item.title,
+                    price: item.price_usd,
+                    context: guide.analyticsContext,
+                    destinationUrl: item.url,
+                    eventId: `amz-click-${guide.analyticsPrefix}-${item.asin}`,
+                  })
           }
         >
-          Shop on Amazon
+          {pageHref ? "View this piece" : "Shop on Amazon"}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width={13}
@@ -526,12 +546,16 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
     inLanguage: "en-US",
     numberOfItems: cards.length,
     ...(shareImage ? { image: `${SITE_URL}${shareImage}` } : {}),
-    itemListElement: cards.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.title,
-      url: item.url,
-    })),
+    itemListElement: cards.map((item, index) => {
+      // A piece with its own page lists that page, which is where the card goes.
+      const href = guide.productHref?.(item) ?? null;
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.title,
+        url: href ? `${SITE_URL}${href}` : item.url,
+      };
+    }),
   };
 
   return (

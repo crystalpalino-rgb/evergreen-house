@@ -165,7 +165,13 @@ export function generateProductMetadata(
     seo_title?: string | null;
     seo_description?: string | null;
   },
-  slug?: string
+  slug?: string,
+  /**
+   * Per-page social image, when the page has a real one of its own. The
+   * Valentine product pages pass the listing photo with its measured size, so
+   * Pinterest reads a real product image and the declared dimensions are true.
+   */
+  options?: { image?: string; imageWidth?: number; imageHeight?: number }
 ) {
   const fallbackDescription = product.room
     ? `Discover the ${product.name}${product.brand ? ` by ${product.brand}` : ""} - a timeless ${product.room} essential curated by Evergreen House.`
@@ -184,6 +190,9 @@ export function generateProductMetadata(
     ogUrl: slug
       ? `${SITE_URL}/product/${slug}`
       : `${SITE_URL}/product/${product.name.toLowerCase().replace(/\s+/g, "-")}`,
+    ogImage: options?.image,
+    ogImageWidth: options?.imageWidth,
+    ogImageHeight: options?.imageHeight,
   });
 }
 
