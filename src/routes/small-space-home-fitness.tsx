@@ -6,6 +6,7 @@ import {
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
+import { cardReadDate, cardReadDateLabel } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
 import { SMALL_SPACE_HOME_FITNESS_LIST } from "~/lib/storefront-lists";
 import listManifest from "~/data/small-space-home-fitness/list-manifest.json";
@@ -15,7 +16,7 @@ import cardCopy from "~/data/small-space-home-fitness/card-copy.json";
  * January list page: "Small-Space Home Fitness" (owner decisions 48 and 49, 2026-11-22). One of
  * the four January lists, built on the same storefront-list template as the
  * stocking pages. Every product fact comes from src/data/small-space-home-fitness/list-manifest.json,
- * the merchandiser's live read of the list on 2026-11-22; the lines come from
+ * the merchandiser's live read of the list on 2026-12-09; the lines come from
  * card-copy.json, keyed by ASIN. Nothing below is typed by hand.
  *
  * The page opens on its own Amazon list card, which carries the list name, one
@@ -30,6 +31,20 @@ const HERO_ALT =
 
 const copy = cardCopy as unknown as StockingCardCopy;
 
+/**
+ * The page's verified stamp is taken from its own cards, never typed: the newest
+ * read date on the cards that actually render is the day the page prints, so a
+ * re-read moves the stamp with the cards and needs no second edit here.
+ */
+const manifest = listManifest as unknown as StockingManifest;
+const pageReadDate =
+  cardReadDate(
+    manifest.items
+      .filter((item) => item.appears_on_page && item.buy_box)
+      .map((item) => item.verified),
+  ) ?? manifest.verified;
+const pageReadDateLabel = cardReadDateLabel(pageReadDate);
+
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
   eyebrow: "The January Reset",
@@ -40,12 +55,12 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-11-22",
-  verifiedDateLabel: "November 22, 2026",
+  verifiedDate: pageReadDate,
+  verifiedDateLabel: pageReadDateLabel,
   analyticsContext: "guide:small-space-home-fitness",
   analyticsPrefix: "small-space-home-fitness",
   list: { ...SMALL_SPACE_HOME_FITNESS_LIST, line: copy.list_card_line },
-  manifest: listManifest as unknown as StockingManifest,
+  manifest,
   copy,
   related: {
     heading: "The rest of the January reset",
