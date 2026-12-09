@@ -316,6 +316,35 @@ export const SMALL_BATHROOM_LIST: StorefrontList = {
 };
 
 /**
+ * The two teen room lists, the shopping home behind each section of
+ * /teen-rooms (owner, 2026-12-09). Her links, byte for byte, with the storefront
+ * tag `crystalpalino-20`.
+ *
+ * Each card sits under its own room's grid and carries no product data at all:
+ * the list holds nine pieces, the page holds eight, because the ropoda mini
+ * hoop and the VIFULIN neon heart came off by her decision on 2026-12-09. The
+ * card counts nothing either way.
+ *
+ * The list names below are the section headings, because the storefront list
+ * names were not supplied with the links.
+ */
+export const TEEN_BOYS_ROOM_LIST: StorefrontList = {
+  key: "teen-boys-room",
+  name: "Teen Boys Room",
+  line: "Every piece in this room, in one list",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/398HMRV0O2GWW?tag=crystalpalino-20",
+  pageHref: "/teen-rooms",
+};
+
+export const TEEN_GIRLS_ROOM_LIST: StorefrontList = {
+  key: "teen-girls-room",
+  name: "Teen Girls Room",
+  line: "Her whole room, saved to shop later",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/3M1U1GU3710WJ?tag=crystalpalino-20",
+  pageHref: "/teen-rooms",
+};
+
+/**
  * Gift Baskets for Her, the list card behind /gifts-for-her (owner, 2026-12-05).
  *
  * The list URL is not in hand yet: it is not among the lists on the owner's

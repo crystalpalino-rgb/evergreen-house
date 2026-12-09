@@ -257,6 +257,11 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      loc: "/teen-rooms",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
       loc: "/gifts-for-her",
       priority: "0.8",
       changefreq: "weekly",

@@ -34,6 +34,7 @@ const ROOM_ITEMS: ShopSubItem[] = [
   { label: "Living Room", href: "/room/living-room" },
   { label: "Bedroom", href: "/room/bedroom" },
   { label: "Kids Room Makeovers", href: "/kids-room-makeovers" },
+  { label: "Teen Rooms", href: "/teen-rooms" },
   { label: "Kitchen", href: "/room/kitchen" },
   { label: "Bathroom", href: "/room/bathroom" },
   { label: "Dining Room", href: "/room/dining-room" },
