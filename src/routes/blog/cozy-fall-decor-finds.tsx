@@ -235,6 +235,13 @@ const SECTIONS: BlogSection[] = [
   },
 ];
 
+/** Real scene hero for this post (jpg plus its WebP twin under public/images/). */
+const HERO = {
+  jpg: "/images/blog-cozy-fall-decor-v1.jpg",
+  webp: "/images/blog-cozy-fall-decor-v1.webp",
+  alt: "A cream linen sofa in a sunlit living room with rust and cream pillows, a fringed plaid throw and a woven tray of pumpkins and dried branches on a wood coffee table",
+};
+
 const breadcrumbItems = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
@@ -278,6 +285,9 @@ export const Route = createFileRoute("/blog/cozy-fall-decor-finds")({
         ogType: "article",
         publishedTime: DATE_PUBLISHED,
         author: SITE_NAME,
+        image: HERO.jpg,
+        imageWidth: 1600,
+        imageHeight: 900,
       }
     );
     return { meta: seo.meta, links: seo.links };
@@ -439,6 +449,18 @@ function BlogPost() {
             <p className="mt-5 text-xs font-medium uppercase tracking-wide text-taupe">
               <time dateTime={DATE_PUBLISHED}>{DATE_PUBLISHED_LABEL}</time>
             </p>
+            <picture>
+              <source srcSet={HERO.webp} type="image/webp" />
+              <img
+                src={HERO.jpg}
+                alt={HERO.alt}
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="async"
+                className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
+              />
+            </picture>
             <p className="mt-7 text-lg leading-relaxed text-warm-gray">
               {INTRO}
             </p>

@@ -40,9 +40,9 @@ const CONFIG: JournalArticleConfig = {
   datePublished: "2026-10-18",
   datePublishedLabel: "October 18, 2026",
   hero: {
-    jpg: "/images/blog-sunday-reset-v2.jpg",
-    webp: "/images/blog-sunday-reset-v2.webp",
-    alt: "An open weekly planner with a gold pen and a latte on a marble kitchen island, with autumn blooms, a woven tray and a lit amber candle beside it",
+    jpg: "/images/blog-sunday-reset-v3.jpg",
+    webp: "/images/blog-sunday-reset-v3.webp",
+    alt: "A sunlit kitchen island with stacked glass containers of rice, roasted vegetables and chicken, a board of tomatoes and avocado, a bowl of eggs and white hydrangeas, with an open shelf of white bowls behind",
   },
   intro: [
     "Sunday resets work because they front-load the week's two biggest stressors, food decisions and household chaos, into one focused block. Two hours, then you're done.",

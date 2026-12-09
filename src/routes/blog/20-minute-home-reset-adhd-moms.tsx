@@ -24,6 +24,13 @@ const DATE_PUBLISHED = "2026-10-12";
 const DATE_PUBLISHED_LABEL = "October 12, 2026";
 const AUTHOR_NAME = "Crystal Costa";
 
+/** Post hero (jpg plus its WebP twin under public/images/). */
+const HERO = {
+  jpg: "/images/blog-home-reset-moms-v1.jpg",
+  webp: "/images/blog-home-reset-moms-v1.webp",
+  alt: "A woven basket of folded cream and sage towels on a wood coffee table, with a white pitcher of greenery, a potted plant and a fringed throw on a linen sofa behind",
+};
+
 const INTRO_PARAGRAPHS = [
   "Let me paint you a picture. It's 8pm. You worked all day. The kids are finally winding down. You look around and your house looks like it lost a fight. Dishes everywhere, laundry chair overflowing, mystery sticky spot on the counter. And you are so tired that the thought of cleaning makes you want to sit on the floor and cry.",
   "Hi. I'm a full-time working mom of two, and this was my life. Here's what I learned: the problem was never laziness. The problem was that every cleaning system I tried was designed for someone with unlimited time and a brain that does tasks in order. Mine does not.",
@@ -148,6 +155,9 @@ export const Route = createFileRoute("/blog/20-minute-home-reset-adhd-moms")({
         ogType: "article",
         publishedTime: DATE_PUBLISHED,
         author: AUTHOR_NAME,
+        image: HERO.jpg,
+        imageWidth: 1600,
+        imageHeight: 900,
       }
     );
     return { meta: seo.meta, links: seo.links };
@@ -175,6 +185,18 @@ function BlogPost() {
               </span>
               <span>By {AUTHOR_NAME}</span>
             </p>
+            <picture>
+              <source srcSet={HERO.webp} type="image/webp" />
+              <img
+                src={HERO.jpg}
+                alt={HERO.alt}
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="async"
+                className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
+              />
+            </picture>
             {INTRO_PARAGRAPHS.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}

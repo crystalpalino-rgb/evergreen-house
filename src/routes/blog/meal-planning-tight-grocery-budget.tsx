@@ -25,6 +25,13 @@ const DATE_PUBLISHED = "2026-10-12";
 const DATE_PUBLISHED_LABEL = "October 12, 2026";
 const AUTHOR_NAME = "Crystal Costa";
 
+/** Post hero (jpg plus its WebP twin under public/images/). */
+const HERO = {
+  jpg: "/images/blog-tight-grocery-budget-v1.jpg",
+  webp: "/images/blog-tight-grocery-budget-v1.webp",
+  alt: "A bright kitchen counter with a chopped vegetable board, bowls of greens and tomatoes, glass containers of rice and rolls, and an open notebook beside a stove with a pot and pan",
+};
+
 const INTRO_PARAGRAPHS = [
   "I'm a full-time working mom of two, and after my divorce my budget got very real, very fast. One income, two growing kids, and grocery prices doing whatever it is they're doing right now. Something had to change, and it wasn't going to be the kids' appetites.",
   "So I built myself a system. Not a cute Pinterest system. A survival system. One planning session a week, and my grocery bill stopped being a source of Sunday-night dread. Here's exactly how it works.",
@@ -131,6 +138,9 @@ export const Route = createFileRoute("/blog/meal-planning-tight-grocery-budget")
           ogType: "article",
           publishedTime: DATE_PUBLISHED,
           author: AUTHOR_NAME,
+          image: HERO.jpg,
+          imageWidth: 1600,
+          imageHeight: 900,
         }
       );
       return { meta: seo.meta, links: seo.links };
@@ -159,6 +169,18 @@ function BlogPost() {
               </span>
               <span>By {AUTHOR_NAME}</span>
             </p>
+            <picture>
+              <source srcSet={HERO.webp} type="image/webp" />
+              <img
+                src={HERO.jpg}
+                alt={HERO.alt}
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="async"
+                className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
+              />
+            </picture>
             {INTRO_PARAGRAPHS.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
