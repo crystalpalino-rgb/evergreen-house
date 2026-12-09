@@ -53,6 +53,22 @@ const guide: StockingGuide = {
   verifiedDateLabel: "December 7, 2026",
   analyticsContext: "guide:kids-room-makeovers",
   analyticsPrefix: "kids-room-makeovers",
+  /**
+   * The onward path to the teen rooms page (owner, 2026-12-09): the two
+   * makeovers here cover the tween years, and /teen-rooms picks the same house
+   * up at 13 to 18.
+   */
+  related: {
+    heading: "Two More Rooms, Same House",
+    body: "The kids room makeovers cover the tween and early teen years. The teen rooms take it from there: two bedrooms for ages 13 to 18, one quiet and neutral, one soft pink, eight pieces each, both built from her own saved lists.",
+    links: [
+      {
+        label: "Teen Bedroom Ideas for Two Very Different Kids",
+        href: "/teen-rooms",
+        line: "Two teen bedroom edits, eight pieces each, read live on December 9, 2026.",
+      },
+    ],
+  },
   manifest: listManifest as unknown as StockingManifest,
   copy,
   sections: copy.sections,

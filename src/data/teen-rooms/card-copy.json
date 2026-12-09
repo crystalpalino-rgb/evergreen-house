@@ -1,0 +1,66 @@
+{
+  "h1": "Teen Bedroom Ideas for Two Very Different Kids",
+  "seo_title": "Teen Bedroom Ideas for Two Very Different Kids",
+  "seo_description": "Two teen bedroom edits for ages 13 to 18, eight pieces each, built from Crystal's own saved lists and read live on December 9, 2026.",
+  "intro": "Two teenagers, two rooms, and no attempt to make them match. These are two different kids with different taste, so each room is built on its own terms: one leans quiet and neutral with warm mustard and black metal, the other leans soft pink with a lit mirror and a place for every bracelet. Both are for ages 13 to 18, and both ship at eight pieces, which is inside our gate with nothing padded and nothing to explain away. Each room comes from one of Crystal's own saved lists, read live on December 9, 2026, so the figures on the cards are the figures you can check.",
+  "cards": {
+    "B0BDRYVFDQ": "Six unframed prints that let a wall carry his one real interest without a poster falling apart.",
+    "B00H5CVCN0": "Homework, chargers and pens stop migrating across the desk once they have one caddy to land in.",
+    "B073V1SPHP": "Six black bins that take the floor clutter out of sight and fold flat the week he changes his mind.",
+    "B0CKSBZ8VX": "Two mustard covers that warm a gray bed in one move and cost less than replacing the bedding.",
+    "B015SJ7RYY": "Blackout panels at 84 inches: the difference between a room he sleeps in and one he wakes up in.",
+    "B06XCF7QFR": "A gray shag that softens a hard floor and takes a wet sneaker without anyone minding much.",
+    "B078W61H9P": "A gooseneck he can aim at a page or a keyboard, in black metal that reads older than the price.",
+    "B0DQGWJVP3": "The whole bed in one bag, machine washable and neutral enough to survive his next opinion.",
+    "B0F9FFTJW3": "Twelve dimmable bulbs at eye level, so the room works on a school morning and not only in a photo.",
+    "B0FXV3SJLY": "A pink shag that makes a small floor feel finished and is the first thing her feet find each day.",
+    "B0GCZS923S": "Clear windows on the front mean she can find the one bin she wants without emptying all six.",
+    "B0F334L6PM": "The shorter 63 inch drop suits a smaller window, and blackout stops a summer evening from winning.",
+    "B088D3DHMG": "Ripple velvet in pink adds the texture the bed is missing without changing anything under it.",
+    "B0F1YNJJ5G": "A stand and a ceramic tray together, so earrings and rings stop living loose on the dresser top.",
+    "B0H5R477N6": "It turns, so the bottles at the back of the shelf are no longer the ones she forgets to use.",
+    "B07QTF1WPF": "Comforter, sheets and shams in one pale pink set, so the bed reads finished the day it arrives."
+  },
+  "sections": [
+    {
+      "id": "teen-boys-room",
+      "heading": "Teen Boys Room",
+      "intro": "He is thirteen to eighteen and he has opinions, so this room stays quiet and gives him room to change his mind. Gray bedding and gray blackout panels hold the walls calm, mustard velvet and a gray shag rug add warmth, and black metal in the lamp and desk caddy keeps it from going soft. Eight pieces, nothing precious.",
+      "asins": [
+        "B0BDRYVFDQ",
+        "B00H5CVCN0",
+        "B073V1SPHP",
+        "B0CKSBZ8VX",
+        "B015SJ7RYY",
+        "B06XCF7QFR",
+        "B078W61H9P",
+        "B0DQGWJVP3"
+      ],
+      "totalLabel": "Room total",
+      "listLine": "Every piece in this room, in one list",
+      "imageJpg": "/images/teen-rooms-boys-room.jpg",
+      "imageWebp": "/images/teen-rooms-boys-room.webp",
+      "imageAlt": "A teen boy's bedroom in warm daylight: a gray bed with mustard velvet pillows, a black gooseneck desk lamp over an oak desk, six sneaker prints on the wall, black wire bins and a gray shag rug"
+    },
+    {
+      "id": "teen-girls-room",
+      "heading": "Teen Girls Room",
+      "intro": "She is thirteen to eighteen too, and her taste is entirely her own. Pale pink bedding and pink blackout panels set the room soft, a fluffy rug underfoot makes it feel finished, and the lit vanity mirror, jewelry stand and rotating tray give her morning a place to happen. Eight pieces, chosen so the room grows with her rather than past her.",
+      "asins": [
+        "B0F9FFTJW3",
+        "B0FXV3SJLY",
+        "B0GCZS923S",
+        "B0F334L6PM",
+        "B088D3DHMG",
+        "B0F1YNJJ5G",
+        "B0H5R477N6",
+        "B07QTF1WPF"
+      ],
+      "totalLabel": "Room total",
+      "listLine": "Her whole room, saved to shop later",
+      "imageJpg": "/images/teen-rooms-girls-room.jpg",
+      "imageWebp": "/images/teen-rooms-girls-room.webp",
+      "imageAlt": "A teen girl's bedroom in warm daylight: a blush pink bed with rose velvet pillows, a white vanity with a gold arched mirror and a jewelry stand, pink cube bins and a pink shag rug"
+    }
+  ]
+}

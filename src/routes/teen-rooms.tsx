@@ -1,0 +1,121 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import {
+  StockingGiftGuide,
+  type GuideSection,
+  type StockingCardCopy,
+  type StockingGuide,
+  type StockingManifest,
+} from "~/components/StockingGiftGuide";
+import { generateStaticMetadata } from "~/lib/seo";
+import {
+  TEEN_BOYS_ROOM_LIST,
+  TEEN_GIRLS_ROOM_LIST,
+  type StorefrontList,
+} from "~/lib/storefront-lists";
+import listManifest from "~/data/teen-rooms/list-manifest.json";
+import cardCopy from "~/data/teen-rooms/card-copy.json";
+
+/**
+ * Teen Rooms at /teen-rooms (brief
+ * /home/team/shared/briefs/teen-rooms-build-2026-12-09.md, owner approved
+ * 2026-12-09).
+ *
+ * One page, two anchored sections, #teen-boys-room and #teen-girls-room, each
+ * opening on its own room photograph, holding eight cards and closing on that
+ * room's own storefront list. Both rooms are for ages 13 to 18 and both ship at
+ * eight pieces, inside the 8 to 12 gate with nothing padded.
+ *
+ * Every product fact comes from src/data/teen-rooms/list-manifest.json, the
+ * merchandiser's live read of 2026-12-09 of the two lists on her storefront. The
+ * ropoda mini hoop (B0FL173PN5) and the VIFULIN neon heart (B09G2XL3JQ) came off
+ * by her decision that day and are not in the manifest, so neither can print.
+ * The clean title and the editorial line on each card come from
+ * card-copy.json, keyed by ASIN, in her approved words.
+ *
+ * Neither room total is typed anywhere: each section sums its own cards at
+ * render time, which is $162.77 for the boys room and $164.13 for the girls
+ * room. Her own figures of $188.61 and $184.33 are not used.
+ *
+ * The two heroes are her Muse's scenes, placed as supplied and cropped only to
+ * the 3:1 band the section slots take (1536x1024 cropped at top 240 to
+ * 1536x512, resized to 1500x500). Nothing was retouched, regraded or replaced.
+ *
+ * The page carries one disclosure, at the foot, and the list cards carry her
+ * links byte for byte with no product data at all.
+ */
+
+const PAGE_PATH = "/teen-rooms";
+
+/** The first room's band is also the page's share art. */
+const SHARE_IMAGE = "/images/teen-rooms-boys-room.jpg";
+
+/** The date every card on this page was read: December 9, 2026. */
+const VERIFIED_DATE = "2026-12-09";
+const VERIFIED_DATE_LABEL = "December 9, 2026";
+
+/** Each room's list, by the section it sits under. */
+const LIST_BY_SECTION: Record<string, StorefrontList> = {
+  "teen-boys-room": TEEN_BOYS_ROOM_LIST,
+  "teen-girls-room": TEEN_GIRLS_ROOM_LIST,
+};
+
+const copy = cardCopy as unknown as StockingCardCopy;
+
+/**
+ * The two rooms, each with its own list card under its own cards. The list
+ * line is the approved line from the copy file, so the card's heading and its
+ * line are the page's, not the storefront's.
+ */
+const sections: GuideSection[] = (copy.sections ?? []).map((section) => {
+  const list = LIST_BY_SECTION[section.id];
+  if (!list) {
+    throw new Error(`Teen Rooms: no storefront list for section ${section.id}`);
+  }
+  return {
+    id: section.id,
+    heading: section.heading,
+    intro: section.intro,
+    asins: section.asins,
+    imageJpg: section.imageJpg,
+    imageWebp: section.imageWebp,
+    imageAlt: section.imageAlt,
+    totalLabel: section.totalLabel,
+    listCard: { ...list, line: section.listLine ?? list.line },
+  };
+});
+
+const guide: StockingGuide = {
+  pagePath: PAGE_PATH,
+  eyebrow: "Teen Rooms",
+  breadcrumbParent: null,
+  verifiedDate: VERIFIED_DATE,
+  verifiedDateLabel: VERIFIED_DATE_LABEL,
+  analyticsContext: "guide:teen-rooms",
+  analyticsPrefix: "teen-rooms",
+  disclosurePlacement: "footer",
+  manifest: listManifest as unknown as StockingManifest,
+  copy,
+  sections,
+};
+
+export const Route = createFileRoute("/teen-rooms")({
+  head: () => {
+    const seo = generateStaticMetadata(
+      copy.seo_title,
+      copy.seo_description,
+      PAGE_PATH,
+      {
+        image: SHARE_IMAGE,
+        imageWidth: 1500,
+        imageHeight: 500,
+      },
+    );
+    return { meta: seo.meta, links: seo.links };
+  },
+  component: TeenRoomsPage,
+});
+
+function TeenRoomsPage() {
+  return <StockingGiftGuide guide={guide} />;
+}

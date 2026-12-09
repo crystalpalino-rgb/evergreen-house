@@ -110,6 +110,22 @@ export type GuideSection = {
   asins: string[];
   /** The section's printed budget promise, in whole dollars, when it has one. */
   budget_usd?: number;
+  /**
+   * The section's own storefront list card, printed under its cards: the
+   * shopping home behind this one room, not the whole page. The first page to
+   * use it is /teen-rooms (owner, 2026-12-09), which has a list per room.
+   */
+  listCard?: StorefrontList;
+  /**
+   * The line the section's own list card carries, when the page supplies one
+   * rather than using the line already on the StorefrontList.
+   */
+  listLine?: string;
+  /**
+   * What the section's own total is called. Defaults to "Bundle total", the
+   * label every page before /teen-rooms ships with.
+   */
+  totalLabel?: string;
 };
 
 /** The page's own crumb, between Home and this page. */
@@ -187,6 +203,12 @@ export type StockingGuide = {
     list: StorefrontList;
     image?: StorefrontListImage;
   };
+  /**
+   * Where the page's one disclosure sits. Defaults to the header, above the
+   * first shoppable link, which is what every page before /teen-rooms ships
+   * with; "footer" prints it once at the foot of the page instead.
+   */
+  disclosurePlacement?: "header" | "footer";
   manifest: StockingManifest;
   copy: StockingCardCopy;
   /**
@@ -473,7 +495,7 @@ function SectionBlock({
 
       <div className="mt-8 rounded-2xl border border-beige/30 bg-white/70 p-5 sm:p-6">
         <p className="font-serif text-xl font-semibold text-warm-dark">
-          {`Bundle total ${total ?? ""}`.trim()}
+          {`${section.totalLabel ?? "Bundle total"} ${total ?? ""}`.trim()}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-warm-gray">
           {remaining && section.budget_usd !== undefined
@@ -481,6 +503,14 @@ function SectionBlock({
             : `${pieceCount}.`}
         </p>
       </div>
+
+      {/* The section's own list card, when the room behind it has one: one
+          name, one line, one link out to her storefront list, no product data. */}
+      {section.listCard ? (
+        <div className="mt-6">
+          <StorefrontListCard list={section.listCard} level={3} toPage={false} />
+        </div>
+      ) : null}
 
       {section.note ? (
         <p className="mt-5 text-sm leading-relaxed text-taupe sm:text-base">
@@ -514,6 +544,15 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   );
   const readOn =
     readDates.size > 1 ? "the date shown on each card" : guide.verifiedDateLabel;
+  /**
+   * The dates the page's one disclosure names. A sectioned page, or a grid whose
+   * cards were read in different months, passes every card's date so the stamp
+   * never claims one month for a card read in another.
+   */
+  const disclosureDates =
+    sections || readDates.size > 1
+      ? cards.map((item) => item.verified)
+      : undefined;
 
   /** The hero frame: the 3:1 banner unless the page's own art is another shape. */
   const customHero =
@@ -607,15 +646,13 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               day one of its cards is read in a later pass; a grid whose cards
               were all read on one day keeps the page's own full date. */}
           <div className="mt-6 border-t border-beige/30 pt-5">
-            <AmazonDisclosure
-              variant="inline"
-              checked={guide.verifiedDate}
-              dates={
-                sections || readDates.size > 1
-                  ? cards.map((item) => item.verified)
-                  : undefined
-              }
-            />
+            {guide.disclosurePlacement === "footer" ? null : (
+              <AmazonDisclosure
+                variant="inline"
+                checked={guide.verifiedDate}
+                dates={disclosureDates}
+              />
+            )}
           </div>
 
           {/* The list card comes first: one name, one line, one link out. */}
@@ -695,10 +732,21 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             className="border-t border-beige/30 pt-8"
           />
 
+          {/* The page's one disclosure, when the page puts it at the foot
+              instead of in the header. Same component, same date logic. */}
+          {guide.disclosurePlacement === "footer" ? (
+            <div className="mt-12 border-t border-beige/30 pt-6">
+              <AmazonDisclosure
+                variant="inline"
+                checked={guide.verifiedDate}
+                dates={disclosureDates}
+              />
+            </div>
+          ) : null}
+
           <p className="mt-12 border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe">
             {`Prices and ratings above were read on Amazon on ${readOn} and can change.`}
           </p>
-
           {guide.related ? (
             <section className="mt-12 border-t border-beige/30 pt-8">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
