@@ -4,7 +4,7 @@
   "list_url_tag": "crystalpalino-20",
   "list_item_count": 8,
   "verified": "2026-12-05",
-  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch",
+  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 1 further piece added on 2026-12-09 from curation/wiring-batch-2026-12-09 (OXO Good Grips POP Container Set, 10 Piece), read live that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,9 +14,9 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 8,
-    "meets_star_and_buy_box_gates": 8,
-    "usable_on_page": 8,
+    "verified": 9,
+    "meets_star_and_buy_box_gates": 9,
+    "usable_on_page": 9,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -192,6 +192,26 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/71phtnIqdWL._AC_SL1500_.jpg",
       "image_alt": "Talented Kitchen food storage labels, 158 pieces, from our Pantry Organization Ideas list at Evergreen House"
+    },
+    {
+      "asin": "B07TBBL1C2",
+      "title": "OXO Good Grips POP Container Set, 10 Piece",
+      "title_length": 42,
+      "listing_title": "OXO Good Grips 10-Piece POP Food Storage Container Set",
+      "star_rating": 4.6,
+      "review_count": 4545,
+      "price": "$112.95",
+      "price_usd": 112.95,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-09",
+      "url": "https://www.amazon.com/dp/B07TBBL1C2?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/91AeTpXpYNL._AC_SL1500_.jpg",
+      "image_alt": "OXO Good Grips POP Container Set, 10 Piece, from our Pantry Organization Ideas list at Evergreen House"
     }
   ]
 }

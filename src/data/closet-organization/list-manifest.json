@@ -4,7 +4,7 @@
   "list_url_tag": "crystalpalino-20",
   "list_item_count": 8,
   "verified": "2026-12-05",
-  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch",
+  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Drawer Organizer Bins for Clothes, 12 Pack, Gray, Homemaid Living Bamboo Drawer Dividers, 8 Pack), read live that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,13 +14,13 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 8,
-    "meets_star_and_buy_box_gates": 8,
-    "usable_on_page": 8,
+    "verified": 10,
+    "meets_star_and_buy_box_gates": 10,
+    "usable_on_page": 10,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
-    "under_100_reviews": 0
+    "under_100_reviews": 1
   },
   "items": [
     {
@@ -193,6 +193,46 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81Cn1+lUraL._AC_SL1500_.jpg",
       "image_alt": "Slim Velvet Hangers, Black, 50 Pack, from our Closet Organization Ideas list at Evergreen House"
+    },
+    {
+      "asin": "B0D7ZVY57R",
+      "title": "Drawer Organizer Bins for Clothes, 12 Pack, Gray",
+      "title_length": 48,
+      "listing_title": "Drawer Organizer Clothes 12 Pack -Dresser Organizer Bins for Closet Bedroom - Baby Clothes Organizers and Storage for Nursery Organization -Drawer Organizer Divider for Sock Underwear-Grey",
+      "star_rating": 4.4,
+      "review_count": 102,
+      "price": "$29.99",
+      "price_usd": 29.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "Only 1 left in stock - order soon.",
+      "verified": "2026-12-09",
+      "url": "https://www.amazon.com/dp/B0D7ZVY57R?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71xlENOi2oL._AC_SL1500_.jpg",
+      "image_alt": "Drawer Organizer Bins for Clothes, 12 Pack, Gray, from our Closet Organization Ideas list at Evergreen House"
+    },
+    {
+      "asin": "B0C7X9HGQM",
+      "title": "Homemaid Living Bamboo Drawer Dividers, 8 Pack",
+      "title_length": 46,
+      "listing_title": "Bamboo Drawer Dividers Adjustable & Expandable, Kitchen Drawer Organizer, Ideal for Silverware, Dresser Drawers Organizer or Bedroom & Bathroom Drawers Organizers (8pk)",
+      "star_rating": 4.5,
+      "review_count": 95,
+      "price": "$48.87",
+      "price_usd": 48.87,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "Only 1 left in stock - order soon.",
+      "verified": "2026-12-09",
+      "url": "https://www.amazon.com/dp/B0C7X9HGQM?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81y7AO5e9uL._AC_SL1500_.jpg",
+      "image_alt": "Homemaid Living Bamboo Drawer Dividers, 8 Pack, from our Closet Organization Ideas list at Evergreen House"
     }
   ]
 }

@@ -19,7 +19,7 @@ import cardCopy from "~/data/pantry-organization/card-copy.json";
  * card-copy.json, keyed by ASIN, which is the page copy's card_hook block
  * lifted as-is. Nothing below is typed by hand.
  *
- * Eight pieces, and eight is the number the page states everywhere: the copy
+ * Nine pieces, and nine is the number the page states everywhere: the copy
  * must not be edited upward or downward without the manifest (build note in
  * the copy folder). The labels joined the list on 2026-11-30 and were re-read
  * with the rest of the list on 2026-12-05, so every card prints that date.
@@ -58,7 +58,7 @@ const guide: StockingGuide = {
       {
         label: "Closet Organization Ideas",
         href: "/closet-organization",
-        line: "Eight closet organizers chosen to keep a closet visible and easy to put back, read and dated the same day.",
+        line: "Ten closet organizers chosen to keep a closet visible and easy to put back, read and dated December 5 and 9, 2026.",
       },
       {
         label:

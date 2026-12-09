@@ -13,7 +13,7 @@ import cardCopy from "~/data/galentines-day-gifts/card-copy.json";
 import { GALENTINES_PARTY_NIGHT_IN_CARD } from "~/data/galentines-day-gifts/party-list";
 
 /**
- * Valentine-season list page: "Galentine's Day Gifts", nine pieces (owner
+ * Valentine-season list page: "Galentine's Day Gifts", eleven pieces (owner
  * decision 61, 2026-11-22; page built 2026-11-29). Same storefront-list template
  * as the January pages. Every product fact comes from
  * src/data/galentines-day-gifts/list-manifest.json, the merchandiser's live read

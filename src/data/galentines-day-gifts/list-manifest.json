@@ -4,7 +4,7 @@
   "list_url_tag": "crystalpalino-20",
   "list_item_count": 9,
   "verified": "2026-11-23",
-  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day",
+  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Socomi Cheesecloth Table Runner, Dusty Pink, 10 ft, grace & stella Under Eye Mask, Gold, 24 Pairs), read live that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -17,9 +17,9 @@
     "year_rule": "no piece may read the outgoing year 2026 on its title, bullets or artwork"
   },
   "summary": {
-    "verified": 9,
-    "meets_star_and_buy_box_gates": 9,
-    "usable_on_page": 9,
+    "verified": 11,
+    "meets_star_and_buy_box_gates": 11,
+    "usable_on_page": 11,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -236,6 +236,46 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/61u6yajtlJL._SL1500_.jpg",
       "image_alt": "Lip Sleeping Mask with Berry Fruit Complex, from our Galentine's Day Gifts list at Evergreen House"
+    },
+    {
+      "asin": "B0B2P4P2R4",
+      "title": "Socomi Cheesecloth Table Runner, Dusty Pink, 10 ft",
+      "title_length": 50,
+      "listing_title": "Pink Cheesecloth Table Runner Fall Boho Wedding Birthday Party Home Decor",
+      "star_rating": 4.7,
+      "review_count": 8354,
+      "price": "$7.99",
+      "price_usd": 7.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-09",
+      "url": "https://www.amazon.com/dp/B0B2P4P2R4?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/61rnDkuAHzL._AC_SL1200_.jpg",
+      "image_alt": "Socomi Cheesecloth Table Runner in dusty pink, 10 ft, from our Galentine's Day Gifts list at Evergreen House"
+    },
+    {
+      "asin": "B014E2D6BY",
+      "title": "grace & stella Under Eye Mask, Gold, 24 Pairs",
+      "title_length": 45,
+      "listing_title": "grace & stella Award Winning Eye Patches for Women (24 Pairs, Gold) - Vegan",
+      "star_rating": 4.4,
+      "review_count": 51772,
+      "price": "$20.35",
+      "price_usd": 20.35,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-09",
+      "url": "https://www.amazon.com/dp/B014E2D6BY?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71Pn4o9BvUL._SL1403_.jpg",
+      "image_alt": "grace & stella Under Eye Mask in gold, 24 pairs, from our Galentine's Day Gifts list at Evergreen House"
     }
   ]
 }
