@@ -7,6 +7,8 @@ import {
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
+import { Footer } from "~/components/Footer";
+import { Header } from "~/components/Header";
 import { generateStaticMetadata } from "~/lib/seo";
 import {
   TEEN_BOYS_ROOM_LIST,
@@ -117,5 +119,15 @@ export const Route = createFileRoute("/teen-rooms")({
 });
 
 function TeenRoomsPage() {
-  return <StockingGiftGuide guide={guide} />;
+  /* The guide template carries the page, not the site chrome (audit
+     stopper 2, 2026-12-09: a visitor arriving from a pin landed with no
+     header and no footer). The chrome goes here, around the template, so
+     the other pages built on it render exactly as they do today. */
+  return (
+    <>
+      <Header />
+      <StockingGiftGuide guide={guide} />
+      <Footer />
+    </>
+  );
 }

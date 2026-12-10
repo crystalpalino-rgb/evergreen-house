@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
@@ -6,43 +6,89 @@ import { ProductCard } from "~/components/ProductCard";
 import { AnalyticsList } from "~/components/AnalyticsList";
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { ProductFilters } from "~/components/ProductFilters";
-import { searchProducts, getFilterOptions } from "~/lib/intelligence";
+import { runSearch, loadSearchFilterOptions } from "~/lib/search-fns";
 import { generateStaticMetadata } from "~/lib/seo";
 import type { ProductFilters as PFilters } from "~/lib/intelligence";
 import type { Product, FilterOptions } from "~/lib/types";
 
 const ITEMS_PER_PAGE = 12;
 
-function useQueryParams() {
-  const [params, setParams] = useState<Record<string, string>>({});
-  
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const sp = new URLSearchParams(window.location.search);
-      const obj: Record<string, string> = {};
-      sp.forEach((v, k) => { obj[k] = v; });
-      setParams(obj);
-    }
-  }, []);
+/**
+ * The search page reads its state from the URL, through the router, not from
+ * `window.location` once on mount (audit stopper 1, 2026-12-09: a second search
+ * kept the first query's heading and results because the component never read
+ * the URL again). Every field is optional and every field is a plain scalar, so
+ * one URL carries the whole view.
+ */
+type SearchRouteParams = {
+  q?: string;
+  room?: string;
+  style?: string;
+  productType?: string;
+  material?: string;
+  color?: string;
+  mood?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  page?: number;
+};
 
-  return params;
+function text(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : undefined;
 }
 
-function buildFiltersFromParams(params: Record<string, string>): { filters: PFilters; page: number } {
+function number(value: unknown): number | undefined {
+  const parsed = Number.parseFloat(String(value ?? ""));
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function filtersFromSearch(search: SearchRouteParams): PFilters {
   const filters: PFilters = {};
-  if (params.room) filters.room = params.room;
-  if (params.style) filters.style = params.style;
-  if (params.productType) filters.productType = params.productType;
-  if (params.material) filters.material = params.material;
-  if (params.color) filters.color = params.color;
-  if (params.mood) filters.mood = params.mood;
-  if (params.minPrice) filters.minPrice = parseFloat(params.minPrice);
-  if (params.maxPrice) filters.maxPrice = parseFloat(params.maxPrice);
-  const page = parseInt(params.page || "1", 10);
-  return { filters, page };
+  if (search.room) filters.room = search.room;
+  if (search.style) filters.style = search.style;
+  if (search.productType) filters.productType = search.productType;
+  if (search.material) filters.material = search.material;
+  if (search.color) filters.color = search.color;
+  if (search.mood) filters.mood = search.mood;
+  if (search.minPrice !== undefined) filters.minPrice = search.minPrice;
+  if (search.maxPrice !== undefined) filters.maxPrice = search.maxPrice;
+  return filters;
+}
+
+/** Drop the empty fields so the URL only ever carries what is set. */
+function cleanSearch(next: SearchRouteParams): SearchRouteParams {
+  const cleaned: SearchRouteParams = {};
+  if (next.q) cleaned.q = next.q;
+  if (next.room) cleaned.room = next.room;
+  if (next.style) cleaned.style = next.style;
+  if (next.productType) cleaned.productType = next.productType;
+  if (next.material) cleaned.material = next.material;
+  if (next.color) cleaned.color = next.color;
+  if (next.mood) cleaned.mood = next.mood;
+  if (next.minPrice !== undefined) cleaned.minPrice = next.minPrice;
+  if (next.maxPrice !== undefined) cleaned.maxPrice = next.maxPrice;
+  if (next.page && next.page > 1) cleaned.page = next.page;
+  return cleaned;
 }
 
 export const Route = createFileRoute("/search")({
+  validateSearch: (search: Record<string, unknown>): SearchRouteParams => {
+    const parsedPage = Number.parseInt(String(search.page ?? ""), 10);
+    return {
+      q: text(search.q),
+      room: text(search.room),
+      style: text(search.style),
+      productType: text(search.productType),
+      material: text(search.material),
+      color: text(search.color),
+      mood: text(search.mood),
+      minPrice: number(search.minPrice),
+      maxPrice: number(search.maxPrice),
+      page: Number.isFinite(parsedPage) && parsedPage > 1 ? parsedPage : undefined,
+    };
+  },
   /* A utility page, not a landing page: noindex, and out of sitemap-pages.xml
      (2026-11-30) so it is not advertised for indexing. It still needs its own
      canonical and og:url; without them it inherited the root og:url (the
@@ -64,10 +110,12 @@ export const Route = createFileRoute("/search")({
 
 function SearchPage() {
   const navigate = useNavigate();
-  const rawParams = useQueryParams();
-  const { filters: activeFilters, page } = buildFiltersFromParams(rawParams);
-  const query = rawParams.q || "";
+  const search = Route.useSearch();
+  const query = search.q ?? "";
+  const page = search.page ?? 1;
+  const activeFilters = filtersFromSearch(search);
 
+  const [input, setInput] = useState(query);
   const [results, setResults] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
   const [availableFilters, setAvailableFilters] = useState<FilterOptions>({
@@ -76,6 +124,15 @@ function SearchPage() {
   });
   const [loading, setLoading] = useState(true);
 
+  // The box follows the URL: a new query on the same page refills it.
+  useEffect(() => {
+    setInput(query);
+  }, [query]);
+
+  const go = (next: SearchRouteParams) => {
+    navigate({ to: "/search", search: cleanSearch(next) });
+  };
+
   useEffect(() => {
     let cancelled = false;
     async function load() {
@@ -83,8 +140,15 @@ function SearchPage() {
       try {
         const offset = (page - 1) * ITEMS_PER_PAGE;
         const [searchResult, filtersResult] = await Promise.all([
-          searchProducts(query, { ...activeFilters, isActive: true }, ITEMS_PER_PAGE, offset),
-          getFilterOptions(),
+          runSearch({
+            data: {
+              query,
+              filters: { ...activeFilters, isActive: true },
+              limit: ITEMS_PER_PAGE,
+              offset,
+            },
+          }),
+          loadSearchFilterOptions(),
         ]);
         if (!cancelled) {
           setResults(searchResult.products);
@@ -103,44 +167,37 @@ function SearchPage() {
     }
     load();
     return () => { cancelled = true; };
-  }, [query, rawParams.room, rawParams.style, rawParams.productType, rawParams.material, rawParams.color, rawParams.mood, rawParams.minPrice, rawParams.maxPrice, rawParams.page]);
+  }, [query, search.room, search.style, search.productType, search.material, search.color, search.mood, search.minPrice, search.maxPrice, page]);
 
   const updateParams = (newFilters: PFilters) => {
-    const sp = new URLSearchParams();
-    if (query) sp.set("q", query);
-    if (newFilters.room) sp.set("room", newFilters.room);
-    if (newFilters.style) sp.set("style", newFilters.style);
-    if (newFilters.productType) sp.set("productType", newFilters.productType);
-    if (newFilters.material) sp.set("material", newFilters.material);
-    if (newFilters.color) sp.set("color", newFilters.color);
-    if (newFilters.mood) sp.set("mood", newFilters.mood);
-    if (newFilters.minPrice !== undefined) sp.set("minPrice", String(newFilters.minPrice));
-    if (newFilters.maxPrice !== undefined) sp.set("maxPrice", String(newFilters.maxPrice));
-    // Reset to page 1 on filter change
-    if (typeof window !== "undefined") {
-      window.history.pushState({}, "", `/search?${sp.toString()}`);
-      // Trigger a reload by navigating
-      navigate({ to: `/search?${sp.toString()}` });
-    }
+    // A filter change starts again at page one.
+    go({
+      q: query || undefined,
+      room: newFilters.room,
+      style: newFilters.style,
+      productType: newFilters.productType,
+      material: newFilters.material,
+      color: newFilters.color,
+      mood: newFilters.mood,
+      minPrice: newFilters.minPrice,
+      maxPrice: newFilters.maxPrice,
+    });
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const form = e.target as HTMLFormElement;
-    const input = form.querySelector("input") as HTMLInputElement;
-    const sp = new URLSearchParams();
-    if (input.value.trim()) sp.set("q", input.value.trim());
-    // Keep existing filters
-    if (activeFilters.room) sp.set("room", activeFilters.room);
-    if (activeFilters.style) sp.set("style", activeFilters.style);
-    if (activeFilters.productType) sp.set("productType", activeFilters.productType);
-    if (activeFilters.material) sp.set("material", activeFilters.material);
-    if (activeFilters.color) sp.set("color", activeFilters.color);
-    if (activeFilters.mood) sp.set("mood", activeFilters.mood);
-    if (typeof window !== "undefined") {
-      window.history.pushState({}, "", `/search?${sp.toString()}`);
-      navigate({ to: `/search?${sp.toString()}` });
-    }
+    // A new query starts again at page one and keeps the filters in place.
+    go({
+      q: input.trim() || undefined,
+      room: search.room,
+      style: search.style,
+      productType: search.productType,
+      material: search.material,
+      color: search.color,
+      mood: search.mood,
+      minPrice: search.minPrice,
+      maxPrice: search.maxPrice,
+    });
   };
 
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
@@ -175,7 +232,8 @@ function SearchPage() {
                 <input
                   type="text"
                   name="q"
-                  defaultValue={query}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
                   placeholder="Search by product name, brand, or style..."
                   className="w-full rounded-full border border-beige/50 bg-white py-3 pl-12 pr-5 text-warm-dark shadow-sm outline-none transition-all placeholder:text-warm-gray/60 focus:border-beige focus:shadow-md"
                 />
@@ -225,18 +283,17 @@ function SearchPage() {
                       <div className="mt-8 flex items-center justify-center gap-2">
                         {Array.from({ length: totalPages }).map((_, i) => {
                           const pg = i + 1;
-                          const sp = new URLSearchParams(rawParams as any);
-                          sp.set("page", String(pg));
                           return (
-                            <a
+                            <Link
                               key={pg}
-                              href={`/search?${sp.toString()}`}
+                              to="/search"
+                              search={cleanSearch({ ...search, page: pg })}
                               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                                 pg === page ? "bg-beige/30 text-terracotta" : "text-warm-dark hover:bg-cream-dark"
                               }`}
                             >
                               {pg}
-                            </a>
+                            </Link>
                           );
                         })}
                       </div>
@@ -250,12 +307,13 @@ function SearchPage() {
                     <p className="mt-2 text-sm text-taupe">
                       Try adjusting your search terms or clearing filters.
                     </p>
-                    <a
-                      href="/search"
+                    <Link
+                      to="/search"
+                      search={{}}
                       className="mt-4 inline-block text-sm font-medium text-terracotta transition-colors hover:text-terracotta-dark"
                     >
                       Clear all filters →
-                    </a>
+                    </Link>
                   </div>
                 )}
               </div>

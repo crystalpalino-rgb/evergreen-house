@@ -35,6 +35,9 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   // The July 2026 privacy policy was replaced by the AdSense-ready policy at
   // /privacy on 2026-11-12. The old URL must never serve the old text again.
   "/evergreen-house/privacy": "/privacy",
+  // The same policy, under the address a reader types first. It answered
+  // 404 while /privacy was live (site audit, 2026-12-09).
+  "/privacy-policy": "/privacy",
   // The eight collections that moved from /collections/<short> to
   // /collections/<short>-edit. Live pins still point at the short form.
   ...LEGACY_COLLECTION_REDIRECTS,

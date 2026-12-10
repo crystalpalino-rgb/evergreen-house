@@ -374,8 +374,19 @@ export async function getCollectionVisibleProductCount(
 // ── Full-Text Search ──
 
 /**
- * Search products using PostgreSQL full-text search with ts_rank.
- * Falls back to ILIKE when the tsvector column is empty.
+ * Search products the way a shopper types.
+ *
+ * Rewritten 2026-12-09 (audit stopper 1). Two faults were live: the filter
+ * clauses were joined into the WHERE without their WHERE, so every query the
+ * /search page made carried the is_active filter and was invalid SQL, and the
+ * error was swallowed into "0 products found"; and matching ran only through
+ * the tsvector, which is NULL on most rows, so a plain word missed the products
+ * that held it.
+ *
+ * Every word the shopper types now has to appear in the name, the brand, the
+ * editor line, the product type or the style list, and the whole phrase is also
+ * run through the tsvector so "candles" still finds a "candle holder". A name
+ * hit sorts first, then the full-text rank, then quality score.
  */
 export async function searchProducts(
   query: string,
@@ -405,56 +416,46 @@ export async function searchProducts(
     return { products: rows as unknown as Product[], total };
   }
 
-  // Build filter clauses (excluding search, which FTS handles)
+  // The filters first (never the search itself), then one bind per search term.
   const { clauses, vals } = buildFilterClauses({ ...filters, isActive: true, search: undefined });
-  let idx = vals.length + 1;
+  const params: unknown[] = [...vals];
+  const bind = (value: unknown): string => {
+    params.push(value);
+    return `$${params.length}`;
+  };
 
-  // Check if any products have NULL tsvector
-  const nullCheck = await db`
-    SELECT EXISTS(SELECT 1 FROM products WHERE full_text_search IS NULL AND is_active = true) as has_null
-  `;
-  const hasNull = (nullCheck as any[])[0]?.has_null ?? true;
+  // Shopper-typed words: lowercased, punctuation dropped, six at most.
+  const tokens = trimmed
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 6);
 
-  let whereClause: string;
-  let queryVals = [...vals];
+  // Every word has to land somewhere on the row.
+  const termClauses = tokens.map((token) => {
+    const like = bind(`%${token}%`);
+    return `(name ILIKE ${like} OR brand ILIKE ${like} OR editor_note ILIKE ${like} OR product_type ILIKE ${like} OR array_to_string(style, ' ') ILIKE ${like})`;
+  });
+  const termMatch = termClauses.length > 0 ? `(${termClauses.join(" AND ")})` : "true";
 
-  if (!hasNull) {
-    // Pure FTS
-    const pIdx = idx;
-    whereClause = clauses.length > 0
-      ? `${clauses.join(" AND ")} AND full_text_search @@ plainto_tsquery('english', $${pIdx})`
-      : `full_text_search @@ plainto_tsquery('english', $${pIdx})`;
-    queryVals.push(trimmed);
-    idx++;
+  // The same words as a prefix tsquery, so word forms still match.
+  const tsParam = tokens.length > 0 ? bind(tokens.map((token) => `${token}:*`).join(" & ")) : "";
 
-    const countQuery = `SELECT count(*)::int as total FROM products WHERE ${whereClause}`;
-    const countRows = await db.query(countQuery, queryVals);
-    const total = (countRows as any[])[0]?.total ?? 0;
+  const searchClause = tsParam
+    ? `(${termMatch} OR full_text_search @@ to_tsquery('english', ${tsParam}))`
+    : termMatch;
 
-    const tsRank = `ts_rank(full_text_search, plainto_tsquery('english', $${pIdx}))`;
-    const selectQuery = `SELECT *, ${tsRank} AS rank FROM products WHERE ${whereClause} ORDER BY rank DESC LIMIT ${limit ?? 12} OFFSET ${offset ?? 0}`;
-    const rows = await db.query(selectQuery, queryVals);
-    return { products: rows as unknown as Product[], total };
-  }
+  const where = `WHERE ${[...clauses, searchClause].join(" AND ")}`;
 
-  // Mixed: ILIKE fallback for NULL tsvector + FTS for populated ones
-  const likeVal = `%${trimmed}%`;
-  const qIdx = idx;
-  const lIdx = idx + 1;
-  const searchClause = `(full_text_search @@ plainto_tsquery('english', $${qIdx}) OR (full_text_search IS NULL AND (name ILIKE $${lIdx} OR editor_note ILIKE $${lIdx} OR brand ILIKE $${lIdx})))`;
-  queryVals.push(trimmed, likeVal);
-  idx += 2;
-
-  whereClause = clauses.length > 0
-    ? `${clauses.join(" AND ")} AND ${searchClause}`
-    : `WHERE ${searchClause}`;
-
-  const countQuery = `SELECT count(*)::int as total FROM products ${whereClause}`;
-  const countRows = await db.query(countQuery, queryVals);
+  const countQuery = `SELECT count(*)::int as total FROM products ${where}`;
+  const countRows = await db.query(countQuery, params);
   const total = (countRows as any[])[0]?.total ?? 0;
 
-  const selectQuery = `SELECT * FROM products ${whereClause} ORDER BY quality_score DESC NULLS LAST LIMIT ${limit ?? 12} OFFSET ${offset ?? 0}`;
-  const rows = await db.query(selectQuery, queryVals);
+  const nameHit = bind(`%${trimmed.toLowerCase()}%`);
+  const rank = tsParam ? `ts_rank(full_text_search, to_tsquery('english', ${tsParam}))` : "0";
+  const selectQuery = `SELECT * FROM products ${where} ORDER BY (name ILIKE ${nameHit}) DESC, ${rank} DESC, quality_score DESC NULLS LAST, id LIMIT ${limit ?? 12} OFFSET ${offset ?? 0}`;
+  const rows = await db.query(selectQuery, params);
   return { products: rows as unknown as Product[], total };
 }
 
