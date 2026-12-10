@@ -262,6 +262,11 @@ cat > .vercel/output/config.json <<'JSON'
       "permanent": true
     },
     {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
       "source": "/product/dwllza-kitchen-cereal-containers-storage-organization",
       "destination": "/product/dwllza-kitchen-cereal-containers-storage",
       "statusCode": 301
