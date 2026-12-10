@@ -25,13 +25,19 @@ export const Route = createFileRoute("/lifestyle/")({
       return { products: [] as Product[] };
     }
   },
+  /* The lifestyle path is retired (owner decision 2026-12-10). The page stays
+     live and keeps its URL, but it is a raw grid with no hero, stamp or capture,
+     so it carries noindex, follow and is out of the nav and the footer. */
   head: () => {
     const seo = generateStaticMetadata(
       "Shop by Lifestyle",
       "Curated home finds for real life - Small Space Living, Organization, Hosting, and Work From Home.",
       "/lifestyle"
     );
-    return { meta: seo.meta, links: seo.links };
+    return {
+      meta: [...seo.meta, { name: "robots", content: "noindex, follow" }],
+      links: seo.links,
+    };
   },
   component: LifestylePage,
 });

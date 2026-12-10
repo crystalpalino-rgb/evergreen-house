@@ -34,7 +34,12 @@ export const Route = createFileRoute("/lifestyle/$slug")({
   head: ({ loaderData }) => {
     const label = loaderData?.label || "Lifestyle";
     const seo = generateStaticMetadata(label, `Curated home finds for ${label.toLowerCase()} - editor-approved picks that work the way you do.`, `/lifestyle/${loaderData?.slug || ""}`);
-    return { meta: seo.meta, links: seo.links };
+    /* Retired path (owner decision 2026-12-10): the URL stays live, the page
+       carries noindex, follow and it is out of the nav and the footer. */
+    return {
+      meta: [...seo.meta, { name: "robots", content: "noindex, follow" }],
+      links: seo.links,
+    };
   },
   component: LifestyleSlugPage,
 });
