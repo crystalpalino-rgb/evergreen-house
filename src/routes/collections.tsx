@@ -7,8 +7,19 @@ import { getEditSummaries, type EditCardData } from "~/lib/edits";
 import { hideListedEdits } from "~/lib/edit-listing";
 import { getAllCollections, getCollectionVisibleProductCount } from "~/lib/intelligence";
 import { collectionPageHref, RETIRED_COLLECTION_SLUGS } from "~/lib/legacy-redirects";
+import { CANONICAL_ROOMS } from "~/lib/rooms-list";
 import { generateStaticMetadata } from "~/lib/seo";
 import type { Collection } from "~/lib/types";
+
+/** One tile in the By Room group, built from the canonical room list. */
+type RoomTileData = {
+  href: string;
+  label: string;
+  description: string;
+  image?: string;
+  gradient?: string;
+  productCount?: number;
+};
 
 /* Which collection sits in which group on this index (owner decision 37,
    2026-11-14). Grouping only: no URL changes, so every one of these pages keeps
@@ -79,6 +90,25 @@ export const Route = createFileRoute("/collections")({
           !SEASON_SLUGS.includes(c.slug) &&
           !ESSENTIALS_SLUGS.includes(c.slug)
       );
+      /* The By Room group reads the one canonical room list (owner rulings
+         2026-12-09): every room, in the same order and under the same label as
+         the BY ROOM dropdown, the homepage and /rooms. The count and photo come
+         from the room's collection row where one has products; a room whose
+         collection rule is empty still gets its tile, because the tile points at
+         the room page, which is a real page with real products. */
+      const roomTiles = CANONICAL_ROOMS.map((room) => {
+        const col = roomCollections.find(
+          (c) => c.slug === (room.collectionSlug ?? room.slug)
+        );
+        return {
+          href: room.href,
+          label: room.label,
+          description: room.description,
+          image: col?.image_url || room.image,
+          gradient: room.gradient,
+          productCount: col ? col.productCount : undefined,
+        };
+      });
       const seasonCollections = SEASON_SLUGS.map((slug) =>
         live.find((c) => c.slug === slug)
       ).filter(
@@ -92,6 +122,7 @@ export const Route = createFileRoute("/collections")({
 
       return {
         edits,
+        roomTiles,
         roomCollections,
         seasonCollections,
         essentialsCollections,
@@ -101,6 +132,7 @@ export const Route = createFileRoute("/collections")({
       console.error("Collections loader error:", err);
       return {
         edits,
+        roomTiles: [] as RoomTileData[],
         roomCollections: [] as CollectionWithCount[],
         seasonCollections: [] as CollectionWithCount[],
         essentialsCollections: [] as CollectionWithCount[],
@@ -207,10 +239,72 @@ function CollectionCard({
   );
 }
 
+function RoomTile({ tile }: { tile: RoomTileData }) {
+  return (
+    <a
+      href={tile.href}
+      className="group rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md overflow-hidden"
+    >
+      <div className="aspect-[4/3] overflow-hidden bg-cream-dark">
+        {tile.image ? (
+          <div
+            className="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+            style={{ backgroundImage: `url(${tile.image})` }}
+          />
+        ) : (
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{ background: tile.gradient }}
+          >
+            <span className="font-serif text-5xl text-white/70 italic">
+              {tile.label.charAt(0)}
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="p-5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-taupe">
+          By Room
+        </span>
+        <h2 className="mt-1 font-serif text-xl font-semibold text-warm-dark">
+          {tile.label}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-warm-gray line-clamp-2">
+          {tile.description}
+        </p>
+        <div className="mt-3 flex items-center justify-between">
+          <span className="text-xs text-taupe">
+            {tile.productCount === undefined
+              ? "Shop the room"
+              : `${tile.productCount} ${tile.productCount === 1 ? "product" : "products"}`}
+          </span>
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-terracotta transition-colors group-hover:text-terracotta-dark">
+            Explore
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </a>
+  );
+}
+
 function CollectionsPage() {
   const {
     edits,
-    roomCollections,
+    roomTiles,
     seasonCollections,
     essentialsCollections,
     otherCollections,
@@ -289,15 +383,16 @@ function CollectionsPage() {
               </div>
             </div>
 
-            {/* Room collections */}
-            {roomCollections.length > 0 && (
+            {/* Room collections: the one canonical room list, so this group
+                matches the BY ROOM dropdown, the homepage and /rooms. */}
+            {roomTiles.length > 0 && (
               <div className="mb-14">
                 <h2 className="font-serif text-2xl font-semibold text-warm-dark mb-6">
                   By Room
                 </h2>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {roomCollections.map((col) => (
-                    <CollectionCard key={col.slug} col={col} />
+                  {roomTiles.map((tile) => (
+                    <RoomTile key={tile.href} tile={tile} />
                   ))}
                 </div>
               </div>
@@ -357,7 +452,7 @@ function CollectionsPage() {
             )}
 
             {/* Empty state */}
-            {roomCollections.length === 0 &&
+            {roomTiles.length === 0 &&
               seasonCollections.length === 0 &&
               essentialsCollections.length === 0 &&
               otherCollections.length === 0 && (

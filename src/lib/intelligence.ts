@@ -466,7 +466,7 @@ const ROOM_LABELS: Record<string, string> = {
   bedroom: "Bedroom",
   kitchen: "Kitchen",
   bathroom: "Bathroom",
-  patio: "Patio",
+  patio: "Patio & Outdoor",
   storage: "Storage",
   laundry: "Laundry",
   entryway: "Entryway",

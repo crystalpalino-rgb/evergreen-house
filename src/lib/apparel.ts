@@ -83,6 +83,19 @@ export const APPAREL_FALLBACK_BUCKET = {
   intro: "Other pieces our editors are loving right now.",
 };
 
+/**
+ * The buckets the header dropdown and the mobile drawer link to.
+ *
+ * Shoes & Boots is held back (owner ruling 2026-12-09, item 102): there is no
+ * real footwear edit yet, so the menu stops promising one. The bucket itself
+ * stays in APPAREL_BUCKETS, because the /apparel page builds its sections from
+ * products and the group returns on its own the day footwear stock arrives.
+ * Nothing links to /apparel#shoes-boots now, so that anchor needs no change.
+ */
+export const MENU_APPAREL_BUCKETS: ApparelBucket[] = APPAREL_BUCKETS.filter(
+  (bucket) => bucket.id !== "shoes-boots"
+);
+
 /** Pure bucket assignment for one product, by id order of APPAREL_BUCKETS. */
 export function apparelBucketId(name: string | null | undefined): string {
   const value = name || "";

@@ -1,0 +1,159 @@
+/**
+ * The one canonical room list (owner rulings, 2026-12-09, items 101 to 104).
+ *
+ * Before this file, four lists disagreed about how many rooms the house has:
+ * the BY ROOM dropdown carried eleven, the homepage Explore by Room block nine,
+ * /rooms eleven (two of them seasons, not rooms) and /collections whatever the
+ * database happened to hold. Every one of those now reads this list, so a room
+ * is added, renamed or reordered in exactly one place.
+ *
+ * Rules the order follows:
+ * - Kids Room Makeovers sits immediately after Bedroom and Teen Rooms
+ *   immediately after it (owner, 12-05 and 12-09, permanent).
+ * - Seasons are not rooms, so January Reset and Holiday are not here: they live
+ *   in the SHOP THE EDITS dropdown and the Holiday top level link.
+ * - One label per room everywhere it appears. The fuller label wins, so the
+ *   room the header used to call "Outdoor" is "Patio & Outdoor" in every list,
+ *   menu and page heading.
+ *
+ * No URL changed when this list was introduced: every href below is the page
+ * that was already live.
+ */
+
+export interface RoomEntry {
+  /** The label every list, menu and page heading uses. */
+  label: string;
+  /** The canonical page for the room. */
+  href: string;
+  /** The /room/<slug> slug, where the room has a room page. */
+  slug?: string;
+  /** The `collections` row behind the room, where one exists. */
+  collectionSlug?: string;
+  /** One editorial line, shown under the tile on the /rooms index. */
+  description: string;
+  /** Photo for the homepage tile. */
+  image?: string;
+  /** Fallback plate for a room with no photo of its own yet (Apparel). */
+  gradient?: string;
+}
+
+export const CANONICAL_ROOMS: readonly RoomEntry[] = [
+  {
+    label: "Living Room",
+    href: "/room/living-room",
+    slug: "living-room",
+    collectionSlug: "living-room",
+    description:
+      "The heart of the home - comfortable seating, warm lighting, and pieces that invite conversation",
+    image: "/images/living-room.jpg",
+  },
+  {
+    label: "Bedroom",
+    href: "/room/bedroom",
+    slug: "bedroom",
+    collectionSlug: "bedroom",
+    description:
+      "A restful retreat with layered bedding, soft textures, and calming neutrals",
+    image: "/images/bedroom.jpg",
+  },
+  {
+    label: "Kids Room Makeovers",
+    href: "/kids-room-makeovers",
+    description:
+      "Styled rooms to aim for, and the finds that build the look piece by piece",
+    image: "/images/kids-room-makeovers-boy.jpg",
+  },
+  {
+    label: "Teen Rooms",
+    href: "/teen-rooms",
+    description:
+      "Two rooms, two points of view: eight pieces for a teen boy's room and eight for a teen girl's",
+    image: "/images/teen-rooms-boys-room.jpg",
+  },
+  {
+    label: "Kitchen",
+    href: "/room/kitchen",
+    slug: "kitchen",
+    collectionSlug: "kitchen",
+    description:
+      "Beautiful and functional - tools, serveware, and decor that earn their place",
+    image: "/images/kitchen.jpg",
+  },
+  {
+    label: "Bathroom",
+    href: "/room/bathroom",
+    slug: "bathroom",
+    collectionSlug: "bathroom",
+    description:
+      "Spa-like touches, plush towels, and storage that feels intentional",
+    image: "/images/bathroom.jpg",
+  },
+  {
+    label: "Dining Room",
+    href: "/room/dining-room",
+    slug: "dining-room",
+    collectionSlug: "dining-room",
+    description:
+      "Tablescapes, lighting, and serveware for everyday meals and special gatherings",
+    image: "/images/dining-room.jpg",
+  },
+  {
+    label: "Home Office",
+    href: "/room/office",
+    slug: "office",
+    collectionSlug: "office",
+    description:
+      "A workspace that inspires focus and feels like part of the home",
+    image: "/images/home-office.jpg",
+  },
+  {
+    label: "Entryway",
+    href: "/room/entryway",
+    slug: "entryway",
+    collectionSlug: "entryway",
+    description:
+      "First impressions matter - a collected, welcoming way in",
+    image: "/images/edit-entryway-edit-hero-hallway.jpg",
+  },
+  {
+    label: "Patio & Outdoor",
+    href: "/room/patio",
+    slug: "patio",
+    collectionSlug: "patio",
+    description:
+      "Create an outdoor sanctuary with weather-worthy pieces that bring the indoors out",
+    image: "/images/patio.jpg",
+  },
+  {
+    label: "Pantry",
+    href: "/room/pantry",
+    slug: "pantry",
+    collectionSlug: "pantry",
+    description:
+      "Clear containers, calm shelves, and a system you can keep",
+    image: "/images/kitchen.jpg",
+  },
+  {
+    label: "Apparel",
+    href: "/apparel",
+    description:
+      "The pieces our editors wear while living in these rooms: soft pajamas, robes, and quiet layers",
+    /* /apparel has no hero photograph of its own yet, so the homepage tile
+       takes the warm sand plate rather than a borrowed room photo. */
+    gradient: "linear-gradient(135deg, #d8c9b6 0%, #b9a68f 100%)",
+  },
+];
+
+/** Label plus href for the dropdowns, the drawer and the footer. */
+export const ROOM_MENU_ITEMS: { label: string; href: string }[] =
+  CANONICAL_ROOMS.map(({ label, href }) => ({ label, href }));
+
+/** Room label by /room/<slug> or collections slug, for headings and chips. */
+export const ROOM_LABELS_BY_SLUG: Record<string, string> = CANONICAL_ROOMS.reduce(
+  (acc, room) => {
+    if (room.slug) acc[room.slug] = room.label;
+    if (room.collectionSlug) acc[room.collectionSlug] = room.label;
+    return acc;
+  },
+  {} as Record<string, string>
+);

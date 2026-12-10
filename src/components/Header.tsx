@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { APPAREL_BUCKETS } from "~/lib/apparel";
+import { MENU_APPAREL_BUCKETS } from "~/lib/apparel";
+import { ROOM_MENU_ITEMS } from "~/lib/rooms-list";
 
 interface ShopSubItem {
   label: string;
@@ -12,46 +13,36 @@ interface ShopCategory {
   items: ShopSubItem[];
 }
 
-/* Approved simplified top level nav (owner, 2026-10-10): exactly three items.
-   The logo is the way home, Journal, About, Contact and the policy page live in
-   the footer, and every other destination is reachable from the two dropdowns
-   below and from the mobile drawer. */
+/* Top level nav. The three shop paths come first, then the Journal and About
+   (owner rulings 2026-12-09): the Journal is one of our three shopping paths
+   and was only reachable from the footer and the homepage, and About moves out
+   of the SHOP THE EDITS dropdown into the nav proper. Holiday appears once,
+   here, and not again inside the By Season group. */
 const NAV_ITEMS = [
   { label: "SHOP THE EDITS", href: "/collections" },
   { label: "BY ROOM", href: "/rooms" },
   { label: "HOLIDAY", href: "/collection/holiday" },
+  { label: "JOURNAL", href: "/blog" },
+  { label: "ABOUT", href: "/about" },
 ];
 
 const NAV_LINK_CLASS =
   "text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-colors";
 
-/* The ten room pages (shop audit item 4, 2026-11-15: the Laundry Room tile and
-   page retired into Bathroom, so the link goes with it). Kids Room Makeovers is
-   a room page, not a season, so it sits here for good (owner, 2026-12-05),
-   directly after Bedroom. The dropdown is the only home these need now that BY
-   ROOM is a top level item, so it must stay complete. */
-const ROOM_ITEMS: ShopSubItem[] = [
-  { label: "Living Room", href: "/room/living-room" },
-  { label: "Bedroom", href: "/room/bedroom" },
-  { label: "Kids Room Makeovers", href: "/kids-room-makeovers" },
-  { label: "Teen Rooms", href: "/teen-rooms" },
-  { label: "Kitchen", href: "/room/kitchen" },
-  { label: "Bathroom", href: "/room/bathroom" },
-  { label: "Dining Room", href: "/room/dining-room" },
-  { label: "Home Office", href: "/room/office" },
-  { label: "Entryway", href: "/room/entryway" },
-  { label: "Outdoor", href: "/room/patio" },
-  { label: "Pantry", href: "/room/pantry" },
-];
+/* The room dropdown reads the one canonical room list in ~/lib/rooms-list, so
+   it can never disagree with the homepage, /rooms, /collections or the footer
+   about how many rooms there are or what they are called. */
+const ROOM_ITEMS: ShopSubItem[] = ROOM_MENU_ITEMS;
 
 const SHOP_CATEGORIES: ShopCategory[] = [
   {
     category: "By Season",
     items: [
-      { label: "Holiday", href: "/collection/holiday" },
+      /* Holiday is the top level link, so it is not repeated here. Spring and
+         Summer are hidden until their season (owner ruling 2026-12-09); their
+         pages stay live and keep their URLs, and they come back to this list
+         when the season turns. */
       { label: "January Reset", href: "/seasonal" },
-      { label: "Spring", href: "/collection/spring" },
-      { label: "Summer", href: "/collection/summer" },
     ],
   },
   {
@@ -68,10 +59,11 @@ const SHOP_CATEGORIES: ShopCategory[] = [
 /* Apparel keeps its /apparel groups as links, folded into the SHOP THE EDITS
    dropdown and the mobile drawer. The bucket ids come from ~/lib/apparel, which
    is also what the /apparel page renders its sections from, so the menu can
-   never drift from the anchors that exist on the page. */
+   never drift from the anchors that exist on the page. Shoes & Boots is not in
+   the menu until there is a real footwear edit (owner ruling 2026-12-09). */
 const APPAREL_LINKS: ShopSubItem[] = [
   { label: "All Apparel", href: "/apparel" },
-  ...APPAREL_BUCKETS.map((bucket) => ({
+  ...MENU_APPAREL_BUCKETS.map((bucket) => ({
     label: bucket.label,
     href: `/apparel#${bucket.id}`,
   })),
@@ -208,12 +200,6 @@ export function Header() {
                             {it.label}
                           </a>
                         ))}
-                        <a
-                          href="/about"
-                          className="ml-auto text-xs font-semibold uppercase tracking-wider text-midnight/70 transition-colors hover:text-burgundy"
-                        >
-                          About
-                        </a>
                       </div>
                     </div>
                   ) : (
@@ -491,13 +477,11 @@ export function Header() {
             )}
           </div>
 
-          {/* Pages that moved out of the top level nav */}
+          {/* Pages that are not shop destinations. Journal and About moved up
+              into the top level nav (owner rulings 2026-12-09), so only Contact
+              is left here. */}
           <div className="border-t border-midnight/10 pt-1">
-            {[
-              { label: "About", href: "/about" },
-              { label: "Journal", href: "/blog" },
-              { label: "Contact", href: "/contact" },
-            ].map((it) => (
+            {[{ label: "Contact", href: "/contact" }].map((it) => (
               <a
                 key={it.label}
                 href={it.href}

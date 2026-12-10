@@ -15,7 +15,7 @@ export const CARD_ROOM_LABELS: Record<string, string> = {
   kitchen: "Kitchen",
   bathroom: "Bathroom",
   office: "Home Office",
-  patio: "Patio and Outdoor",
+  patio: "Patio & Outdoor",
   entryway: "Entryway",
   "dining-room": "Dining Room",
   laundry: "Laundry Room",

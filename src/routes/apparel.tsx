@@ -17,10 +17,13 @@ import {
 import type { Product } from "~/lib/types";
 
 const APPAREL_TITLE = "Apparel & Loungewear";
+/* Rewritten 2026-12-09 (owner ruling 102): the intro and the meta description
+   both promised boots, and there is no footwear edit yet. Footwear wording
+   comes back with the pieces, not before them. */
 const APPAREL_INTRO =
-  "The pieces our editors actually wear while living in the rooms we write about: soft pajama sets and robes for slow mornings, cardigans and oversize sweatshirts for the cold months, and boots that handle a real winter. Same standard as everything else in the house - natural fabrics where they matter, colors that stay quiet, and cuts that will still look right in five years.";
+  "The pieces our editors actually wear while living in the rooms we write about: soft pajama sets and robes for slow mornings, and cardigans and oversize sweatshirts for the cold months. Same standard as everything else in the house - natural fabrics where they matter, colors that stay quiet, and cuts that will still look right in five years.";
 const APPAREL_DESCRIPTION =
-  "Shop our editors' apparel and loungewear finds for women: pajama sets, robes, cardigans, sweaters, jackets, boots, and everyday basics chosen to feel as considered as the rest of your home.";
+  "Shop our editors' apparel and loungewear finds for women: pajama sets, robes, cardigans, sweaters, jackets, and everyday basics chosen to feel as considered as the rest of your home.";
 
 const APPAREL_FAQS = [
   {
