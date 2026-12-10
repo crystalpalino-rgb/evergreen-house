@@ -25,11 +25,7 @@ import { sql } from "~/db";
 import type { Product } from "~/lib/types";
 import { canonicalProductSlug, productNameToSlug } from "~/lib/product-slug";
 import { RETIRED_PRODUCT_REDIRECTS } from "~/lib/legacy-redirects";
-import {
-  VALENTINE_PAGE_PATH,
-  getValentineProduct,
-  getValentineSiblings,
-} from "~/lib/valentine-products";
+import { getListProduct } from "~/lib/list-products";
 import { trackAffiliateClick, trackViewItem } from "~/lib/analytics";
 import { useEffect } from "react";
 
@@ -91,17 +87,21 @@ export const Route = createFileRoute("/product/$slug")({
           }
         }
 
-        // ── Valentine list pieces: their figures live in the checked-in
+        // ── List-page pieces: their figures live in the checked-in
         //    merchandiser manifest, not in the products table, so they resolve
-        //    from src/lib/valentine-products.ts. Because there is no row, no
-        //    room grid, edit, sitemap or merchant feed can ever pick one up.
-        const valentine = getValentineProduct(slug);
-        if (valentine) {
+        //    from src/lib/list-products.ts. Because there is no row, no room
+        //    grid, edit, sitemap or merchant feed can ever pick one up.
+        const listed = getListProduct(slug);
+        if (listed) {
           return {
-            product: valentine as unknown as Product,
-            related: getValentineSiblings(slug) as unknown as Product[],
+            product: listed.product as unknown as Product,
+            related: listed.siblings as unknown as Product[],
             slug,
-            valentine: true,
+            listPage: {
+              label: listed.pageLabel,
+              href: listed.pagePath,
+              relatedLine: listed.relatedLine,
+            },
           };
         }
 
@@ -110,13 +110,13 @@ export const Route = createFileRoute("/product/$slug")({
 
       const related = await getRelatedProducts(product.id, 6);
 
-      return { product, related, slug, valentine: false };
+      return { product, related, slug, listPage: null };
     } catch (err) {
       // Never swallow router control-flow signals (404 or 301 redirect).
       if (isNotFound(err)) throw err;
       if (isRedirect(err)) throw err;
       console.error("Product loader error:", err);
-      return { product: null, related: [], slug, valentine: false };
+      return { product: null, related: [], slug, listPage: null };
     }
   },
   head: ({ loaderData }) => {
@@ -137,9 +137,9 @@ export const Route = createFileRoute("/product/$slug")({
         seo_description: product.seo_description,
       },
       canonicalProductSlug(product),
-      // A Valentine piece carries its own listing photo and its measured size,
+      // A list-page piece carries its own listing photo and its measured size,
       // so Pinterest reads a real product image with truthful dimensions.
-      (loaderData as any)?.valentine
+      (loaderData as any)?.listPage
         ? {
             image: (product as any).image_url ?? undefined,
             imageWidth: (product as any).og_image_width ?? undefined,
@@ -180,8 +180,12 @@ function verifiedLabel(iso: string | null | undefined): string | null {
 function ProductPage() {
   const data = Route.useLoaderData();
   const { product, related } = data;
-  /** A piece from the Valentine list: manifest-backed, no products-table row. */
-  const isValentine = Boolean((data as any).valentine);
+  /** A piece from a list page: manifest-backed, no products-table row. */
+  const listPage = (data as any).listPage as {
+    label: string;
+    href: string;
+    relatedLine: string;
+  } | null;
 
   // view_item: one push per product page mount, client-side only.
   useEffect(() => {
@@ -234,10 +238,10 @@ function ProductPage() {
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    // A Valentine piece sits on a list page, not in a room, so its crumb is the
+    // A list-page piece sits on a list page, not in a room, so its crumb is the
     // list it lives on. Every other product keeps the Rooms crumb.
-    ...(isValentine
-      ? [{ label: "Valentine Decor", href: VALENTINE_PAGE_PATH }]
+    ...(listPage
+      ? [{ label: listPage.label, href: listPage.href }]
       : [
           { label: "Rooms", href: "/rooms" },
           // The room crumb only carries a link when the room is approved as public
@@ -334,9 +338,9 @@ function ProductPage() {
                   </p>
                 )}
 
-                {/* The date these figures were read live on Amazon. A Valentine
-                    piece carries it from the manifest; a DB row stamps its cards
-                    elsewhere, so nothing else prints here. */}
+                {/* The date these figures were read live on Amazon. A
+                    list-page piece carries it from the manifest; a DB row
+                    stamps its cards elsewhere, so nothing else prints here. */}
                 {verifiedLabel((p as any).verified) ? (
                   <p className="mt-1 text-xs text-taupe">
                     {`Verified ${verifiedLabel((p as any).verified)}`}
@@ -375,7 +379,12 @@ function ProductPage() {
                 {hasAmazonUrl && (
                   <>
                     <div className="mt-3">
-                      <AmazonDisclosure variant="inline" />
+                      {/* A list-page piece names the month its own figures
+                          were read in, the same date its card prints. */}
+                      <AmazonDisclosure
+                        variant="inline"
+                        checked={listPage ? ((p as any).verified ?? null) : undefined}
+                      />
                     </div>
                     <p className="mt-2 text-xs text-taupe/70">
                       Shipping and returns are handled by Amazon. Standard US shipping usually
@@ -450,8 +459,8 @@ function ProductPage() {
                 You Might Also Love
               </h2>
               <p className="mt-2 text-warm-gray">
-                {isValentine
-                  ? "The other pieces from the Valentine list, every rating, count and price read live and dated."
+                {listPage
+                  ? listPage.relatedLine
                   : `Pieces that pair beautifully with this ${roomLabel.toLowerCase()} find - chosen by our editors for the same timeless aesthetic.`}
               </p>
               <AnalyticsList id="related-products" name="You Might Also Love" items={related.slice(0, 4)}>
