@@ -45,15 +45,9 @@ const SHOP_CATEGORIES: ShopCategory[] = [
       { label: "January Reset", href: "/seasonal" },
     ],
   },
-  {
-    category: "By Lifestyle",
-    items: [
-      { label: "Small Space Living", href: "/lifestyle/small-spaces" },
-      { label: "Organization", href: "/lifestyle/organization" },
-      { label: "Hosting", href: "/lifestyle/hosting" },
-      { label: "Work From Home", href: "/lifestyle/work-from-home" },
-    ],
-  },
+  /* By Lifestyle is retired (owner decision 2026-12-10): the four /lifestyle
+     pages stay live and keep their URLs, but they are noindex and no longer
+     linked from the nav or the footer. */
 ];
 
 /* Apparel keeps its /apparel groups as links, folded into the SHOP THE EDITS
