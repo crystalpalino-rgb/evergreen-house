@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Footer } from "~/components/Footer";
+import { Header } from "~/components/Header";
 
 import {
   StockingGiftGuide,
@@ -108,5 +110,15 @@ export const Route = createFileRoute("/new-year-organized-home")({
 });
 
 function NewYearOrganizedHomePage() {
-  return <StockingGiftGuide guide={guide} />;
+  /* Site chrome (audit, 2026-12-10): the guide template carries the page, not
+     the header and footer, so a visitor arriving from a pin had no way to move
+     around the site. The chrome goes here, around the page, so the shared
+     template and the pages already carrying it render exactly as before. */
+  return (
+    <>
+      <Header />
+      <StockingGiftGuide guide={guide} />
+      <Footer />
+    </>
+  );
 }

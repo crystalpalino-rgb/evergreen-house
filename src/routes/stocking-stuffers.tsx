@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Footer } from "~/components/Footer";
+import { Header } from "~/components/Header";
 
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
@@ -256,8 +258,14 @@ function GiftCard({ item }: { item: ManifestItem }) {
 }
 
 function StockingStuffersPage() {
+  /* Site chrome (audit, 2026-12-10): the guide template carries the page, not
+     the header and footer, so a visitor arriving from a pin had no way to move
+     around the site. The chrome goes here, around the page, so the shared
+     template and the pages already carrying it render exactly as before. */
   return (
-    <main>
+    <>
+      <Header />
+      <main>
       <Breadcrumbs items={breadcrumbItems} />
       <div className="bg-cream py-8 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -359,5 +367,7 @@ function StockingStuffersPage() {
       </div>
       <EmailSignup />
     </main>
+      <Footer />
+    </>
   );
 }
