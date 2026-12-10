@@ -15,8 +15,8 @@ import { siteDate } from "~/lib/homepage-season";
  * is evaluated at module load: a long-lived server instance cannot serve a list
  * decided on the day it booted.
  *
- * A post leaves this file once it is live, and its card moves to EDITOR_PICKS in
- * src/routes/blog/index.tsx like every other post.
+ * A post leaves this file once it is live, and its card moves to JOURNAL_POSTS in
+ * src/lib/journal-posts.ts like every other post.
  */
 export interface ScheduledPost {
   /** The day it joins the index, YYYY-MM-DD, in the site's timezone. */
@@ -26,6 +26,10 @@ export interface ScheduledPost {
   href: string;
   /** The card's date, in words, matching the post's own byline. */
   dateLabel: string;
+  /** The post's own hero, the same file its og:image points at. */
+  image?: string;
+  /** Room, edit or season, for the related row at the foot of a post. */
+  topics?: string[];
 }
 
 export const SCHEDULED_POSTS: ScheduledPost[] = [
@@ -36,6 +40,8 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       "January is my reset month, and not in the glossy, new year new me way. The reset I actually do, one room at a time, in small pieces, with permission to stop before it is perfect.",
     href: "/blog/the-january-reset-room-by-room-checklist",
     dateLabel: "December 26, 2026",
+    image: "/images/january-reset-hero-2026-12-01.jpg",
+    topics: ["january-reset", "organization"],
   },
   {
     publishDate: "2026-12-29",
@@ -44,6 +50,8 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       "Our dining room had become a very expensive storage unit with a table in it. What brought it back was light that flatters the evening, chairs that survive real kids, and a table that can be cleared in two minutes.",
     href: "/blog/the-dining-room-we-actually-eat-in",
     dateLabel: "December 29, 2026",
+    image: "/images/dining-room.jpg",
+    topics: ["dining-room"],
   },
   {
     publishDate: "2027-01-02",
@@ -52,6 +60,8 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       "Every January I used to make two lists, one for the house and one for the money, like the two problems had never met. This year I noticed they are the same list, and both of them calm down with the same handful of boring, repeatable moves.",
     href: "/blog/a-january-reset-for-the-house-and-the-budget",
     dateLabel: "January 2, 2027",
+    image: "/images/january-pantry-organization-hero.jpg",
+    topics: ["january-reset", "budget", "organization"],
   },
 ];
 
