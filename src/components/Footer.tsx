@@ -1,3 +1,5 @@
+import { ROOM_MENU_ITEMS } from "~/lib/rooms-list";
+
 export function Footer() {
   return (
     <footer className="border-t border-soft-white/10 bg-midnight text-soft-white">
@@ -23,16 +25,10 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2">
               {[
-                { label: "Living Room", href: "/room/living-room" },
-                { label: "Bedroom", href: "/room/bedroom" },
-                { label: "Kitchen", href: "/room/kitchen" },
-                { label: "Bathroom", href: "/room/bathroom" },
-                { label: "Dining Room", href: "/room/dining-room" },
-                { label: "Home Office", href: "/room/office" },
-                { label: "Entryway", href: "/room/entryway" },
-                { label: "Outdoor", href: "/room/patio" },
-                { label: "Pantry", href: "/room/pantry" },
-                { label: "Apparel", href: "/apparel" },
+                /* One canonical room list (owner rulings 2026-12-09): the same
+                   rooms, in the same order and under the same labels as the BY
+                   ROOM dropdown, the homepage and /rooms. */
+                ...ROOM_MENU_ITEMS,
                 { label: "All Rooms", href: "/rooms" },
               ].map((room) => (
                 <li key={room.label}>

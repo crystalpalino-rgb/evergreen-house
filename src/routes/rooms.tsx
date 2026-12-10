@@ -4,95 +4,14 @@ import { Footer } from "~/components/Footer";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { generateStaticMetadata } from "~/lib/seo";
 import { isRoomPublic } from "~/lib/room-visibility";
+import { CANONICAL_ROOMS } from "~/lib/rooms-list";
 
-type RoomCard = {
-  name: string;
-  slug: string;
-  description: string;
-  image: string;
-  /** Set when the tile points somewhere other than /room/<slug>. The January
-   * Reset tile is the one such card: it is a landing page at /seasonal, not a
-   * room, so it carries its own href. */
-  href?: string;
-};
-
-const roomCards: RoomCard[] = [
-  {
-    name: "Living Room",
-    slug: "living-room",
-    description: "The heart of the home - comfortable seating, warm lighting, and pieces that invite conversation",
-    image: "/images/living-room.jpg",
-  },
-  {
-    name: "Bedroom",
-    slug: "bedroom",
-    description: "A restful retreat with layered bedding, soft textures, and calming neutrals",
-    image: "/images/bedroom.jpg",
-  },
-  {
-    name: "Kitchen",
-    slug: "kitchen",
-    description: "Beautiful and functional - tools, serveware, and decor that earn their place",
-    image: "/images/kitchen.jpg",
-  },
-  {
-    name: "Bathroom",
-    slug: "bathroom",
-    description: "Spa-like touches, plush towels, and storage that feels intentional",
-    image: "/images/bathroom.jpg",
-  },
-  {
-    name: "Patio & Outdoor",
-    slug: "patio",
-    description: "Create an outdoor sanctuary with weather-worthy pieces that bring the indoors out",
-    image: "/images/patio.jpg",
-  },
-  {
-    name: "Dining Room",
-    slug: "dining-room",
-    description: "Tablescapes, lighting, and serveware for everyday meals and special gatherings",
-    image: "/images/dining-room.jpg",
-  },
-  /* 2026-11-15, shop audit item 9: Home Office, Entryway and Pantry were missing
-     from this index while the header, the homepage Explore block and the footer
-     all listed them. One room list everywhere. */
-  {
-    name: "Home Office",
-    slug: "office",
-    description: "A workspace that inspires focus and feels like part of the home",
-    image: "/images/home-office.jpg",
-  },
-  {
-    name: "Entryway",
-    slug: "entryway",
-    description: "First impressions matter - a collected, welcoming way in",
-    image: "/images/edit-entryway-edit-hero-hallway.jpg",
-  },
-  {
-    name: "Pantry",
-    slug: "pantry",
-    description: "Clear containers, calm shelves, and a system you can keep",
-    image: "/images/kitchen.jpg",
-  },
-  /* Seasonal rooms. These are the pages the Pinterest pins point at, so they
-     need a link from the rooms index, not only from the nav (2026-11-04). */
-  {
-    /* The Fall tile came off on 2026-12-01 and the January Reset tile took its
-       place: the season hub is now a landing page at /seasonal, so this card
-       carries its own href instead of /room/<slug>. */
-    name: "January Reset",
-    slug: "seasonal",
-    href: "/seasonal",
-    description: "Four small lists for the month that asks you to start again: the shelves, the kitchen, the corner where you move, the evening you rest",
-    image: "/images/january-reset-hero-2026-12-01.jpg",
-  },
-  {
-    name: "Holiday",
-    slug: "holiday",
-    description: "The Hosting Table, Tree and Mantel, and The Porch - three sets for the season",
-    image: "/images/holiday-edit-hero-2026.jpg",
-  },
-];
+/* The room tiles come from the one canonical room list in ~/lib/rooms-list
+   (owner rulings 2026-12-09). January Reset and Holiday came off this index in
+   the same pass: neither is a room. January Reset keeps its home in the SHOP THE
+   EDITS dropdown at /seasonal and Holiday is the top level link, so both URLs
+   are unchanged and both pages stay live. */
+const roomCards = CANONICAL_ROOMS;
 
 export const Route = createFileRoute("/rooms")({
   head: () => {
@@ -109,11 +28,11 @@ export const Route = createFileRoute("/rooms")({
 function RoomsPage() {
   // Only rooms the owner has approved are listed. The filter reads the single
   // public room list in src/lib/room-visibility.ts, so a hidden room can never be
-  // surfaced here even if a card is added to the array above.
-  // A card with its own href is not a room page (the January Reset tile), so it
-  // is never filtered by the room visibility list.
+  // surfaced here even if a card is added to the canonical list.
+  // A room with no /room/<slug> page of its own (Kids Room Makeovers, Teen
+  // Rooms, Apparel) is a real page in its own right, so it is never filtered.
   const publicRoomCards = roomCards.filter(
-    (room) => room.href !== undefined || isRoomPublic(room.slug)
+    (room) => room.slug === undefined || isRoomPublic(room.slug)
   );
   return (
     <>
@@ -174,22 +93,28 @@ function RoomsPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {publicRoomCards.map((room) => (
                 <a
-                  key={room.slug}
-                  href={room.href ?? `/room/${room.slug}`}
+                  key={room.href}
+                  href={room.href}
                   className="group relative overflow-hidden rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
                   <div
                     className="absolute inset-0"
-                    style={{
-                      backgroundImage: `url(${room.image})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}
+                    style={
+                      room.image
+                        ? {
+                            backgroundImage: `url(${room.image})`,
+                            backgroundSize: "cover",
+                            backgroundPosition: "center",
+                          }
+                        : { background: room.gradient }
+                    }
                   />
+                  {/* Overlay for every tile, photo or plate, so the white text
+                      stays readable on both. */}
                   <div className="absolute inset-0 bg-black/40" />
                   <div className="relative flex h-52 flex-col justify-end p-6 sm:h-56">
                     <h3 className="font-serif text-xl font-semibold leading-snug text-white drop-shadow-sm">
-                      {room.name}
+                      {room.label}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/80 drop-shadow-sm">
                       {room.description}
