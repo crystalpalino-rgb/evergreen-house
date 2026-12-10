@@ -21,6 +21,7 @@ export function StorefrontListCard({
   className = "",
   toPage = true,
   image,
+  stacked = false,
 }: {
   list: StorefrontList;
   /** Heading level: 2 where the card leads a page section, 3 under a section h2. */
@@ -34,6 +35,12 @@ export function StorefrontListCard({
   toPage?: boolean;
   /** The list's own scene, when the placement wants the card to carry one. */
   image?: StorefrontListImage;
+  /**
+   * Scene above the words instead of beside them, for a placement that sets the
+   * card in a row (owner, 2026-12-09). The card then fills its grid cell and the
+   * link sits on the foot, so cards of different lengths read even.
+   */
+  stacked?: boolean;
 }) {
   const Heading = level === 2 ? "h2" : "h3";
   const onSite = toPage && Boolean(list.pageHref);
@@ -43,7 +50,7 @@ export function StorefrontListCard({
   const portrait = image?.aspect === "portrait";
 
   const text = (
-    <div className="min-w-0">
+    <div className="flex min-w-0 flex-1 flex-col">
       <Heading className="font-serif text-xl font-semibold leading-snug text-warm-dark sm:text-2xl">
         {list.name}
       </Heading>
@@ -55,7 +62,7 @@ export function StorefrontListCard({
         {...(onSite
           ? {}
           : { target: "_blank", rel: "noopener noreferrer sponsored" })}
-        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy underline-offset-4 transition-colors hover:text-burgundy-deep hover:underline"
+        className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-burgundy underline-offset-4 transition-colors hover:text-burgundy-deep hover:underline"
       >
         {label}
         <svg
@@ -80,15 +87,23 @@ export function StorefrontListCard({
   return (
     <div
       id={`storefront-list-${list.key}`}
-      className={`rounded-2xl border border-beige/40 bg-cream-dark/60 px-5 py-5 sm:px-8 sm:py-7 ${className}`}
+      className={`flex flex-col rounded-2xl border border-beige/40 bg-cream-dark/60 px-5 py-5 sm:px-8 sm:py-7 ${className}`}
     >
       {image ? (
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <div
+          className={
+            stacked
+              ? "flex flex-col gap-4"
+              : "flex flex-col gap-5 sm:flex-row sm:items-stretch sm:gap-8"
+          }
+        >
           <div
             className={`overflow-hidden rounded-xl bg-beige/20 ${
-              portrait
-                ? "sm:w-[30%] sm:shrink-0"
-                : "sm:w-[38%] sm:shrink-0"
+              stacked
+                ? "w-full shrink-0"
+                : portrait
+                  ? "sm:w-[30%] sm:shrink-0"
+                  : "sm:w-[38%] sm:shrink-0"
             }`}
           >
             <picture>
@@ -103,9 +118,11 @@ export function StorefrontListCard({
                 loading="lazy"
                 decoding="async"
                 className={`w-full object-cover ${
-                  portrait
-                    ? "aspect-[4/5]"
-                    : "aspect-[16/10] sm:aspect-[4/3]"
+                  stacked
+                    ? "aspect-[16/10]"
+                    : portrait
+                      ? "aspect-[4/5]"
+                      : "aspect-[16/10] sm:aspect-[4/3]"
                 }`}
               />
             </picture>

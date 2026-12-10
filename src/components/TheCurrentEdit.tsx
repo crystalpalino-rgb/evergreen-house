@@ -70,22 +70,23 @@ export function TheCurrentEdit({
             ))}
           </div>
         </AnalyticsList>
-        {storefrontLists.map((list) => (
-          <StorefrontListCard
-            key={list.key}
-            list={list}
-            level={3}
-            image={getListImage(list.key)}
-            className="mt-6 sm:mt-8"
-          />
-        ))}
-        {featurePages.map((page) => (
-          <HomepagePageCard
-            key={page.key}
-            page={page}
-            className="mt-6 sm:mt-8"
-          />
-        ))}
+        {(storefrontLists.length > 0 || featurePages.length > 0) && (
+          <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            {storefrontLists.map((list) => (
+              <StorefrontListCard
+                key={list.key}
+                list={list}
+                level={3}
+                image={getListImage(list.key)}
+                stacked
+                className="h-full"
+              />
+            ))}
+            {featurePages.map((page) => (
+              <HomepagePageCard key={page.key} page={page} className="h-full" />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

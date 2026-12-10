@@ -25,9 +25,9 @@ export function HomepagePageCard({
   return (
     <div
       id={`page-card-${page.key}`}
-      className={`rounded-2xl border border-beige/40 bg-cream-dark/60 px-5 py-5 sm:px-8 sm:py-7 ${className}`}
+      className={`flex flex-col rounded-2xl border border-beige/40 bg-cream-dark/60 px-5 py-5 sm:px-8 sm:py-7 ${className}`}
     >
-      <div className="min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col justify-center">
         <Heading className="font-serif text-xl font-semibold leading-snug text-warm-dark sm:text-2xl">
           {page.title}
         </Heading>
