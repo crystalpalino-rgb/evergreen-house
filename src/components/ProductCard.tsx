@@ -153,7 +153,11 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/25 bg-white shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:-translate-y-1 hover:border-antique-gold/50 hover:shadow-md lg:max-w-[320px]">
       {/* Photo plate - consistent 1:1 frame on every renderer, image contained.
           Primary outbound target when the row has a real Amazon URL. */}
-      <div className="pin-image-wrapper aspect-square w-full shrink-0 bg-soft-white">
+      <div
+        className={`pin-image-wrapper w-full shrink-0 bg-soft-white ${
+          imageUrl ? "aspect-square" : "h-16 sm:h-20"
+        }`}
+      >
         {hasRealUrl ? (
           <a
             href={amazonUrl}
@@ -170,7 +174,11 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       {/* Content */}
-      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+      <div
+        className={`flex flex-1 flex-col p-3.5 sm:p-5 ${
+          imageUrl ? "" : "justify-center"
+        }`}
+      >
         {roomLabel && (
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-burgundy">
             {roomLabel}
@@ -226,7 +234,7 @@ export function ProductCard({ product }: { product: Product }) {
         {/* CTA - full width, bottom aligned, thumb reachable. Rendered only when
             the row carries a real Amazon URL, so a related card on the PDP never
             shows an empty or dead outbound button. */}
-        <div className="mt-auto pt-3">
+        <div className={imageUrl ? "mt-auto pt-3" : "mt-3"}>
           {hasRealUrl && (
             <a
               href={amazonUrl}
