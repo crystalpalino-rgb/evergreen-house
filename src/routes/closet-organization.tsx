@@ -9,6 +9,7 @@ import {
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import {
   CLOSET_ORGANIZATION_LIST,
   LINEN_LAUNDRY_RESET_LIST,
@@ -69,6 +70,13 @@ const guide: StockingGuide = {
   },
   manifest: listManifest as unknown as StockingManifest,
   copy,
+  /**
+   * Every card links to its own piece's page on this site (owner, 2026-12-10),
+   * so the January closet pins can be product-tagged and the shopper lands on
+   * our page. The path is read from the same manifest record the card prints,
+   * so a card can never point at a page that does not exist.
+   */
+  productHref: (item) => listProductPath(LIST_PAGE.closet, item.asin),
   related: {
     heading: "The rest of the January reset",
     body: "Two working rooms, one list each, and the post the reset lists came out of.",

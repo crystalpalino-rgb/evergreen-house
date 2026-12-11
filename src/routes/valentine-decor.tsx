@@ -11,7 +11,7 @@ import {
 import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
 import { VALENTINE_DECOR_LIST, getListImage } from "~/lib/storefront-lists";
-import { valentineProductPath } from "~/lib/valentine-products";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import listManifest from "~/data/valentine-decor/list-manifest.json";
 import cardCopy from "~/data/valentine-decor/card-copy.json";
 
@@ -76,7 +76,7 @@ const guide: StockingGuide = {
    * The path is read from the same manifest record the card prints, so a card
    * can never point at a page that does not exist.
    */
-  productHref: (item) => valentineProductPath(item.asin),
+  productHref: (item) => listProductPath(LIST_PAGE.valentine, item.asin),
   related: {
     heading: "The rest of the Valentine season",
     body: "Two more lists for February, and the two posts behind them.",

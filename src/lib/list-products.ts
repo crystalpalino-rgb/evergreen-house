@@ -1,0 +1,242 @@
+/**
+ * The pieces on our list pages, as product pages.
+ *
+ * Owner decision 97, 2026-12-09 (the nine Valentine pieces), extended
+ * 2026-12-10 to the closet, the kids rooms and Secret Santa: a Pinterest
+ * product tag can only point at a page on our own site, so every piece a pin
+ * can point at needs its own /product/<slug> page carrying the one outbound
+ * "View on Amazon" button.
+ *
+ * There is exactly ONE record for each piece: the merchandiser's checked-in
+ * live read at src/data/<list>/list-manifest.json, which is also what the cards
+ * on the page render. The editorial line is the same card-copy record the cards
+ * print. Nothing here is typed by hand, so a price cannot appear on a card and
+ * a different price on its product page.
+ *
+ * None of these pieces is a products-table row: they stay out of every room
+ * grid, edit, sitemap and the merchant feed by construction, because no query
+ * can see them. This module is the only reader.
+ *
+ * One list is one entry in LIST_PAGES below. A fifth list is a config entry,
+ * not a second mechanism.
+ */
+
+import valentineManifestJson from "~/data/valentine-decor/list-manifest.json";
+import valentineCardCopyJson from "~/data/valentine-decor/card-copy.json";
+import closetManifestJson from "~/data/closet-organization/list-manifest.json";
+import closetCardCopyJson from "~/data/closet-organization/card-copy.json";
+import { productNameToSlug } from "~/lib/product-slug";
+
+/** The pages a piece can belong to. A page links through with its own path. */
+export const LIST_PAGE = {
+  valentine: "/valentine-decor",
+  closet: "/closet-organization",
+} as const;
+
+type ManifestItem = {
+  asin: string;
+  title: string;
+  star_rating: number | null;
+  review_count: number | null;
+  price: string;
+  price_usd: number;
+  buy_box: boolean;
+  stock_note: string;
+  verified: string;
+  url: string;
+  gate_status: string;
+  flags: string[];
+  appears_on_page: boolean;
+  image_url?: string | null;
+  image_alt?: string | null;
+};
+
+type Manifest = { items: ManifestItem[] };
+type CardCopy = { cards: Record<string, string> };
+
+/** One list page: the manifest its cards read, and the page they sit on. */
+type ListPageConfig = {
+  /** The page these pieces belong to. Their product pages link back to it. */
+  pagePath: string;
+  /** The page's own name, printed in the product page breadcrumb. */
+  pageLabel: string;
+  /** The line above the "more from this list" strip on a product page. */
+  relatedLine: string;
+  /**
+   * The room a piece sits in, for the product record only. It is not a public
+   * room page (see src/lib/room-visibility.ts), so no room grid, room link or
+   * room sitemap entry can pick one of these up.
+   */
+  room: string;
+  /** The merchandiser's checked-in live read: the one record per piece. */
+  manifest: Manifest;
+  /** The approved card lines, keyed by ASIN: the same record the cards print. */
+  cardCopy: CardCopy;
+  /**
+   * Real pixel size of each listing photo, measured off the file the manifest
+   * points at, so og:image:width / og:image:height state the truth instead of
+   * the site-wide 1200x800 default. Only the social tags use these.
+   */
+  imageSize: Record<string, [number, number]>;
+};
+
+export type ListProduct = {
+  /** The ASIN is the id: the same key the card's Amazon click already uses. */
+  id: string;
+  asin: string;
+  slug: string;
+  name: string;
+  display_title: string;
+  card_hook: string | null;
+  seo_slug: string;
+  price: number;
+  price_label: string;
+  rating: number | null;
+  review_count: number | null;
+  image_url: string | null;
+  image_alt: string | null;
+  amazon_url: string;
+  /** The date this card's figures were read live on Amazon. */
+  verified: string;
+  room: string;
+  editor_note: string | null;
+  og_image_width: number;
+  og_image_height: number;
+};
+
+/**
+ * Every piece that renders a card on the page: appears on the page, has a live
+ * buy box and clears the 4.3 star gate. The same filter the page uses, so a
+ * piece that leaves the page leaves its product page with it.
+ */
+const MIN_STARS = 4.3;
+
+function buildListProducts(config: ListPageConfig): ListProduct[] {
+  return config.manifest.items
+    .filter(
+      (item) =>
+        item.appears_on_page &&
+        item.buy_box &&
+        (item.star_rating === null || item.star_rating >= MIN_STARS),
+    )
+    .map((item) => {
+      const slug = productNameToSlug(item.title);
+      const [width, height] = config.imageSize[item.asin] ?? [1500, 1500];
+      return {
+        id: item.asin,
+        asin: item.asin,
+        slug,
+        name: item.title,
+        display_title: item.title,
+        card_hook: config.cardCopy.cards[item.asin] ?? null,
+        seo_slug: slug,
+        price: item.price_usd,
+        price_label: item.price,
+        rating: item.star_rating,
+        review_count: item.review_count,
+        image_url: item.image_url ?? null,
+        image_alt: item.image_alt ?? item.title,
+        amazon_url: item.url,
+        verified: item.verified,
+        room: config.room,
+        editor_note: config.cardCopy.cards[item.asin] ?? null,
+        og_image_width: width,
+        og_image_height: height,
+      };
+    });
+}
+
+const LIST_PAGES: ListPageConfig[] = [
+  {
+    pagePath: LIST_PAGE.valentine,
+    pageLabel: "Valentine Decor",
+    relatedLine:
+      "The other pieces from the Valentine list, every rating, count and price read live and dated.",
+    room: "valentine-decor",
+    manifest: valentineManifestJson as unknown as Manifest,
+    cardCopy: valentineCardCopyJson as unknown as CardCopy,
+    imageSize: {
+      B0HHMPC4CG: [1500, 1500],
+      B07Q1N1QMK: [1500, 1500],
+      B0CRDRVSFV: [1500, 1500],
+      B0FXM3NVV2: [1500, 1500],
+      B0B39J6BDW: [1373, 1500],
+      B0CN94DTNZ: [1401, 1500],
+      B07PKMDDLF: [1500, 1500],
+      B0G2XV5NZD: [1491, 1500],
+      B0F4XNFQ54: [1500, 1500],
+    },
+  },
+  {
+    pagePath: LIST_PAGE.closet,
+    pageLabel: "Closet Organization Ideas",
+    relatedLine:
+      "The other pieces from the closet list, every rating, count and price read live and dated.",
+    room: "closet-organization",
+    manifest: closetManifestJson as unknown as Manifest,
+    cardCopy: closetCardCopyJson as unknown as CardCopy,
+    imageSize: {
+      B0DRTX1VQD: [1383, 1500],
+      B0CM8SKFWN: [1124, 1500],
+      B01ICEEHUO: [1500, 1444],
+      B08WM3TX9K: [1498, 1500],
+      B0CNGTZ3B5: [1500, 1097],
+      B01D58DRVC: [744, 1500],
+      B07SZT5GPF: [465, 1500],
+      B00FXNAAW2: [1500, 835],
+      B0D7ZVY57R: [1452, 1500],
+      B0C7X9HGQM: [1332, 1500],
+      B0F848C7CM: [1318, 1500],
+    },
+  },
+];
+
+type ListPage = ListPageConfig & { products: ListProduct[] };
+
+const PAGES: ListPage[] = LIST_PAGES.map((config) => ({
+  ...config,
+  products: buildListProducts(config),
+}));
+
+/** One list page's pieces, in the page's own order. */
+export function getListProducts(pagePath: string): ListProduct[] {
+  return PAGES.find((page) => page.pagePath === pagePath)?.products ?? [];
+}
+
+/**
+ * One piece by its product-page slug, with the page it belongs to. The route
+ * renders from this and the page links through it, so the card and the page
+ * read the same record and a card cannot point at a page that does not exist.
+ */
+export function getListProduct(slug: string): {
+  product: ListProduct;
+  pagePath: string;
+  pageLabel: string;
+  relatedLine: string;
+  siblings: ListProduct[];
+} | null {
+  if (!slug) return null;
+  for (const page of PAGES) {
+    const product = page.products.find((item) => item.slug === slug);
+    if (product) {
+      return {
+        product,
+        pagePath: page.pagePath,
+        pageLabel: page.pageLabel,
+        relatedLine: page.relatedLine,
+        siblings: page.products.filter((item) => item.slug !== slug),
+      };
+    }
+  }
+  return null;
+}
+
+/**
+ * The product page for one card, by ASIN: what the page's card links to. The
+ * card and the page read the same record, so the link cannot point at a page
+ * that does not exist.
+ */
+export function listProductPath(pagePath: string, asin: string): string | null {
+  const item = getListProducts(pagePath).find((entry) => entry.asin === asin);
+  return item ? `/product/${item.slug}` : null;
+}

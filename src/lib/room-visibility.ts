@@ -41,9 +41,12 @@ export const HIDDEN_ROOMS: readonly string[] = [
      by scripts/park-supplements-item9.mjs. */
   "held",
   /* 2026-12-09: the nine Valentine pieces are not products-table rows at all;
-     their product pages read src/lib/valentine-products.ts. The room label is
-     carried on those pages only, so it is not a room page and never will be. */
+     their product pages read src/lib/list-products.ts. The room label is
+     carried on those pages only, so it is not a room page and never will be.
+     2026-12-10: the same is true of the closet list pieces, and of the kids
+     rooms and Secret Santa pieces when their product pages ship. */
   "valentine-decor",
+  "closet-organization",
 ];
 
 const HIDDEN_ROOM_SET = new Set<string>(HIDDEN_ROOMS);
