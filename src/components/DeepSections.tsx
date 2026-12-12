@@ -61,12 +61,31 @@ function PieceLines({ pieces }: { pieces: DeepSection["pieces"] }) {
   );
 }
 
+/**
+ * The months a page's own cards were read in, written into the copy as a token
+ * rather than typed. A price stamp inside the prose then cannot name a month
+ * the cards above it disagree with (Site Standard: the verified stamp names the
+ * months the page's own cards were checked in). A page that passes no value
+ * prints a neutral phrase instead of a raw token.
+ */
+const CHECKED_MONTHS_TOKEN = "{{checked_months}}";
+
+function fillCopy(text: string, verifiedMonths?: string | null): string {
+  if (!text.includes(CHECKED_MONTHS_TOKEN)) return text;
+  return text
+    .split(CHECKED_MONTHS_TOKEN)
+    .join(verifiedMonths ?? "the month each card was read");
+}
+
 export function DeepSections({
   page,
+  verifiedMonths,
   className = "",
 }: {
   /** The page path the copy is keyed by, e.g. "/stocking-stuffers". */
   page: string;
+  /** The months the page's own cards were read in, for {{checked_months}}. */
+  verifiedMonths?: string | null;
   className?: string;
 }) {
   const sections = getDeepSections(page);
@@ -81,14 +100,14 @@ export function DeepSections({
             className={index === 0 ? undefined : "mt-12"}
           >
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              {section.heading}
+              {fillCopy(section.heading, verifiedMonths)}
             </h2>
             {section.paragraphs?.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
                 className="mt-5 text-lg leading-relaxed text-warm-gray"
               >
-                {paragraph}
+                {fillCopy(paragraph, verifiedMonths)}
               </p>
             ))}
             {section.checklist && section.checklist.length > 0 && (
