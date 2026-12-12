@@ -212,7 +212,9 @@ function ApparelPage() {
           ))}
           {/* One disclosure for the whole page (Room Card Standard). */}
           <div className="py-8">
-            <AmazonDisclosure />
+            <AmazonDisclosure
+              dates={products.map((p: { price_checked_at?: string | Date | null }) => p.price_checked_at)}
+            />
           </div>
           </>
         ) : (

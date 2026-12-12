@@ -61,9 +61,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     topics: ["bedroom"],
   },
   {
-    title: "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
+    title: "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
     description:
-      "Eight pieces from my own Valentine list, read on their live listings on November 23, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
+      "Ten pieces from my own Valentine list, read on their live listings in November and December 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
     href: "/blog/valentine-decor-ideas",
     date: "November 29, 2026",
     image: "/images/blog-valentine-decor-v3.jpg",
@@ -79,27 +79,27 @@ export const JOURNAL_POSTS: JournalPost[] = [
     topics: ["gifts", "valentine"],
   },
   {
-    title: "Galentine's Day Gifts: Nine Pieces for a Table of Friends",
+    title: "Galentine's Day Gifts: Twelve Pieces for a Table of Friends",
     description:
-      "Nine gifts from my own Galentine's list, read on their live listings on November 23, 2026. A gift that needs no explaining, costs less than dinner, and is still in a bag in March.",
+      "Twelve gifts from my own Galentine's list, read on their live listings in November and December 2026. A gift that needs no explaining, costs less than dinner, and is still in a bag in March.",
     href: "/blog/galentines-day-gifts",
     date: "November 29, 2026",
     image: "/images/blog-galentines-day-v3.jpg",
     topics: ["valentine", "gifts"],
   },
   {
-    title: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy",
+    title: "Closet Organization Ideas: Twelve Finds That Keep a Closet Tidy",
     description:
-      "Eight pieces from my own closet list, read on their live listings on November 23, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
+      "Twelve pieces from my own closet list, read on their live listings in December 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
     href: "/blog/closet-organization-ideas",
     date: "November 23, 2026",
     image: "/images/blog-closet-organization-v3.jpg",
     topics: ["closet", "organization"],
   },
   {
-    title: "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible",
+    title: "Pantry Organization Ideas: Eleven Finds That Make a Shelf Legible",
     description:
-      "Seven pieces from my own pantry list, read on their live listings on November 23, 2026. It is a short list on purpose: once you can see everything you own, the eighth organizer is just another thing to move.",
+      "Eleven pieces from my own pantry list, read on their live listings in December 2026. Once you can see everything you own, another organizer is just another thing to move.",
     href: "/blog/pantry-organization-ideas",
     date: "November 23, 2026",
     image: "/images/blog-pantry-organization-v3.jpg",
@@ -126,7 +126,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
   {
     title: "The Reset List: 17 Finds for a Home That Runs Itself",
     description:
-      "One list that resets the systems instead of the house: 16 planners, meal prep pieces and small organizers that make a home run itself.",
+      "One list that resets the systems instead of the house: 17 planners, meal prep pieces and small organizers that make a home run itself.",
     href: "/blog/the-reset-list-17-finds",
     date: "November 14, 2026",
     image: "/images/blog-reset-list-v2.jpg",

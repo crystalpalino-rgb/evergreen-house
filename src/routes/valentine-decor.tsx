@@ -89,7 +89,7 @@ const guide: StockingGuide = {
       {
         label: "Galentine's Day Gifts",
         href: "/galentines-day-gifts",
-        line: "Nine gifts for a table of friends, every rating and price dated.",
+        line: "Twelve gifts for a table of friends, every rating and price dated.",
       },
       {
         label:
