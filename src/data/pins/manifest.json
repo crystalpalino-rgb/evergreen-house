@@ -48,11 +48,11 @@
         },
         {
           "n": 4,
-          "label": "CHAMPAGNE GLITTER BALLS",
-          "product_id": 507,
-          "display_title": "Champagne Gold Glitter Ball Ornaments, Set of 8",
-          "product_slug": "8-pcs-champagne-gold-glitter-christmas-ball-ornaments",
-          "hook": "Glittered champagne ornaments that make a slim tree glow.",
+          "label": "HAND PAINTED CHAMPAGNE ORNAMENTS",
+          "product_id": 509,
+          "display_title": "Hand Painted Champagne Ornaments, Set of 12",
+          "product_slug": "12-pcs-hand-painted-champagne-christmas-ornaments",
+          "hook": "Hand painted glass balls that let the tree lights through.",
           "unavailable": false
         },
         {
@@ -257,15 +257,6 @@
       "numbers": [
         {
           "n": 1,
-          "label": "CUT CRYSTAL PITCHER",
-          "product_id": 628,
-          "display_title": "Cut Crystal Glass Pitcher with Handle, 46 Oz",
-          "product_slug": "cut-crystal-glass-pitcher-with-handle-46-oz",
-          "hook": "Cut crystal that echoes the votives and holds a whole batch of eggnog.",
-          "unavailable": false
-        },
-        {
-          "n": 2,
           "label": "CLEAR VOTIVES",
           "product_id": 90,
           "display_title": "24 Pack Votive Candle Holders Clear",
@@ -274,7 +265,7 @@
           "unavailable": false
         },
         {
-          "n": 3,
+          "n": 2,
           "label": "LENOX HOLLY PLATES",
           "product_id": 482,
           "display_title": "Lenox Holiday Porcelain Dinner Plates, Set of 6",
@@ -283,7 +274,7 @@
           "unavailable": false
         },
         {
-          "n": 4,
+          "n": 3,
           "label": "WOODEN TREE PLATTER",
           "product_id": 490,
           "display_title": "Wooden Christmas Tree Charcuterie Platter",
@@ -292,7 +283,7 @@
           "unavailable": false
         },
         {
-          "n": 5,
+          "n": 4,
           "label": "STEMMLESS GLASSES",
           "product_id": 102,
           "display_title": "Libbey Stemless Wine Glasses",
