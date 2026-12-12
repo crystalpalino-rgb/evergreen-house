@@ -220,7 +220,12 @@ function SearchPage() {
               {query ? `Results for "${query}"` : "Browse All Products"}
             </h1>
             <p className="mt-2 text-warm-gray">
-              {total} {total === 1 ? "product" : "products"} found
+              {/* Never a zero before the query returns: the count is only
+                  printed once the results for this query have landed, so the
+                  page cannot flash "0 products found" (owner audit, 2026-12-12). */}
+              {loading
+                ? "Searching..."
+                : `${total} ${total === 1 ? "product" : "products"} found`}
             </p>
 
             {/* Search bar */}
