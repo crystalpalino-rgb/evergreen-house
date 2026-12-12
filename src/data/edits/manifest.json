@@ -1505,6 +1505,22 @@
           "display_title": "OXO Good Grips POP Container Set, 10 Piece",
           "hook": "Ten containers that seal on a press and stack square, for the shelf that keeps losing its rice.",
           "raw_name": false
+        },
+        {
+          "id": 684,
+          "slug": "comsaf-airtight-glass-jars-0-6-gallon-set-of-3",
+          "name": "ComSaf Airtight Glass Jars, 0.6 Gallon, Set of 3",
+          "display_title": "ComSaf Airtight Glass Jars, 0.6 Gallon, Set of 3",
+          "hook": "Three glass jars with clamp lids, for the flour and the oats you want to see before you buy more.",
+          "raw_name": false
+        },
+        {
+          "id": 685,
+          "slug": "lifewit-silverware-drawer-organizer-expandable-large-black",
+          "name": "Lifewit Silverware Drawer Organizer, Expandable, Large, Black",
+          "display_title": "Lifewit Silverware Drawer Organizer, Expandable, Large, Black",
+          "hook": "An expandable tray with a lane for every fork. Prime members see $15.19 on the listing.",
+          "raw_name": false
         }
       ]
     },
@@ -1620,6 +1636,30 @@
           "name": "OLANLY Front Door Mat, Outside Entrance, Black Diamond, 29.5 x 17",
           "display_title": "OLANLY Front Door Mat, Outside Entrance, Black Diamond, 29.5 x 17",
           "hook": "The mat for outside the door: black diamond rubber, heavy duty, so grit stops before the threshold.",
+          "raw_name": false
+        },
+        {
+          "id": 681,
+          "slug": "vasagle-40-inch-industrial-console-table-3-tier",
+          "name": "VASAGLE 40 Inch Industrial Console Table, 3 Tier",
+          "display_title": "VASAGLE 40 Inch Industrial Console Table, 3 Tier",
+          "hook": "Three open tiers at forty inches, so keys and baskets land without hiding the wall behind it.",
+          "raw_name": false
+        },
+        {
+          "id": 682,
+          "slug": "birdrock-home-oval-coat-and-hat-rack-6-hooks-2-pack-black",
+          "name": "BIRDROCK HOME Oval Coat and Hat Rack, 6 Hooks, 2 Pack, Black",
+          "display_title": "BIRDROCK HOME Oval Coat and Hat Rack, 6 Hooks, 2 Pack, Black",
+          "hook": "Two oval racks with six hooks each, so a whole family's coats stop landing on the bench.",
+          "raw_name": false
+        },
+        {
+          "id": 683,
+          "slug": "dseap-coat-rack-wall-mount-38-inch-10-tri-hooks-white",
+          "name": "Dseap Coat Rack Wall Mount, 38 Inch, 10 Tri Hooks, White",
+          "display_title": "Dseap Coat Rack Wall Mount, 38 Inch, 10 Tri Hooks, White",
+          "hook": "Ten tri hooks on a white rail, pale enough to sit quietly above a bench and hold the lot.",
           "raw_name": false
         }
       ]

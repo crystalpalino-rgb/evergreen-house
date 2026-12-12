@@ -2,9 +2,9 @@
   "list_name": "New Year, Organized Home: Home Organization Finds for a Fresh Start",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/1C0RC9SUR9SST",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 8,
-  "verified": "2026-12-09",
-  "source": "live Amazon product pages re-read on 2026-12-09 in a browser",
+  "list_item_count": 11,
+  "verified": "2026-12-12",
+  "source": "live Amazon product pages re-read on 2026-12-09 in a browser; 3 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,9 +14,9 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 8,
-    "meets_star_and_buy_box_gates": 8,
-    "usable_on_page": 8,
+    "verified": 11,
+    "meets_star_and_buy_box_gates": 11,
+    "usable_on_page": 11,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -184,6 +184,65 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81u0clAHh1L._AC_SL1500_.jpg",
       "image_alt": "Vtopmart Clear Drawer Organizer Bins, 10 Pack, from our New Year, Organized Home list at Evergreen House"
+    },
+    {
+      "asin": "B0FQ1LS1F3",
+      "title": "MORALVE Pants Hangers, 5 Tier, 4 Pack, Black",
+      "title_length": 44,
+      "star_rating": 4.6,
+      "review_count": 2324,
+      "price": "$34.98",
+      "price_usd": 34.98,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-12",
+      "url": "https://www.amazon.com/dp/B0FQ1LS1F3?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/91bZs43kb1L._AC_SL1500_.jpg",
+      "image_alt": "MORALVE Pants Hangers, 5 Tier, 4 Pack, Black, from our New Year, Organized Home: Home Organization Finds for a Fresh Start list at Evergreen House"
+    },
+    {
+      "asin": "B0B6N7CR8C",
+      "title": "Lifewit Silverware Drawer Organizer, Expandable, Large, Black",
+      "title_length": 61,
+      "star_rating": 4.7,
+      "review_count": 28193,
+      "price": "$18.99",
+      "price_usd": 18.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-12",
+      "url": "https://www.amazon.com/dp/B0B6N7CR8C?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "the buy box shows a Prime member price of $15.19; the card prints the $18.99 list price a non member pays"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71Z26DM5AzL._AC_SL1500_.jpg",
+      "image_alt": "Lifewit Silverware Drawer Organizer, Expandable, Large, Black, from our New Year, Organized Home: Home Organization Finds for a Fresh Start list at Evergreen House"
+    },
+    {
+      "asin": "B07QXC72NK",
+      "title": "ComSaf Airtight Glass Jars, 0.6 Gallon, Set of 3",
+      "title_length": 48,
+      "star_rating": 4.7,
+      "review_count": 8475,
+      "price": "$26.34",
+      "price_usd": 26.34,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-12",
+      "url": "https://www.amazon.com/dp/B07QXC72NK?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71AjxjXfoqL._AC_SL1500_.jpg",
+      "image_alt": "ComSaf Airtight Glass Jars, 0.6 Gallon, Set of 3, from our New Year, Organized Home: Home Organization Finds for a Fresh Start list at Evergreen House"
     }
   ]
 }
