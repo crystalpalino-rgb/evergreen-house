@@ -21,8 +21,10 @@ interface ShopCategory {
 const NAV_ITEMS = [
   { label: "SHOP THE EDITS", href: "/collections" },
   { label: "BY ROOM", href: "/rooms" },
-  { label: "HOLIDAY", href: "/collection/holiday" },
+  /* Ratified order (owner decision 115): JOURNAL comes before HOLIDAY. Both the
+     desktop bar and the mobile drawer read this one list, so they cannot drift. */
   { label: "JOURNAL", href: "/blog" },
+  { label: "HOLIDAY", href: "/collection/holiday" },
   { label: "ABOUT", href: "/about" },
 ];
 
@@ -75,13 +77,13 @@ export function Header() {
     Record<string, boolean>
   >({});
 
+  /* The button always navigates: an empty box opens the search page with no
+     query rather than shutting the overlay and doing nothing. */
   const handleSearchSubmit = () => {
     const q = searchValue.trim();
-    if (q) {
-      navigate({ to: "/search", search: { q } });
-      setSearchOpen(false);
-      setSearchValue("");
-    }
+    navigate({ to: "/search", search: q ? { q } : {} });
+    setSearchOpen(false);
+    setSearchValue("");
   };
 
   /* Active state: exact match, or a path below the destination. Oxblood on soft
@@ -232,7 +234,22 @@ export function Header() {
           {/* Search */}
           <div className="relative">
             {searchOpen ? (
-              <div className="flex items-center">
+              <form
+                className="flex items-center"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSearchSubmit();
+                }}
+                onBlur={(e) => {
+                  /* Close only when focus leaves the whole control. Closing on
+                     the input's own blur killed the submit: the button
+                     unmounted before its click landed, so the overlay shut
+                     without navigating (owner audit, 2026-12-12). */
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setSearchOpen(false);
+                  }
+                }}
+              >
                 <input
                   type="text"
                   placeholder="Search..."
@@ -240,14 +257,15 @@ export function Header() {
                   onChange={(e) => setSearchValue(e.target.value)}
                   className="w-36 rounded-full border border-midnight/20 bg-white px-3 py-1.5 text-sm text-midnight placeholder-midnight/50 outline-none transition-all focus:w-48 focus:border-burgundy sm:w-48 sm:focus:w-64"
                   autoFocus
-                  onBlur={() => setSearchOpen(false)}
                   onKeyDown={(e) => {
                     if (e.key === "Escape") setSearchOpen(false);
-                    if (e.key === "Enter") handleSearchSubmit();
                   }}
                 />
                 <button
-                  onClick={handleSearchSubmit}
+                  type="submit"
+                  /* Keep the input focused on mousedown so the button cannot be
+                     blurred away from under the click. */
+                  onMouseDown={(e) => e.preventDefault()}
                   className="ml-1 rounded-full p-2 text-midnight transition-colors hover:text-burgundy"
                   aria-label="Submit search"
                 >
@@ -266,7 +284,7 @@ export function Header() {
                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
                   </svg>
                 </button>
-              </div>
+              </form>
             ) : (
               <button
                 onClick={() => setSearchOpen(true)}

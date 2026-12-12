@@ -87,6 +87,16 @@ export interface HomepagePageCard {
   href: string;
   /** The one link's text. */
   ctaLabel: string;
+  /**
+   * The card's scene, edge to edge above the words. Owner-supplied art only:
+   * the team never sources, generates or substitutes one (owner decision 112).
+   * Left off until the file exists, and the card then reserves no image plate.
+   */
+  image?: {
+    src: string;
+    webp?: string;
+    alt: string;
+  };
 }
 
 export interface HomepageChange {
