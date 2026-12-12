@@ -367,9 +367,12 @@ function EditPage() {
         {/* Long-form editorial sections, keyed by page path in
             src/data/deep-sections.json: below the card grid, in the order they
             were written, in the Reset List post rhythm. A page with no entry
-            renders nothing. The page's single disclosure stays in the hero. */}
+            renders nothing. The page's single disclosure stays in the hero.
+            The copy gets the same derived month the hero stamp prints, so a
+            price line in the prose cannot name a month the cards disagree with. */}
         <DeepSections
           page={`/collections/${edit.slug}`}
+          verifiedMonths={checkedMonths}
           className="border-t border-beige/20 bg-cream"
         />
 
