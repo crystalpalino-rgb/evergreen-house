@@ -84,14 +84,6 @@
           "raw_name": false
         },
         {
-          "id": 114,
-          "slug": "bell-door-decor-bells-christmas-bells",
-          "name": "Bell Door Decor Bells Christmas Bells",
-          "display_title": "Bell Door Decor Bells Christmas Bells",
-          "hook": "Handmade brass cow bell that announces every guest at the door.",
-          "raw_name": false
-        },
-        {
           "id": 450,
           "slug": "vintage-gold-framed-reindeer-wall-art",
           "name": "Vintage Gold Framed Reindeer Wall Art",
@@ -105,14 +97,6 @@
           "name": "Green Plaid Christmas Pillow Covers, 20x20, Set of 2",
           "display_title": "Green Plaid Christmas Pillow Covers, Set of 2",
           "hook": "Green plaid covers that shift a sofa into the season.",
-          "raw_name": false
-        },
-        {
-          "id": 532,
-          "slug": "plush-christmas-bear-family-set-of-4",
-          "name": "Plush Christmas Bear Family, Set of 4",
-          "display_title": "Plush Christmas Bear Family, Set of 4",
-          "hook": "Four plush bears that sit out for the whole season.",
           "raw_name": false
         },
         {
@@ -153,14 +137,6 @@
           "name": "Liliful 15 Pcs Velvet Christmas Balls, Navy Blue",
           "display_title": "Navy Velvet Christmas Balls, Set of 15",
           "hook": "Fifteen navy velvet balls that pull the tartan ribbon through the tree.",
-          "raw_name": false
-        },
-        {
-          "id": 539,
-          "slug": "garveehome-washable-christmas-5x7-rug",
-          "name": "GarveeHome Washable Christmas 5x7 Rug",
-          "display_title": "GarveeHome Washable Christmas Rug, 5x7",
-          "hook": "A deep green plaid rug that grounds a holiday living room.",
           "raw_name": false
         },
         {
@@ -394,14 +370,6 @@
       "card_image": "/images/home-shop-the-look-card-bright2",
       "items": [
         {
-          "id": 628,
-          "slug": "cut-crystal-glass-pitcher-with-handle-46-oz",
-          "name": "Cut Crystal Glass Pitcher with Handle, 46 Oz",
-          "display_title": "Cut Crystal Glass Pitcher with Handle, 46 Oz",
-          "hook": "Cut crystal that echoes the votives and holds a whole batch of eggnog.",
-          "raw_name": false
-        },
-        {
           "id": 482,
           "slug": "lenox-holiday-porcelain-dinner-plates-set-of-6",
           "name": "Lenox Holiday Porcelain Dinner Plates, Set of 6",
@@ -447,14 +415,6 @@
           "name": "Libbey Stemless Wine Glasses",
           "display_title": "Libbey Stemless Wine Glasses",
           "hook": "Stemless wine glasses for twelve, steady in hand and dishwasher safe.",
-          "raw_name": false
-        },
-        {
-          "id": 470,
-          "slug": "10-piece-cocktail-shaker-set-with-bamboo-stand",
-          "name": "10-Piece Cocktail Shaker Set with Bamboo Stand",
-          "display_title": "10-Piece Cocktail Shaker Set with Bamboo Stand",
-          "hook": "Ten piece cocktail set with a stand, so nothing gets hunted mid pour.",
           "raw_name": false
         },
         {
@@ -530,14 +490,6 @@
           "raw_name": false
         },
         {
-          "id": 520,
-          "slug": "solino-home-linen-table-cloth-blue-and-green-plaid",
-          "name": "Solino Home Linen Table Cloth, Blue and Green Plaid",
-          "display_title": "Solino Home Plaid Linen Table Cloth",
-          "hook": "A plaid linen cloth sized for a table of four.",
-          "raw_name": false
-        },
-        {
           "id": 521,
           "slug": "dii-farmhouse-christmas-plaid-placemats-set-of-6",
           "name": "DII Farmhouse Christmas Plaid Placemats, Set of 6",
@@ -557,6 +509,14 @@
       "card_image": "/images/edit-luxe-christmas-tree-edit-card-bright",
       "items": [
         {
+          "id": 434,
+          "slug": "cypress-christmas-tree-in-wicker-basket",
+          "name": "Cypress Christmas Tree in Wicker Basket",
+          "display_title": "Cypress Christmas Tree in Wicker Basket",
+          "hook": "Four foot cypress already sitting in a woven wicker basket.",
+          "raw_name": false
+        },
+        {
           "id": 627,
           "slug": "white-glass-christmas-ball-ornaments-set-of-9",
           "name": "White Glass Christmas Ball Ornaments, Set of 9",
@@ -570,14 +530,6 @@
           "name": "Knit Christmas Tree Skirts, Neutral Tree Skirt, Cozy Christmas Decorations",
           "display_title": "Knit Christmas Tree Skirt, Neutral Cream",
           "hook": "Cream cable knit tree skirt with the weight of a good sweater.",
-          "raw_name": true
-        },
-        {
-          "id": 417,
-          "slug": "9ft-pre-lit-christmas-garland-with-lights-cedar-garland-christmas-decor",
-          "name": "9FT Pre-lit Christmas Garland with Lights Cedar Garland Christmas Decor",
-          "display_title": "9FT Pre-Lit Cedar Garland with Lights",
-          "hook": "Nine foot pre lit cedar garland with the lights already woven in.",
           "raw_name": true
         },
         {
@@ -661,22 +613,6 @@
           "raw_name": false
         },
         {
-          "id": 506,
-          "slug": "bbto-mini-chinoiserie-porcelain-ornaments-set-of-8",
-          "name": "BBTO Mini Chinoiserie Porcelain Ornaments, Set of 8",
-          "display_title": "BBTO Mini Chinoiserie Porcelain Ornaments, Set of 8",
-          "hook": "Blue and white porcelain miniatures for a collected, heirloom tree.",
-          "raw_name": false
-        },
-        {
-          "id": 507,
-          "slug": "8-pcs-champagne-gold-glitter-christmas-ball-ornaments",
-          "name": "8 Pcs Champagne Gold Glitter Christmas Ball Ornaments",
-          "display_title": "Champagne Gold Glitter Ball Ornaments, Set of 8",
-          "hook": "Glittered champagne ornaments that make a slim tree glow.",
-          "raw_name": false
-        },
-        {
           "id": 508,
           "slug": "yunlly-12-pcs-neutral-christmas-ornaments-bronze-gold",
           "name": "Yunlly 12 Pcs Neutral Christmas Ornaments, Bronze Gold",
@@ -698,22 +634,6 @@
           "name": "24 Pcs Champagne Velvet Christmas Tree Bows",
           "display_title": "24 Pcs Champagne Velvet Tree Bows",
           "hook": "Twenty four velvet bows for the gaps ornaments always leave.",
-          "raw_name": false
-        },
-        {
-          "id": 511,
-          "slug": "canlierr-christmas-velvet-ball-garland-2-pcs",
-          "name": "Canlierr Christmas Velvet Ball Garland, 2 Pcs",
-          "display_title": "Canlierr Velvet Ball Garland, Set of 2",
-          "hook": "Two velvet ball garlands that dress a mantel in one pass.",
-          "raw_name": false
-        },
-        {
-          "id": 551,
-          "slug": "woven-hyacinth-christmas-tree-collar-36-inch",
-          "name": "Woven Hyacinth Christmas Tree Collar, 36 Inch",
-          "display_title": "Woven Hyacinth Christmas Tree Collar, 36 Inch",
-          "hook": "A woven hyacinth collar that hides the stand in three pieces.",
           "raw_name": false
         }
       ]
@@ -797,14 +717,6 @@
           "raw_name": false
         },
         {
-          "id": 583,
-          "slug": "koyal-water-hyacinth-woven-charger-placemats-set-of-4",
-          "name": "Koyal Water Hyacinth Woven Charger Placemats, Set of 4",
-          "display_title": "Koyal Water Hyacinth Woven Charger Placemats, Set of 4",
-          "hook": "Round water hyacinth chargers that put a warm ring under each cream plate.",
-          "raw_name": false
-        },
-        {
           "id": 584,
           "slug": "spode-woodland-turkey-dinner-plate-10-5-inches",
           "name": "Spode Woodland Turkey Dinner Plate, 10.5 Inches",
@@ -866,14 +778,6 @@
           "name": "AmorArc Ceramic Serving Bowls, Set of 2",
           "display_title": "AmorArc Ceramic Serving Bowls, Set of 2",
           "hook": "Two wide shallow bowls sized to hold a lot without crowding the table.",
-          "raw_name": false
-        },
-        {
-          "id": 592,
-          "slug": "bloomingville-cream-stoneware-bowl-with-orbs",
-          "name": "Bloomingville Cream Stoneware Bowl with Orbs",
-          "display_title": "Bloomingville Cream Stoneware Bowl with Orbs",
-          "hook": "A cream bowl with raised orbs around the outside, glaze breaking over each one.",
           "raw_name": false
         },
         {
@@ -1593,6 +1497,14 @@
           "display_title": "Expandable Pots and Pans Organizer, 10 Dividers",
           "hook": "Dividers that hold the pans on edge under the cabinet, so lifting one out no longer means moving the rest.",
           "raw_name": false
+        },
+        {
+          "id": 672,
+          "slug": "oxo-good-grips-pop-container-set-10-piece",
+          "name": "OXO Good Grips POP Container Set, 10 Piece",
+          "display_title": "OXO Good Grips POP Container Set, 10 Piece",
+          "hook": "Ten containers that seal on a press and stack square, for the shelf that keeps losing its rice.",
+          "raw_name": false
         }
       ]
     },
@@ -1628,14 +1540,6 @@
           "name": "Round Wall Mirror, 37 Inch, Black",
           "display_title": "Round Wall Mirror, 37 Inch, Black",
           "hook": "Round and generous, hung low enough to check the whole coat on the way out the door.",
-          "raw_name": false
-        },
-        {
-          "id": 662,
-          "slug": "songmics-shoe-bench-with-cushion-3-tier-black",
-          "name": "SONGMICS Shoe Bench with Cushion, 3 Tier, Black",
-          "display_title": "SONGMICS Shoe Bench with Cushion, 3 Tier, Black",
-          "hook": "A padded seat for pulling boots on, with three tiers of shelf underneath for the shoes.",
           "raw_name": false
         },
         {
@@ -1700,6 +1604,22 @@
           "name": "Buganda Moroccan Washable Doormat, Grey, 32x20",
           "display_title": "Buganda Moroccan Washable Doormat, Grey, 32x20",
           "hook": "A grey trellis dirt mat for just inside the door, low profile and machine washable.",
+          "raw_name": false
+        },
+        {
+          "id": 673,
+          "slug": "bornoon-shoe-cabinet-with-3-flip-drawers-white",
+          "name": "BORNOON Shoe Cabinet with 3 Flip Drawers, White",
+          "display_title": "BORNOON Shoe Cabinet with 3 Flip Drawers, White",
+          "hook": "A white shoe cabinet with three flip drawers, so a hallway of shoes hides behind one flat front.",
+          "raw_name": false
+        },
+        {
+          "id": 674,
+          "slug": "olanly-front-door-mat-outside-entrance-black-diamond-29-5-x-17",
+          "name": "OLANLY Front Door Mat, Outside Entrance, Black Diamond, 29.5 x 17",
+          "display_title": "OLANLY Front Door Mat, Outside Entrance, Black Diamond, 29.5 x 17",
+          "hook": "The mat for outside the door: black diamond rubber, heavy duty, so grit stops before the threshold.",
           "raw_name": false
         }
       ]
