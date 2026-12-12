@@ -2,9 +2,9 @@
   "list_name": "Closet Organization Ideas",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/4VIW04EDDKTP",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 8,
-  "verified": "2026-12-09",
-  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Drawer Organizer Bins for Clothes, 12 Pack, Gray, Homemaid Living Bamboo Drawer Dividers, 8 Pack), read live that day; 1 further piece added on 2026-12-09 from curation/wiring-batch-2-2026-12-09 (Pinkpum Clear Hard Shoe Storage Boxes, 12 Pack), read live that day",
+  "list_item_count": 12,
+  "verified": "2026-12-12",
+  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Drawer Organizer Bins for Clothes, 12 Pack, Gray, Homemaid Living Bamboo Drawer Dividers, 8 Pack), read live that day; 1 further piece added on 2026-12-09 from curation/wiring-batch-2-2026-12-09 (Pinkpum Clear Hard Shoe Storage Boxes, 12 Pack), read live that day; 1 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,9 +14,9 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 11,
-    "meets_star_and_buy_box_gates": 11,
-    "usable_on_page": 11,
+    "verified": 12,
+    "meets_star_and_buy_box_gates": 12,
+    "usable_on_page": 12,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -194,6 +194,25 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81Cn1+lUraL._AC_SL1500_.jpg",
       "image_alt": "Slim Velvet Hangers, Black, 50 Pack, from our Closet Organization Ideas list at Evergreen House"
+    },
+    {
+      "asin": "B0FQ1LS1F3",
+      "title": "MORALVE Pants Hangers, 5 Tier, 4 Pack, Black",
+      "title_length": 44,
+      "star_rating": 4.6,
+      "review_count": 2324,
+      "price": "$34.98",
+      "price_usd": 34.98,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-12",
+      "url": "https://www.amazon.com/dp/B0FQ1LS1F3?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/91bZs43kb1L._AC_SL1500_.jpg",
+      "image_alt": "MORALVE Pants Hangers, 5 Tier, 4 Pack, Black, from our Closet Organization Ideas list at Evergreen House"
     },
     {
       "asin": "B0D7ZVY57R",
