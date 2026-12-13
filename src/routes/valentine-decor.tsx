@@ -63,6 +63,7 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
+  heroIntrinsicSize: { width: 1500, height: 1500 },
   verifiedDate,
   verifiedDateLabel,
   analyticsContext: "guide:valentine-decor",

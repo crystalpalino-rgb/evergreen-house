@@ -122,8 +122,8 @@ function ApparelPage() {
             <img
               src={APPAREL_HERO_JPG}
               alt={APPAREL_HERO_ALT}
-              width={1672}
-              height={941}
+              width={1600}
+              height={900}
               fetchpriority="high"
               loading="eager"
               decoding="sync"

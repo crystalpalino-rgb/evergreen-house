@@ -45,8 +45,8 @@ const HERO_JPG = "/images/small-bathroom-hero-2026-12.jpg";
 const HERO_WEBP = "/images/small-bathroom-hero-2026-12.webp";
 const HERO_ALT =
   "A white vanity with a brass faucet and round mirror, a wicker basket of rolled towels and a glass shower with black wire shelves of bottles.";
-const HERO_WIDTH = 1672;
-const HERO_HEIGHT = 941;
+const HERO_WIDTH = 1600;
+const HERO_HEIGHT = 900;
 
 /** The date every card on this page was read: December 5, 2026. */
 const VERIFIED_DATE = "2026-12-05";

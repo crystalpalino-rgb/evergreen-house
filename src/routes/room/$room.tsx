@@ -120,7 +120,7 @@ const roomPhotoWebp: Record<string, string> = {
 };
 
 const roomPhotoSize: Record<string, { width: number; height: number }> = {
-  bedroom: { width: 2000, height: 2000 },
+  bedroom: { width: 1600, height: 1600 },
 };
 
 const roomEditorial: Record<string, { intro: string; whatToLookFor: string[] }> = {

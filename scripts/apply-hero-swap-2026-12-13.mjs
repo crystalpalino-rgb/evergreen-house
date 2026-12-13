@@ -9,7 +9,10 @@
  * New filenames only: /images is immutable-cached, so an old name is never
  * overwritten. Idempotent, and a no-op when the path is already in place.
  *
- *   node scripts/apply-hero-swap-2026-12-13.mjs [--apply]
+ *   node scripts/apply-hero-swap-2026-12-13.mjs [--apply] [--revert]
+ *
+ * `--revert` writes the `from` paths back, so the live pages keep serving a
+ * file that exists until this branch is merged and the swap is applied again.
  */
 import { sql } from "../src/db";
 import { loadDatabaseUrl } from "./lib/load-env";
@@ -17,6 +20,7 @@ import { loadDatabaseUrl } from "./lib/load-env";
 loadDatabaseUrl();
 const db = sql();
 const APPLY = process.argv.includes("--apply");
+const REVERT = process.argv.includes("--revert");
 
 const SWAPS = [
   { slug: "entryway-edit", from: "/images/edit-entryway-edit-hero-hallway", to: "/images/entryway-hero-2026-12" },
@@ -31,10 +35,11 @@ for (const swap of SWAPS) {
   const rows = await db`select snapshot->>'hero_image' as hero from edit_publications where snapshot->>'slug' = ${swap.slug}`;
   if (rows.length !== 1) throw new Error(`${swap.slug}: expected one publication row, found ${rows.length}`);
   const current = rows[0].hero;
+  const target = REVERT ? swap.from : swap.to;
   if (current !== swap.from && current !== swap.to) {
     throw new Error(`${swap.slug}: unexpected hero_image ${current}`);
   }
-  console.log(`${swap.slug}: ${current} -> ${swap.to}${current === swap.to ? " (already in place)" : ""}`);
+  console.log(`${swap.slug}: ${current} -> ${target}${current === target ? " (already in place)" : ""}`);
 }
 
 if (!APPLY) {
@@ -44,13 +49,13 @@ if (!APPLY) {
 
 for (const swap of SWAPS) {
   await db`update edit_publications
-              set snapshot = jsonb_set(snapshot, '{hero_image}', to_jsonb(${swap.to}::text))
+              set snapshot = jsonb_set(snapshot, '{hero_image}', to_jsonb(${(REVERT ? swap.from : swap.to)}::text))
             where snapshot->>'slug' = ${swap.slug}
               and snapshot->>'hero_image' in (${swap.from}, ${swap.to})`;
 }
 
 for (const swap of SWAPS) {
   const rows = await db`select snapshot->>'hero_image' as hero from edit_publications where snapshot->>'slug' = ${swap.slug}`;
-  if (rows[0].hero !== swap.to) throw new Error(`${swap.slug}: write failed, hero is ${rows[0].hero}`);
+  if (rows[0].hero !== (REVERT ? swap.from : swap.to)) throw new Error(`${swap.slug}: write failed, hero is ${rows[0].hero}`);
   console.log(`${swap.slug}: now ${rows[0].hero}`);
 }

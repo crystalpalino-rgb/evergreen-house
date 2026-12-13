@@ -56,6 +56,7 @@ const guide: StockingGuide = {
   },
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
+  heroIntrinsicSize: { width: 1600, height: 900 },
   heroAlt: HERO_ALT,
   verifiedDate: "2026-12-05",
   verifiedDateLabel: "December 5, 2026",

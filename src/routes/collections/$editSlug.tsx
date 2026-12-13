@@ -33,12 +33,12 @@ import {
 } from "~/lib/edits";
 import { EDIT_HERO_LQIP } from "~/lib/edit-hero-lqip";
 
-/* The two Edit heroes delivered on 2026-12-13 are not 1600x900, so the band
-   declares the real pixel size of the file it serves. Every other Edit keeps
+/* The two Edit heroes delivered on 2026-12-13 are 1600x1600 and 1600x900, so the
+   band declares the real pixel size of the file it serves. Every other Edit keeps
    the 1600x900 default. The band's own height is set in CSS and does not move. */
 const EDIT_HERO_SIZE: Record<string, { width: number; height: number }> = {
-  "/images/entryway-hero-2026-12": { width: 2000, height: 2000 },
-  "/images/kitchen-hero-2026-12": { width: 1672, height: 941 },
+  "/images/entryway-hero-2026-12": { width: 1600, height: 1600 },
+  "/images/kitchen-hero-2026-12": { width: 1600, height: 900 },
 };
 import { generateStaticMetadata, SITE_URL } from "~/lib/seo";
 import { CARD_DATA_CHECKED_AT } from "~/components/AmazonDisclosure";

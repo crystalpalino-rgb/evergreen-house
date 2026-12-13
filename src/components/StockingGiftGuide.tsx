@@ -166,6 +166,12 @@ export type StockingGuide = {
    */
   heroWidth?: number;
   heroHeight?: number;
+  /**
+   * The real pixel size of the hero file when the frame keeps the 3:1 banner.
+   * Declared on the img only, so the attributes tell the truth without the
+   * frame changing shape.
+   */
+  heroIntrinsicSize?: { width: number; height: number };
   /** The date the manifest was read, in ISO and in words. */
   verifiedDate: string;
   verifiedDateLabel: string;
@@ -617,8 +623,8 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                 <img
                   src={guide.heroJpg}
                   alt={guide.heroAlt ?? copy.h1}
-                  width={heroWidth}
-                  height={heroHeight}
+                  width={guide.heroIntrinsicSize?.width ?? heroWidth}
+                  height={guide.heroIntrinsicSize?.height ?? heroHeight}
                   loading="eager"
                   decoding="async"
                   className={
