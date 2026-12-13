@@ -40,7 +40,7 @@ import { orderForLead } from "~/lib/lead-order";
  *
  * URL rule (from the curation README): the curated `slug` is the whole URL and
  * is used verbatim for the product link and nothing else is rebuilt from `name`,
- * because 9 of the 47 names are long Amazon listing titles whose name-derived
+ * because 38 of the 189 names are long Amazon listing titles whose name-derived
  * slug is truncated at 120 characters.
  */
 
@@ -85,7 +85,7 @@ export interface EditCollection {
  * The card is used on the homepage row, the /collections list and the related
  * strip, none of which needs the ordered item list. Those surfaces therefore
  * pass this projection rather than a whole `EditCollection`, which keeps the
- * serialised loader payload small (all eight edits and their 166 items would
+ * serialised loader payload small (all twelve edits and their 189 items would
  * otherwise be inlined into every page that shows a card).
  */
 export interface EditCardData {
@@ -184,7 +184,7 @@ function toItem(raw: SnapshotItem): EditItem {
     raw_name: Boolean(raw.raw_name),
   };
   /* Only present when the owner typed a price on this card. Absent keeps the
-     serialised payload identical for the 166 items that carry no override. */
+     serialised payload identical for the items that carry no override. */
   if (raw.price_override != null) {
     item.price_override = Number(raw.price_override);
     item.price_set_at = raw.price_set_at ?? null;

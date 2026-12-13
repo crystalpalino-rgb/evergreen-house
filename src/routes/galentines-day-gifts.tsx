@@ -75,13 +75,13 @@ const guide: StockingGuide = {
       },
       {
         label:
-          "Galentine's Day Gifts: Nine Pieces for a Table of Friends",
+          "Galentine's Day Gifts: Twelve Pieces for a Table of Friends",
         href: "/blog/galentines-day-gifts",
-        line: "The companion post: why nine, which three carry thin numbers, and what to leave off the table.",
+        line: "The companion post: why twelve, which three carry thin numbers, and what to leave off the table.",
       },
       {
         label:
-          "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
+          "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
         href: "/blog/valentine-decor-ideas",
         line: "The decor companion post, for the mantel that carries the season.",
       },

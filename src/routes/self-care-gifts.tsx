@@ -58,12 +58,12 @@ const guide: StockingGuide = {
       {
         label: "Valentine Decor",
         href: "/valentine-decor",
-        line: "Eight decor pieces for a warm blush room, read and dated the same day.",
+        line: "Ten decor pieces for a warm blush room, read and dated the same day.",
       },
       {
         label: "Galentine's Day Gifts",
         href: "/galentines-day-gifts",
-        line: "Nine gifts for a table of friends, every rating and price dated.",
+        line: "Twelve gifts for a table of friends, every rating and price dated.",
       },
       {
         label:
@@ -73,7 +73,7 @@ const guide: StockingGuide = {
       },
       {
         label:
-          "Galentine's Day Gifts: Nine Pieces for a Table of Friends",
+          "Galentine's Day Gifts: Twelve Pieces for a Table of Friends",
         href: "/blog/galentines-day-gifts",
         line: "The Galentine's companion post, for the table you set for friends.",
       },

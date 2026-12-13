@@ -29,10 +29,10 @@ type JournalPost = {
 const POSTS: JournalPost[] = [
   {
     category: "Valentine's Day",
-    title: "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
+    title: "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
     href: "/blog/valentine-decor-ideas",
     excerpt:
-      "Eight pieces from my own Valentine list, read on their live listings on November 23, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
+      "Ten pieces from my own Valentine list, read on their live listings between November 23 and December 12, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
     image: "/images/blog-valentine-decor-v3.jpg",
     imageAlt:
       "A cream paneled mantel with a gold mirror above it, a cream pitcher of blush roses and eucalyptus, four lit pillar candles, a woven wicker heart and a felt heart garland strung across the shelf, a lit fireplace below and a cream chair with blush cushions and a knit throw at the left.",
@@ -51,10 +51,10 @@ const POSTS: JournalPost[] = [
   },
   {
     category: "Galentine's Day",
-    title: "Galentine's Day Gifts: Nine Pieces for a Table of Friends",
+    title: "Galentine's Day Gifts: Twelve Pieces for a Table of Friends",
     href: "/blog/galentines-day-gifts",
     excerpt:
-      "Nine gifts from my own Galentine's list, read on their live listings on November 23, 2026. A gift that needs no explaining, costs less than dinner, and is still in a bag in March.",
+      "Twelve gifts from my own Galentine's list, read on their live listings between November 23 and December 12, 2026. A gift that needs no explaining, costs less than dinner, and is still in a bag in March.",
     image: "/images/blog-galentines-day-v3.jpg",
     imageAlt:
       "A pale oak table in daylight with a cream linen runner, woven placemats, cream plates with blush linen napkins in brass rings, gold flatware, glasses of rose and a glass vase of blush and deep pink roses with eucalyptus, with lit votives and a hydrangea arrangement behind.",
@@ -62,10 +62,10 @@ const POSTS: JournalPost[] = [
   },
   {
     category: "Organization",
-    title: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy",
+    title: "Closet Organization Ideas: Twelve Finds That Keep a Closet Tidy",
     href: "/blog/closet-organization-ideas",
     excerpt:
-      "Eight pieces from my own closet list, read on their live listings on November 23, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
+      "Twelve pieces from my own closet list, read on their live listings in November and December 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
     image: "/images/blog-closet-organization-v3.jpg",
     imageAlt:
       "A bright walk-in closet with a pale oak dresser below a rod of cream and sage knit sweaters on wooden hangers, folded knit throws on white open shelves, woven baskets overhead and a plant trailing down, with a window and a vase of hydrangeas at the left.",
@@ -73,10 +73,10 @@ const POSTS: JournalPost[] = [
   },
   {
     category: "Organization",
-    title: "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible",
+    title: "Pantry Organization Ideas: Eleven Finds That Make a Shelf Legible",
     href: "/blog/pantry-organization-ideas",
     excerpt:
-      "Seven pieces from my own pantry list, read on their live listings on November 23, 2026. It is a short list on purpose: once you can see everything you own, the eighth organizer is just another thing to move.",
+      "Eleven pieces from my own pantry list, read on their live listings in November and December 2026. It is a short list on purpose: once you can see everything you own, the next organizer is just another thing to move.",
     image: "/images/blog-pantry-organization-v3.jpg",
     imageAlt:
       "Pale oak pantry shelves lined with glass jars of pasta, rice, oats, beans and flour under wooden lids, a woven basket of oranges, a potted herb, stacked white bowls and woven baskets below, with a plant trailing down the left.",

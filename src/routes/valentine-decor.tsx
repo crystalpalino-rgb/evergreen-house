@@ -40,8 +40,9 @@ const manifest = listManifest as unknown as StockingManifest;
 
 /**
  * The stamp is read off the page's own cards, never typed (owner Room Card
- * Standard): the first eight pieces were read on 2026-11-23 and the ninth on
- * 2026-12-07, so the page names both months.
+ * Standard): eight pieces were read on 2026-11-23, the white wood hearts on
+ * 2026-12-07 and the hobnail glasses on 2026-12-12, so the page names both
+ * months.
  */
 const cardDates = manifest.items
   .filter((item) => item.appears_on_page && item.buy_box)
@@ -93,9 +94,9 @@ const guide: StockingGuide = {
       },
       {
         label:
-          "Valentine Decor: Eight Pieces for a Blush and Cream Mantel",
+          "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
         href: "/blog/valentine-decor-ideas",
-        line: "The companion post: why eight, which three I would place carefully, and what to skip.",
+        line: "The companion post: why ten, which three I would place carefully, and what to skip.",
       },
       {
         label:
