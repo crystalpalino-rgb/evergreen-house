@@ -16,6 +16,12 @@ import pinsManifest from "../src/data/pins/manifest.json";
 // The public room list is shared with the site routes, so a hidden room can
 // never be listed here even though its products are active in the database.
 import { publicRoomSlugs } from "../src/lib/room-visibility";
+// Every product page a list page serves (/valentine-decor, /closet-organization
+// and the lists that follow them) comes from the one LIST_PAGES source the
+// routes themselves read (src/lib/list-products.ts), so a new list lands in the
+// sitemap with no second edit. Owner decision 118, 2026-12-13: every product
+// page that exists belongs in the sitemap.
+import { getAllListProducts } from "../src/lib/list-products";
 // Retired collection pages answer a permanent redirect (src/lib/legacy-redirects.ts),
 // so they must not be advertised in a sitemap: a sitemap is a list of pages we
 // want indexed, and a URL that 301s is not one of them.
@@ -25,6 +31,45 @@ import {
 } from "../src/lib/legacy-redirects";
 
 const SITE_URL = "https://evergreenhouse.co";
+
+/**
+ * A sitemap must never list a URL that 404s, so each list product page is
+ * fetched before it goes in and a page that does not answer 200 is left out and
+ * named in the log. SITEMAP_VERIFY_BASE points the check at a preview while a
+ * page is built but not deployed yet.
+ */
+const VERIFY_BASE = (process.env.SITEMAP_VERIFY_BASE || SITE_URL).replace(
+  /\/$/,
+  "",
+);
+
+type ListProductUrl = {
+  path: string;
+  lastmod: string;
+  name: string;
+  image: string | null;
+};
+
+async function keepLiveOnly(urls: ListProductUrl[]): Promise<ListProductUrl[]> {
+  const kept = new Set<string>();
+  let cursor = 0;
+  const worker = async () => {
+    for (;;) {
+      const index = cursor++;
+      if (index >= urls.length) return;
+      const { path } = urls[index];
+      try {
+        const res = await fetch(`${VERIFY_BASE}${path}`, { redirect: "follow" });
+        if (res.status === 200) kept.add(path);
+        else console.warn(`  left out ${path}: HTTP ${res.status}`);
+      } catch (error) {
+        console.warn(`  left out ${path}: ${(error as Error).message}`);
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return urls.filter((url) => kept.has(url.path));
+}
 
 // Canonical product URL slug: seo_slug wins when set, exactly as
 // src/routes/product/$slug.tsx resolves it (p.seo_slug || productNameToSlug(p.name)).
@@ -102,6 +147,27 @@ async function main() {
   ` as unknown as ProductRow[];
 
   console.log(`Found ${productRows.length} active products`);
+
+  // List product pages: the pieces on a list page, which are not products-table
+  // rows. A slug the products table already serves is not listed twice.
+  const tableSlugs = new Set(
+    productRows.map((p) => p.seo_slug || slugify(p.name)),
+  );
+  const listProductUrls: ListProductUrl[] = getAllListProducts()
+    .filter((p) => !tableSlugs.has(p.slug))
+    .map((p) => ({
+      path: `/product/${p.slug}`,
+      lastmod: formatDate(p.verified),
+      name: p.display_title,
+      image: p.image_url,
+    }));
+  console.log(
+    `Checking ${listProductUrls.length} list product pages at ${VERIFY_BASE}...`,
+  );
+  const liveListProductUrls = await keepLiveOnly(listProductUrls);
+  console.log(
+    `  ${liveListProductUrls.length} of ${listProductUrls.length} answer 200 and go in the sitemap`,
+  );
 
   console.log("Fetching collections...");
   const collectionRows = await db`
@@ -442,16 +508,18 @@ ${staticPages.map((p) => `  <url>
   // ── 3. Products Sitemap ──
   const productsXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${productRows.map((p) => {
-    const slug = p.seo_slug || slugify(p.name);
-    const lastmod = formatDate(p.updated_at);
-    return `  <url>
-    <loc>${SITE_URL}/product/${xmlEscape(slug)}</loc>
-    <lastmod>${lastmod}</lastmod>
+${[
+    ...productRows.map((p) => {
+      const slug = p.seo_slug || slugify(p.name);
+      return { path: `/product/${slug}`, lastmod: formatDate(p.updated_at) };
+    }),
+    ...liveListProductUrls,
+  ].map((p) => `  <url>
+    <loc>${SITE_URL}${xmlEscape(p.path)}</loc>
+    <lastmod>${p.lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>`;
-  }).join("\n")}
+  </url>`).join("\n")}
 </urlset>`;
 
   writeFileSync(join(publicDir, "sitemap-products.xml"), productsXml);
@@ -493,20 +561,24 @@ ${liveCollectionRows.map((c) => {
   const imagesXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${withImages.map((p) => {
-    const slug = p.seo_slug || slugify(p.name);
-    return `  <url>
-    <loc>${SITE_URL}/product/${xmlEscape(slug)}</loc>
+${[
+    ...withImages.map((p) => ({
+      path: `/product/${p.seo_slug || slugify(p.name)}`,
+      name: p.name,
+      image: p.image_url,
+    })),
+    ...liveListProductUrls.filter((p) => p.image),
+  ].map((p) => `  <url>
+    <loc>${SITE_URL}${xmlEscape(p.path)}</loc>
     <image:image>
-      <image:loc>${xmlEscape(p.image_url!)}</image:loc>
+      <image:loc>${xmlEscape(p.image!)}</image:loc>
       <image:title>${xmlEscape(p.name)}</image:title>
     </image:image>
-  </url>`;
-  }).join("\n")}
+  </url>`).join("\n")}
 </urlset>`;
 
   writeFileSync(join(publicDir, "sitemap-images.xml"), imagesXml);
-  console.log(`Wrote sitemap-images.xml (${withImages.length} images)`);
+  console.log(`Wrote sitemap-images.xml (${withImages.length + liveListProductUrls.filter((p) => p.image).length} images)`);
 
   console.log("\n✅ All sitemaps generated successfully!");
 }

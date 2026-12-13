@@ -90,7 +90,8 @@ export const Route = createFileRoute("/product/$slug")({
         // ── List-page pieces: their figures live in the checked-in
         //    merchandiser manifest, not in the products table, so they resolve
         //    from src/lib/list-products.ts. Because there is no row, no room
-        //    grid, edit, sitemap or merchant feed can ever pick one up.
+        //    grid, edit or merchant feed can ever pick one up. The sitemap reads
+        //    the same module (owner decision 118, 2026-12-13).
         const listed = getListProduct(slug);
         if (listed) {
           return {
