@@ -32,6 +32,14 @@ import {
   type EditSummary,
 } from "~/lib/edits";
 import { EDIT_HERO_LQIP } from "~/lib/edit-hero-lqip";
+
+/* The two Edit heroes delivered on 2026-12-13 are 1600x1600 and 1600x900, so the
+   band declares the real pixel size of the file it serves. Every other Edit keeps
+   the 1600x900 default. The band's own height is set in CSS and does not move. */
+const EDIT_HERO_SIZE: Record<string, { width: number; height: number }> = {
+  "/images/entryway-hero-2026-12": { width: 1600, height: 1600 },
+  "/images/kitchen-hero-2026-12": { width: 1600, height: 900 },
+};
 import { generateStaticMetadata, SITE_URL } from "~/lib/seo";
 import { CARD_DATA_CHECKED_AT } from "~/components/AmazonDisclosure";
 import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
@@ -143,6 +151,7 @@ function EditPage() {
      cold-cache or slow first paint showed. Now the photo is there on frame one
      and the full-resolution image covers it. */
   const heroLqip = EDIT_HERO_LQIP[edit.hero_image] ?? null;
+  const heroSize = EDIT_HERO_SIZE[edit.hero_image] ?? { width: 1600, height: 900 };
   const url = `${SITE_URL}/collections/${edit.slug}`;
 
   const schema = JSON.stringify({
@@ -257,8 +266,8 @@ function EditPage() {
               <img
                 src={hero.jpg}
                 alt={`${edit.title} - a curated edit from Evergreen House`}
-                width={1600}
-                height={900}
+                width={heroSize.width}
+                height={heroSize.height}
                 fetchpriority="high"
                 loading="eager"
                 decoding="sync"

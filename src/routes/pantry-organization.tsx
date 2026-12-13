@@ -28,10 +28,10 @@ import cardCopy from "~/data/pantry-organization/card-copy.json";
  */
 
 const PAGE_PATH = "/pantry-organization";
-const HERO_JPG = "/images/january-pantry-organization-hero-wide.jpg";
-const HERO_WEBP = "/images/january-pantry-organization-hero-wide.webp";
+const HERO_JPG = "/images/pantry-hero-2026-12.jpg";
+const HERO_WEBP = "/images/pantry-hero-2026-12.webp";
 const HERO_ALT =
-  "Glass jars of spices and preserves on a wooden turntable beside stacked clear containers of grains on pale oak pantry shelves, with a woven basket of potatoes and carrots on the shelf below, in warm daylight.";
+  "A walk in pantry with pale wood shelves of labeled glass jars, woven baskets of produce and white storage bins along the floor.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
 
@@ -44,6 +44,7 @@ const guide: StockingGuide = {
   },
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
+  heroIntrinsicSize: { width: 1600, height: 900 },
   heroAlt: HERO_ALT,
   verifiedDate: "2026-12-05",
   verifiedDateLabel: "December 5, 2026",

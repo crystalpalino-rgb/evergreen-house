@@ -42,10 +42,10 @@ import pageCopy from "~/data/gifts-for-her/copy.json";
  */
 
 const PAGE_PATH = "/gifts-for-her";
-const HERO_JPG = "/images/gifts-for-her-hero-band.jpg";
-const HERO_WEBP = "/images/gifts-for-her-hero-band.webp";
+const HERO_JPG = "/images/gifts-for-her-hero-2026-12.jpg";
+const HERO_WEBP = "/images/gifts-for-her-hero-2026-12.webp";
 const HERO_ALT =
-  "Two blush wrapped gifts tied with satin ribbon beside a cream vase of pale pink roses and eucalyptus, a gold tray of cut glass perfume bottles and a lit candle, and a cream knit throw on a marble table in soft window light";
+  "A chunky brown knit throw draped over a cream boucle armchair beside a small side table and a framed line drawing.";
 
 type CardItem = {
   asin: string;
@@ -267,7 +267,7 @@ function GiftsForHerPage() {
                 src={HERO_JPG}
                 alt={HERO_ALT}
                 width={1600}
-                height={533}
+                height={1600}
                 loading="eager"
                 decoding="async"
                 className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"

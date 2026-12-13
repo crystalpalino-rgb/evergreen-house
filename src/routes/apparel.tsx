@@ -22,6 +22,14 @@ const APPAREL_TITLE = "Apparel & Loungewear";
    comes back with the pieces, not before them. */
 const APPAREL_INTRO =
   "The pieces our editors actually wear while living in the rooms we write about: soft pajama sets and robes for slow mornings, and cardigans and oversize sweatshirts for the cold months. Same standard as everything else in the house - natural fabrics where they matter, colors that stay quiet, and cuts that will still look right in five years.";
+/* Crystal's 2026-12-13 apparel art. The page had no hero photo before this, so
+   the art is an addition inside the band it already had: the band keeps its
+   content driven height and the copy keeps its place. */
+const APPAREL_HERO_JPG = "/images/apparel-hero-2026-12.jpg";
+const APPAREL_HERO_WEBP = "/images/apparel-hero-2026-12.webp";
+const APPAREL_HERO_ALT =
+  "A brass clothing rack holding cream, brown, green and blush sweatshirts on wood hangers beside a shelf of folded knits.";
+
 const APPAREL_DESCRIPTION =
   "Shop our editors' apparel and loungewear finds for women: pajama sets, robes, cardigans, sweaters, jackets, and everyday basics chosen to feel as considered as the rest of your home.";
 
@@ -109,6 +117,29 @@ function ApparelPage() {
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-beige/20">
           <div className="absolute inset-0 bg-cream-dark" />
+          <picture>
+            <source srcSet={APPAREL_HERO_WEBP} type="image/webp" />
+            <img
+              src={APPAREL_HERO_JPG}
+              alt={APPAREL_HERO_ALT}
+              width={1600}
+              height={900}
+              fetchpriority="high"
+              loading="eager"
+              decoding="sync"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </picture>
+          {/* The copy over the art is charcoal on cream, so it keeps a light
+              wash behind it: the same two layers the room pages use. */}
+          <div className="absolute inset-0 bg-white/60 sm:bg-white/35" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.72) 45%, rgba(255,255,255,0.32) 74%, rgba(255,255,255,0) 100%)",
+            }}
+          />
           <div
             className="absolute inset-0 opacity-[0.04]"
             style={{

@@ -157,6 +157,13 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
         line: "Pieces chosen for the rooms she actually lives in, not for the moment of unwrapping.",
         href: "/gifts-for-her",
         ctaLabel: "See the gift guide",
+        /* Crystal's own card art, delivered 2026-12-13 at the card's size
+           (1200 by 750) and placed byte for byte. */
+        image: {
+          src: "/images/gifts-for-her-home-card.jpg",
+          webp: "/images/gifts-for-her-home-card.webp",
+          alt: "A chunky brown knit throw draped over a cream armchair in a bright room with a framed line drawing above it",
+        },
       },
     ],
   },
