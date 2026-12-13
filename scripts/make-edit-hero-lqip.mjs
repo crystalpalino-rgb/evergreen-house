@@ -18,7 +18,15 @@ const IMAGES = path.resolve("public/images");
 const OUT = path.resolve("src/lib/edit-hero-lqip.ts");
 const HERO = /^edit-.*-hero-.*\.jpg$/;
 
-const files = (await fs.readdir(IMAGES)).filter((name) => HERO.test(name)).sort();
+/* The 2026-12-13 art dropped the `edit-` prefix: two of those files are the
+   Entryway and Kitchen Organization Edit heroes, so they get a placeholder
+   too. The rest of that set belongs to room and guide pages, which do not
+   paint an Edit hero band. */
+const EXTRA = ["entryway-hero-2026-12.jpg", "kitchen-hero-2026-12.jpg"];
+
+const files = (await fs.readdir(IMAGES))
+  .filter((name) => HERO.test(name) || EXTRA.includes(name))
+  .sort();
 if (files.length === 0) throw new Error("no edit hero art found in public/images");
 
 const out = {};

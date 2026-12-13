@@ -92,7 +92,7 @@ const roomLabels: Record<string, string> = {
 
 const roomPhotos: Record<string, string> = {
   "living-room": "/images/living-room.jpg",
-  bedroom: "/images/bedroom.jpg",
+  bedroom: "/images/bedroom-hero-2026-12.jpg",
   kitchen: "/images/kitchen.jpg",
   bathroom: "/images/bathroom.jpg",
   patio: "/images/patio.jpg",
@@ -109,6 +109,18 @@ const roomPhotos: Record<string, string> = {
   organization: "/images/organization.jpg",
   spring: "/images/living-room.jpg",
   summer: "/images/patio.jpg",
+};
+
+/* Crystal's 2026-12-13 bedroom art ships a WebP sibling, so that room is served
+   WebP first with the JPEG fallback. Rooms whose photo has no WebP sibling keep
+   the single <img> path. The size is the real pixel size of the file served, so
+   the band reserves the right box before the art decodes. */
+const roomPhotoWebp: Record<string, string> = {
+  bedroom: "/images/bedroom-hero-2026-12.webp",
+};
+
+const roomPhotoSize: Record<string, { width: number; height: number }> = {
+  bedroom: { width: 2000, height: 2000 },
 };
 
 const roomEditorial: Record<string, { intro: string; whatToLookFor: string[] }> = {
@@ -247,12 +259,13 @@ export const Route = createFileRoute("/room/$room")({
       const products = loaderData?.products || [];
       const seo = generateRoomMetadata(roomName, products.length, loaderData?.room);
       const roomPhoto = roomPhotos[loaderData?.room] || null;
+      const roomPhotoWebpSrc = roomPhotoWebp[loaderData?.room ?? ""] || null;
       const links = [...seo.links];
       if (roomPhoto) {
         links.push({
           rel: "preload",
           as: "image",
-          href: roomPhoto,
+          href: roomPhotoWebpSrc ?? roomPhoto,
           fetchpriority: "high",
         });
       }
@@ -273,6 +286,7 @@ function RoomPage() {
     roomLabels[room] ||
     room.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const roomPhoto = roomPhotos[room] || null;
+  const roomPhotoWebpSrc = roomPhotoWebp[room] || null;
   const editorial = roomEditorial[room] || null;
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -381,16 +395,21 @@ function RoomPage() {
             is a compact text band, never a tall empty cream panel. */}
         {roomPhoto ? (
           <section className="relative overflow-hidden">
-            <img
-              src={roomPhoto}
-              alt={`${roomName} - Evergreen House`}
-              width={1200}
-              height={800}
-              fetchpriority="high"
-              loading="eager"
-              decoding="sync"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
+            <picture>
+              {roomPhotoWebpSrc ? (
+                <source srcSet={roomPhotoWebpSrc} type="image/webp" />
+              ) : null}
+              <img
+                src={roomPhoto}
+                alt={`${roomName} - Evergreen House`}
+                width={roomPhotoSize[room]?.width ?? 1200}
+                height={roomPhotoSize[room]?.height ?? 800}
+                fetchpriority="high"
+                loading="eager"
+                decoding="sync"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+            </picture>
             <div className="absolute inset-0 bg-white/60 sm:bg-white/35" />
             <div
               className="absolute inset-0"

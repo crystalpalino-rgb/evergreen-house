@@ -30,10 +30,10 @@ import cardCopy from "~/data/valentine-decor/card-copy.json";
  */
 
 const PAGE_PATH = "/valentine-decor";
-const HERO_JPG = "/images/valentine-decor-hero-band.jpg";
-const HERO_WEBP = "/images/valentine-decor-hero-band.webp";
+const HERO_JPG = "/images/valentine-hero-2026-12.jpg";
+const HERO_WEBP = "/images/valentine-hero-2026-12.webp";
 const HERO_ALT =
-  "A cream plaster mantel holding a stoneware vase of pale blush roses and eucalyptus, two lit tapers in brass candlesticks, a stack of books with a small brass bowl on top, and a knitted cream throw over the arm of a chair, in warm light against a plaster wall.";
+  "Two cream heart textured pillows on a white sofa with a soft pink heart hanging above and a single red rose on the seat.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
 const manifest = listManifest as unknown as StockingManifest;

@@ -41,12 +41,12 @@ import pageCopy from "~/data/small-bathroom-organization/page-copy.json";
  */
 
 const PAGE_PATH = "/small-bathroom-organization";
-const HERO_JPG = "/images/small-bathroom-organization-hero.jpg";
-const HERO_WEBP = "/images/small-bathroom-organization-hero.webp";
+const HERO_JPG = "/images/small-bathroom-hero-2026-12.jpg";
+const HERO_WEBP = "/images/small-bathroom-hero-2026-12.webp";
 const HERO_ALT =
-  "A marble double vanity with black wall taps and a pair of round mirrors above it, with soap bottles and dried stems on the stone top, in warm daylight";
-const HERO_WIDTH = 1254;
-const HERO_HEIGHT = 418;
+  "A white vanity with a brass faucet and round mirror, a wicker basket of rolled towels and a glass shower with black wire shelves of bottles.";
+const HERO_WIDTH = 1672;
+const HERO_HEIGHT = 941;
 
 /** The date every card on this page was read: December 5, 2026. */
 const VERIFIED_DATE = "2026-12-05";

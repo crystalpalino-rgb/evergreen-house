@@ -40,10 +40,10 @@ import cardCopy from "~/data/closet-organization/card-copy.json";
  */
 
 const PAGE_PATH = "/closet-organization";
-const HERO_JPG = "/images/january-closet-organization-hero-wide.jpg";
-const HERO_WEBP = "/images/january-closet-organization-hero-wide.webp";
+const HERO_JPG = "/images/closet-hero-2026-12.jpg";
+const HERO_WEBP = "/images/closet-hero-2026-12.webp";
 const HERO_ALT =
-  "A row of matching wooden hangers holding a cream sweater and linen shirts in a pale oak closet, with a stack of folded oatmeal linens on the shelf beside them and soft daylight through a sheer curtain.";
+  "A pale oak closet with knitwear on wood hangers, folded sweaters on open shelves, clear shoe boxes and an open drawer of rolled clothes.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
 
