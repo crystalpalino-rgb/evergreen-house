@@ -183,7 +183,13 @@ function Home() {
         {/* One Amazon Associates disclosure for the whole page, under the last
             product grid (owner Room Card Standard). The cards carry none. */}
         <div className="bg-soft-white pb-8">
-          <AmazonDisclosure />
+          <AmazonDisclosure
+            dates={(
+              [...shopTheLook, ...currentEdit] as Array<{
+                price_checked_at?: string | Date | null;
+              }>
+            ).map((p) => p.price_checked_at)}
+          />
         </div>
         <BrowseByRoom />
         <FromTheJournal />
