@@ -210,7 +210,9 @@ function ApparelPage() {
               </div>
             </section>
           ))}
-          {/* One disclosure for the whole page (Room Card Standard). */}
+          {/* One disclosure for the whole page (Room Card Standard). The stamp
+              names the months the page's own cards were read in, derived from
+              their price_checked_at, so it cannot go stale. */}
           <div className="py-8">
             <AmazonDisclosure
               dates={products.map((p: { price_checked_at?: string | Date | null }) => p.price_checked_at)}

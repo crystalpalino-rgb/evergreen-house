@@ -50,6 +50,8 @@ export type CompanionManifestItem = {
   price_usd: number;
   buy_box: boolean;
   appears_on_page: boolean;
+  /** The day this piece was read on Amazon, e.g. "2026-12-12". */
+  verified?: string;
   url: string;
 };
 
@@ -57,6 +59,31 @@ const AUTHOR_NAME = "Crystal Costa";
 /** Day every rating, review count and price on these posts was read on Amazon. */
 const VERIFIED_DATE = "2026-11-23";
 const VERIFIED_DATE_LABEL = "November 23, 2026";
+
+/** "November 23, 2026" from the manifest's read date, so a card added by a
+ *  later batch names the day it was actually read and not the post's first day. */
+function verifiedLabel(date: string | undefined): string {
+  if (!date) return VERIFIED_DATE_LABEL;
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return VERIFIED_DATE_LABEL;
+  return parsed.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+const COUNT_WORDS = [
+  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+  "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+];
+
+/** The number in words, for the sentences that name it. */
+function countInWords(count: number): string {
+  return COUNT_WORDS[count] ?? String(count);
+}
 
 /** Rating stars - same markup and styling as the Reset List post. */
 function RatingStars({ rating }: { rating: number }) {
@@ -119,7 +146,7 @@ function FindCard({
         </span>
       </div>
       <p className="mt-1 text-xs text-taupe">
-        {`Verified ${VERIFIED_DATE_LABEL}`}
+        {`Verified ${verifiedLabel(item.verified)}`}
       </p>
       <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
         {find.note}
@@ -215,6 +242,19 @@ export function ListCompanionPost({
         Boolean(pair.item && pair.item.buy_box && pair.item.appears_on_page),
     );
 
+  /* The count and the read dates are read off the cards this post actually
+     renders, never off a hand-typed word: a piece that loses its buy box takes
+     its number out of the sentence with it (Site Standard: counts and stamps
+     are derived from the cards). */
+  const printedCount = countInWords(finds.length);
+  const findDates = finds
+    .map(({ item }) => item.verified ?? VERIFIED_DATE)
+    .sort();
+  const firstRead = verifiedLabel(findDates[0]);
+  const lastRead = verifiedLabel(findDates.at(-1));
+  const readSpan =
+    firstRead === lastRead ? `on ${firstRead}` : `between ${firstRead} and ${lastRead}`;
+
   const breadcrumbItems = [
     { label: "Home", href: "/" },
     { label: "Blog", href: "/blog" },
@@ -289,7 +329,10 @@ export function ListCompanionPost({
           {/* The post's single Amazon disclosure, before the first shoppable
               link. The cards and the list card carry no second one. */}
           <div className="mt-6 border-t border-beige/30 pt-5">
-            <AmazonDisclosure variant="inline" checked={VERIFIED_DATE} />
+            <AmazonDisclosure
+              variant="inline"
+              dates={finds.map(({ item }) => item.verified ?? VERIFIED_DATE)}
+            />
           </div>
 
           <div className="mt-8">
@@ -353,13 +396,13 @@ export function ListCompanionPost({
               >
                 {list.name}
               </a>
-              . Both carry the same {post.countWord} pieces, read on the same
-              day, and both will be re-read before February.
+              . Both carry the same {printedCount} pieces, read {readSpan}, and
+              both will be re-read before February.
             </p>
           </section>
 
           <p className="mt-12 border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe">
-            {`Prices and ratings above were read on Amazon on ${VERIFIED_DATE_LABEL} and can change.`}
+            {`Prices and ratings above were read on Amazon ${readSpan} and can change.`}
           </p>
 
           <script
