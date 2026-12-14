@@ -14,8 +14,10 @@
  * a different price on its product page.
  *
  * None of these pieces is a products-table row: they stay out of every room
- * grid, edit, sitemap and the merchant feed by construction, because no query
- * can see them. This module is the only reader.
+ * grid, edit and the merchant feed by construction, because no query can see
+ * them. They do belong in the sitemap (owner decision 118, 2026-12-13), which
+ * reads this module through getAllListProducts(). This module is the only
+ * reader.
  *
  * One list is one entry in LIST_PAGES below. A fifth list is a config entry,
  * not a second mechanism.
@@ -197,6 +199,16 @@ const PAGES: ListPage[] = LIST_PAGES.map((config) => ({
   ...config,
   products: buildListProducts(config),
 }));
+
+/**
+ * Every list product page the site serves, from the same LIST_PAGES source the
+ * routes read, so a list added above lands in the sitemap with no second edit
+ * (scripts/generate-sitemaps.ts). Owner decision 118, 2026-12-13: every product
+ * page that exists belongs in the sitemap.
+ */
+export function getAllListProducts(): ListProduct[] {
+  return PAGES.flatMap((page) => page.products);
+}
 
 /** One list page's pieces, in the page's own order. */
 export function getListProducts(pagePath: string): ListProduct[] {

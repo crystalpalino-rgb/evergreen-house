@@ -546,11 +546,19 @@ export async function getFilterOptions(
     `SELECT room, count(*)::int as count FROM products ${ctxWhere} GROUP BY room ORDER BY count DESC`,
     ctxVals,
   );
-  const rooms: FilterOption[] = (roomRows as any[]).map((r) => ({
-    value: r.room,
-    label: ROOM_LABELS[r.room] ?? labelFor(r.room, {}),
-    count: r.count,
-  }));
+  // Spring and Summer stay out of the search filter list while their edits are
+  // hidden from the menu (owner decision 101, 2026-12-09). Offering the season
+  // here sends people to a page they cannot reach from the menu. The pages
+  // themselves stay live with all their content; this is only the filter list.
+  // Both seasons come back in this list when their edits return to the menu.
+  const HIDDEN_SEASON_ROOMS = new Set(["spring", "summer"]);
+  const rooms: FilterOption[] = (roomRows as any[])
+    .map((r) => ({
+      value: r.room,
+      label: ROOM_LABELS[r.room] ?? labelFor(r.room, {}),
+      count: r.count,
+    }))
+    .filter((room) => !HIDDEN_SEASON_ROOMS.has(room.value));
 
   // Style counts (unnest the style array)
   const styleRows = await db.query(
