@@ -55,6 +55,10 @@ export const HIDDEN_ROOMS: readonly string[] = [
      read src/lib/list-products.ts, so the room label is carried on those pages
      only and is never a room page. */
   "self-care-gifts",
+  /* 2026-12-13: and the same for the small bathroom list pieces. Their product
+     pages read src/lib/list-products.ts, so the room label is carried on those
+     pages only and is never a room page. */
+  "small-bathroom-organization",
 ];
 
 const HIDDEN_ROOM_SET = new Set<string>(HIDDEN_ROOMS);

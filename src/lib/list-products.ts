@@ -31,6 +31,8 @@ import pantryManifestJson from "~/data/pantry-organization/list-manifest.json";
 import pantryCardCopyJson from "~/data/pantry-organization/card-copy.json";
 import selfCareManifestJson from "~/data/self-care-gifts/list-manifest.json";
 import selfCareCardCopyJson from "~/data/self-care-gifts/card-copy.json";
+import smallBathroomManifestJson from "~/data/small-bathroom-organization/list-manifest.json";
+import smallBathroomPageCopyJson from "~/data/small-bathroom-organization/page-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -39,6 +41,7 @@ export const LIST_PAGE = {
   closet: "/closet-organization",
   pantry: "/pantry-organization",
   selfCare: "/self-care-gifts",
+  smallBathroom: "/small-bathroom-organization",
 } as const;
 
 type ManifestItem = {
@@ -236,6 +239,36 @@ const LIST_PAGES: ListPageConfig[] = [
       B0722LVW3B: [1200, 1500],
       B08616PS69: [1500, 1193],
       B01MFGN8S5: [1500, 1500],
+    },
+  },
+  {
+    pagePath: LIST_PAGE.smallBathroom,
+    pageLabel: "Small Bathroom Organization",
+    relatedLine:
+      "The other pieces from the small bathroom list, every rating, count and price read live and dated.",
+    room: "small-bathroom-organization",
+    manifest: smallBathroomManifestJson as unknown as Manifest,
+    /* This page keeps its approved card lines in page-copy.json, the file its
+       own cards read, so the line on a product page is the same string its
+       card prints and the two cannot drift. */
+    cardCopy: {
+      cards: Object.fromEntries(
+        (
+          smallBathroomPageCopyJson as unknown as {
+            items: { asin: string; editorial_line: string }[];
+          }
+        ).items.map((item) => [item.asin, item.editorial_line]),
+      ),
+    },
+    imageSize: {
+      B0CYZW6NZJ: [1500, 1500],
+      B0DQJGJXGL: [1500, 1500],
+      B00AN8CTX0: [1500, 1042],
+      B0C7H999YC: [1500, 1500],
+      B0759STY3V: [1336, 1412],
+      B08KXKVT4K: [1498, 1500],
+      B0CRZ513SX: [1500, 1500],
+      B07XGKZ2RC: [590, 1500],
     },
   },
 ];
