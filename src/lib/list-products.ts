@@ -27,12 +27,15 @@ import valentineManifestJson from "~/data/valentine-decor/list-manifest.json";
 import valentineCardCopyJson from "~/data/valentine-decor/card-copy.json";
 import closetManifestJson from "~/data/closet-organization/list-manifest.json";
 import closetCardCopyJson from "~/data/closet-organization/card-copy.json";
+import pantryManifestJson from "~/data/pantry-organization/list-manifest.json";
+import pantryCardCopyJson from "~/data/pantry-organization/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
 export const LIST_PAGE = {
   valentine: "/valentine-decor",
   closet: "/closet-organization",
+  pantry: "/pantry-organization",
 } as const;
 
 type ManifestItem = {
@@ -189,6 +192,28 @@ const LIST_PAGES: ListPageConfig[] = [
       B0D7ZVY57R: [1452, 1500],
       B0C7X9HGQM: [1332, 1500],
       B0F848C7CM: [1318, 1500],
+    },
+  },
+  {
+    pagePath: LIST_PAGE.pantry,
+    pageLabel: "Pantry Organization Ideas",
+    relatedLine:
+      "The other pieces from the pantry list, every rating, count and price read live and dated.",
+    room: "pantry-organization",
+    manifest: pantryManifestJson as unknown as Manifest,
+    cardCopy: pantryCardCopyJson as unknown as CardCopy,
+    imageSize: {
+      B0CG987TT5: [1500, 1500],
+      B01IIXR2II: [1500, 1273],
+      B07RGGYLGY: [1385, 1500],
+      B0B3WSZ3QP: [1330, 1500],
+      B0036OQU56: [1500, 794],
+      B09TRKGNGV: [1500, 1440],
+      B0BC84YTYY: [1295, 1500],
+      B08NH1TYW1: [1500, 1498],
+      B07TBBL1C2: [1500, 1355],
+      B07QXC72NK: [1459, 1343],
+      B08NDJNDNY: [1500, 1278],
     },
   },
 ];
