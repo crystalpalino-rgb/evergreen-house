@@ -6,7 +6,7 @@ import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { EmailSignup } from "~/components/EmailSignup";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
-import { trackAffiliateClick } from "~/lib/analytics";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import { SITE_URL } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
 import { SMALL_BATHROOM_LIST } from "~/lib/storefront-lists";
@@ -141,12 +141,15 @@ const pageSchema = {
   inLanguage: "en-US",
   numberOfItems: CARDS.length,
   image: `${SITE_URL}${HERO_JPG}`,
-  itemListElement: CARDS.map((item, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: item.copy.title,
-    url: item.url,
-  })),
+  itemListElement: CARDS.map((item, index) => {
+    const href = listProductPath(LIST_PAGE.smallBathroom, item.asin);
+    return {
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.copy.title,
+      url: href ? `${SITE_URL}${href}` : item.url,
+    };
+  }),
 };
 
 export const Route = createFileRoute("/small-bathroom-organization")({
@@ -197,6 +200,11 @@ function OrganizerCard({
 }: {
   item: ManifestItem & { copy: CopyItem };
 }) {
+  /* Every card links to its own piece's page on this site (owner, 2026-12-13),
+     so a small bathroom pin can be product-tagged and the shopper lands on our
+     page. The path is read from the same manifest record the card prints, so a
+     card can never point at a page that does not exist. */
+  const productHref = listProductPath(LIST_PAGE.smallBathroom, item.asin);
   return (
     <div
       id={`find-${item.asin}`}
@@ -252,22 +260,13 @@ function OrganizerCard({
           {item.copy.editorial_line}
         </p>
         <a
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
+          href={productHref ?? item.url}
+          {...(productHref
+            ? {}
+            : { target: "_blank", rel: "noopener noreferrer sponsored" })}
           className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
-          onClick={() =>
-            trackAffiliateClick({
-              productId: item.asin,
-              name: item.copy.title,
-              price: item.price_usd,
-              context: "guide:small-bathroom-organization",
-              destinationUrl: item.url,
-              eventId: `amz-click-small-bathroom-organization-${item.asin}`,
-            })
-          }
         >
-          Shop on Amazon
+          {productHref ? "View this piece" : "Shop on Amazon"}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width={13}
