@@ -29,6 +29,8 @@ import closetManifestJson from "~/data/closet-organization/list-manifest.json";
 import closetCardCopyJson from "~/data/closet-organization/card-copy.json";
 import pantryManifestJson from "~/data/pantry-organization/list-manifest.json";
 import pantryCardCopyJson from "~/data/pantry-organization/card-copy.json";
+import selfCareManifestJson from "~/data/self-care-gifts/list-manifest.json";
+import selfCareCardCopyJson from "~/data/self-care-gifts/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -36,6 +38,7 @@ export const LIST_PAGE = {
   valentine: "/valentine-decor",
   closet: "/closet-organization",
   pantry: "/pantry-organization",
+  selfCare: "/self-care-gifts",
 } as const;
 
 type ManifestItem = {
@@ -214,6 +217,25 @@ const LIST_PAGES: ListPageConfig[] = [
       B07TBBL1C2: [1500, 1355],
       B07QXC72NK: [1459, 1343],
       B08NDJNDNY: [1500, 1278],
+    },
+  },
+  {
+    pagePath: LIST_PAGE.selfCare,
+    pageLabel: "Self-Care Gifts for Her",
+    relatedLine:
+      "The other pieces from the self-care list, every rating, count and price read live and dated.",
+    room: "self-care-gifts",
+    manifest: selfCareManifestJson as unknown as Manifest,
+    cardCopy: selfCareCardCopyJson as unknown as CardCopy,
+    imageSize: {
+      B09BCPD376: [1500, 1500],
+      B0158EQJSY: [1500, 1372],
+      8883701127: [863, 1500],
+      B0065JA1IQ: [1500, 1500],
+      B07GH691SQ: [798, 1287],
+      B0722LVW3B: [1200, 1500],
+      B08616PS69: [1500, 1193],
+      B01MFGN8S5: [1500, 1500],
     },
   },
 ];
