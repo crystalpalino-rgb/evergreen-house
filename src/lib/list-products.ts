@@ -33,6 +33,8 @@ import selfCareManifestJson from "~/data/self-care-gifts/list-manifest.json";
 import selfCareCardCopyJson from "~/data/self-care-gifts/card-copy.json";
 import smallBathroomManifestJson from "~/data/small-bathroom-organization/list-manifest.json";
 import smallBathroomPageCopyJson from "~/data/small-bathroom-organization/page-copy.json";
+import kidsRoomsManifestJson from "~/data/kids-room-makeovers/list-manifest.json";
+import kidsRoomsCardCopyJson from "~/data/kids-room-makeovers/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -42,6 +44,7 @@ export const LIST_PAGE = {
   pantry: "/pantry-organization",
   selfCare: "/self-care-gifts",
   smallBathroom: "/small-bathroom-organization",
+  kidsRooms: "/kids-room-makeovers",
 } as const;
 
 type ManifestItem = {
@@ -269,6 +272,33 @@ const LIST_PAGES: ListPageConfig[] = [
       B08KXKVT4K: [1498, 1500],
       B0CRZ513SX: [1500, 1500],
       B07XGKZ2RC: [590, 1500],
+    },
+  },
+  {
+    pagePath: LIST_PAGE.kidsRooms,
+    pageLabel: "Kids Room Makeovers",
+    relatedLine:
+      "The other pieces from the kids room list, every rating, count and price read live and dated.",
+    /* One page, two rooms (#boy-room and #tween-girl-room). The room label is
+       the page's own, so the buildout neither splits the page nor moves a card
+       between rooms; the manifest and the page's section order decide which
+       room a piece sits in. */
+    room: "kids-room-makeovers",
+    manifest: kidsRoomsManifestJson as unknown as Manifest,
+    cardCopy: kidsRoomsCardCopyJson as unknown as CardCopy,
+    imageSize: {
+      B0CKZ2GP9K: [1200, 1200],
+      B09HC3F2JT: [1500, 1500],
+      B0BR728TB6: [1254, 1254],
+      B09TTS4WKJ: [1348, 954],
+      B0C9MD4SPL: [1399, 1500],
+      B0BWLTB63B: [1500, 1500],
+      B0DPQP639F: [1500, 1500],
+      B0GTWHRGWY: [1500, 1500],
+      B0BXP35GZQ: [1500, 1476],
+      B0CM2WCQLV: [1500, 1268],
+      B073V1SPHP: [1000, 603],
+      B083LRN2GM: [1293, 1458],
     },
   },
 ];
