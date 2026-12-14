@@ -9,6 +9,7 @@ import {
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import { SELF_CARE_GIFTS_LIST, getListImage } from "~/lib/storefront-lists";
 import listManifest from "~/data/self-care-gifts/list-manifest.json";
 import cardCopy from "~/data/self-care-gifts/card-copy.json";
@@ -51,6 +52,13 @@ const guide: StockingGuide = {
   listImage: getListImage(SELF_CARE_GIFTS_LIST.key),
   manifest: listManifest as unknown as StockingManifest,
   copy,
+  /**
+   * Every card links to its own piece's page on this site (owner, 2026-12-13),
+   * so a self-care pin can be product-tagged and the shopper lands on our page.
+   * The path is read from the same manifest record the card prints, so a card
+   * can never point at a page that does not exist.
+   */
+  productHref: (item) => listProductPath(LIST_PAGE.selfCare, item.asin),
   related: {
     heading: "The rest of the Valentine season",
     body: "Two more lists for February, and the two posts behind them.",
