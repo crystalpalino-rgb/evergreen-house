@@ -9,6 +9,7 @@ import {
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 import { generateStaticMetadata } from "~/lib/seo";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import listManifest from "~/data/kids-room-makeovers/list-manifest.json";
 import cardCopy from "~/data/kids-room-makeovers/card-copy.json";
 
@@ -74,6 +75,14 @@ const guide: StockingGuide = {
   manifest: listManifest as unknown as StockingManifest,
   copy,
   sections: copy.sections,
+  /* Every card links to its own piece's page on this site (owner decision 97,
+     extended to this page 2026-12-13), so a kids room pin can be product-tagged
+     and the shopper lands on our page. The path is read from the same manifest
+     record the card prints, so a card can never point at a page that does not
+     exist. Both rooms keep their own section and their own cards: the page is
+     not split and no card moves between rooms. */
+  productHref: (item) =>
+    listProductPath(LIST_PAGE.kidsRooms, item.asin) ?? null,
 };
 
 export const Route = createFileRoute("/kids-room-makeovers")({
