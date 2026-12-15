@@ -29,8 +29,8 @@ import cardCopy from "~/data/closet-organization/card-copy.json";
  *
  * The page opens on its own Amazon list card, which carries the list name, one
  * line, its own 4:5 scene and one crystalpalino-20 link, and no rating, count or
- * price. The hero is the designer's 1600x533 wide scene, so the frame holds the
- * site's standard 3:1 band like every other page, with no crop.
+ * price. The hero is her own bright window-lit closet at 1600x900, already live
+ * on the site, chosen by the owner on 2026-12-14.
  *
  * A SECOND list, Linen Closet and Laundry Room Reset, sits below the card grid
  * under its own label (owner, 2026-12-05). The wardrobe list above and the linen
@@ -40,10 +40,16 @@ import cardCopy from "~/data/closet-organization/card-copy.json";
  */
 
 const PAGE_PATH = "/closet-organization";
-const HERO_JPG = "/images/closet-hero-2026-12.jpg";
-const HERO_WEBP = "/images/closet-hero-2026-12.webp";
+/**
+ * The bright window-lit closet with white built-ins, already live on the site,
+ * chosen by the owner on 2026-12-14 over the dark scene it replaces. Existing
+ * file, wired as it stands: 1600x900, WebP first with a JPEG fallback, never
+ * re-cropped or re-encoded.
+ */
+const HERO_JPG = "/images/blog-closet-organization-v3.jpg";
+const HERO_WEBP = "/images/blog-closet-organization-v3.webp";
 const HERO_ALT =
-  "A pale oak closet with knitwear on wood hangers, folded sweaters on open shelves, clear shoe boxes and an open drawer of rolled clothes.";
+  "A bright closet with white built-in shelving, folded knits stacked on the shelves, clothes on wood hangers and daylight from a window at the end.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
 
