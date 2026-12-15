@@ -338,6 +338,13 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      /* The Laundry Room (owner decision 121, 2026-12-14): a real room page, so
+         it belongs in the sitemap alongside the other list pages. */
+      loc: "/laundry-room",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
       loc: "/valentine-decor",
       priority: "0.8",
       changefreq: "weekly",

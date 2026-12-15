@@ -12,6 +12,9 @@
  *   immediately after it (owner, 12-05 and 12-09, permanent).
  * - Seasons are not rooms, so January Reset and Holiday are not here: they live
  *   in the SHOP THE EDITS dropdown and the Holiday top level link.
+ * - Laundry Room joined on 2026-12-14 (owner decision 123) when its page went
+ *   live, and Pantry and Apparel came out of the list in the same pass. Both of
+ *   those pages stay live and shoppable at their own URLs.
  * - One label per room everywhere it appears. The fuller label wins, so the
  *   room the header used to call "Outdoor" is "Patio & Outdoor" in every list,
  *   menu and page heading.
@@ -89,6 +92,18 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
     image: "/images/bathroom.jpg",
   },
   {
+    /* Owner decision 123, 2026-12-14: Laundry Room joins the room list, and
+       Pantry and Apparel come out of it. Both of those pages stay live and
+       shoppable at their own URLs; they are out of this menu only. The tile
+       photo is Crystal's own approved laundry room hero, the same file the room
+       page carries. */
+    label: "Laundry Room",
+    href: "/laundry-room",
+    description:
+      "A room that works on the worst day of the week - sorting, drying, folding and a place for everything",
+    image: "/images/laundry-room-hero-2026-12.jpg",
+  },
+  {
     label: "Dining Room",
     href: "/room/dining-room",
     slug: "dining-room",
@@ -123,24 +138,6 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
     description:
       "Create an outdoor sanctuary with weather-worthy pieces that bring the indoors out",
     image: "/images/patio.jpg",
-  },
-  {
-    label: "Pantry",
-    href: "/room/pantry",
-    slug: "pantry",
-    collectionSlug: "pantry",
-    description:
-      "Clear containers, calm shelves, and a system you can keep",
-    image: "/images/kitchen.jpg",
-  },
-  {
-    label: "Apparel",
-    href: "/apparel",
-    description:
-      "The pieces our editors wear while living in these rooms: soft pajamas, robes, and quiet layers",
-    /* /apparel has no hero photograph of its own yet, so the homepage tile
-       takes the warm sand plate rather than a borrowed room photo. */
-    gradient: "linear-gradient(135deg, #d8c9b6 0%, #b9a68f 100%)",
   },
 ];
 

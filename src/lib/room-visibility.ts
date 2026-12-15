@@ -64,6 +64,11 @@ export const HIDDEN_ROOMS: readonly string[] = [
      label is carried on those pages only and is never a room page. The page
      itself stays /kids-room-makeovers. */
   "kids-room-makeovers",
+  /* 2026-12-14: and the same for the laundry room pieces. Their product pages
+     read src/lib/list-products.ts, so the room label is carried on those pages
+     only and is never a /room/<slug> page. The room itself is the page at
+     /laundry-room, which is its own route. */
+  "laundry-room",
 ];
 
 const HIDDEN_ROOM_SET = new Set<string>(HIDDEN_ROOMS);

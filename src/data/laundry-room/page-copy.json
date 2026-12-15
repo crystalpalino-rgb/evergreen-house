@@ -1,0 +1,84 @@
+{
+  "slug": "/laundry-room",
+  "source_manifest": "/home/team/shared/curation/laundry-room-2026-12/laundry-room-verification-2026-12-14.csv",
+  "page_item_count": 9,
+  "page_total_usd": 468.6,
+  "verified": "2026-12-14",
+  "page_title": "The Laundry Room",
+  "eyebrow": "Where the Week Turns Over",
+  "intro": [
+    "The laundry room is the one room in the house that has to work on the worst day of the week. It is also the one most often left to whatever fits: a basket on the floor, a bottle on the lid of the machine, an ironing board leaning against the wall.",
+    "These are the pieces that give it a system instead. Somewhere for the sorting to happen on the way in, somewhere for the hand wash to dry that is not a chair back, and a warm wood surface at the height you actually fold at. Nothing here is decoration. Every one of them takes a job off the floor."
+  ],
+  "grid_heading": "The Pieces",
+  "grid_line": "Every piece below clears our own gates on its own: 4.3 stars or better as read, a live buy box, and a real reason to be in this room.",
+  "email_capture": {
+    "heading": "The Finds We Would Buy Again",
+    "line": "One email, once a month, with the pieces that earned a second look in our own homes."
+  },
+  "seo_title": "Laundry Room Organization: Nine Pieces That Earn Their Place",
+  "seo_description": "Nine laundry room pieces read live on December 14, 2026: rolling and lidded hampers, a slim cart, a gullwing drying rack, mesh wash bags, a pod holder, a fabric shaver, an oak countertop and a shelf over the machines.",
+  "items": [
+    {
+      "asin": "B0F1FZYZL1",
+      "title": "SONGMICS 4-Section Rolling Laundry Hamper, Cream White",
+      "editorial_line": "Sorts lights, darks, delicates and towels on the way in, then rolls to the machine so nobody carries a full basket down a hall.",
+      "image_alt": "SONGMICS 4-Section Rolling Laundry Hamper, Cream White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B07NPW5RF5",
+      "title": "Simple Houseware Double Laundry Hamper with Lid, Black",
+      "editorial_line": "Two compartments and a lid keep a shared bathroom looking tidy and settle the his and hers sorting argument.",
+      "image_alt": "Simple Houseware Double Laundry Hamper with Lid, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B09P39MY9Y",
+      "title": "Pipishell Slim Storage Cart, 4 Tier, Black",
+      "editorial_line": "Turns the narrow strip beside the dryer into a home for detergent, dryer sheets and the things that otherwise pile on the lid.",
+      "image_alt": "Pipishell Slim Storage Cart, 4 Tier, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B00383O2UU",
+      "title": "Honey-Can-Do Gullwing Drying Rack, White",
+      "editorial_line": "Gives hand wash and delicates somewhere to dry that is not a chair back, and folds flat when the load is done.",
+      "image_alt": "Honey-Can-Do Gullwing Drying Rack, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0188PM1VY",
+      "title": "BAGAIL Mesh Laundry Bags, 6 Piece Set",
+      "editorial_line": "Keeps bras, delicates and socks out of the agitator and stops the hunt for a missing sock at the end of the cycle.",
+      "image_alt": "BAGAIL Mesh Laundry Bags, 6 Piece Set, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0FYNJR4CV",
+      "title": "Vtopmart Laundry Pod and Dryer Sheet Holder Set, 4 Piece",
+      "editorial_line": "Gives pods and dryer sheets a labeled, stackable home so the counter stays clear and nobody mixes up detergent and softener.",
+      "image_alt": "Vtopmart Laundry Pod and Dryer Sheet Holder Set, 4 Piece, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B01MEFCY88",
+      "title": "Conair Rechargeable Fabric Shaver and Lint Remover",
+      "editorial_line": "Brings sweaters, throws and upholstery back to looking cared for without sending them out, and it lives on the shelf where you fold.",
+      "image_alt": "Conair Rechargeable Fabric Shaver and Lint Remover, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0D69RJL9P",
+      "title": "SpaceAid Washer and Dryer Countertop, Oak",
+      "editorial_line": "Adds a warm wood work surface over the machines so folding happens standing up, and it catches the things that roll off.",
+      "image_alt": "SpaceAid Washer and Dryer Countertop, Oak, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0C7PVQ2N2",
+      "title": "Ulif U5 Over the Washer and Dryer Storage Shelf, Black",
+      "editorial_line": "Puts shelves above the machines, so bottles, towels and baskets rise to eye level instead of crowding the floor.",
+      "image_alt": "Ulif U5 Over the Washer and Dryer Storage Shelf, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B06Y3WVSFB",
+      "title": "mDesign Wall Mount Ironing Board Holder with Basket, Chrome",
+      "editorial_line": "Lifts the ironing board and iron off the floor and onto the wall, which is the difference between a usable corner and an obstacle.",
+      "image_alt": "mDesign Wall Mount Ironing Board Holder with Basket, Chrome, from our Laundry Room list at Evergreen House",
+      "held": "Held pending the owner's answer on the finish: this ASIN reads Chrome at $34.99, not the White at $18.39 she supplied. Its copy is kept here so the card can be switched on with one flag and no new writing."
+    }
+  ]
+}
