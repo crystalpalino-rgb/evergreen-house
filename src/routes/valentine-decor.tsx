@@ -25,8 +25,9 @@ import cardCopy from "~/data/valentine-decor/card-copy.json";
  *
  * The page opens on its own Amazon list card, which carries the list name, one
  * line, its own 4:5 scene and one crystalpalino-20 link, and no rating, count or
- * price. The hero is the designer's 1600x533 band, so the frame holds the site's
- * standard 3:1 strip like every other page, with no crop.
+ * price. The hero is her own 1500x1500 photograph, and since 2026-12-14 the
+ * frame holds that 1:1 shape rather than the old 3:1 strip, so none of her art
+ * is cropped away.
  */
 
 const PAGE_PATH = "/valentine-decor";
@@ -63,6 +64,12 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
+  /**
+   * Her art's own shape (owner, 2026-12-14): the export is 1500x1500, so the
+   * frame holds 1:1 and nothing of it is cropped away.
+   */
+  heroWidth: 1500,
+  heroHeight: 1500,
   heroIntrinsicSize: { width: 1500, height: 1500 },
   verifiedDate,
   verifiedDateLabel,

@@ -129,7 +129,7 @@ export const Route = createFileRoute("/gifts-for-her")({
       {
         image: HERO_JPG,
         imageWidth: 1600,
-        imageHeight: 533,
+        imageHeight: 1600,
       },
     );
     return { meta: seo.meta, links: seo.links };
@@ -270,7 +270,7 @@ function GiftsForHerPage() {
                 height={1600}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                className="mt-8 aspect-square w-full rounded-2xl object-cover"
               />
             </picture>
             {copy.intro.map((paragraph) => (

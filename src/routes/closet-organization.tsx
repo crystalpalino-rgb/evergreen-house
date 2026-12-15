@@ -30,7 +30,8 @@ import cardCopy from "~/data/closet-organization/card-copy.json";
  * The page opens on its own Amazon list card, which carries the list name, one
  * line, its own 4:5 scene and one crystalpalino-20 link, and no rating, count or
  * price. The hero is her own bright window-lit closet at 1600x900, already live
- * on the site, chosen by the owner on 2026-12-14.
+ * on the site, chosen by the owner on 2026-12-14 and shown at that 16:9 shape
+ * rather than the old 3:1 strip, so none of her art is cropped away.
  *
  * A SECOND list, Linen Closet and Laundry Room Reset, sits below the card grid
  * under its own label (owner, 2026-12-05). The wardrobe list above and the linen
@@ -62,6 +63,12 @@ const guide: StockingGuide = {
   },
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
+  /**
+   * Her art's own shape (owner, 2026-12-14): the file is 1600x900, so the frame
+   * holds 16:9 and nothing of it is cropped away.
+   */
+  heroWidth: 1600,
+  heroHeight: 900,
   heroIntrinsicSize: { width: 1600, height: 900 },
   heroAlt: HERO_ALT,
   verifiedDate: "2026-12-05",

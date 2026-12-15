@@ -51,6 +51,12 @@ const guide: StockingGuide = {
   },
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
+  /**
+   * Her art's own shape (owner, 2026-12-14): the file is 1600x900, so the frame
+   * holds 16:9 and nothing of it is cropped away.
+   */
+  heroWidth: 1600,
+  heroHeight: 900,
   heroIntrinsicSize: { width: 1600, height: 900 },
   heroAlt: HERO_ALT,
   verifiedDate: "2026-12-05",
