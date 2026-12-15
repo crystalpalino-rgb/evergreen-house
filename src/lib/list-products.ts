@@ -35,6 +35,8 @@ import smallBathroomManifestJson from "~/data/small-bathroom-organization/list-m
 import smallBathroomPageCopyJson from "~/data/small-bathroom-organization/page-copy.json";
 import kidsRoomsManifestJson from "~/data/kids-room-makeovers/list-manifest.json";
 import kidsRoomsCardCopyJson from "~/data/kids-room-makeovers/card-copy.json";
+import laundryRoomManifestJson from "~/data/laundry-room/list-manifest.json";
+import laundryRoomPageCopyJson from "~/data/laundry-room/page-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -45,6 +47,7 @@ export const LIST_PAGE = {
   selfCare: "/self-care-gifts",
   smallBathroom: "/small-bathroom-organization",
   kidsRooms: "/kids-room-makeovers",
+  laundryRoom: "/laundry-room",
 } as const;
 
 type ManifestItem = {
@@ -299,6 +302,42 @@ const LIST_PAGES: ListPageConfig[] = [
       B0CM2WCQLV: [1500, 1268],
       B073V1SPHP: [1000, 603],
       B083LRN2GM: [1293, 1458],
+    },
+  },
+  {
+    /* The Laundry Room (owner decisions 121 to 123, 2026-12-14). The page is
+       /laundry-room and its pieces read the live read of 2026-12-14. The page
+       keeps its approved card lines in page-copy.json, the file its own cards
+       read, so the line on a product page is the same string its card prints.
+       The mDesign Ironing Board Holder is in the manifest with
+       appears_on_page: false while the owner is asked about its finish, so it
+       gets no card and no product page until that flag is flipped. */
+    pagePath: LIST_PAGE.laundryRoom,
+    pageLabel: "The Laundry Room",
+    relatedLine:
+      "The other pieces from the laundry room list, every rating, count and price read live and dated.",
+    room: "laundry-room",
+    manifest: laundryRoomManifestJson as unknown as Manifest,
+    cardCopy: {
+      cards: Object.fromEntries(
+        (
+          laundryRoomPageCopyJson as unknown as {
+            items: { asin: string; editorial_line: string }[];
+          }
+        ).items.map((item) => [item.asin, item.editorial_line]),
+      ),
+    },
+    imageSize: {
+      B0F1FZYZL1: [1500, 1140],
+      B07NPW5RF5: [1500, 1500],
+      B09P39MY9Y: [659, 1500],
+      B00383O2UU: [1498, 1500],
+      B0188PM1VY: [1480, 1494],
+      B0FYNJR4CV: [1500, 1311],
+      B01MEFCY88: [843, 1500],
+      B0D69RJL9P: [1500, 1473],
+      B0C7PVQ2N2: [1500, 1326],
+      B06Y3WVSFB: [1037, 1500],
     },
   },
 ];
