@@ -35,9 +35,11 @@ import pageCopy from "~/data/small-bathroom-organization/page-copy.json";
  * The list card is not a product card: one heading, one line, one link out to
  * her own storefront list, byte for byte, and no rating, count or price.
  *
- * The hero band is cut from the site's own bathroom photograph (the 1254x836
- * original she supplied) at a true 3:1, exported under new filenames because
- * /images is immutable-cached. No new art was generated for this page.
+ * The hero is the site's own bathroom photograph (the 1254x836 original she
+ * supplied), exported at 1600x900 under new filenames because /images is
+ * immutable-cached. No new art was generated for this page. Since 2026-12-14
+ * the frame holds that 16:9 shape rather than the old 3:1 band, so none of the
+ * photograph is cropped away (owner).
  */
 
 const PAGE_PATH = "/small-bathroom-organization";
@@ -316,7 +318,7 @@ function SmallBathroomOrganizationPage() {
                 height={HERO_HEIGHT}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
               />
             </picture>
             {copy.intro.map((paragraph) => (

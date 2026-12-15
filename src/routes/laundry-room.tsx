@@ -26,14 +26,15 @@ import pageCopy from "~/data/laundry-room/page-copy.json";
  * nothing here is her number: the price, rating and count on each card are the
  * ones the product page served that day.
  *
- * The page holds nine. All ten of her pieces clear the gates, but the mDesign
- * Ironing Board Holder is held (appears_on_page: false in the manifest) while the
- * owner is asked about the finish: that ASIN reads Chrome at $34.99, not the
- * White at $18.39 she supplied. Switching it on is one flag, not a rewrite.
+ * The page holds ten. The mDesign Ironing Board Holder was held (appears_on_page:
+ * false in the manifest) while the owner was asked about the finish: that ASIN
+ * reads Chrome at $34.99, not the White at $18.39 she supplied. She answered on
+ * 2026-12-14 that it is carded as Chrome, so the flag is on and the card prints.
  *
- * The count and the total are summed from the cards at render time and the
- * verified stamp is read off the cards themselves, so neither can drift from
- * what is actually on the page (owner decision 113).
+ * The count and the total are summed from the cards at render time, the verified
+ * stamp is read off the cards themselves, and the count in the SEO title and
+ * description is filled from the cards too, so none of them can drift from what
+ * is actually on the page (owner decision 113).
  *
  * The hero is her photograph, wired as delivered: 1672x941, WebP first with a
  * JPEG fallback, declared at its real pixel size and never re-cropped. It is
@@ -126,6 +127,34 @@ const PIECE_TOTAL_LABEL = new Intl.NumberFormat("en-US", {
   currency: "USD",
 }).format(PIECE_TOTAL);
 
+/**
+ * The count in words, for the two places the prose has to name it. It is filled
+ * from the cards, never typed into the copy file (owner decision 113).
+ */
+const COUNT_WORDS = [
+  "Zero",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+  "Eleven",
+  "Twelve",
+];
+const COUNT_WORD = COUNT_WORDS[PIECE_COUNT] ?? String(PIECE_COUNT);
+const withCount = (template: string) =>
+  template
+    .replaceAll("{count_word}", COUNT_WORD)
+    .replaceAll("{count_word_lower}", COUNT_WORD.toLowerCase());
+
+const SEO_TITLE = withCount(copy.seo_title);
+const SEO_DESCRIPTION = withCount(copy.seo_description);
+
 /** The dates the cards were actually read, read off the cards themselves. */
 const VERIFIED_DATES = [...new Set(CARDS.map((item) => item.verified))].sort();
 
@@ -152,7 +181,7 @@ const pageSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: copy.page_title,
-  description: copy.seo_description,
+  description: SEO_DESCRIPTION,
   inLanguage: "en-US",
   numberOfItems: PIECE_COUNT,
   image: `${SITE_URL}${HERO_JPG}`,
@@ -170,8 +199,8 @@ const pageSchema = {
 export const Route = createFileRoute("/laundry-room")({
   head: () => {
     const seo = generateStaticMetadata(
-      copy.seo_title,
-      copy.seo_description,
+      SEO_TITLE,
+      SEO_DESCRIPTION,
       PAGE_PATH,
       {
         image: HERO_JPG,

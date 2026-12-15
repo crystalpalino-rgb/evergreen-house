@@ -1,8 +1,6 @@
 {
   "slug": "/laundry-room",
   "source_manifest": "/home/team/shared/curation/laundry-room-2026-12/laundry-room-verification-2026-12-14.csv",
-  "page_item_count": 9,
-  "page_total_usd": 468.6,
   "verified": "2026-12-14",
   "page_title": "The Laundry Room",
   "eyebrow": "Where the Week Turns Over",
@@ -16,8 +14,8 @@
     "heading": "The Finds We Would Buy Again",
     "line": "One email, once a month, with the pieces that earned a second look in our own homes."
   },
-  "seo_title": "Laundry Room Organization: Nine Pieces That Earn Their Place",
-  "seo_description": "Nine laundry room pieces read live on December 14, 2026: rolling and lidded hampers, a slim cart, a gullwing drying rack, mesh wash bags, a pod holder, a fabric shaver, an oak countertop and a shelf over the machines.",
+  "seo_title": "Laundry Room Organization: {count_word} Pieces That Earn Their Place",
+  "seo_description": "{count_word} laundry room pieces read live on December 14, 2026: rolling and lidded hampers, a slim cart, a gullwing drying rack, mesh wash bags, a pod holder, a fabric shaver, an oak countertop and a shelf over the machines.",
   "items": [
     {
       "asin": "B0F1FZYZL1",
@@ -78,7 +76,7 @@
       "title": "mDesign Wall Mount Ironing Board Holder with Basket, Chrome",
       "editorial_line": "Lifts the ironing board and iron off the floor and onto the wall, which is the difference between a usable corner and an obstacle.",
       "image_alt": "mDesign Wall Mount Ironing Board Holder with Basket, Chrome, from our Laundry Room list at Evergreen House",
-      "held": "Held pending the owner's answer on the finish: this ASIN reads Chrome at $34.99, not the White at $18.39 she supplied. Its copy is kept here so the card can be switched on with one flag and no new writing."
+      "owner_note": "The owner answered the finish question on 2026-12-14: this ASIN reads Chrome at $34.99, not the White at $18.39 she supplied, and it is carded as Chrome."
     }
   ]
 }

@@ -29,10 +29,16 @@ import cardCopy from "~/data/pantry-organization/card-copy.json";
  */
 
 const PAGE_PATH = "/pantry-organization";
-const HERO_JPG = "/images/pantry-hero-2026-12.jpg";
-const HERO_WEBP = "/images/pantry-hero-2026-12.webp";
+/**
+ * Her own bright white kitchen with glass jars on open shelves, already live on
+ * the site, chosen by the owner on 2026-12-14 over the dark pantry scene it
+ * replaces. Existing file, wired as it stands: 1600x900, WebP first with a JPEG
+ * fallback, never re-cropped or re-encoded.
+ */
+const HERO_JPG = "/images/kitchen-hero-2026-12.jpg";
+const HERO_WEBP = "/images/kitchen-hero-2026-12.webp";
 const HERO_ALT =
-  "A walk in pantry with pale wood shelves of labeled glass jars, woven baskets of produce and white storage bins along the floor.";
+  "A bright white kitchen with glass jars of dry goods lined along open wood shelves, a stone counter and a window of daylight behind them.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
 
@@ -45,6 +51,12 @@ const guide: StockingGuide = {
   },
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
+  /**
+   * Her art's own shape (owner, 2026-12-14): the file is 1600x900, so the frame
+   * holds 16:9 and nothing of it is cropped away.
+   */
+  heroWidth: 1600,
+  heroHeight: 900,
   heroIntrinsicSize: { width: 1600, height: 900 },
   heroAlt: HERO_ALT,
   verifiedDate: "2026-12-05",

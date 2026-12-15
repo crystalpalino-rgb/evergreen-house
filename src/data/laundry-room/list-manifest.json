@@ -15,9 +15,9 @@
   "summary": {
     "verified": 10,
     "meets_star_and_buy_box_gates": 10,
-    "usable_on_page": 9,
-    "held": 1,
-    "shortfall_note": "The page ships at nine. All ten clear the gates, but the mDesign Ironing Board Holder (B06Y3WVSFB) is held while the owner is asked about its finish: the ASIN she named as White reads Chrome at $34.99 on the live page. Flipping appears_on_page to true on that record adds it with no other edit."
+    "usable_on_page": 10,
+    "held": 0,
+    "shortfall_note": "The page ships at ten. All ten clear the gates. The mDesign Ironing Board Holder (B06Y3WVSFB) was held while the owner was asked about its finish; on 2026-12-14 she answered that it is carded as Chrome at $34.99, so it is on the page."
   },
   "items": [
     {
@@ -225,9 +225,9 @@
       "url": "https://www.amazon.com/dp/B06Y3WVSFB?tag=crystalcost09-20",
       "room_fit": "laundry room, ironing board off the floor",
       "gate_status": "pass",
-      "flags": ["finish_mismatch", "held_pending_owner"],
-      "hold_reason": "This ASIN is the Chrome finish, not White, at $34.99 against her $18.39. It clears every gate but is held until the owner says whether Chrome is what she wants. If White is wanted it is a different ASIN and needs its own live read before it is carded.",
-      "appears_on_page": false,
+      "flags": ["finish_mismatch_accepted"],
+      "owner_note": "This ASIN is the Chrome finish at $34.99, not the White at $18.39 she supplied. The owner answered on 2026-12-14 that it is carded as Chrome, so it is on the page.",
+      "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/71GtcDLUA0L._AC_SL1500_.jpg",
       "image_alt": "mDesign Wall Mount Ironing Board Holder with Basket, Chrome, from our Laundry Room list at Evergreen House"
     }
