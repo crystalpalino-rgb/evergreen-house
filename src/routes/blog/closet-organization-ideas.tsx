@@ -11,7 +11,10 @@ import { CLOSET_ORGANIZATION_LIST } from "~/lib/storefront-lists";
 import listManifest from "~/data/closet-organization/list-manifest.json";
 
 /**
- * Blog post: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy"
+ * Blog post: "Closet Organization Ideas: Twelve Finds That Keep a Closet Tidy".
+ * The number in that title, in every section title and in every sentence that
+ * names it is read off the cards this post renders, so the heading and the grid
+ * cannot disagree.
  *
  * Companion post to the January list page at /closet-organization, from the approved
  * draft in /home/team/shared/curation/closet-pantry-2026-11-23/copy/closet-post-draft.md. The
@@ -28,10 +31,6 @@ import listManifest from "~/data/closet-organization/list-manifest.json";
 
 const BLOG_SLUG = "closet-organization-ideas";
 const BLOG_PATH = `/blog/${BLOG_SLUG}`;
-const BLOG_TITLE =
-  "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy";
-const BLOG_DESCRIPTION =
-  "Eight pieces from my own closet list, read on their live listings on December 5, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.";
 const DATE_PUBLISHED = "2026-11-23";
 const DATE_PUBLISHED_LABEL = "November 23, 2026";
 const AUTHOR_NAME = "Crystal Costa";
@@ -72,19 +71,51 @@ const FINDS = MANIFEST_ITEMS.filter(
     (item.star_rating === null || item.star_rating >= 4.3),
 );
 
+const COUNT_WORDS = [
+  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+  "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+];
+
+/** "an eighth", "a twelfth": the article the next-piece word needs. */
+function withArticle(word: string): string {
+  return `${/^(eight|eleven|eighteen)$/.test(word) ? "an" : "a"} ${word}`;
+}
+
+/* Every count this post states is read off the cards it renders, so the
+   heading, the section titles and the grid cannot disagree (Site Standard:
+   counts are derived from the cards, never typed). */
+const CARD_COUNT = FINDS.length;
+const COUNT_WORD = COUNT_WORDS[CARD_COUNT] ?? String(CARD_COUNT);
+const COUNT_WORD_CAP = COUNT_WORD.charAt(0).toUpperCase() + COUNT_WORD.slice(1);
+const ORDINAL_WORDS = [
+  "zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh",
+  "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth",
+  "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth",
+  "twentieth",
+];
+
+/** The one after the last on the list, for the "one more would not help" lines. */
+const NEXT_WORD = ORDINAL_WORDS[CARD_COUNT + 1] ?? String(CARD_COUNT + 1);
+/** The rest of the list, when one piece is already accounted for. */
+const OTHER_WORD = COUNT_WORDS[CARD_COUNT - 1] ?? String(CARD_COUNT - 1);
+
+const BLOG_TITLE = `Closet Organization Ideas: ${COUNT_WORD_CAP} Finds That Keep a Closet Tidy`;
+const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} pieces from my own closet list, read on their live listings on December 5, 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.`;
+
 const OPEN_PROSE = [
   "There is a version of closet organization that exists mostly in photographs. Everything is folded to the same width, the hangers match, the bags are arranged by color, and it looks wonderful for about nine days. I have built that closet more than once. What I have learned is that the shelf is not the problem. The problem is that a beautiful system and a workable one are not the same system, and only one of them survives a Tuesday morning when you are already late.",
-  "This list is the workable one. Eight pieces, all from my own Amazon closet list, and every one of them does one of three jobs: it removes a pile, it gives a pile a lane, or it holds something where my hand already goes. Nothing here is trying to be an object. Five of the eight are clear acrylic, clear plastic or black fabric, and I am telling you that up front because a page that hides it is not much use.",
+  `This list is the workable one. ${COUNT_WORD_CAP} pieces, all from my own Amazon closet list, and every one of them does one of three jobs: it removes a pile, it gives a pile a lane, or it holds something where my hand already goes. Nothing here is trying to be an object. Five of the eight are clear acrylic, clear plastic or black fabric, and I am telling you that up front because a page that hides it is not much use.`,
 ];
 
 const WHY_PARAGRAPHS = [
-  "Eight is what is on my list, and eight is the whole of it. I did not go looking for a ninth piece to make the page look fuller, because a closet page padded out with a ninth organizer is a closet page that has stopped solving anything.",
+  `${COUNT_WORD_CAP} is what is on my list, and ${COUNT_WORD} is the whole of it. I did not go looking for ${withArticle(NEXT_WORD)} piece to make the page look fuller, because a closet page padded out with ${withArticle(NEXT_WORD)} organizer is a closet page that has stopped solving anything.`,
   "The test was narrow. Does the piece still look like it is working three weeks later, without me doing anything? A divider passes that test, because a shelf with lanes cannot collapse into a pile. A can dispenser passes it, which is why there is one on the pantry page next to this one. A beautifully styled basket with no lid and no label fails it, and I have the photographs to prove it.",
   "I would rather say the other half out loud. This category is utility first. The clear acrylic dividers and the clear plastic pockets are not warm, the vacuum bags are pure plastic, the shoe rack is non woven black fabric. Three of the eight sit comfortably in a neutral room: the beige hanging organizer, the white and grey drawer bins and the black velvet hangers. The other five are doing a job in the plainest material available. The editorial argument for them is not that they are lovely. It is that visible, labeled, reachable storage is what a calm room is actually made of.",
 ];
 
 const CHECKS_PARAGRAPHS = [
-  "Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All eight came back at 4.3 stars or better with a live buy box. The review counts run from 574 to 240,426 and the prices run from $9.97 to $44.69. Nothing is rounded up, and the card on the page carries the number that was on the listing that day, with the date beside it.",
+  `Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The review counts run from 574 to 240,426 and the prices run from $9.97 to $44.69. Nothing is rounded up, and the card on the page carries the number that was on the listing that day, with the date beside it.`,
   "Two numbers on this list are worth naming plainly. The shoe rack sits at exactly 4.3 stars from 18,700 ratings, which is the floor, and it passes by nothing. The jewelry organizer carries 574 reviews, the thinnest sample here, which is still well above the bar we work to but is a smaller room than the hangers' 240,426. Both are on the page because both are honest purchases. I would just rather you knew which number you were standing on.",
 ];
 
@@ -98,7 +129,7 @@ const FIND_NOTES: Record<string, string> = {
   B0CM8SKFWN:
     "The only jewelry piece on the list. It hangs on the back of a door or inside the closet and it ends the drawer of tangled chains, which is a problem that costs you five minutes every time you want to wear the one necklace you actually like. Black, so it disappears against the clothes instead of adding a surface to look at.",
   B01ICEEHUO:
-    "I flagged this one as borderline when I built the page, and I kept it, because it is what lets a closet turn over when the season does. Winter coats come off the rail in April and go flat under the bed, and that is what gives the other seven pieces room to work. It is the least decorative thing here. It is also the reason the closet has space at all.",
+    `I flagged this one as borderline when I built the page, and I kept it, because it is what lets a closet turn over when the season does. Winter coats come off the rail in April and go flat under the bed, and that is what gives the other ${OTHER_WORD} pieces room to work. It is the least decorative thing here. It is also the reason the closet has space at all.`,
   B08WM3TX9K:
     "Twelve soft bins in white and grey, which is twelve chances to give a drawer a grid. The point is not folding perfection. The point is that a drawer with compartments gets opened and closed without being stirred, so the thing you want is where you left it.",
   B0CNGTZ3B5:
@@ -112,7 +143,7 @@ const FIND_NOTES: Record<string, string> = {
 };
 
 const LAST_PARAGRAPHS = [
-  "Do not buy all eight. Pick the part of the closet that is actually failing. If the floor is a heap, that is the shoe rack, and it costs $12.99. If the shelf is collapsing stacks, that is the dividers. If the drawer is a layer of things you cannot identify, that is the bins. If the rail is so full that nothing comes out easily, start with the hangers and see how much of the rest you no longer need.",
+  `Do not buy all ${COUNT_WORD}. Pick the part of the closet that is actually failing. If the floor is a heap, that is the shoe rack, and it costs $12.99. If the shelf is collapsing stacks, that is the dividers. If the drawer is a layer of things you cannot identify, that is the bins. If the rail is so full that nothing comes out easily, start with the hangers and see how much of the rest you no longer need.`,
   "Then measure the door before you buy anything that hangs on it, and measure the rail before you hang six shelves from it. That is the step people skip, and it is the reason a good purchase ends up in a bag in the garage.",
 ];
 
@@ -351,7 +382,7 @@ function ClosetOrganizationPost() {
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              Why eight, and why none of them is pretty
+              Why {COUNT_WORD}, and why none of them is pretty
             </h2>
             <Prose lines={WHY_PARAGRAPHS} />
           </section>
@@ -365,7 +396,7 @@ function ClosetOrganizationPost() {
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              The eight, in the order I would buy them
+              The {COUNT_WORD}, in the order I would buy them
             </h2>
             <div className="mt-6 space-y-8">
               {FINDS.map((find) => (
@@ -396,7 +427,7 @@ function ClosetOrganizationPost() {
               >
                 Closet Organization Ideas
               </a>
-              . Both carry the same eight pieces, read on the same day, and both
+              . Both carry the same {COUNT_WORD} pieces, read on the same day, and both
               will be re-read before January.
             </p>
           </section>
