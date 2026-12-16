@@ -262,6 +262,11 @@ function GiftsForHerPage() {
               {copy.h1}
             </h1>
             <picture>
+              {/* One band shape across the five seasonal pages (owner,
+                  2026-12-16): the frame holds 16:9 like Pantry, Closet and
+                  Small Bathroom. The declared size stays the file's real
+                  1600x1600, so the crop is the frame's and never a claim about
+                  the art. */}
               <source srcSet={HERO_WEBP} type="image/webp" />
               <img
                 src={HERO_JPG}
@@ -270,7 +275,7 @@ function GiftsForHerPage() {
                 height={1600}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-square w-full rounded-2xl object-cover"
+                className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
               />
             </picture>
             {copy.intro.map((paragraph) => (

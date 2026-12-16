@@ -34,6 +34,13 @@ export type JournalHero = {
   /** WebP twin of the same crop. */
   webp: string;
   alt: string;
+  /**
+   * The file's real pixel size, declared on the img and used for the frame's
+   * shape. Omitted means the old 1200x800 default, so posts that do not pass
+   * it render exactly as before.
+   */
+  width?: number;
+  height?: number;
 };
 
 export type JournalCtaAction = {
@@ -67,8 +74,8 @@ export function journalArticleMeta(config: JournalArticleConfig) {
     `/blog/${config.slug}`,
     {
       image: config.hero.jpg,
-      imageWidth: 1200,
-      imageHeight: 800,
+      imageWidth: config.hero.width ?? 1200,
+      imageHeight: config.hero.height ?? 800,
       // A Journal post is an article: og:type plus the publish date and byline
       // Pinterest and other scrapers read off the head.
       ogType: "article",
@@ -200,6 +207,10 @@ export function JournalArticle({
 }) {
   const authorName = config.authorName || "Crystal Costa";
   const blogPath = `/blog/${config.slug}`;
+  /* The hero frame follows the file it shows: the real pixel size, so the art
+     is never cropped into a shape it was not made in. */
+  const heroWidth = config.hero.width ?? 1200;
+  const heroHeight = config.hero.height ?? 800;
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -258,11 +269,12 @@ export function JournalArticle({
               <img
                 src={config.hero.jpg}
                 alt={config.hero.alt}
-                width={1200}
-                height={800}
+                width={heroWidth}
+                height={heroHeight}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
+                className="mt-8 w-full rounded-2xl object-cover"
+                style={{ aspectRatio: `${heroWidth} / ${heroHeight}` }}
               />
             </picture>
             {config.intro.map((paragraph) => (

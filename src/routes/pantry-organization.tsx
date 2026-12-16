@@ -9,6 +9,11 @@ import {
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
+import {
+  CLOSET_FINDS_WORD_CAP,
+  CLOSET_POST_LABEL,
+  PANTRY_POST_LABEL,
+} from "~/lib/companion-posts";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import { PANTRY_ORGANIZATION_LIST, getListImage } from "~/lib/storefront-lists";
 import listManifest from "~/data/pantry-organization/list-manifest.json";
@@ -81,16 +86,15 @@ const guide: StockingGuide = {
       {
         label: "Closet Organization Ideas",
         href: "/closet-organization",
-        line: "Eleven closet organizers chosen to keep a closet visible and easy to put back, read and dated December 5 and 9, 2026.",
+        line: `${CLOSET_FINDS_WORD_CAP} closet organizers chosen to keep a closet visible and easy to put back, read and dated December 5 and 9, 2026.`,
       },
       {
-        label:
-          "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible",
+        label: PANTRY_POST_LABEL,
         href: "/blog/pantry-organization-ideas",
-        line: "The companion post: why seven, and what to measure before you order.",
+        line: "The companion post: why this many, and what to measure before you order.",
       },
       {
-        label: "Closet Organization Ideas: Eight Finds That Keep a Closet Tidy",
+        label: CLOSET_POST_LABEL,
         href: "/blog/closet-organization-ideas",
         line: "The closet companion post, for the room with no shelf and no floor.",
       },
