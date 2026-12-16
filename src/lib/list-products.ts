@@ -324,6 +324,8 @@ const LIST_PAGES: ListPageConfig[] = [
       B0CM2WCQLV: [1500, 1268],
       B073V1SPHP: [1000, 603],
       B083LRN2GM: [1293, 1458],
+      /* The Humble Crew toy organizer joined the boy room on 2026-12-16. */
+      B07Q7DXGW9: [1500, 1352],
     },
   },
   {
