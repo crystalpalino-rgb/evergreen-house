@@ -4,11 +4,13 @@ import { Header } from "~/components/Header";
 
 import {
   StockingGiftGuide,
+  cardsFor,
   type StockingCardCopy,
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
+import { countWord, countWordCap } from "~/lib/count-words";
 import {
   CLOSET_FINDS_WORD_CAP,
   CLOSET_POST_LABEL,
@@ -23,14 +25,18 @@ import cardCopy from "~/data/pantry-organization/card-copy.json";
  * January list page: "Pantry Organization Ideas" (owner decision 54,
  * 2026-11-22). Same storefront-list template as the four January lists. Every
  * product fact comes from src/data/pantry-organization/list-manifest.json, the
- * merchandiser's live read of the list on 2026-12-05; the lines come from
- * card-copy.json, keyed by ASIN, which is the page copy's card_hook block
- * lifted as-is. Nothing below is typed by hand.
+ * merchandiser's live read of the list; the lines come from card-copy.json,
+ * keyed by ASIN, which is the page copy's card_hook block lifted as-is. Nothing
+ * below is typed by hand.
  *
- * Nine pieces, and nine is the number the page states everywhere: the copy
- * must not be edited upward or downward without the manifest (build note in
- * the copy folder). The labels joined the list on 2026-11-30 and were re-read
- * with the rest of the list on 2026-12-05, so every card prints that date.
+ * The number the page states in its headline, its intro, its meta title and
+ * description and its list card line is read off the cards this page renders
+ * (owner decision 113), the way the pantry companion post already reads its own:
+ * the copy carries a {Count} token and the route fills it from cardsFor(), the
+ * same gate the grid uses. It read Eleven while the manifest held eleven pieces
+ * and reads Twelve from 2026-12-16, when the Zevro dispenser moved here from
+ * /room/pantry. The label on the link to the pantry post is derived in
+ * src/lib/companion-posts.ts from the same manifest, so the two cannot disagree.
  */
 
 const PAGE_PATH = "/pantry-organization";
@@ -45,7 +51,32 @@ const HERO_WEBP = "/images/kitchen-hero-2026-12.webp";
 const HERO_ALT =
   "A bright white kitchen with glass jars of dry goods lined along open wood shelves, a stone counter and a window of daylight behind them.";
 
-const copy = cardCopy as unknown as StockingCardCopy;
+const rawCopy = cardCopy as unknown as StockingCardCopy;
+const manifest = listManifest as unknown as StockingManifest;
+
+/**
+ * The count the page states, read off the cards the grid renders. One card per
+ * piece, so a piece that leaves the manifest leaves the sentence with it.
+ */
+const CARD_COUNT = cardsFor(manifest).length;
+const COUNT_TOKENS: Record<string, string> = {
+  count: countWord(CARD_COUNT),
+  Count: countWordCap(CARD_COUNT),
+};
+
+/** Fills the copy's {Count} / {count} tokens from the cards. */
+function fill(text: string): string {
+  return text.replace(/\{(count|Count)\}/g, (token) => COUNT_TOKENS[token.slice(1, -1)]);
+}
+
+const copy: StockingCardCopy = {
+  ...rawCopy,
+  h1: fill(rawCopy.h1),
+  intro: fill(rawCopy.intro),
+  seo_title: fill(rawCopy.seo_title),
+  seo_description: fill(rawCopy.seo_description),
+  list_card_line: fill(rawCopy.list_card_line),
+};
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,

@@ -2,9 +2,9 @@
   "list_name": "Pantry Organization Ideas",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/56861249GMTD",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 11,
-  "verified": "2026-12-12",
-  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 1 further piece added on 2026-12-09 from curation/wiring-batch-2026-12-09 (OXO Good Grips POP Container Set, 10 Piece), read live that day; 2 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day",
+  "list_item_count": 12,
+  "verified": "2026-12-16",
+  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 1 further piece added on 2026-12-09 from curation/wiring-batch-2026-12-09 (OXO Good Grips POP Container Set, 10 Piece), read live that day; 2 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day; 1 further piece added on 2026-12-16 from curation/wiring-batch-2026-12-16 (Zevro Indispensable Dry Food Dispenser, Dual Control, Silver), read live that day and moved here from /room/pantry by the owner's instruction",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,9 +14,9 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 11,
-    "meets_star_and_buy_box_gates": 11,
-    "usable_on_page": 11,
+    "verified": 12,
+    "meets_star_and_buy_box_gates": 12,
+    "usable_on_page": 12,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -250,6 +250,25 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/911tl4JlRIL._AC_SL1500_.jpg",
       "image_alt": "CHEFSTORY Airtight Food Storage Containers, 14 Piece with 24 Labels, from our Pantry Organization Ideas list at Evergreen House"
+    },
+    {
+      "asin": "B000OQGOEG",
+      "title": "Zevro Indispensable Dry Food Dispenser, Dual Control, Silver",
+      "title_length": 60,
+      "star_rating": 4.6,
+      "review_count": 8010,
+      "price": "$24.49",
+      "price_usd": 24.49,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-16",
+      "url": "https://www.amazon.com/dp/B000OQGOEG?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/717eCiquobL._AC_SL1500_.jpg",
+      "image_alt": "Zevro Indispensable Dry Food Dispenser, Dual Control, Silver, from our Pantry Organization Ideas list at Evergreen House"
     }
   ]
 }
