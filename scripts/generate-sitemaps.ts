@@ -390,6 +390,13 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      /* My Amazon Lists (owner decision 127, 2026-12-16): the one page that
+         collects every storefront list. Linked from the footer only. */
+      loc: "/amazon-lists",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
       loc: "/valentine-decor",
       priority: "0.8",
       changefreq: "weekly",

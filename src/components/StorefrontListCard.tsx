@@ -20,6 +20,7 @@ export function StorefrontListCard({
   level = 3,
   className = "",
   toPage = true,
+  onSiteLabel = "See the gift guide",
   image,
   stacked = false,
 }: {
@@ -33,6 +34,12 @@ export function StorefrontListCard({
    * the card there is the one link out to the storefront list.
    */
   toPage?: boolean;
+  /**
+   * The link wording when the card opens the list's own page on this site. The
+   * default reads "See the gift guide" because most of those pages are gift
+   * guides; the page that collects every list passes one that fits any of them.
+   */
+  onSiteLabel?: string;
   /** The list's own scene, when the placement wants the card to carry one. */
   image?: StorefrontListImage;
   /**
@@ -45,7 +52,7 @@ export function StorefrontListCard({
   const Heading = level === 2 ? "h2" : "h3";
   const onSite = toPage && Boolean(list.pageHref);
   const href = onSite ? (list.pageHref as string) : list.href;
-  const label = onSite ? "See the gift guide" : "See the list on Amazon";
+  const label = onSite ? onSiteLabel : "See the list on Amazon";
 
   const portrait = image?.aspect === "portrait";
 

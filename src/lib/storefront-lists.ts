@@ -669,3 +669,48 @@ export const LIST_IMAGES: Record<string, StorefrontListImage> = {
 export function getListImage(key: string): StorefrontListImage | undefined {
   return LIST_IMAGES[key];
 }
+
+/**
+ * Every list this file defines, in the order it defines them, for the one page
+ * that collects them all (owner decision 127, 2026-12-16: `/amazon-lists`).
+ *
+ * This is an index into the definitions above, not a second copy of them: the
+ * name, the line and the links stay owned by each list object, so the page can
+ * never print a name or a line that its list does not carry. The order is the
+ * file's own, which is already editorial: the stocking lists, then the January
+ * reset, the closet and pantry, Valentine's, the edits' shopping lists, the two
+ * teen rooms, and the Reset List.
+ *
+ * A list added to this file is added here too, or the page will not show it.
+ */
+export const ALL_STOREFRONT_LISTS: StorefrontList[] = [
+  UNDER19_LIST,
+  MEN_STOCKING_LIST,
+  SECRET_SANTA_LIST,
+  NEW_YEARS_EVE_LIST,
+  TEEN_BOYS_STOCKING_LIST,
+  TEEN_GIRLS_STOCKING_LIST,
+  NEW_YEAR_ORGANIZED_HOME_LIST,
+  MEAL_PREP_KITCHEN_RESET_LIST,
+  SMALL_SPACE_HOME_FITNESS_LIST,
+  WELLNESS_AT_HOME_LIST,
+  CLOSET_ORGANIZATION_LIST,
+  PANTRY_ORGANIZATION_LIST,
+  VALENTINE_DECOR_LIST,
+  SELF_CARE_GIFTS_LIST,
+  GALENTINES_DAY_GIFTS_LIST,
+  GALENTINES_PARTY_NIGHT_IN_LIST,
+  HERITAGE_NATIVITY_LIST,
+  KITCHEN_ORGANIZATION_LIST,
+  COFFEE_STATION_LIST,
+  COZY_BEDROOM_LIST,
+  ENTRYWAY_RESET_LIST,
+  LINEN_LAUNDRY_RESET_LIST,
+  DINING_ROOM_REFRESH_LIST,
+  SMALL_BATHROOM_LIST,
+  TEEN_BOYS_ROOM_LIST,
+  TEEN_GIRLS_ROOM_LIST,
+  GIFT_BASKETS_FOR_HER_LIST,
+  RESET_LIST,
+  PAPER_PLANNER_LIST,
+];
