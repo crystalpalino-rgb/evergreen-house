@@ -11,6 +11,7 @@ import { HolidaySets } from "~/components/HolidaySets";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import { hideUnbuyableHolidayProducts } from "~/lib/holiday";
 import { getProductsByRoom } from "~/lib/intelligence";
+import { getRoomSecondStorefrontList } from "~/lib/storefront-lists";
 import {
   MERGED_COLLECTION_REDIRECTS,
   ROOM_ROUTE_REDIRECTS,
@@ -309,6 +310,11 @@ function RoomPage() {
      A list is not a product, so it sits outside the room's AnalyticsList payload
      and carries no rating, review count or price. */
   const roomStorefrontList = getRoomStorefrontList(room);
+  /* The room's second list card, from the same map module (owner, 2026-12-16).
+     /room/office carries the Paper Planner and Binder Setup beside its desk
+     pieces; the room keeps the list it already had. Same rules as above: no
+     rating, no count, no price, no image, one link out. */
+  const roomSecondList = getRoomSecondStorefrontList(room);
   /* Product JSON-LD, built from the cards this page actually renders: a card
      with no price on it is left unmarked (Pinterest brief, item 4). Nothing
      here changes a card, a price or a layout. */
@@ -464,6 +470,11 @@ function RoomPage() {
                       {products.map((product) => (<ProductCard key={product.id} product={product} />))}
                     </div>
                   </AnalyticsList>
+                )}
+                {roomSecondList && (
+                  <div className="mt-8">
+                    <StorefrontListCard list={roomSecondList} level={2} />
+                  </div>
                 )}
                 {roomStorefrontList && (
                   <div className="mt-8">

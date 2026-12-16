@@ -3,7 +3,7 @@
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/1C0RC9SUR9SST",
   "list_url_tag": "crystalpalino-20",
   "list_item_count": 11,
-  "verified": "2026-12-12",
+  "verified": "2026-12-15",
   "source": "live Amazon product pages re-read on 2026-12-09 in a browser; 3 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
@@ -243,6 +243,46 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/71AjxjXfoqL._AC_SL1500_.jpg",
       "image_alt": "ComSaf Airtight Glass Jars, 0.6 Gallon, Set of 3, from our New Year, Organized Home: Home Organization Finds for a Fresh Start list at Evergreen House"
+    },
+    {
+      "asin": "B07NP8R47X",
+      "title": "Clever Fox Budget Planner, A5, Dark Green",
+      "title_length": 41,
+      "listing_title": "Clever Fox Budget Planner, A5, Dark Green",
+      "star_rating": 4.6,
+      "review_count": 30274,
+      "price": "$19.99",
+      "price_usd": 19.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-15",
+      "url": "https://www.amazon.com/dp/B07NP8R47X?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81T9pgc0ECL._AC_SL1500_.jpg",
+      "image_alt": "Clever Fox Budget Planner, A5, Dark Green, from our January Reset list at Evergreen House"
+    },
+    {
+      "asin": "B0CJ6FXSQD",
+      "title": "AASLOB 100 Envelopes Money Saving Challenge Binder, Pink",
+      "title_length": 56,
+      "listing_title": "AASLOB 100 Envelopes Money Saving Challenge Binder, Pink",
+      "star_rating": 4.7,
+      "review_count": 6451,
+      "price": "$9.99",
+      "price_usd": 9.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-15",
+      "url": "https://www.amazon.com/dp/B0CJ6FXSQD?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71b6PIPBjML._AC_SL1500_.jpg",
+      "image_alt": "AASLOB 100 Envelopes Money Saving Challenge Binder, Pink, from our January Reset list at Evergreen House"
     }
   ]
 }

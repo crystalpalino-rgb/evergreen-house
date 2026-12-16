@@ -387,6 +387,19 @@ export const RESET_LIST: StorefrontList = {
 export const SHOW_RESET_LIST = true;
 
 /**
+ * The Paper Planner and Binder Setup (Crystal, 2026-12-16). Her new storefront
+ * list, 12 items, verified live in a browser the same day. The link is hers
+ * byte for byte, tag `crystalpalino-20` included: do not rewrite, shorten or
+ * re-tag it. It has no page on this site yet, so the card is the one link out.
+ */
+export const PAPER_PLANNER_LIST: StorefrontList = {
+  key: "paper-planner-binder",
+  name: "The Paper Planner and Binder Setup",
+  line: "A paper planner and binder setup that actually gets used, for the desk where the week gets decided.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/P0MWFS8XSUYI?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
+};
+
+/**
  * Placement 3, the room pages, keyed by room slug the way
  * EDIT_STOREFRONT_LISTS is keyed by edit slug. A room with no entry renders no
  * card, and the next room list is one line here rather than another
@@ -405,6 +418,23 @@ export const ROOM_STOREFRONT_LISTS: Record<string, StorefrontList | null> = {
 /** The list card for a room, or null when the room has none or it is gated off. */
 export function getRoomStorefrontList(room: string): StorefrontList | null {
   return ROOM_STOREFRONT_LISTS[room] ?? null;
+}
+
+/**
+ * A second list on a room page, keyed by room slug (owner, 2026-12-16). Same
+ * idea as `EDIT_SECOND_STOREFRONT_LISTS`: the room keeps the list it already
+ * carries, and this one sits beside the desk pieces it belongs with, directly
+ * under the grid, so neither replaces the other.
+ */
+export const ROOM_SECOND_STOREFRONT_LISTS: Record<string, StorefrontList> = {
+  office: PAPER_PLANNER_LIST,
+};
+
+/** The second list for a room, or null when the room carries only one. */
+export function getRoomSecondStorefrontList(
+  room: string,
+): StorefrontList | null {
+  return ROOM_SECOND_STOREFRONT_LISTS[room] ?? null;
 }
 
 /**
