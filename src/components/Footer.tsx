@@ -52,6 +52,10 @@ export function Footer() {
             <ul className="mt-3 space-y-2">
               {[
                 { label: "Collections", href: "/collections" },
+                /* The one page that collects every Amazon storefront list
+                   (owner decision 127, 2026-12-16). Footer only: the top nav
+                   stays as ratified (owner decision 115). */
+                { label: "My Amazon Lists", href: "/amazon-lists" },
                 { label: "Journal", href: "/blog" },
                 { label: "About", href: "/about" },
                 { label: "Contact", href: "/contact" },
