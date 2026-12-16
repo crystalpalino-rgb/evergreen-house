@@ -15,6 +15,7 @@ import {
   TEEN_GIRLS_ROOM_LIST,
   type StorefrontList,
 } from "~/lib/storefront-lists";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import listManifest from "~/data/teen-rooms/list-manifest.json";
 import cardCopy from "~/data/teen-rooms/card-copy.json";
 
@@ -99,6 +100,12 @@ const guide: StockingGuide = {
   manifest: listManifest as unknown as StockingManifest,
   copy,
   sections,
+  /* Every card links to its own piece's page on this site (owner, 2026-12-14:
+     all sixteen pieces, so a teen pin can be product-tagged), so no card goes
+     straight out to Amazon any more. The path comes from the same manifest
+     record the card prints, so a card can never point at a page that does not
+     exist, and both rooms keep their own section and their own cards. */
+  productHref: (item) => listProductPath(LIST_PAGE.teenRooms, item.asin) ?? null,
 };
 
 export const Route = createFileRoute("/teen-rooms")({
