@@ -16,6 +16,10 @@ import {
   type StorefrontList,
 } from "~/lib/storefront-lists";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
+import {
+  TEEN_ROOMS_POST_PATH,
+  TEEN_ROOMS_POST_TITLE,
+} from "~/lib/companion-posts";
 import listManifest from "~/data/teen-rooms/list-manifest.json";
 import cardCopy from "~/data/teen-rooms/card-copy.json";
 
@@ -112,6 +116,22 @@ const guide: StockingGuide = {
      record the card prints, so a card can never point at a page that does not
      exist, and both rooms keep their own section and their own cards. */
   productHref: (item) => listProductPath(LIST_PAGE.teenRooms, item.asin) ?? null,
+  /* The companion post (owner decision 127, 2026-12-16). Its label is the
+     post's own title, read from src/lib/companion-posts.ts, which is the same
+     string the post renders and the same module the pantry and closet pages
+     take their post labels from, so the link cannot drift from the page it
+     opens. */
+  related: {
+    heading: "The Journal post behind this page",
+    body: "Why two rooms rather than one, why the piece counts are what they are, and what I would buy first in each.",
+    links: [
+      {
+        label: TEEN_ROOMS_POST_TITLE,
+        href: TEEN_ROOMS_POST_PATH,
+        line: "The companion post: the thinking behind both rooms, and what to measure before you order.",
+      },
+    ],
+  },
 };
 
 export const Route = createFileRoute("/teen-rooms")({

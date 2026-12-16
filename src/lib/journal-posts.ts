@@ -1,5 +1,6 @@
 import { SCHEDULED_POSTS } from "~/lib/blog-schedule";
 import { siteDate } from "~/lib/homepage-season";
+import teenRoomsPostData from "~/data/teen-rooms-posts/teen-rooms-ideas.json";
 
 export interface JournalPost {
   title: string;
@@ -30,9 +31,29 @@ const STAGED_POSTS: JournalPost[] = SCHEDULED_POSTS.map((post) => ({
   publishDate: post.publishDate,
 }));
 
+/** The Teen Rooms post's own data, typed for the card the index prints. */
+const teenRoomsPost = teenRoomsPostData as unknown as {
+  slug: string;
+  title: string;
+  dek: string;
+  datePublishedLabel: string;
+  heroJpg: string;
+};
+
 /** Newest first, staged posts included; `liveJournalPosts` gates those. */
 export const JOURNAL_POSTS: JournalPost[] = [
   ...STAGED_POSTS,
+  {
+    /* The Teen Rooms companion post (owner decision 127, 2026-12-16). Its card
+       is read from the post's own data file, so the title, the dek and the hero
+       thumbnail on the index are the ones the post itself carries. */
+    title: teenRoomsPost.title,
+    description: teenRoomsPost.dek,
+    href: `/blog/${teenRoomsPost.slug}`,
+    date: teenRoomsPost.datePublishedLabel,
+    image: teenRoomsPost.heroJpg,
+    topics: ["bedroom"],
+  },
   {
     title: "Entryway Ideas: Ten Pieces That Turn a Drop Zone Into a System",
     description:
