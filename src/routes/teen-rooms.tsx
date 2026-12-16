@@ -25,20 +25,26 @@ import cardCopy from "~/data/teen-rooms/card-copy.json";
  * 2026-12-09).
  *
  * One page, two anchored sections, #teen-boys-room and #teen-girls-room, each
- * opening on its own room photograph, holding eight cards and closing on that
- * room's own storefront list. Both rooms are for ages 13 to 18 and both ship at
- * eight pieces, inside the 8 to 12 gate with nothing padded.
+ * opening on its own room photograph, holding its own cards and closing on that
+ * room's own storefront list. Both rooms are for ages 13 to 18. The boys room
+ * ships at seven pieces and the girls room at eight, inside the 8 to 12 gate
+ * with nothing padded.
  *
  * Every product fact comes from src/data/teen-rooms/list-manifest.json, the
- * merchandiser's live read of 2026-12-09 of the two lists on her storefront. The
- * ropoda mini hoop (B0FL173PN5) and the VIFULIN neon heart (B09G2XL3JQ) came off
- * by her decision that day and are not in the manifest, so neither can print.
- * The clean title and the editorial line on each card come from
- * card-copy.json, keyed by ASIN, in her approved words.
+ * merchandiser's live read of the two lists on her storefront, refreshed
+ * 2026-12-16. The 97 Decor sneaker print set (B0BDRYVFDQ) went out of stock with
+ * no buy box and no readable price that day, so its card is parked in the
+ * manifest and off the page until it restocks (owner decision, 2026-12-16), which
+ * is why the boys room ships at seven. The ropoda mini hoop (B0FL173PN5) and the
+ * VIFULIN neon heart (B09G2XL3JQ) came off by her decision on 2026-12-09 and are
+ * not in the manifest, so none of the three can print. The clean title and the
+ * editorial line on each card come from card-copy.json, keyed by ASIN, in her
+ * approved words.
  *
  * Neither room total is typed anywhere: each section sums its own cards at
- * render time, which is $162.77 for the boys room and $164.13 for the girls
- * room. Her own figures of $188.61 and $184.33 are not used.
+ * render time, which is $149.86 for the boys room and $175.52 for the girls
+ * room on the 2026-12-16 reads. Her own figures of $188.61 and $184.33 are not
+ * used.
  *
  * The two heroes are her Muse's scenes, placed as supplied and cropped only to
  * the 3:1 band the section slots take (1536x1024 cropped at top 240 to
@@ -53,9 +59,9 @@ const PAGE_PATH = "/teen-rooms";
 /** The first room's band is also the page's share art. */
 const SHARE_IMAGE = "/images/teen-rooms-boys-room.jpg";
 
-/** The date every card on this page was read: December 9, 2026. */
-const VERIFIED_DATE = "2026-12-09";
-const VERIFIED_DATE_LABEL = "December 9, 2026";
+/** The date every card on this page was read: December 16, 2026. */
+const VERIFIED_DATE = "2026-12-16";
+const VERIFIED_DATE_LABEL = "December 16, 2026";
 
 /** Each room's list, by the section it sits under. */
 const LIST_BY_SECTION: Record<string, StorefrontList> = {
