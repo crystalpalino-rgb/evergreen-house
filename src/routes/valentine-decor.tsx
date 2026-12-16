@@ -25,9 +25,9 @@ import cardCopy from "~/data/valentine-decor/card-copy.json";
  *
  * The page opens on its own Amazon list card, which carries the list name, one
  * line, its own 4:5 scene and one crystalpalino-20 link, and no rating, count or
- * price. The hero is her own 1500x1500 photograph, and since 2026-12-14 the
- * frame holds that 1:1 shape rather than the old 3:1 strip, so none of her art
- * is cropped away.
+ * price. The hero is her own 1500x1500 photograph, and since 2026-12-16 the
+ * frame holds the 16:9 shape the five seasonal pages share, so the band no
+ * longer runs a full screen before the first card.
  */
 
 const PAGE_PATH = "/valentine-decor";
@@ -65,11 +65,14 @@ const guide: StockingGuide = {
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
   /**
-   * Her art's own shape (owner, 2026-12-14): the export is 1500x1500, so the
-   * frame holds 1:1 and nothing of it is cropped away.
+   * One band shape across the five seasonal pages (owner, 2026-12-16): the
+   * frame holds 16:9 like Pantry, Closet and Small Bathroom, because a square
+   * band put a full screen of art before the first card. The file stays her
+   * 1500x1500 photograph, unedited, and the frame crops it rather than the
+   * other way around.
    */
-  heroWidth: 1500,
-  heroHeight: 1500,
+  heroWidth: 1600,
+  heroHeight: 900,
   heroIntrinsicSize: { width: 1500, height: 1500 },
   verifiedDate,
   verifiedDateLabel,

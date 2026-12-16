@@ -40,7 +40,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       "January is my reset month, and not in the glossy, new year new me way. The reset I actually do, one room at a time, in small pieces, with permission to stop before it is perfect.",
     href: "/blog/the-january-reset-room-by-room-checklist",
     dateLabel: "December 26, 2026",
-    image: "/images/january-reset-hero-2026-12-01.jpg",
+    image: "/images/hero-reset-january-desktop.jpg",
     topics: ["january-reset", "organization"],
   },
   {
@@ -60,7 +60,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
       "Every January I used to make two lists, one for the house and one for the money, like the two problems had never met. This year I noticed they are the same list, and both of them calm down with the same handful of boring, repeatable moves.",
     href: "/blog/a-january-reset-for-the-house-and-the-budget",
     dateLabel: "January 2, 2027",
-    image: "/images/january-pantry-organization-hero.jpg",
+    image: "/images/kitchen-hero-2026-12.jpg",
     topics: ["january-reset", "budget", "organization"],
   },
 ];

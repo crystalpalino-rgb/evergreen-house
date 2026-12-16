@@ -48,10 +48,15 @@ const DATE_PUBLISHED = post.publishDate;
 const DATE_PUBLISHED_LABEL = post.publishDateLabel;
 const AUTHOR_NAME = post.author;
 
-const HERO_JPG = "/images/january-reset-hero-2026-12-01.jpg";
-const HERO_WEBP = "/images/january-reset-hero-2026-12-01.webp";
+/**
+ * The bright living room the owner chose for the January reset (2026-12-16):
+ * her own photograph, already live as the site hero, wired as it stands at
+ * 1600x900, WebP first with a JPEG fallback, never re-cropped or re-encoded.
+ */
+const HERO_JPG = "/images/hero-reset-january-desktop.jpg";
+const HERO_WEBP = "/images/hero-reset-january-desktop.webp";
 const HERO_ALT =
-  "A pale oak bench against a warm plaster wall, holding a stack of folded linen, three stoneware vessels, a brass candlestick with one taper and a eucalyptus stem in a stoneware jug, with a linen curtain and a sunlit window at the right.";
+  "Bright living room with a linen sofa, green pillows, an oak shelf and winter light through tall windows.";
 
 /**
  * The five pages her closing section names, linked on her exact words. The
@@ -146,7 +151,7 @@ export const Route = createFileRoute(
       {
         image: HERO_JPG,
         imageWidth: 1600,
-        imageHeight: 533,
+        imageHeight: 900,
         ogType: "article",
         publishedTime: DATE_PUBLISHED,
         author: AUTHOR_NAME,
@@ -189,10 +194,10 @@ function JanuaryResetPost() {
                 src={HERO_JPG}
                 alt={HERO_ALT}
                 width={1600}
-                height={533}
+                height={900}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
               />
             </picture>
             {post.intro.map((paragraph) => (

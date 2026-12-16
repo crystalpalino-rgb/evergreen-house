@@ -43,9 +43,14 @@ const config: JournalArticleConfig = {
   datePublishedLabel: "January 2, 2027",
   authorName: "Crystal Costa",
   hero: {
-    jpg: "/images/january-pantry-organization-hero.jpg",
-    webp: "/images/january-pantry-organization-hero.webp",
-    alt: "Two pale oak pantry shelves against a warm plaster wall, holding glass jars of rice, oats, dried beans and pasta, a round tray of spice jars, clear lidded containers and a woven basket of potatoes and carrots.",
+    /* The bright white kitchen already live on the Pantry page, chosen by the
+       owner on 2026-12-16. Existing file, wired as it stands at 1600x900, WebP
+       first with a JPEG fallback, never re-cropped or re-encoded. */
+    jpg: "/images/kitchen-hero-2026-12.jpg",
+    webp: "/images/kitchen-hero-2026-12.webp",
+    alt: "A bright white kitchen with glass jars of dry goods lined along open wood shelves, a stone counter and a window of daylight behind them.",
+    width: 1600,
+    height: 900,
   },
   intro: [
     "Every January I used to make two lists. One was the house list: the pantry, the junk drawer, the counter that had become a permanent landing strip for everything we own. The other was the money list, written in a different notebook like the two problems had never met. This year I finally noticed they are the same list wearing two outfits. The house feels chaotic for the exact reasons the budget leaks, and both of them calm down with the same handful of boring, repeatable moves.",
