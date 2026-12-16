@@ -35,6 +35,8 @@ import smallBathroomManifestJson from "~/data/small-bathroom-organization/list-m
 import smallBathroomPageCopyJson from "~/data/small-bathroom-organization/page-copy.json";
 import kidsRoomsManifestJson from "~/data/kids-room-makeovers/list-manifest.json";
 import kidsRoomsCardCopyJson from "~/data/kids-room-makeovers/card-copy.json";
+import teenRoomsManifestJson from "~/data/teen-rooms/list-manifest.json";
+import teenRoomsCardCopyJson from "~/data/teen-rooms/card-copy.json";
 import laundryRoomManifestJson from "~/data/laundry-room/list-manifest.json";
 import laundryRoomPageCopyJson from "~/data/laundry-room/page-copy.json";
 import januaryResetManifestJson from "~/data/new-year-organized-home/list-manifest.json";
@@ -49,6 +51,7 @@ export const LIST_PAGE = {
   selfCare: "/self-care-gifts",
   smallBathroom: "/small-bathroom-organization",
   kidsRooms: "/kids-room-makeovers",
+  teenRooms: "/teen-rooms",
   laundryRoom: "/laundry-room",
   januaryReset: "/new-year-organized-home",
 } as const;
@@ -312,6 +315,40 @@ const LIST_PAGES: ListPageConfig[] = [
       B0CM2WCQLV: [1500, 1268],
       B073V1SPHP: [1000, 603],
       B083LRN2GM: [1293, 1458],
+    },
+  },
+  {
+    /* Teen Rooms (owner, 2026-12-14: all sixteen pieces, not the three she
+       named, so a teen pin can be tagged wherever it points). One page, two
+       anchored rooms (#teen-boys-room and #teen-girls-room), and the page is
+       neither split nor reordered here: the room label below is the page's own,
+       so no /room/<slug> route appears, and each section keeps its own eight
+       cards in its own order. */
+    pagePath: LIST_PAGE.teenRooms,
+    pageLabel: "Teen Rooms",
+    relatedLine:
+      "The other pieces from the teen rooms lists, every rating, count and price read live and dated.",
+    room: "teen-rooms",
+    manifest: teenRoomsManifestJson as unknown as Manifest,
+    cardCopy: teenRoomsCardCopyJson as unknown as CardCopy,
+    /* Measured off the file each manifest image_url points at, 2026-12-14. */
+    imageSize: {
+      B0BDRYVFDQ: [1500, 1180],
+      B00H5CVCN0: [1500, 1162],
+      B073V1SPHP: [1000, 603],
+      B0CKSBZ8VX: [1000, 1000],
+      B015SJ7RYY: [1500, 1500],
+      B06XCF7QFR: [1500, 1500],
+      B078W61H9P: [915, 1477],
+      B0DQGWJVP3: [1500, 1500],
+      B0F9FFTJW3: [1500, 1500],
+      B0FXV3SJLY: [1500, 1500],
+      B0GCZS923S: [1500, 1082],
+      B0F334L6PM: [1500, 1500],
+      B088D3DHMG: [1500, 1500],
+      B0F1YNJJ5G: [1125, 1500],
+      B0H5R477N6: [1500, 1500],
+      B07QTF1WPF: [1500, 1500],
     },
   },
   {
