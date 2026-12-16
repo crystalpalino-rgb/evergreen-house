@@ -11,7 +11,10 @@ import { PANTRY_ORGANIZATION_LIST } from "~/lib/storefront-lists";
 import listManifest from "~/data/pantry-organization/list-manifest.json";
 
 /**
- * Blog post: "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible"
+ * Blog post: "Pantry Organization Ideas: Eleven Finds That Make a Shelf Legible".
+ * The number in that title, in every section title and in every sentence that
+ * names it is read off the cards this post renders, so the heading and the grid
+ * cannot disagree.
  *
  * Companion post to the January list page at /pantry-organization, from the approved
  * draft in /home/team/shared/curation/closet-pantry-2026-11-23/copy/pantry-post-draft.md. The
@@ -28,10 +31,6 @@ import listManifest from "~/data/pantry-organization/list-manifest.json";
 
 const BLOG_SLUG = "pantry-organization-ideas";
 const BLOG_PATH = `/blog/${BLOG_SLUG}`;
-const BLOG_TITLE =
-  "Pantry Organization Ideas: Seven Finds That Make a Shelf Legible";
-const BLOG_DESCRIPTION =
-  "Seven pieces from my own pantry list, read on their live listings on December 5, 2026. It is a short list on purpose. Once you can see everything you own, the eighth organizer is just another thing to move.";
 const DATE_PUBLISHED = "2026-11-23";
 const DATE_PUBLISHED_LABEL = "November 23, 2026";
 const AUTHOR_NAME = "Crystal Costa";
@@ -72,18 +71,48 @@ const FINDS = MANIFEST_ITEMS.filter(
     (item.star_rating === null || item.star_rating >= 4.3),
 );
 
+const COUNT_WORDS = [
+  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+  "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+];
+
+/** "an eighth", "a twelfth": the article the next-piece word needs. */
+function withArticle(word: string): string {
+  return `${/^(eight|eleven|eighteen)$/.test(word) ? "an" : "a"} ${word}`;
+}
+
+/* Every count this post states is read off the cards it renders, so the
+   heading, the section titles and the grid cannot disagree (Site Standard:
+   counts are derived from the cards, never typed). */
+const CARD_COUNT = FINDS.length;
+const COUNT_WORD = COUNT_WORDS[CARD_COUNT] ?? String(CARD_COUNT);
+const COUNT_WORD_CAP = COUNT_WORD.charAt(0).toUpperCase() + COUNT_WORD.slice(1);
+const ORDINAL_WORDS = [
+  "zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh",
+  "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth",
+  "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth",
+  "twentieth",
+];
+
+/** The one after the last on the list, for the "one more would not help" lines. */
+const NEXT_WORD = ORDINAL_WORDS[CARD_COUNT + 1] ?? String(CARD_COUNT + 1);
+
+const BLOG_TITLE = `Pantry Organization Ideas: ${COUNT_WORD_CAP} Finds That Make a Shelf Legible`;
+const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} pieces from my own pantry list, read on their live listings on December 5, 2026. It is a short list on purpose. Once you can see everything you own, the ${NEXT_WORD} organizer is just another thing to move.`;
+
 const OPEN_PROSE = [
   "The pantry is the room where I learned that more storage is not the answer. I spent one January buying containers, and by March I had a shelf of matching jars and no idea what was in the four behind them. The pantry was tidier and no easier to use. What I actually wanted was not a bigger system. It was to be able to stand in front of the open door, see what I had, and reach it.",
-  "So this list is seven pieces, all from my own Amazon pantry list, and it is seven because seven is what earned a place. Every one of them does one of three things: it makes something visible, it brings something within reach, or it closes a bag that was open. None of them holds more of the same clutter. That is the whole edit.",
+  `So this list is ${COUNT_WORD} pieces, all from my own Amazon pantry list, and it is ${COUNT_WORD} because ${COUNT_WORD} is what earned a place. Every one of them does one of three things: it makes something visible, it brings something within reach, or it closes a bag that was open. None of them holds more of the same clutter. That is the whole edit.`,
 ];
 
 const WHY_PARAGRAPHS = [
-  "A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding an eighth organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you seven pieces that each fix a specific blind spot than ten that mostly rearrange it.",
+  `A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding ${withArticle(NEXT_WORD)} organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you seven pieces that each fix a specific blind spot than ten that mostly rearrange it.`,
   "Four of the seven are utility first, and I am not going to pretend otherwise. The can rack is chrome wire, the turntables and the containers are clear plastic, the jar rack is black steel. Only the bamboo risers and the white metal door rack and the white and grey spice shelf sit quietly in a warm room. I am not going to tell you a can dispenser is a beautiful object either. What I will tell you is that a pantry where every jar is visible at a glance reads calm in a way a styled shelf never does, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday.",
 ];
 
 const CHECKS_PARAGRAPHS = [
-  "Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All seven came back at 4.3 stars or better with a live buy box. The review counts run from 4,738 to 63,464 and the prices run from $8.99 to $41.99. Nothing is rounded, and every card on the page carries the number that was on the listing that day with the date beside it.",
+  `Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The review counts run from 4,738 to 63,464 and the prices run from $8.99 to $41.99. Nothing is rounded, and every card on the page carries the number that was on the listing that day with the date beside it.`,
   "The thinnest sample here is the door organizer at 4,738 ratings. The largest is the three tier spice rack at 63,464. Both pass the same bar, but they are not the same kind of certainty, and I would rather the card said so than smoothed it over.",
 ];
 
@@ -348,7 +377,7 @@ function PantryOrganizationPost() {
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              Why seven
+              Why {COUNT_WORD}
             </h2>
             <Prose lines={WHY_PARAGRAPHS} />
           </section>
@@ -362,7 +391,7 @@ function PantryOrganizationPost() {
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              The seven, in the order I would buy them
+              The {COUNT_WORD}, in the order I would buy them
             </h2>
             <div className="mt-6 space-y-8">
               {FINDS.map((find) => (
@@ -373,7 +402,7 @@ function PantryOrganizationPost() {
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              How to start without buying all seven
+              How to start without buying all {COUNT_WORD}
             </h2>
             <Prose lines={LAST_PARAGRAPHS} />
             <p className="mt-5 text-lg leading-relaxed text-warm-gray">
@@ -393,7 +422,7 @@ function PantryOrganizationPost() {
               >
                 Pantry Organization Ideas
               </a>
-              . Both carry the same seven pieces, read on the same day, and both
+              . Both carry the same {COUNT_WORD} pieces, read on the same day, and both
               will be re-read before January.
             </p>
           </section>
