@@ -76,3 +76,15 @@ export const CLOSET_FINDS_WORD_CAP = countWordCap(CLOSET_MANIFEST);
 /** The companion post's title, exactly as the post itself renders it. */
 export const PANTRY_POST_LABEL = `Pantry Organization Ideas: ${PANTRY_FINDS_WORD_CAP} Finds That Make a Shelf Legible`;
 export const CLOSET_POST_LABEL = `Closet Organization Ideas: ${CLOSET_FINDS_WORD_CAP} Finds That Keep a Closet Tidy`;
+
+/**
+ * The Teen Rooms companion post (owner decision 127, 2026-12-16).
+ *
+ * Its title carries no number, so there is no count to read off the cards here:
+ * the thing that must not drift is the title itself. The post route and the
+ * /teen-rooms link that opens it both read this one string, and the post refuses
+ * to build if the approved copy's title ever stops matching it.
+ */
+export const TEEN_ROOMS_POST_TITLE =
+  "The First Room They Get to Have an Opinion About";
+export const TEEN_ROOMS_POST_PATH = "/blog/teen-rooms-ideas";

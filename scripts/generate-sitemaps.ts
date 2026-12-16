@@ -412,6 +412,13 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      /* The Teen Rooms companion post (owner decision 127, 2026-12-16): a real
+         page in this build, so it belongs here with the other Journal posts. */
+      loc: "/blog/teen-rooms-ideas",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-january-reset-room-by-room-checklist",
       priority: "0.7",
       changefreq: "monthly",
