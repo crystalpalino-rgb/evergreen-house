@@ -37,6 +37,8 @@ import kidsRoomsManifestJson from "~/data/kids-room-makeovers/list-manifest.json
 import kidsRoomsCardCopyJson from "~/data/kids-room-makeovers/card-copy.json";
 import laundryRoomManifestJson from "~/data/laundry-room/list-manifest.json";
 import laundryRoomPageCopyJson from "~/data/laundry-room/page-copy.json";
+import januaryResetManifestJson from "~/data/new-year-organized-home/list-manifest.json";
+import januaryResetCardCopyJson from "~/data/new-year-organized-home/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -48,6 +50,7 @@ export const LIST_PAGE = {
   smallBathroom: "/small-bathroom-organization",
   kidsRooms: "/kids-room-makeovers",
   laundryRoom: "/laundry-room",
+  januaryReset: "/new-year-organized-home",
 } as const;
 
 type ManifestItem = {
@@ -89,6 +92,12 @@ type ListPageConfig = {
   manifest: Manifest;
   /** The approved card lines, keyed by ASIN: the same record the cards print. */
   cardCopy: CardCopy;
+  /**
+   * The only pieces on this page that get their own /product/<slug> page, when
+   * the page predates the mechanism and its other cards were never given one.
+   * Undefined means every card on the page has a page, which is the default.
+   */
+  onlyAsins?: string[];
   /**
    * Real pixel size of each listing photo, measured off the file the manifest
    * points at, so og:image:width / og:image:height state the truth instead of
@@ -134,7 +143,8 @@ function buildListProducts(config: ListPageConfig): ListProduct[] {
       (item) =>
         item.appears_on_page &&
         item.buy_box &&
-        (item.star_rating === null || item.star_rating >= MIN_STARS),
+        (item.star_rating === null || item.star_rating >= MIN_STARS) &&
+        (!config.onlyAsins || config.onlyAsins.includes(item.asin)),
     )
     .map((item) => {
       const slug = productNameToSlug(item.title);
@@ -338,6 +348,25 @@ const LIST_PAGES: ListPageConfig[] = [
       B0D69RJL9P: [1500, 1473],
       B0C7PVQ2N2: [1500, 1326],
       B06Y3WVSFB: [1037, 1500],
+    },
+  },
+  {
+    /* The January Reset (owner decision, 2026-12-15). The page has rendered its
+       cards from its own checked-in manifest since it was built, so only the
+       two pieces wired on 2026-12-15 get a product page here: the rest of the
+       page keeps the cards it already had, unchanged. A pin can be tagged to
+       these two and nowhere else. */
+    pagePath: LIST_PAGE.januaryReset,
+    pageLabel: "The January Reset",
+    relatedLine:
+      "The other pieces from the January Reset list, every rating, count and price read live and dated.",
+    room: "new-year-organized-home",
+    manifest: januaryResetManifestJson as unknown as Manifest,
+    cardCopy: januaryResetCardCopyJson as unknown as CardCopy,
+    onlyAsins: ["B07NP8R47X", "B0CJ6FXSQD"],
+    imageSize: {
+      B07NP8R47X: [1500, 1491],
+      B0CJ6FXSQD: [1427, 1342],
     },
   },
 ];

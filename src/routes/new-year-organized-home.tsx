@@ -8,6 +8,7 @@ import {
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
+import { listProductPath } from "~/lib/list-products";
 import { cardReadDate, cardReadDateLabel } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
 import { NEW_YEAR_ORGANIZED_HOME_LIST } from "~/lib/storefront-lists";
@@ -62,6 +63,11 @@ const guide: StockingGuide = {
   analyticsContext: "guide:new-year-organized-home",
   analyticsPrefix: "new-year-organized-home",
   list: { ...NEW_YEAR_ORGANIZED_HOME_LIST, line: copy.list_card_line },
+  /* A piece wired with its own /product/<slug> page opens that page, so a pin
+     can be tagged to it. Every other card on the page keeps the Amazon link it
+     has always had. */
+  productHref: (item: { asin: string }) =>
+    listProductPath(PAGE_PATH, item.asin),
   manifest,
   copy,
   related: {
