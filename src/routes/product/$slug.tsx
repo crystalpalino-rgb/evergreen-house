@@ -327,7 +327,10 @@ function ProductPage() {
                       ))}
                     </div>
                     <span className="text-sm text-taupe">
-                      {p.rating} {p.review_count ? `(${p.review_count} reviews)` : ""}
+                      {p.rating}{" "}
+                      {p.review_count
+                        ? `(${p.review_count.toLocaleString("en-US")} reviews)`
+                        : ""}
                     </span>
                   </div>
                 )}

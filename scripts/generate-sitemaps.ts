@@ -21,7 +21,7 @@ import { publicRoomSlugs } from "../src/lib/room-visibility";
 // routes themselves read (src/lib/list-products.ts), so a new list lands in the
 // sitemap with no second edit. Owner decision 118, 2026-12-13: every product
 // page that exists belongs in the sitemap.
-import { getAllListProducts } from "../src/lib/list-products";
+import { getAllListProducts, getListProduct } from "../src/lib/list-products";
 // Retired collection pages answer a permanent redirect (src/lib/legacy-redirects.ts),
 // so they must not be advertised in a sitemap: a sitemap is a list of pages we
 // want indexed, and a URL that 301s is not one of them.
@@ -34,9 +34,17 @@ const SITE_URL = "https://evergreenhouse.co";
 
 /**
  * A sitemap must never list a URL that 404s, so each list product page is
- * fetched before it goes in and a page that does not answer 200 is left out and
- * named in the log. SITEMAP_VERIFY_BASE points the check at a preview while a
- * page is built but not deployed yet.
+ * checked before it goes in. SITEMAP_VERIFY_BASE points the check at a preview
+ * while a page is built but not deployed yet.
+ *
+ * The live fetch alone is not enough: a `/product/` page that ships in the same
+ * build is not deployed when this runs, so the fetch answers 404 and the URL
+ * used to be dropped from that deploy's sitemap, arriving one deploy late.
+ * A non-200 is now cross-checked against the build's own route table: the
+ * `/product/$slug` route resolves a list piece through `getListProduct(slug)`
+ * (src/lib/list-products.ts), so a slug that function answers for is a page
+ * this build really serves. Only a candidate that is neither live nor in the
+ * local route table is dropped, and every drop is still named in the log.
  */
 const VERIFY_BASE = (process.env.SITEMAP_VERIFY_BASE || SITE_URL).replace(
   /\/$/,
@@ -50,8 +58,18 @@ type ListProductUrl = {
   image: string | null;
 };
 
-async function keepLiveOnly(urls: ListProductUrl[]): Promise<ListProductUrl[]> {
-  const kept = new Set<string>();
+type VerifyResult = {
+  kept: ListProductUrl[];
+  verifiedLive: number;
+  keptFromLocal: number;
+  dropped: { path: string; reason: string }[];
+};
+
+async function keepLiveOrLocal(
+  urls: ListProductUrl[],
+): Promise<VerifyResult> {
+  const live = new Set<string>();
+  const failures = new Map<string, string>();
   let cursor = 0;
   const worker = async () => {
     for (;;) {
@@ -60,15 +78,41 @@ async function keepLiveOnly(urls: ListProductUrl[]): Promise<ListProductUrl[]> {
       const { path } = urls[index];
       try {
         const res = await fetch(`${VERIFY_BASE}${path}`, { redirect: "follow" });
-        if (res.status === 200) kept.add(path);
-        else console.warn(`  left out ${path}: HTTP ${res.status}`);
+        if (res.status === 200) live.add(path);
+        else failures.set(path, `HTTP ${res.status}`);
       } catch (error) {
-        console.warn(`  left out ${path}: ${(error as Error).message}`);
+        failures.set(path, (error as Error).message);
       }
     }
   };
   await Promise.all([worker(), worker(), worker(), worker()]);
-  return urls.filter((url) => kept.has(url.path));
+
+  const kept: ListProductUrl[] = [];
+  const dropped: { path: string; reason: string }[] = [];
+  let verifiedLive = 0;
+  let keptFromLocal = 0;
+
+  for (const url of urls) {
+    if (live.has(url.path)) {
+      verifiedLive += 1;
+      kept.push(url);
+      continue;
+    }
+    // Not live yet: ask the route's own resolver whether this build serves the
+    // page. getListProduct is the exact lookup /product/$slug runs, so a slug
+    // it answers for is a page that exists here, not a guess.
+    const slug = url.path.replace(/^\/product\//, "");
+    if (getListProduct(slug)) {
+      keptFromLocal += 1;
+      kept.push(url);
+      continue;
+    }
+    const reason = failures.get(url.path) || "not in this build";
+    dropped.push({ path: url.path, reason });
+    console.warn(`  left out ${url.path}: ${reason}`);
+  }
+
+  return { kept, verifiedLive, keptFromLocal, dropped };
 }
 
 // Canonical product URL slug: seo_slug wins when set, exactly as
@@ -164,9 +208,10 @@ async function main() {
   console.log(
     `Checking ${listProductUrls.length} list product pages at ${VERIFY_BASE}...`,
   );
-  const liveListProductUrls = await keepLiveOnly(listProductUrls);
+  const listCheck = await keepLiveOrLocal(listProductUrls);
+  const liveListProductUrls = listCheck.kept;
   console.log(
-    `  ${liveListProductUrls.length} of ${listProductUrls.length} answer 200 and go in the sitemap`,
+    `  ${listCheck.verifiedLive} answer 200 live, ${listCheck.keptFromLocal} kept from local source, ${listCheck.dropped.length} dropped`,
   );
 
   console.log("Fetching collections...");
@@ -531,6 +576,19 @@ ${[
 
   writeFileSync(join(publicDir, "sitemap-products.xml"), productsXml);
   console.log("Wrote sitemap-products.xml");
+
+  // One line a build log can be read at a glance: every product URL written,
+  // and of the list pages, how each was cleared.
+  console.log(
+    `sitemap-products.xml: ${productRows.length + liveListProductUrls.length} URLs written (${productRows.length} table products, ${liveListProductUrls.length} list product pages: ${listCheck.verifiedLive} verified live, ${listCheck.keptFromLocal} kept from local source, ${listCheck.dropped.length} dropped)`,
+  );
+  if (listCheck.dropped.length) {
+    console.warn(
+      `  dropped list product pages: ${listCheck.dropped
+        .map((d) => `${d.path} (${d.reason})`)
+        .join(", ")}`,
+    );
+  }
 
   // ── 4. Rooms Sitemap ──
   const roomsXml = `<?xml version="1.0" encoding="UTF-8"?>
