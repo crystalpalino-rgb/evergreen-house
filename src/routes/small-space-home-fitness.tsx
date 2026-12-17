@@ -61,7 +61,7 @@ const guide: StockingGuide = {
   verifiedDateLabel: pageReadDateLabel,
   analyticsContext: "guide:small-space-home-fitness",
   analyticsPrefix: "small-space-home-fitness",
-  list: { ...SMALL_SPACE_HOME_FITNESS_LIST, line: copy.list_card_line },
+  list: SMALL_SPACE_HOME_FITNESS_LIST,
   manifest,
   copy,
   related: {
