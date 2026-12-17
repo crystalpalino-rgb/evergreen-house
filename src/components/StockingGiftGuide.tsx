@@ -255,8 +255,12 @@ function verifiedLabel(iso: string | undefined, fallback: string): string {
   });
 }
 
-/** The cards, in the merchandiser's order. */
-function cardsFor(manifest: StockingManifest): ManifestItem[] {
+/**
+ * The cards, in the merchandiser's order. Exported because a page that prints a
+ * count in its copy reads the number from the same list this component renders,
+ * so the sentence and the grid cannot disagree (owner decision 113).
+ */
+export function cardsFor(manifest: StockingManifest): ManifestItem[] {
   return manifest.items.filter(
     (item) =>
       item.appears_on_page &&
