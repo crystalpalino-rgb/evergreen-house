@@ -131,7 +131,7 @@ export const MEAL_PREP_KITCHEN_RESET_LIST: StorefrontList = {
 export const SMALL_SPACE_HOME_FITNESS_LIST: StorefrontList = {
   key: "small-space-home-fitness",
   name: "Small-Space Home Fitness: Apartment Friendly Workout Gear That Stores Away",
-  line: "Seven pieces of workout gear that store away, for the room that has to be a living room the rest of the day.",
+  line: "Eight pieces of workout gear that store away, for the room that has to be a living room the rest of the day.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1MXA4U6MM1SQH?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/small-space-home-fitness",
 };

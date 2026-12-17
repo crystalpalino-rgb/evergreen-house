@@ -10,7 +10,10 @@ import {
 } from "~/components/StockingGiftGuide";
 import { cardReadDate, cardReadDateLabel } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
-import { MEAL_PREP_KITCHEN_RESET_LIST } from "~/lib/storefront-lists";
+import {
+  MEAL_PREP_KITCHEN_RESET_LIST,
+  SMALL_SPACE_HOME_FITNESS_LIST,
+} from "~/lib/storefront-lists";
 import listManifest from "~/data/meal-prep-kitchen-reset/list-manifest.json";
 import cardCopy from "~/data/meal-prep-kitchen-reset/card-copy.json";
 
@@ -76,7 +79,7 @@ const guide: StockingGuide = {
       {
         label: "Small-Space Home Fitness",
         href: "/small-space-home-fitness",
-        line: "Seven pieces of workout gear that store away, for the room that has to be a living room the rest of the day.",
+        line: SMALL_SPACE_HOME_FITNESS_LIST.line,
       },
       {
         label: "Wellness at Home",
