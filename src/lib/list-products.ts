@@ -41,6 +41,8 @@ import laundryRoomManifestJson from "~/data/laundry-room/list-manifest.json";
 import laundryRoomPageCopyJson from "~/data/laundry-room/page-copy.json";
 import januaryResetManifestJson from "~/data/new-year-organized-home/list-manifest.json";
 import januaryResetCardCopyJson from "~/data/new-year-organized-home/card-copy.json";
+import galentinesManifestJson from "~/data/galentines-day-gifts/list-manifest.json";
+import galentinesCardCopyJson from "~/data/galentines-day-gifts/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -54,6 +56,7 @@ export const LIST_PAGE = {
   teenRooms: "/teen-rooms",
   laundryRoom: "/laundry-room",
   januaryReset: "/new-year-organized-home",
+  galentines: "/galentines-day-gifts",
 } as const;
 
 type ManifestItem = {
@@ -195,6 +198,8 @@ const LIST_PAGES: ListPageConfig[] = [
       B07PKMDDLF: [1500, 1500],
       B0G2XV5NZD: [1491, 1500],
       B0F4XNFQ54: [1500, 1500],
+      /* The pink stemmed glasses wired on 2026-12-17. */
+      B0DYCJV94N: [1500, 1436],
     },
   },
   {
@@ -241,6 +246,8 @@ const LIST_PAGES: ListPageConfig[] = [
       B08NDJNDNY: [1500, 1278],
       /* The Zevro dispenser moved here from /room/pantry on 2026-12-16. */
       B000OQGOEG: [1147, 1500],
+      /* The Wildone containers wired on 2026-12-17. */
+      B089LL8PTJ: [806, 1187],
     },
   },
   {
@@ -406,6 +413,24 @@ const LIST_PAGES: ListPageConfig[] = [
     imageSize: {
       B07NP8R47X: [1500, 1491],
       B0CJ6FXSQD: [1427, 1342],
+    },
+  },
+  {
+    /* Galentine's Day Gifts (owner decision 97, 2026-12-09, applied here on
+       2026-12-17). The page has rendered its cards from its own checked-in
+       manifest since it was built, so only the one piece wired today gets a
+       product page here: the rest of the page keeps the cards it already had,
+       unchanged. A pin can be tagged to this one and nowhere else on the page. */
+    pagePath: LIST_PAGE.galentines,
+    pageLabel: "Galentine's Day Gifts",
+    relatedLine:
+      "The other pieces from the Galentine's list, every rating, count and price read live and dated.",
+    room: "galentines-day-gifts",
+    manifest: galentinesManifestJson as unknown as Manifest,
+    cardCopy: galentinesCardCopyJson as unknown as CardCopy,
+    onlyAsins: ["B07XXPHQZK"],
+    imageSize: {
+      B07XXPHQZK: [1500, 1500],
     },
   },
 ];

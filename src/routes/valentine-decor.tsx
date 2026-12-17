@@ -4,11 +4,13 @@ import { Header } from "~/components/Header";
 
 import {
   StockingGiftGuide,
+  cardsFor,
   type StockingCardCopy,
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
 import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
+import { countWord, countWordCap } from "~/lib/count-words";
 import { generateStaticMetadata } from "~/lib/seo";
 import { VALENTINE_DECOR_LIST, getListImage } from "~/lib/storefront-lists";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
@@ -36,14 +38,40 @@ const HERO_WEBP = "/images/valentine-hero-2026-12.webp";
 const HERO_ALT =
   "Two cream heart textured pillows on a white sofa with a soft pink heart hanging above and a single red rose on the seat.";
 
-const copy = cardCopy as unknown as StockingCardCopy;
+const rawCopy = cardCopy as unknown as StockingCardCopy;
 const manifest = listManifest as unknown as StockingManifest;
+
+/**
+ * The count the page states, read off the cards the grid renders (owner
+ * decision 113). The pink stemmed glasses wired on 2026-12-17 took the page from
+ * ten cards to eleven, and the headline, intro, meta and list card line follow
+ * it without anyone retyping a number.
+ */
+const CARD_COUNT = cardsFor(manifest).length;
+const COUNT_TOKENS: Record<string, string> = {
+  count: countWord(CARD_COUNT),
+  Count: countWordCap(CARD_COUNT),
+};
+
+/** Fills the copy's {Count} / {count} tokens from the cards. */
+function fill(text: string): string {
+  return text.replace(/\{(count|Count)\}/g, (token) => COUNT_TOKENS[token.slice(1, -1)]);
+}
+
+const copy: StockingCardCopy = {
+  ...rawCopy,
+  h1: fill(rawCopy.h1),
+  intro: fill(rawCopy.intro),
+  seo_title: fill(rawCopy.seo_title),
+  seo_description: fill(rawCopy.seo_description),
+  list_card_line: fill(rawCopy.list_card_line),
+};
 
 /**
  * The stamp is read off the page's own cards, never typed (owner Room Card
  * Standard): eight pieces were read on 2026-11-23, the white wood hearts on
- * 2026-12-07 and the hobnail glasses on 2026-12-12, so the page names both
- * months.
+ * 2026-12-07, the hobnail glasses on 2026-12-12 and the pink stemmed glasses on
+ * 2026-12-17, so the page names both months.
  */
 const cardDates = manifest.items
   .filter((item) => item.appears_on_page && item.buy_box)
