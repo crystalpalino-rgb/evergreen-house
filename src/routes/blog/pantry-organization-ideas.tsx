@@ -107,8 +107,8 @@ const OPEN_PROSE = [
 ];
 
 const WHY_PARAGRAPHS = [
-  `A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding ${withArticle(NEXT_WORD)} organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you seven pieces that each fix a specific blind spot than ten that mostly rearrange it.`,
-  "Four of the seven are utility first, and I am not going to pretend otherwise. The can rack is chrome wire, the turntables and the containers are clear plastic, the jar rack is black steel. Only the bamboo risers and the white metal door rack and the white and grey spice shelf sit quietly in a warm room. I am not going to tell you a can dispenser is a beautiful object either. What I will tell you is that a pantry where every jar is visible at a glance reads calm in a way a styled shelf never does, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday.",
+  `A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding ${withArticle(NEXT_WORD)} organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you twelve pieces that each fix a specific blind spot than twenty that mostly rearrange it.`,
+  "Six of the twelve are utility first, and I am not going to pretend otherwise. The can rack is chrome wire, the turntables and the three container sets are clear plastic, the jar rack is black steel. Only the bamboo risers, the white metal door rack, the white and grey spice shelf and the glass jars sit quietly in a warm room. I am not going to tell you a can dispenser is a beautiful object either. What I will tell you is that a pantry where every jar is visible at a glance reads calm in a way a styled shelf never does, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday.",
 ];
 
 const CHECKS_PARAGRAPHS = [
