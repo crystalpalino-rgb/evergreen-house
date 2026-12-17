@@ -38,7 +38,7 @@ export interface StorefrontList {
 /** Secret Santa and Stocking Stuffers Under $19. */
 export const UNDER19_LIST: StorefrontList = {
   key: "under19",
-  name: "Secret Santa and Stocking Stuffers Under $19",
+  name: "Secret Santa & Stocking Stuffers Under $19",
   line: "Everything on this list is under $19, and none of it looks it.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/3PLWY2F3JA9TR?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   // The list has its own page since 2026-11-14 (owner decision 34). Both
@@ -54,7 +54,7 @@ export const UNDER19_LIST: StorefrontList = {
 export const MEN_STOCKING_LIST: StorefrontList = {
   key: "stocking-men",
   name: "Stocking Stuffers for Men He Will Actually Use (All Under $25)",
-  line: "Fourteen small gifts for the man who needs nothing, all under $25 and all of them things he will actually use.",
+  line: "Sixteen small gifts for the man who needs nothing, all under $25 and all of them things he will actually use.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/36P8XO4LU4JFW?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/stocking-men",
 };
@@ -80,7 +80,7 @@ export const SECRET_SANTA_LIST: StorefrontList = {
 export const NEW_YEARS_EVE_LIST: StorefrontList = {
   key: "new-years-eve",
   name: "New Year's Eve at Home: Black and Gold Party Finds for a Grown-Up Countdown",
-  line: "Eleven black and gold pieces for a grown-up countdown at home, with the year where you can see it.",
+  line: "Twelve black and gold pieces for a grown-up countdown at home, with the year where you can see it.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/26YM6D7RDM1CD?tag=crystalpalino-20",
   pageHref: "/new-years-eve",
 };
@@ -98,7 +98,7 @@ export const TEEN_BOYS_STOCKING_LIST: StorefrontList = {
 export const TEEN_GIRLS_STOCKING_LIST: StorefrontList = {
   key: "stocking-teen-girls",
   name: "Stocking Stuffers for Teen Girls: Beauty, Jewelry and Hair Favorites Under $25",
-  line: "Eighteen small things for a teen girl's stocking, all under $25, and all of it beauty, hair and jewelry she will use.",
+  line: "Twenty-one small things for a teen girl's stocking, all under $25, and all of it beauty, hair and jewelry she will use.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/2FOMRFZ0JOQHZ?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/stocking-teen-girls",
 };
@@ -131,7 +131,7 @@ export const MEAL_PREP_KITCHEN_RESET_LIST: StorefrontList = {
 export const SMALL_SPACE_HOME_FITNESS_LIST: StorefrontList = {
   key: "small-space-home-fitness",
   name: "Small-Space Home Fitness: Apartment Friendly Workout Gear That Stores Away",
-  line: "Seven pieces of workout gear that store away, for the room that has to be a living room the rest of the day.",
+  line: "Eight pieces of workout gear that store away, for the room that has to be a living room the rest of the day.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1MXA4U6MM1SQH?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/small-space-home-fitness",
 };
@@ -163,7 +163,7 @@ export const CLOSET_ORGANIZATION_LIST: StorefrontList = {
 export const PANTRY_ORGANIZATION_LIST: StorefrontList = {
   key: "pantry-organization",
   name: "Pantry Organization Ideas",
-  line: "Eight pantry organizers chosen to make a shelf legible, read and dated December 5, 2026.",
+  line: "Seven pantry organizers chosen to make a shelf legible, read and dated December 5, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/56861249GMTD?tag=crystalpalino-20",
   pageHref: "/pantry-organization",
 };
@@ -176,7 +176,7 @@ export const PANTRY_ORGANIZATION_LIST: StorefrontList = {
  */
 export const VALENTINE_DECOR_LIST: StorefrontList = {
   key: "valentine-decor",
-  name: "Valentine Decor",
+  name: "Valentine Decor for a Romantic Home",
   line: "Eight Valentine decor pieces for a warm blush room, every rating and price read and dated on November 23, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/LDOGE44G9WL4?tag=crystalpalino-20",
   pageHref: "/valentine-decor",
@@ -185,7 +185,7 @@ export const VALENTINE_DECOR_LIST: StorefrontList = {
 /** Self-Care Gifts for Her, built in the same pass. */
 export const SELF_CARE_GIFTS_LIST: StorefrontList = {
   key: "self-care-gifts",
-  name: "Self-Care Gifts for Her",
+  name: "Self-Care Gifts for Her (Under $30)",
   line: "Eight self-care gifts chosen for the evening they belong to, every rating and price read and dated on November 23, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/3Q4TGQ17XFL5Y?tag=crystalpalino-20",
   pageHref: "/self-care-gifts",
@@ -194,7 +194,7 @@ export const SELF_CARE_GIFTS_LIST: StorefrontList = {
 /** Galentine's Day Gifts, nine pieces, built in the same pass. */
 export const GALENTINES_DAY_GIFTS_LIST: StorefrontList = {
   key: "galentines-day-gifts",
-  name: "Galentine's Day Gifts",
+  name: "Galentine's Day Gifts for Your Favorite Women",
   line: "Nine Galentine's Day gifts for a table of friends, every rating and price read and dated on November 23, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1PYCU02KUM65N?tag=crystalpalino-20",
   pageHref: "/galentines-day-gifts",
@@ -330,7 +330,7 @@ export const SMALL_BATHROOM_LIST: StorefrontList = {
  */
 export const TEEN_BOYS_ROOM_LIST: StorefrontList = {
   key: "teen-boys-room",
-  name: "Teen Boys Room",
+  name: "Teen Boys Room (Ages 13 to 18)",
   line: "Every piece in this room, in one list",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/398HMRV0O2GWW?tag=crystalpalino-20",
   pageHref: "/teen-rooms",
@@ -338,7 +338,7 @@ export const TEEN_BOYS_ROOM_LIST: StorefrontList = {
 
 export const TEEN_GIRLS_ROOM_LIST: StorefrontList = {
   key: "teen-girls-room",
-  name: "Teen Girls Room",
+  name: "Teen Girls Room (Ages 13 to 18)",
   line: "Her whole room, saved to shop later",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/3M1U1GU3710WJ?tag=crystalpalino-20",
   pageHref: "/teen-rooms",
@@ -374,7 +374,7 @@ export function isListReady(list: StorefrontList): boolean {
 /** The Reset List. Not seasonal: it stays up all year. */
 export const RESET_LIST: StorefrontList = {
   key: "reset-list",
-  name: "The Reset List",
+  name: "The Reset List: Planners, Meal Prep and a Home that Runs Itself",
   line: "Planners, meal prep, and a home that runs itself.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/2166TVSTETD4A?tag=crystalpalino-20",
 };
