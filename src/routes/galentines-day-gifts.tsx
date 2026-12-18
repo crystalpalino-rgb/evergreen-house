@@ -10,6 +10,9 @@ import {
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
 import { GALENTINES_DAY_GIFTS_LIST, getListImage } from "~/lib/storefront-lists";
+import { countWord } from "~/lib/count-words";
+import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
+import { LIST_PAGE, getListProducts, listProductPath } from "~/lib/list-products";
 import listManifest from "~/data/galentines-day-gifts/list-manifest.json";
 import cardCopy from "~/data/galentines-day-gifts/card-copy.json";
 import { GALENTINES_PARTY_NIGHT_IN_CARD } from "~/data/galentines-day-gifts/party-list";
@@ -39,6 +42,25 @@ const HERO_ALT =
   "An oak table in late afternoon light with a linen runner, three empty wine glasses, a stoneware bowl of blush roses and olive leaves, and a plate of cheese, figs and crackers, with window light falling across the wall behind.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
+const manifest = listManifest as unknown as StockingManifest;
+
+/**
+ * The stamp is read off the page's own cards, never typed (owner Room Card
+ * Standard): eleven pieces were read on 2026-11-23, two more on 2026-12-09, one
+ * on 2026-12-12 and the lip mask was re-read on 2026-12-17, so the page names
+ * both months.
+ */
+const cardDates = manifest.items
+  .filter((item) => item.appears_on_page && item.buy_box)
+  .map((item) => item.verified);
+const verifiedDate = [...cardDates].sort().at(-1) ?? manifest.verified;
+const verifiedDateLabel =
+  cardVerifiedMonths(cardDates) ??
+  cardVerifiedMonth(manifest.verified) ??
+  "November and December 2026";
+
+/** The Valentine Decor page's own card count, for the link that names it. */
+const VALENTINE_WORD = countWord(getListProducts(LIST_PAGE.valentine).length);
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
@@ -50,8 +72,8 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-11-23",
-  verifiedDateLabel: "November 23, 2026",
+  verifiedDate,
+  verifiedDateLabel,
   analyticsContext: "guide:galentines-day-gifts",
   analyticsPrefix: "galentines-day-gifts",
   list: { ...GALENTINES_DAY_GIFTS_LIST, line: copy.list_card_line },
@@ -59,6 +81,13 @@ const guide: StockingGuide = {
   secondList: GALENTINES_PARTY_NIGHT_IN_CARD,
   manifest: listManifest as unknown as StockingManifest,
   copy,
+  /**
+   * Every card on this page whose piece has its own page links to it (owner,
+   * 2026-12-09). The lip mask was the first Galentine's piece wired, on
+   * 2026-12-17, so it is the one card that links through today; the rest go
+   * straight to Amazon until their own pages exist.
+   */
+  productHref: (item) => listProductPath(LIST_PAGE.galentines, item.asin),
   related: {
     heading: "The rest of the Valentine season",
     body: "Two more lists for February, and the two posts behind them.",
@@ -66,7 +95,7 @@ const guide: StockingGuide = {
       {
         label: "Valentine Decor",
         href: "/valentine-decor",
-        line: "Ten decor pieces for a warm blush room, read and dated the same day.",
+        line: `${VALENTINE_WORD} decor pieces for a warm blush room, every rating, count and price read live and dated.`,
       },
       {
         label: "Self-Care Gifts for Her",

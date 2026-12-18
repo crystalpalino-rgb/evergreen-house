@@ -3,8 +3,8 @@
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/LDOGE44G9WL4",
   "list_url_tag": "crystalpalino-20",
   "list_item_count": 11,
-  "verified": "2026-12-12",
-  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day",
+  "verified": "2026-12-17",
+  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day; 1 further piece added on 2026-12-17 from curation/wiring-batch-2026-12-17 (GLAZVIA Pink Stemmed Wine Glasses, Set of 6, 12 oz), read live that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -19,7 +19,7 @@
   "summary": {
     "verified": 11,
     "meets_star_and_buy_box_gates": 11,
-    "usable_on_page": 10,
+    "usable_on_page": 11,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -266,6 +266,25 @@
       "appears_on_page": false,
       "image_url": "https://m.media-amazon.com/images/I/717kZoc6QdL._AC_SL1500_.jpg",
       "image_alt": "Jetec 2 Piece Rustic Wooden Heart Table Centerpiece, from our Valentine Decor list at Evergreen House"
+    },
+    {
+      "asin": "B0DYCJV94N",
+      "title": "GLAZVIA Pink Stemmed Wine Glasses, Set of 6, 12 oz",
+      "title_length": 50,
+      "star_rating": 4.6,
+      "review_count": 698,
+      "price": "$29.99",
+      "price_usd": 29.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-17",
+      "url": "https://www.amazon.com/dp/B0DYCJV94N?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71INJl7pnPL._AC_SL1500_.jpg",
+      "image_alt": "GLAZVIA Pink Stemmed Wine Glasses, Set of 6, 12 oz, from our Valentine Decor list at Evergreen House"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/1PYCU02KUM65N",
   "list_url_tag": "crystalpalino-20",
   "list_item_count": 12,
-  "verified": "2026-12-12",
-  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Socomi Cheesecloth Table Runner, Dusty Pink, 10 ft, grace & stella Under Eye Mask, Gold, 24 Pairs), read live that day; 1 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day",
+  "verified": "2026-12-17",
+  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further pieces added on 2026-12-09 from curation/wiring-batch-2026-12-09 (Socomi Cheesecloth Table Runner, Dusty Pink, 10 ft, grace & stella Under Eye Mask, Gold, 24 Pairs), read live that day; 1 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day; 1 card re-read on 2026-12-17 from curation/wiring-batch-2026-12-17 (LANEIGE Lip Sleeping Mask, Berry, 0.7 oz), figures replaced with that day's read",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -215,17 +215,17 @@
     },
     {
       "asin": "B07XXPHQZK",
-      "title": "Lip Sleeping Mask with Berry Fruit Complex",
-      "title_length": 42,
+      "title": "LANEIGE Lip Sleeping Mask, Berry, 0.7 oz",
+      "title_length": 40,
       "listing_title": "LANEIGE Lip Sleeping Mask, Overnight Care for Dry, Flaky Lips, 0.7 oz/20 g",
       "star_rating": 4.6,
-      "review_count": 37911,
-      "price": "$18.00",
-      "price_usd": 18,
+      "review_count": 38086,
+      "price": "$29.64",
+      "price_usd": 29.64,
       "currency": "USD",
       "buy_box": true,
       "stock_note": "In Stock",
-      "verified": "2026-11-23",
+      "verified": "2026-12-17",
       "url": "https://www.amazon.com/dp/B07XXPHQZK?tag=crystalcost09-20",
       "gate_status": "pass",
       "flags": [
@@ -235,7 +235,7 @@
       ],
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/61u6yajtlJL._SL1500_.jpg",
-      "image_alt": "Lip Sleeping Mask with Berry Fruit Complex, from our Galentine's Day Gifts list at Evergreen House"
+      "image_alt": "LANEIGE Lip Sleeping Mask, Berry, 0.7 oz, from our Galentine's Day Gifts list at Evergreen House"
     },
     {
       "asin": "B0B2P4P2R4",

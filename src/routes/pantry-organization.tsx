@@ -11,6 +11,7 @@ import {
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
 import { countWord, countWordCap } from "~/lib/count-words";
+import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import {
   CLOSET_FINDS_WORD_CAP,
   CLOSET_POST_LABEL,
@@ -78,6 +79,21 @@ const copy: StockingCardCopy = {
   list_card_line: fill(rawCopy.list_card_line),
 };
 
+/**
+ * The stamp is read off the page's own cards, never typed (owner Room Card
+ * Standard): the shelf pieces were read on 2026-12-05, two more on 2026-12-09,
+ * two on 2026-12-12, the Zevro dispenser on 2026-12-16 and the Wildone
+ * containers on 2026-12-17, so the page names the months its cards were checked.
+ */
+const cardDates = manifest.items
+  .filter((item) => item.appears_on_page && item.buy_box)
+  .map((item) => item.verified);
+const verifiedDate = [...cardDates].sort().at(-1) ?? manifest.verified;
+const verifiedDateLabel =
+  cardVerifiedMonths(cardDates) ??
+  cardVerifiedMonth(manifest.verified) ??
+  "December 2026";
+
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
   eyebrow: "The January Reset",
@@ -95,8 +111,8 @@ const guide: StockingGuide = {
   heroHeight: 900,
   heroIntrinsicSize: { width: 1600, height: 900 },
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-12-05",
-  verifiedDateLabel: "December 5, 2026",
+  verifiedDate,
+  verifiedDateLabel,
   analyticsContext: "guide:pantry-organization",
   analyticsPrefix: "pantry-organization",
   list: { ...PANTRY_ORGANIZATION_LIST, line: copy.list_card_line },
