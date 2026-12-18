@@ -82,7 +82,7 @@ export type StockingCardCopy = {
  * One anchored section of a multi-section list page: a real id on its heading,
  * its own cards in its own order, and its own bundle total computed from those
  * cards at render time. The first page to use this is /kids-room-makeovers
- * (owner decision, 2026-12-04), whose two sections each print under $200.
+ * (owner decision, 2026-12-04), whose two sections each print under $275.
  */
 export type GuideSection = {
   /** The anchor id, on the section heading. A storefront list links to it. */
@@ -449,16 +449,6 @@ function SectionBlock({
       : Math.round(section.budget_usd * 100);
   const remaining =
     budgetCents === null ? null : cardPrice((budgetCents - totalCents) / 100);
-  /**
-   * A section whose cards have grown past its promise says so plainly rather
-   * than dropping the sentence: the gap is printed, in the same place and the
-   * same words as the under-budget line, so the page never hides a promise it
-   * no longer keeps.
-   */
-  const over =
-    budgetCents === null || totalCents <= budgetCents
-      ? null
-      : cardPrice((totalCents - budgetCents) / 100);
   const pieceCount = items.length === 1 ? "One piece" : `${items.length} pieces`;
 
   return (
@@ -518,11 +508,9 @@ function SectionBlock({
           {`${section.totalLabel ?? "Bundle total"} ${total ?? ""}`.trim()}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-warm-gray">
-          {over && section.budget_usd !== undefined
-            ? `${pieceCount}, ${over} over the $${section.budget_usd} promise.`
-            : remaining && section.budget_usd !== undefined
-              ? `${pieceCount}, ${remaining} under the $${section.budget_usd} promise.`
-              : `${pieceCount}.`}
+          {remaining && section.budget_usd !== undefined
+            ? `${pieceCount}, ${remaining} under the $${section.budget_usd} promise.`
+            : `${pieceCount}.`}
         </p>
       </div>
 

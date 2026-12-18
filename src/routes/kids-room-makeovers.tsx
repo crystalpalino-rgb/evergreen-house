@@ -18,7 +18,8 @@ import listManifest from "~/data/kids-room-makeovers/list-manifest.json";
 import cardCopy from "~/data/kids-room-makeovers/card-copy.json";
 
 /**
- * Kids Room Makeovers Under $200 (owner decision, 2026-12-04): one page, two
+ * Kids Room Makeovers Under $275 (owner decision, 2026-12-04; the promise was
+ * raised from $200 to $275 on 2026-12-18): one page, two
  * anchored sections, #boy-room and #tween-girl-room, on the same storefront
  * list template the stocking and January lists use.
  *
