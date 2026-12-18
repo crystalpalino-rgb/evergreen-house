@@ -383,11 +383,18 @@ function ProductPage() {
                 {hasAmazonUrl && (
                   <>
                     <div className="mt-3">
-                      {/* A list-page piece names the month its own figures
-                          were read in, the same date its card prints. */}
+                      {/* The line names the month this page's own figures were
+                          read in: a list-page piece from its manifest, a
+                          products-table row from its price_checked_at. A row
+                          with no check date drops the date claim rather than
+                          borrowing another month. */}
                       <AmazonDisclosure
                         variant="inline"
-                        checked={listPage ? ((p as any).verified ?? null) : undefined}
+                        checked={
+                          listPage
+                            ? ((p as any).verified ?? null)
+                            : (p.price_checked_at ?? null)
+                        }
                       />
                     </div>
                     <p className="mt-2 text-xs text-taupe/70">
