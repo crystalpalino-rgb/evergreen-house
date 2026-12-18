@@ -82,7 +82,7 @@ export type StockingCardCopy = {
  * One anchored section of a multi-section list page: a real id on its heading,
  * its own cards in its own order, and its own bundle total computed from those
  * cards at render time. The first page to use this is /kids-room-makeovers
- * (owner decision, 2026-12-04), whose two sections each print under $200.
+ * (owner decision, 2026-12-04), whose two sections each print under $275.
  */
 export type GuideSection = {
   /** The anchor id, on the section heading. A storefront list links to it. */
