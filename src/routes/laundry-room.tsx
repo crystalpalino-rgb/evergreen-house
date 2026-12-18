@@ -153,7 +153,6 @@ const withCount = (template: string) =>
     .replaceAll("{count_word_lower}", COUNT_WORD.toLowerCase());
 
 const SEO_TITLE = withCount(copy.seo_title);
-const SEO_DESCRIPTION = withCount(copy.seo_description);
 
 /** The dates the cards were actually read, read off the cards themselves. */
 const VERIFIED_DATES = [...new Set(CARDS.map((item) => item.verified))].sort();
@@ -170,6 +169,13 @@ function dateLabel(iso: string): string {
 }
 
 const VERIFIED_LABEL = VERIFIED_DATES.map(dateLabel).join(" and ");
+
+/* The description names the month the cards were read in, taken off the cards
+   themselves, so a re-read moves the metadata with the page. */
+const SEO_DESCRIPTION = withCount(copy.seo_description).replaceAll(
+  "{verified}",
+  VERIFIED_LABEL,
+);
 
 const breadcrumbItems = [
   { label: "Home", href: "/" },
