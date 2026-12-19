@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
+import { ChecklistSignup } from "~/components/ChecklistSignup";
 import { EmailSignup } from "~/components/EmailSignup";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
@@ -581,6 +582,12 @@ function KidsRoomPost() {
             </h2>
             <Prose lines={CHECKS_PARAGRAPHS} />
           </section>
+
+          {/* January Reset checklist signup, at the break after the body's own
+              sections and before the shoppable cards (2026-12-19). */}
+          <div className="mt-12">
+            <ChecklistSignup />
+          </div>
 
           {/* The post's single Amazon disclosure, before the first shoppable
               link on the page. The cards carry no second one. */}

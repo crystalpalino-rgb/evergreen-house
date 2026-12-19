@@ -118,8 +118,17 @@ function SeasonalPage() {
                 {INTRO}
               </p>
             </header>
+          </div>
+        </div>
 
-            <section className="mt-10">
+        {/* The January Reset checklist slot: the same component the Reset post
+            renders, and the one place the owner's Kit form drops in. It sits
+            directly under the hero, before the destination cards (2026-12-19). */}
+        <ChecklistSignup />
+
+        <div className="bg-cream py-8 sm:py-12">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <section>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {DESTINATIONS.map((destination) => (
                   <a
@@ -142,10 +151,6 @@ function SeasonalPage() {
             </section>
           </div>
         </div>
-
-        {/* The January Reset checklist slot: the same component the Reset post
-            renders, and the one place the owner's Kit form drops in. */}
-        <ChecklistSignup />
       </main>
       <Footer />
     </>
