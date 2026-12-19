@@ -393,6 +393,8 @@ const LIST_PAGES: ListPageConfig[] = [
       B0D69RJL9P: [1500, 1473],
       B0C7PVQ2N2: [1500, 1326],
       B06Y3WVSFB: [1037, 1500],
+      /* The tenth piece, wired 2026-12-19 from the live read of that day. */
+      B07CS733HB: [970, 1500],
     },
   },
   {

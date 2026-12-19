@@ -26,14 +26,16 @@ import pageCopy from "~/data/laundry-room/page-copy.json";
  * nothing here is her number: the price, rating and count on each card are the
  * ones the product page served that day.
  *
- * The page ships at nine today. The mDesign Ironing Board Holder was held
+ * The page ships at ten today. The mDesign Ironing Board Holder was held
  * (appears_on_page: false in the manifest) while the owner was asked about the
  * finish: that ASIN reads Chrome at $34.99, not the White at $18.39 she
  * supplied. She answered on 2026-12-14 that it is carded as Chrome, so the flag
  * is on and the card prints. The Vtopmart pod and dryer sheet holder set
  * (B0FYNJR4CV) lost its buy box on 2026-12-19 and is parked off the page,
- * reversibly, by scripts/park-vtopmart-laundry-2026-12-19.mjs; the shortfall is
- * stated in page-copy.json's shortfall_line and prints under the grid line.
+ * reversibly, by scripts/park-vtopmart-laundry-2026-12-19.mjs. On Crystal's
+ * ruling of 2026-12-19 the tenth slot went to Molly's Suds Wool Dryer Balls
+ * (B07CS733HB, read live 2026-12-19), so the page no longer ships short and
+ * page-copy.json carries no shortfall_line.
  *
  * The count and the total are summed from the cards at render time, the verified
  * stamp is read off the cards themselves, and the count in the SEO title and

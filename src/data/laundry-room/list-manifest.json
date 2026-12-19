@@ -1,10 +1,10 @@
 {
   "list_name": "Laundry Room",
-  "list_status": "Crystal's ten piece pool, nine on the page today: every piece on the page read live on Amazon on 2026-12-18, the Vtopmart pod set parked 2026-12-19 when it lost its buy box",
-  "page_item_count": 9,
-  "page_total_usd": 476.59,
+  "list_status": "Crystal's ten piece pool, all ten on the page: nine pieces read live on Amazon on 2026-12-18 and the Molly's Suds wool dryer balls read live on 2026-12-19; the Vtopmart pod set stays parked off the page",
+  "page_item_count": 10,
+  "page_total_usd": 492.54,
   "verified": "2026-12-18",
-  "source": "/home/team/shared/curation/laundry-room-reread-2026-12-18.csv (live read of 2026-12-18, mobile and desktop product pages, buy box price)",
+  "source": "/home/team/shared/curation/laundry-room-reread-2026-12-18.csv (live read of 2026-12-18, mobile and desktop product pages, buy box price); the tenth piece from /home/team/shared/curation/laundry-room-2026-12/replacement-tenth-2026-12-19.md (live read of 2026-12-19)",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -13,11 +13,10 @@
     "price_source": "buy box price on the live product page, read twice where the figure moved by more than a dollar"
   },
   "summary": {
-    "verified": 9,
-    "meets_star_and_buy_box_gates": 9,
-    "usable_on_page": 9,
-    "held": 1,
-    "shortfall_note": "The page ships at nine. The Vtopmart Laundry Pod and Dryer Sheet Holder Set (B0FYNJR4CV) lost its buy box on Amazon on 2026-12-19 and is parked off the page until it returns; its full record is in curation/laundry-room-2026-12/park-vtopmart-backup-2026-12-19.json."
+    "verified": 10,
+    "meets_star_and_buy_box_gates": 10,
+    "usable_on_page": 10,
+    "held": 1
   },
   "items": [
     {
@@ -209,6 +208,27 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/71GtcDLUA0L._AC_SL1500_.jpg",
       "image_alt": "mDesign Wall Mount Ironing Board Holder with Basket, Chrome, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B07CS733HB",
+      "title": "Molly's Suds Wool Dryer Balls, Set of 6, White",
+      "listing_title": "Molly's Suds Wool Dryer Balls | XL, Premium Organic Fabric Softener, Hypoallergenic, Hand-Felted, Reusable, Reduce Drying Time | White, Set of 6",
+      "brand": "Molly's Suds",
+      "star_rating": 4.7,
+      "review_count": 5660,
+      "price": "$15.95",
+      "price_usd": 15.95,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-19",
+      "url": "https://www.amazon.com/dp/B07CS733HB?tag=crystalcost09-20",
+      "room_fit": "laundry room, the tumble dryer load",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/813r+5+i-JL._AC_SL1500_.jpg",
+      "image_alt": "Molly's Suds Wool Dryer Balls, Set of 6, White, from our Laundry Room list at Evergreen House"
     }
   ]
 }
