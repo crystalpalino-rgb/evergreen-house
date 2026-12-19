@@ -44,6 +44,19 @@ const teenRoomsPost = teenRoomsPostData as unknown as {
 export const JOURNAL_POSTS: JournalPost[] = [
   ...STAGED_POSTS,
   {
+    /* The Kids Room Makeovers companion post (Crystal's ruling 2026-12-19:
+       headline 1). Thirteen pieces on /kids-room-makeovers, twelve read on
+       December 7, 2026 and the Humble Crew toy organizer on December 16,
+       2026. */
+    title: "Two Kids Room Makeovers, Thirteen Pieces, Both Under $275",
+    description:
+      "Two kids room makeovers, thirteen pieces, $456.28 together, and each room on its own under the $275 promise. Every figure was read on its live listing: twelve on December 7, 2026 and the toy organizer on December 16, 2026. One room is teen industrial in black and ivory. The other is coquette in white, blush and champagne gold. Neither one is decorated for its own sake.",
+    href: "/blog/kids-room-ideas",
+    date: "December 19, 2026",
+    image: "/images/kids-room-makeovers-boy.jpg",
+    topics: ["bedroom", "kids"],
+  },
+  {
     /* The Laundry Room companion post (Crystal's ruling 2026-12-19): ten
        pieces on /laundry-room, nine read on December 18, 2026 and the wool
        dryer balls on December 19, 2026. */
