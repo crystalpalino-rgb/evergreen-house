@@ -274,6 +274,17 @@ export const ENTRYWAY_RESET_LIST: StorefrontList = {
 };
 
 /**
+ * The shopping home behind the Spring Garden edit (2026-12-19).
+ * The owner built the list herself and gave this link byte for byte.
+ */
+export const SPRING_GARDEN_EDIT_LIST: StorefrontList = {
+  key: "spring-garden-edit",
+  name: "Spring Garden Starter",
+  line: "Everything for the first raised bed and the first tray of seeds, gathered for bright mornings in the garden.",
+  href: "https://www.amazon.com/shop/evergreenhouseco/list/1O0OY21AIDCCH?tag=crystalpalino-20",
+};
+
+/**
  * The linen and laundry side of the closet job (owner, 2026-12-05). It is the
  * SECOND card on /closet-organization, not a swap: the wardrobe list stays where
  * it is and this one gets its own labelled placement further down the page.
@@ -485,6 +496,7 @@ export const EDIT_STOREFRONT_LISTS: Record<string, StorefrontList> = {
   "kitchen-organization-edit": KITCHEN_ORGANIZATION_LIST,
   "cozy-bedroom-edit": COZY_BEDROOM_LIST,
   "entryway-edit": ENTRYWAY_RESET_LIST,
+  "spring-garden-edit": SPRING_GARDEN_EDIT_LIST,
 };
 
 /**
@@ -705,6 +717,7 @@ export const ALL_STOREFRONT_LISTS: StorefrontList[] = [
   COFFEE_STATION_LIST,
   COZY_BEDROOM_LIST,
   ENTRYWAY_RESET_LIST,
+  SPRING_GARDEN_EDIT_LIST,
   LINEN_LAUNDRY_RESET_LIST,
   DINING_ROOM_REFRESH_LIST,
   SMALL_BATHROOM_LIST,
