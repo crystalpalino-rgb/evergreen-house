@@ -391,7 +391,6 @@ const LIST_PAGES: ListPageConfig[] = [
       B09P39MY9Y: [659, 1500],
       B00383O2UU: [1498, 1500],
       B0188PM1VY: [1480, 1494],
-      B0FYNJR4CV: [1500, 1311],
       B01MEFCY88: [843, 1500],
       B0D69RJL9P: [1500, 1473],
       B0C7PVQ2N2: [1500, 1326],

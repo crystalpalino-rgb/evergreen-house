@@ -26,10 +26,14 @@ import pageCopy from "~/data/laundry-room/page-copy.json";
  * nothing here is her number: the price, rating and count on each card are the
  * ones the product page served that day.
  *
- * The page holds ten. The mDesign Ironing Board Holder was held (appears_on_page:
- * false in the manifest) while the owner was asked about the finish: that ASIN
- * reads Chrome at $34.99, not the White at $18.39 she supplied. She answered on
- * 2026-12-14 that it is carded as Chrome, so the flag is on and the card prints.
+ * The page ships at nine today. The mDesign Ironing Board Holder was held
+ * (appears_on_page: false in the manifest) while the owner was asked about the
+ * finish: that ASIN reads Chrome at $34.99, not the White at $18.39 she
+ * supplied. She answered on 2026-12-14 that it is carded as Chrome, so the flag
+ * is on and the card prints. The Vtopmart pod and dryer sheet holder set
+ * (B0FYNJR4CV) lost its buy box on 2026-12-19 and is parked off the page,
+ * reversibly, by scripts/park-vtopmart-laundry-2026-12-19.mjs; the shortfall is
+ * stated in page-copy.json's shortfall_line and prints under the grid line.
  *
  * The count and the total are summed from the cards at render time, the verified
  * stamp is read off the cards themselves, and the count in the SEO title and
@@ -88,6 +92,8 @@ type PageCopy = {
   intro: string[];
   grid_heading: string;
   grid_line: string;
+  /** Plain shortfall line, printed under the grid line only while the page ships short. */
+  shortfall_line?: string;
   email_capture: { heading: string; line: string };
   seo_title: string;
   seo_description: string;
@@ -381,6 +387,15 @@ function LaundryRoomPage() {
               <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
                 {copy.grid_line}
               </p>
+              {/* The shortfall, stated plainly, only while the page ships short
+                  (owner decision 131: a page may ship short where the shortfall
+                  is stated plainly). The line lives in page-copy.json, so
+                  restoring the parked piece removes it with the same revert. */}
+              {copy.shortfall_line ? (
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-taupe">
+                  {copy.shortfall_line}
+                </p>
+              ) : null}
               <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {CARDS.map((item) => (
                   <LaundryCard key={item.asin} item={item} />
