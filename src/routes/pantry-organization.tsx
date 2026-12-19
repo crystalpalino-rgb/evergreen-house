@@ -35,8 +35,10 @@ import cardCopy from "~/data/pantry-organization/card-copy.json";
  * (owner decision 113), the way the pantry companion post already reads its own:
  * the copy carries a {Count} token and the route fills it from cardsFor(), the
  * same gate the grid uses. It read Eleven while the manifest held eleven pieces
- * and reads Twelve from 2026-12-16, when the Zevro dispenser moved here from
- * /room/pantry. The label on the link to the pantry post is derived in
+ * and read Twelve from 2026-12-16, when the Zevro dispenser moved here from
+ * /room/pantry; it read Thirteen for two days after the Wildone containers
+ * joined on 2026-12-17, and reads Twelve again from 2026-12-19, when the
+ * Wildone set was trimmed off the page. The label on the link to the pantry post is derived in
  * src/lib/companion-posts.ts from the same manifest, so the two cannot disagree.
  */
 
@@ -81,9 +83,10 @@ const copy: StockingCardCopy = {
 
 /**
  * The stamp is read off the page's own cards, never typed (owner Room Card
- * Standard): the shelf pieces were read on 2026-12-05, two more on 2026-12-09,
- * two on 2026-12-12, the Zevro dispenser on 2026-12-16 and the Wildone
- * containers on 2026-12-17, so the page names the months its cards were checked.
+ * Standard): the shelf pieces were read on 2026-12-05, one more on 2026-12-09,
+ * two on 2026-12-12 and the Zevro dispenser on 2026-12-16 (the Wildone set,
+ * read on 2026-12-17, was trimmed off the page on 2026-12-19), so the page
+ * names the months its cards were checked.
  */
 const cardDates = manifest.items
   .filter((item) => item.appears_on_page && item.buy_box)

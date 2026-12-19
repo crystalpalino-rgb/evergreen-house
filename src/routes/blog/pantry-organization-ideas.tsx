@@ -98,6 +98,39 @@ const ORDINAL_WORDS = [
 /** The one after the last on the list, for the "one more would not help" lines. */
 const NEXT_WORD = ORDINAL_WORDS[CARD_COUNT + 1] ?? String(CARD_COUNT + 1);
 
+/* The figures the checks paragraph states are read off the cards this post
+   renders, so no range and no sample size is typed (Site Standard: never
+   publish a number we did not read, and a count stated anywhere is derived
+   from the cards). */
+const RATED_FINDS = FINDS.filter(
+  (item): item is ManifestItem & { review_count: number } => item.review_count !== null,
+);
+const REVIEW_MIN = Math.min(...RATED_FINDS.map((item) => item.review_count));
+const REVIEW_MAX = Math.max(...RATED_FINDS.map((item) => item.review_count));
+const PRICE_MIN = Math.min(...FINDS.map((item) => item.price_usd));
+const PRICE_MAX = Math.max(...FINDS.map((item) => item.price_usd));
+const THINNEST = RATED_FINDS.reduce((a, b) => (b.review_count < a.review_count ? b : a));
+const LARGEST = RATED_FINDS.reduce((a, b) => (b.review_count > a.review_count ? b : a));
+const usd = (value: number) => `$${value.toFixed(2)}`;
+const count = (value: number) => value.toLocaleString("en-US");
+
+/** The short name the prose calls each piece by, keyed by ASIN. */
+const PROSE_NAMES: Record<string, string> = {
+  B0CG987TT5: "the door organizer",
+  B01IIXR2II: "the can rack",
+  B07RGGYLGY: "the bamboo risers",
+  B0B3WSZ3QP: "the turntables",
+  B0036OQU56: "the three tier spice rack",
+  B09TRKGNGV: "the Chef's Path containers",
+  B0BC84YTYY: "the jar rack",
+  B08NH1TYW1: "the Talented Kitchen labels",
+  B07TBBL1C2: "the OXO POP set",
+  B07QXC72NK: "the glass jars",
+  B08NDJNDNY: "the CHEFSTORY containers",
+  B000OQGOEG: "the countertop dispenser",
+};
+const proseName = (item: ManifestItem) => PROSE_NAMES[item.asin] ?? item.title;
+
 const BLOG_TITLE = `Pantry Organization Ideas: ${COUNT_WORD_CAP} Finds That Make a Shelf Legible`;
 const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} pieces from my own pantry list, read on their live listings on December 5, 2026. It is a short list on purpose. Once you can see everything you own, the ${NEXT_WORD} organizer is just another thing to move.`;
 
@@ -112,8 +145,8 @@ const WHY_PARAGRAPHS = [
 ];
 
 const CHECKS_PARAGRAPHS = [
-  `Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The review counts run from 4,738 to 63,464 and the prices run from $8.99 to $41.99. Nothing is rounded, and every card on the page carries the number that was on the listing that day with the date beside it.`,
-  "The thinnest sample here is the door organizer at 4,738 ratings. The largest is the three tier spice rack at 63,464. Both pass the same bar, but they are not the same kind of certainty, and I would rather the card said so than smoothed it over.",
+  `Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)} and the prices run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}. Nothing is rounded, and every card on the page carries the number that was on the listing that day with the date beside it.`,
+  `The thinnest sample here is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings. The largest is ${proseName(LARGEST)} at ${count(LARGEST.review_count)}. Both pass the same bar, but they are not the same kind of certainty, and I would rather the card said so than smoothed it over.`,
 ];
 
 /**
@@ -132,9 +165,19 @@ const FIND_NOTES: Record<string, string> = {
   B0036OQU56:
     "Fifteen inches wide, three tiers, non skid, and the lowest price on the list from the largest sample on the list. It does the job of the bamboo risers in a plainer material, which makes it the one to buy for the cupboard nobody sees. If your pantry is a working cupboard rather than a display, this is the sensible piece.",
   B09TRKGNGV:
-    "Seven clear containers with flip lock lids, for the flour, the oats, the sugar and the rice that are currently living in open bags with a clip on them. This is the piece that changes how a shelf looks more than any other, because a row of closed containers reads as a decision rather than an accident. It is also the highest price here, and the one I would buy last if the budget is tight.",
+    "Seven clear containers with flip lock lids, for the flour, the oats, the sugar and the rice that are currently living in open bags with a clip on them. This is the piece that changes how a shelf looks more than any other, because a row of closed containers reads as a decision rather than an accident. It is also one of the higher prices here, and the one I would buy last if the budget is tight.",
   B0BC84YTYY:
     "Twenty four matched jars, a rack that mounts to a wall or a door, and labels. This is what finally turns a mismatched collection of half full supermarket jars into one set, and it is the only piece here that makes a pantry look deliberate rather than tidy. It is the darkest thing on the page, which is why I would hang it rather than sit it on a shelf.",
+  B08NH1TYW1:
+    "One hundred and fifty eight clear script labels with black laminate, plus freezer labels and symbol stickers, on a sheet that is waterproof and made for the fridge and the pantry. This is the piece that turns a row of clear containers into a shelf you can read from the door, and at $9.99 it is one of the least expensive things on the list. Buy it after the containers rather than before, so the names fit what you actually bought.",
+  B07TBBL1C2:
+    "Ten containers on one push button seal, in sizes that stack square on the shelf. This is the set people mean when they say a pantry looks calm: the flour, the sugar and the cereal in the same container, readable from the front, sealed with a press. It is the highest price on the list at $112.95, so it is the piece to buy if the containers are the problem you actually have, and not before.",
+  B07QXC72NK:
+    "Three glass jars, half a gallon each, with airtight clamp lids. This is the one set here you can see the level through, which is why the flour, the oats and the rice belong in them: you know what is left before you write the next list. Glass reads warmer than the clear plastic sets and sits quietly on an open shelf. At $26.34 for three, it is the middle of the list on price.",
+  B08NDJNDNY:
+    "Fourteen airtight containers and twenty four labels in one box, which means the shelf can be named the day the order arrives. This is the set for the person who wants the whole pantry matched at once rather than one jar at a time, and at $25.26 it is the least expensive of the container sets here. It is clear plastic rather than glass, which is the honest choice for the cupboard nobody sees.",
+  B000OQGOEG:
+    "A countertop dispenser with two compartments and a dial for each, for the cereal and the oats you pour every morning. It keeps them dry and within reach, which is the point, and it sits on the counter rather than behind a door. Silver, and nobody is going to call it beautiful, but two dials mean the oats stop living in a bag with a clip on it, and at $24.49 it earns its place by being used twice a day.",
 };
 
 const LAST_PARAGRAPHS = [
