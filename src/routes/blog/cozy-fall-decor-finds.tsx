@@ -139,8 +139,8 @@ const SECTIONS: BlogSection[] = [
       {
         id: 456,
         name: "Beige Pumpkin Pillow Covers, Set of 2",
-        price: 7.0,
-        rating: 4.6,
+        price: 11.99,
+        rating: 4.7,
         productUrl: "/product/beige-pumpkin-pillow-covers-18x18-set-of-2",
         amazonUrl: "https://www.amazon.com/dp/B0FH6PP3KW?tag=crystalcost09-20",
         imageUrl:
