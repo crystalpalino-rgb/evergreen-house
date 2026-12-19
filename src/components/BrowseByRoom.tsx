@@ -7,6 +7,23 @@ import { CANONICAL_ROOMS } from "~/lib/rooms-list";
    about how many rooms there are. */
 const rooms = CANONICAL_ROOMS;
 
+/* Real pixel size of each tile photo, declared on the img so the browser can
+   lay it out before the file arrives. Every file is unchanged; these are its
+   own dimensions. */
+const ROOM_IMAGE_SIZE: Record<string, { width: number; height: number }> = {
+  "/images/living-room.jpg": { width: 800, height: 550 },
+  "/images/bedroom.jpg": { width: 800, height: 969 },
+  "/images/kids-room-makeovers-boy.jpg": { width: 1536, height: 512 },
+  "/images/teen-rooms-boys-room.jpg": { width: 1500, height: 500 },
+  "/images/kitchen.jpg": { width: 800, height: 534 },
+  "/images/bathroom.jpg": { width: 800, height: 533 },
+  "/images/laundry-room-hero-2026-12.jpg": { width: 1672, height: 941 },
+  "/images/dining-room.jpg": { width: 800, height: 586 },
+  "/images/home-office.jpg": { width: 1254, height: 836 },
+  "/images/edit-entryway-edit-hero-hallway.jpg": { width: 1600, height: 533 },
+  "/images/patio.jpg": { width: 800, height: 533 },
+};
+
 export function BrowseByRoom() {
   return (
     <section className="bg-cream-dark py-8 sm:py-10">
@@ -15,33 +32,45 @@ export function BrowseByRoom() {
           Explore by Room
         </h2>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4">
-          {rooms.map((room) => (
-            <a
-              key={room.href}
-              href={room.href}
-              className="group overflow-hidden rounded-xl shadow-sm ring-1 ring-beige/10 transition-shadow hover:shadow-md"
-            >
-              <div
-                className="relative flex h-32 flex-col justify-end p-4 sm:h-40"
-                style={
-                  room.image
-                    ? {
-                        backgroundImage: `url(${room.image})`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                      }
-                    : { background: room.gradient }
-                }
+          {rooms.map((room) => {
+            const size = room.image ? ROOM_IMAGE_SIZE[room.image] : undefined;
+            return (
+              <a
+                key={room.href}
+                href={room.href}
+                className="group overflow-hidden rounded-xl shadow-sm ring-1 ring-beige/10 transition-shadow hover:shadow-md"
               >
-                {/* Overlay for every tile, photo or plate, so the white text
-                    stays readable on both. */}
-                <div className="absolute inset-0 bg-black/40" />
-                <h3 className="relative z-10 font-serif text-base font-semibold text-white drop-shadow-sm transition-colors group-hover:text-cream sm:text-lg">
-                  {room.label}
-                </h3>
-              </div>
-            </a>
-          ))}
+                <div
+                  className="relative flex h-32 flex-col justify-end p-4 sm:h-40"
+                  style={room.image ? undefined : { background: room.gradient }}
+                >
+                  {/* Tile photo as a real <img loading="lazy"> rather than a CSS
+                      background-image: a background is fetched at full priority
+                      with the first paint even 4000px down the page, which put
+                      eleven photos (~1.4MB, nothing to do with the hero) in
+                      front of the hero on a slow connection. Same file, same
+                      cover crop, same overlay and label on top. */}
+                  {room.image && (
+                    <img
+                      src={room.image}
+                      alt=""
+                      width={size?.width}
+                      height={size?.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
+                  {/* Overlay for every tile, photo or plate, so the white text
+                      stays readable on both. */}
+                  <div className="absolute inset-0 bg-black/40" />
+                  <h3 className="relative z-10 font-serif text-base font-semibold text-white drop-shadow-sm transition-colors group-hover:text-cream sm:text-lg">
+                    {room.label}
+                  </h3>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>

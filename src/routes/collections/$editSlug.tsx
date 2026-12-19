@@ -136,7 +136,7 @@ export const Route = createFileRoute("/collections/$editSlug")({
     /* LCP: the hero art is the first paint element, so it is preloaded. */
     const links = [
       ...seo.links,
-      { rel: "preload", as: "image", href: hero.webp, type: "image/webp" },
+      { rel: "preload", as: "image", href: hero.webp, type: "image/webp", fetchpriority: "high" },
     ];
     return { meta, links };
   },
@@ -327,8 +327,17 @@ function EditPage() {
                 items={analyticsItems}
               >
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-                  {products.map((product) => (
-                    <EditProductCard key={product.id} product={product} />
+                  {products.map((product, i) => (
+                    /* The first row is in the first viewport on a phone (the
+                       band is 264px tall), so it loads eagerly instead of
+                       waiting on the lazy observer. The grid is 2 columns on a
+                       phone, 3 on a tablet and 4 on desktop, so four covers
+                       the first row at every breakpoint. */
+                    <EditProductCard
+                      key={product.id}
+                      product={product}
+                      eager={i < 4}
+                    />
                   ))}
                 </div>
               </AnalyticsList>
