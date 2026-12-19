@@ -1,0 +1,25 @@
+{
+  "batch": "grenebo-seo-title-2026-12-19",
+  "written_at": "2026-12-19T18:06:41.907Z",
+  "row": {
+    "id": 227,
+    "asin": "B09F9C3KFS",
+    "slug": "gardening-tools-9-piece-heavy-duty-spring",
+    "columns": [
+      "seo_title",
+      "updated_at"
+    ],
+    "before": {
+      "seo_title": "Garden Tool Set, 9 Piece Hand Tools with a Tote",
+      "updated_at": "2026-12-19T17:46:34.565Z"
+    },
+    "after": {
+      "seo_title": null,
+      "updated_at": "2026-12-19T18:06:41.907Z"
+    }
+  },
+  "duplicate_left_untouched": {
+    "id": 23,
+    "seo_title": "Garden Tool Set with Tote for Patio Planters"
+  }
+}

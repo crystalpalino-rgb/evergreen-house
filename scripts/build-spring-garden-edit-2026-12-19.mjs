@@ -22,7 +22,9 @@
  * patio, slug gardening-tools-9-piece-heavy-duty) and id 227 (room spring, slug
  * gardening-tools-9-piece-heavy-duty-spring). This build reuses id 227: flips it
  * active and updates every field from the CSV and the copy file, keeping its
- * existing seo_slug so its product URL does not move. Id 23 is left untouched
+ * existing seo_slug so its product URL does not move. Its stale seo_title is
+ * cleared to NULL, as the other 16 rows carry none, so the browser title comes
+ * from the new display title. Id 23 is left untouched
  * and its row is recorded in the back-up as the duplicate. The other 16 ASINs
  * are new rows.
  *
@@ -284,6 +286,7 @@ if (REVERT) {
         editor_note = ${row.editor_note},
         import_batch = ${row.import_batch},
         is_active = ${row.is_active},
+        seo_title = ${row.seo_title ?? null},
         updated_at = ${row.updated_at}
       WHERE id = ${row.id}`;
   }
@@ -399,7 +402,7 @@ if (existingEdit.length > 0) problems.push(`An edit with slug ${SLUG} already ex
 
 /* Which of the 17 ASINs already sit on a product row, and which rows those are. */
 const found = await db`
-  SELECT id, name, full_name, room, collection, is_active, seo_slug, amazon_url,
+  SELECT id, name, full_name, room, collection, is_active, seo_slug, seo_title, amazon_url,
          price, rating, review_count, availability, price_currency, price_checked_at,
          image_url, image_alt, display_title, card_hook, editor_note, import_batch,
          updated_at
@@ -523,6 +526,7 @@ for (const asin of order) {
     editor_note: reuse.editor_note,
     import_batch: reuse.import_batch,
     is_active: reuse.is_active,
+    seo_title: reuse.seo_title ?? null,
     updated_at: reuse.updated_at ? new Date(reuse.updated_at).toISOString() : null,
   });
   backup.duplicate_left_untouched = {
@@ -564,6 +568,7 @@ for (const asin of order) {
       editor_note = ${editorNoteFor(asin)},
       import_batch = ${BATCH},
       is_active = true,
+      seo_title = NULL,
       updated_at = now()
     WHERE id = ${reuse.id}`;
   console.log(
