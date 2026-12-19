@@ -246,8 +246,6 @@ const LIST_PAGES: ListPageConfig[] = [
       B08NDJNDNY: [1500, 1278],
       /* The Zevro dispenser moved here from /room/pantry on 2026-12-16. */
       B000OQGOEG: [1147, 1500],
-      /* The Wildone containers wired on 2026-12-17. */
-      B089LL8PTJ: [806, 1187],
     },
   },
   {
