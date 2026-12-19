@@ -20,10 +20,13 @@ import listManifest from "~/data/pantry-organization/list-manifest.json";
  * draft in /home/team/shared/curation/closet-pantry-2026-11-23/copy/pantry-post-draft.md. The
  * body is the draft, verbatim, in the draft's order.
  *
- * Every product fact (title, stars, review count, price, URL) is read from
- * src/data/pantry-organization/list-manifest.json, the merchandiser's live read of the list
- * on 2026-12-05, so no number is retyped here. The per-piece notes below are the
- * draft's own paragraphs, keyed by ASIN, in the draft's order.
+ * Every product fact (title, stars, review count, price, URL) and every
+ * verification date (the per-card stamp, the checks paragraph, the description,
+ * the disclosure and the footer) is read from
+ * src/data/pantry-organization/list-manifest.json, whose cards were read live on
+ * 2026-12-05 through 2026-12-16, so no number and no date is retyped here. The
+ * per-piece notes below are the draft's own paragraphs, keyed by ASIN, in the
+ * draft's order.
  *
  * The storefront list card opens the list itself (toPage={false}) so the post
  * carries the crystalpalino-20 link out, and the guide is linked inline.
@@ -40,10 +43,6 @@ const HERO_WEBP = "/images/blog-pantry-organization-v3.webp";
 const HERO_ALT =
   "Pale oak pantry shelves lined with glass jars of pasta, rice, oats, beans and flour under wooden lids, a woven basket of oranges, a potted herb, stacked white bowls and woven baskets below, with a plant trailing down the left.";
 
-/** Day every rating, review count and price below was read on Amazon. */
-const VERIFIED_DATE = "2026-12-05";
-const VERIFIED_DATE_LABEL = "December 5, 2026";
-
 const GUIDE_PATH = "/pantry-organization";
 const GUIDE_LABEL = "the pantry edit";
 const LIST_URL = PANTRY_ORGANIZATION_LIST.href;
@@ -58,6 +57,7 @@ type ManifestItem = {
   buy_box: boolean;
   appears_on_page: boolean;
   url: string;
+  verified: string;
 };
 
 const MANIFEST_ITEMS = (listManifest as unknown as { items: ManifestItem[] })
@@ -70,6 +70,40 @@ const FINDS = MANIFEST_ITEMS.filter(
     item.buy_box &&
     (item.star_rating === null || item.star_rating >= 4.3),
 );
+
+/* Every date this post states is read off the cards it renders, so the card
+   stamps, the checks paragraph, the description, the disclosure and the footer
+   cannot disagree with the manifest (Site Standard: a page's verified stamp
+   names the months its own cards were checked in, derived from the cards, not
+   typed). */
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** "December 5, 2026" from the manifest's "YYYY-MM-DD" verified date. */
+function verifiedDayLabel(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
+}
+
+const VERIFIED_DATES = FINDS.map((item) => item.verified)
+  .filter((iso): iso is string => typeof iso === "string" && iso.length > 0)
+  .sort();
+const VERIFIED_FIRST = VERIFIED_DATES[0] ?? "";
+const VERIFIED_LAST = VERIFIED_DATES[VERIFIED_DATES.length - 1] ?? "";
+const [FIRST_YEAR, FIRST_MONTH, FIRST_DAY] = VERIFIED_FIRST.split("-").map(Number);
+const [LAST_YEAR, LAST_MONTH, LAST_DAY] = VERIFIED_LAST.split("-").map(Number);
+
+/** "December 5, 2026", or "between December 5 and December 16, 2026" when the
+    cards behind this post were read on more than one day. */
+const VERIFIED_WINDOW_LABEL = !VERIFIED_FIRST
+  ? ""
+  : VERIFIED_FIRST === VERIFIED_LAST
+    ? verifiedDayLabel(VERIFIED_FIRST)
+    : FIRST_YEAR === LAST_YEAR && FIRST_MONTH === LAST_MONTH
+      ? `between ${MONTH_NAMES[FIRST_MONTH - 1]} ${FIRST_DAY} and ${MONTH_NAMES[LAST_MONTH - 1]} ${LAST_DAY}, ${LAST_YEAR}`
+      : `between ${verifiedDayLabel(VERIFIED_FIRST)} and ${verifiedDayLabel(VERIFIED_LAST)}`;
 
 const COUNT_WORDS = [
   "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
@@ -132,7 +166,7 @@ const PROSE_NAMES: Record<string, string> = {
 const proseName = (item: ManifestItem) => PROSE_NAMES[item.asin] ?? item.title;
 
 const BLOG_TITLE = `Pantry Organization Ideas: ${COUNT_WORD_CAP} Finds That Make a Shelf Legible`;
-const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} pieces from my own pantry list, read on their live listings on December 5, 2026. It is a short list on purpose. Once you can see everything you own, the ${NEXT_WORD} organizer is just another thing to move.`;
+const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} pieces from my own pantry list, read on their live listings ${VERIFIED_WINDOW_LABEL}. It is a short list on purpose. Once you can see everything you own, the ${NEXT_WORD} organizer is just another thing to move.`;
 
 const OPEN_PROSE = [
   "The pantry is the room where I learned that more storage is not the answer. I spent one January buying containers, and by March I had a shelf of matching jars and no idea what was in the four behind them. The pantry was tidier and no easier to use. What I actually wanted was not a bigger system. It was to be able to stand in front of the open door, see what I had, and reach it.",
@@ -145,7 +179,7 @@ const WHY_PARAGRAPHS = [
 ];
 
 const CHECKS_PARAGRAPHS = [
-  `Every piece was read on its live Amazon listing on December 5, 2026: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)} and the prices run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}. Nothing is rounded, and every card on the page carries the number that was on the listing that day with the date beside it.`,
+  `Every piece was read on its live Amazon listing ${VERIFIED_WINDOW_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)} and the prices run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}. Nothing is rounded, and every card on the page carries the number that was on the listing the day it was read, with that date beside it.`,
   `The thinnest sample here is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings. The largest is ${proseName(LARGEST)} at ${count(LARGEST.review_count)}. Both pass the same bar, but they are not the same kind of certainty, and I would rather the card said so than smoothed it over.`,
 ];
 
@@ -287,7 +321,7 @@ function FindCard({ find }: { find: ManifestItem }) {
         </span>
       </div>
       <p className="mt-1 text-xs text-taupe">
-        {`Verified ${VERIFIED_DATE_LABEL}`}
+        {`Verified ${verifiedDayLabel(find.verified)}`}
       </p>
       <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
         {FIND_NOTES[find.asin]}
@@ -386,7 +420,10 @@ function PantryOrganizationPost() {
           {/* The post's single Amazon disclosure, before the first shoppable
               link. The cards and the list card carry no second one. */}
           <div className="mt-6 border-t border-beige/30 pt-5">
-            <AmazonDisclosure variant="inline" checked={VERIFIED_DATE} />
+            <AmazonDisclosure
+              variant="inline"
+              dates={FINDS.map((find) => find.verified)}
+            />
           </div>
 
           <div className="mt-8">
@@ -465,13 +502,13 @@ function PantryOrganizationPost() {
               >
                 Pantry Organization Ideas
               </a>
-              . Both carry the same {COUNT_WORD} pieces, read on the same day, and both
+              . Both carry the same {COUNT_WORD} pieces, read over the same days, and both
               will be re-read before January.
             </p>
           </section>
 
           <p className="mt-12 border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe">
-            {`Prices and ratings above were read on Amazon on ${VERIFIED_DATE_LABEL} and can change.`}
+            {`Prices and ratings above were read on Amazon ${VERIFIED_WINDOW_LABEL} and can change.`}
           </p>
 
           <script
