@@ -1,6 +1,7 @@
 import { trackAffiliateClick, trackSelectItem } from "~/lib/analytics";
 import { cardPrice, cardRating, cardReviewCount, cardHandSetPrice } from "~/lib/card-copy";
 import { useAnalyticsList } from "./AnalyticsList";
+import { amazonImageSrcSet } from "~/lib/amazon-image-srcset";
 import type { EditProduct } from "~/lib/edits";
 
 /**
@@ -72,6 +73,12 @@ export function EditProductCard({
   number?: number;
 }) {
   const list = useAnalyticsList();
+  // Amazon resized variants of the same listing image, the same
+  // srcset the shared ProductCard builds, so a 320px card does not pull
+  // the 1000px original (and a 380px phone card not a 280KB file).
+  const { srcSet: imageSrcSet, sizes: imageSizes } = amazonImageSrcSet(
+    product.imageUrl || "",
+  );
 
   // Verified facts, exactly as stored. Any missing value renders nothing at all.
   const ratingValue = cardRating(product.rating);
@@ -117,6 +124,8 @@ export function EditProductCard({
         {product.imageUrl ? (
           <img
             src={product.imageUrl}
+            srcSet={imageSrcSet}
+            sizes={imageSizes}
             alt={product.imageAlt}
             width={1000}
             height={1000}

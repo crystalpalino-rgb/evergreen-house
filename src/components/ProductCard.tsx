@@ -10,6 +10,7 @@ import {
   cardTitle,
 } from "~/lib/card-copy";
 import { useAnalyticsList } from "./AnalyticsList";
+import { amazonImageSrcSet } from "~/lib/amazon-image-srcset";
 
 export type { Product };
 
@@ -78,29 +79,7 @@ export function ProductCard({ product }: { product: Product }) {
   // The only guard that decides whether this card has an outbound Amazon path.
   const hasRealUrl = Boolean(amazonUrl) && amazonUrl !== "#" && amazonUrl.startsWith("http");
 
-  // Build srcset for Amazon images (they support size parameters)
-  function getImageSrcSet(url: string): { srcSet?: string; sizes?: string } {
-    if (!url) return {};
-    // Amazon media images support size parameters
-    if (url.includes("media-amazon.com") || url.includes("images-amazon.com") || url.includes("ssl-images-amazon.com")) {
-      // Most Amazon product images end with ._AC_SL1500_.jpg or similar
-      // Build srcset with multiple widths
-      const base = url.replace(/\._[A-Z]+[_0-9]+_\./, ".");
-      const sizes = [320, 480, 640, 800, 1080];
-      const srcSet = sizes
-        .map((w) => {
-          // Construct Amazon-style resized URL
-          const ext = url.lastIndexOf(".") > -1 ? url.slice(url.lastIndexOf(".")) : ".jpg";
-          const nameWithoutExt = base.slice(0, base.lastIndexOf("."));
-          return `${nameWithoutExt}._AC_UL${w}_${ext} ${w}w`;
-        })
-        .join(", ");
-      return { srcSet, sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" };
-    }
-    return {};
-  }
-
-  const { srcSet, sizes } = getImageSrcSet(imageUrl);
+  const { srcSet, sizes } = amazonImageSrcSet(imageUrl);
 
   /**
    * Both Amazon anchors on the card (photo + CTA) report through the single
