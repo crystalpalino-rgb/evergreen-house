@@ -1,8 +1,8 @@
 {
   "list_name": "Laundry Room",
-  "list_status": "Crystal's ten piece pool, every piece read live on Amazon on 2026-12-18",
-  "page_item_count": 10,
-  "page_total_usd": 504.09,
+  "list_status": "Crystal's ten piece pool, nine on the page today: every piece on the page read live on Amazon on 2026-12-18, the Vtopmart pod set parked 2026-12-19 when it lost its buy box",
+  "page_item_count": 9,
+  "page_total_usd": 476.59,
   "verified": "2026-12-18",
   "source": "/home/team/shared/curation/laundry-room-reread-2026-12-18.csv (live read of 2026-12-18, mobile and desktop product pages, buy box price)",
   "affiliate_tag_on_product_links": "crystalcost09-20",
@@ -13,11 +13,11 @@
     "price_source": "buy box price on the live product page, read twice where the figure moved by more than a dollar"
   },
   "summary": {
-    "verified": 10,
-    "meets_star_and_buy_box_gates": 10,
-    "usable_on_page": 10,
-    "held": 0,
-    "shortfall_note": "The page ships at ten. All ten clear the gates. The mDesign Ironing Board Holder (B06Y3WVSFB) was held while the owner was asked about its finish; on 2026-12-14 she answered that it is carded as Chrome at $34.99, so it is on the page."
+    "verified": 9,
+    "meets_star_and_buy_box_gates": 9,
+    "usable_on_page": 9,
+    "held": 1,
+    "shortfall_note": "The page ships at nine. The Vtopmart Laundry Pod and Dryer Sheet Holder Set (B0FYNJR4CV) lost its buy box on Amazon on 2026-12-19 and is parked off the page until it returns; its full record is in curation/laundry-room-2026-12/park-vtopmart-backup-2026-12-19.json."
   },
   "items": [
     {
@@ -124,27 +124,6 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81P8xMDru6L._AC_SL1500_.jpg",
       "image_alt": "BAGAIL Mesh Laundry Bags, 6 Piece Set, from our Laundry Room list at Evergreen House"
-    },
-    {
-      "asin": "B0FYNJR4CV",
-      "title": "Vtopmart Laundry Pod and Dryer Sheet Holder Set, 4 Piece",
-      "listing_title": "Vtopmart 4 Pack Laundry Pods Container and Dryer Sheet Holder",
-      "brand": "Vtopmart",
-      "star_rating": 4.7,
-      "review_count": 380,
-      "price": "$27.50",
-      "price_usd": 27.5,
-      "currency": "USD",
-      "buy_box": true,
-      "stock_note": "In Stock, 3 left at the read",
-      "verified": "2026-12-18",
-      "url": "https://www.amazon.com/dp/B0FYNJR4CV?tag=crystalcost09-20",
-      "room_fit": "laundry room, pods and sheets",
-      "gate_status": "pass",
-      "flags": ["low_stock_at_read"],
-      "appears_on_page": true,
-      "image_url": "https://m.media-amazon.com/images/I/81QPLvypunL._AC_SL1500_.jpg",
-      "image_alt": "Vtopmart Laundry Pod and Dryer Sheet Holder Set, 4 Piece, from our Laundry Room list at Evergreen House"
     },
     {
       "asin": "B01MEFCY88",
