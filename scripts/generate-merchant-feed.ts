@@ -113,6 +113,7 @@ async function main() {
     <g:condition>new</g:condition>
     <g:brand>${brand}</g:brand>
     <g:google_product_category>Home &amp; Garden</g:google_product_category>
+    <g:product_type>Home &amp; Garden</g:product_type>
   </item>`;
     })
     .filter(Boolean)
