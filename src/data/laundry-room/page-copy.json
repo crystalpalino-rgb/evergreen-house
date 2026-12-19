@@ -10,7 +10,6 @@
   ],
   "grid_heading": "The Pieces",
   "grid_line": "Every piece below clears our own gates on its own: 4.3 stars or better as read, a live buy box, and a real reason to be in this room.",
-  "shortfall_line": "This list is at nine pieces today. The Vtopmart pod and dryer sheet holder set went out of stock on Amazon on December 19, and it comes off the list until it returns.",
   "email_capture": {
     "heading": "The Finds We Would Buy Again",
     "line": "One email, once a month, with the pieces that earned a second look in our own homes."
@@ -72,6 +71,12 @@
       "editorial_line": "Lifts the ironing board and iron off the floor and onto the wall, which is the difference between a usable corner and an obstacle.",
       "image_alt": "mDesign Wall Mount Ironing Board Holder with Basket, Chrome, from our Laundry Room list at Evergreen House",
       "owner_note": "The owner answered the finish question on 2026-12-14: this ASIN reads Chrome at $34.99, not the White at $18.39 she supplied, and it is carded as Chrome."
+    },
+    {
+      "asin": "B07CS733HB",
+      "title": "Molly's Suds Wool Dryer Balls, Set of 6, White",
+      "editorial_line": "Six felted wool balls that soften every load and quietly retire the dryer sheets.",
+      "image_alt": "Molly's Suds Wool Dryer Balls, Set of 6, White, from our Laundry Room list at Evergreen House"
     }
   ]
 }

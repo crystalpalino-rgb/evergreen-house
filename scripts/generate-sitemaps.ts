@@ -419,6 +419,13 @@ async function main() {
       changefreq: "monthly",
     },
     {
+      /* The Laundry Room companion post (Crystal's ruling 2026-12-19): a real
+         page in this build, so it belongs here with the other Journal posts. */
+      loc: "/blog/laundry-room-ideas",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-january-reset-room-by-room-checklist",
       priority: "0.7",
       changefreq: "monthly",

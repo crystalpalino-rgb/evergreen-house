@@ -44,6 +44,18 @@ const teenRoomsPost = teenRoomsPostData as unknown as {
 export const JOURNAL_POSTS: JournalPost[] = [
   ...STAGED_POSTS,
   {
+    /* The Laundry Room companion post (Crystal's ruling 2026-12-19): ten
+       pieces on /laundry-room, nine read on December 18, 2026 and the wool
+       dryer balls on December 19, 2026. */
+    title: "Ten Pieces That Take the Laundry Off the Floor",
+    description:
+      "Ten pieces, $492.54 together, every figure read live on Amazon on December 18 and 19, 2026: nine of the pieces on December 18, the wool dryer balls on December 19. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.",
+    href: "/blog/laundry-room-ideas",
+    date: "December 19, 2026",
+    image: "/images/laundry-room-hero-2026-12.jpg",
+    topics: ["laundry", "organization"],
+  },
+  {
     /* The Teen Rooms companion post (owner decision 127, 2026-12-16). Its card
        is read from the post's own data file, so the title, the dek and the hero
        thumbnail on the index are the ones the post itself carries. */
