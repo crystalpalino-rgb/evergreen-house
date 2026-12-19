@@ -1,0 +1,77 @@
+{
+  "batch": "brooklinen-super-plush-2026-12-19",
+  "read_date": "2026-12-19",
+  "live": {
+    "variant": "Medium / Striped Abyss",
+    "price": 126.65,
+    "rating": 4.5,
+    "review_count": 337
+  },
+  "written_at": "2026-12-19T18:12:34.568Z",
+  "row": {
+    "id": 474,
+    "asin": "B0GPHM69G4",
+    "name": "Brooklinen Turkish Cotton Bath Robe",
+    "columns": [
+      "name",
+      "full_name",
+      "display_title",
+      "card_hook",
+      "editor_note",
+      "seo_title",
+      "seo_description",
+      "pinterest_description",
+      "ai_keywords",
+      "image_alt",
+      "price",
+      "rating",
+      "review_count",
+      "price_checked_at",
+      "updated_at"
+    ],
+    "before": {
+      "name": "Brooklinen Turkish Cotton Bath Robe",
+      "full_name": "Brooklinen 100% Turkish Cotton Bath Robe for Men & Women",
+      "display_title": null,
+      "card_hook": "A Turkish cotton robe that stays warm on the walk to the kitchen.",
+      "editor_note": "A turkish cotton robe is what makes the walk from shower to dressing table feel considered rather than rushed, and this one is cut for men and women both. The cotton absorbs like a towel, then softens with every wash, so it becomes the robe you reach for instead of the spare behind the bathroom door. As a bath robe it is the version you keep for years rather than replace each season.",
+      "seo_title": "Turkish Cotton Robe, Unisex Bath Robe",
+      "seo_description": "A turkish cotton robe cut for men and women, absorbent and softening with each wash. A unisex bath robe that earns its hook on the bathroom door.",
+      "pinterest_description": "Turkish cotton robe, cut for men and women and softening with every wash.",
+      "ai_keywords": [
+        "turkish cotton robe",
+        "bath robe",
+        "unisex bathrobe cotton",
+        "cotton bathrobe for women"
+      ],
+      "image_alt": "Brooklinen Turkish Cotton Bath Robe - white textile styled in a bedroom at Evergreen House",
+      "price": "149.00",
+      "rating": "4.4",
+      "review_count": 297,
+      "price_checked_at": null,
+      "updated_at": "2026-11-04T03:58:14.175Z"
+    },
+    "after": {
+      "name": "Brooklinen Super-Plush Bathrobe",
+      "full_name": "Brooklinen Super-Plush Bathrobe for Men & Women, 100% Aegean Turkish Cotton",
+      "display_title": null,
+      "card_hook": "A 400 GSM plush robe that makes the walk to the kitchen worth slowing down for.",
+      "editor_note": "The Super-Plush is Brooklinen's substantial 400 GSM robe: 100% Aegean Turkish cotton with a zero-twist construction that keeps it soft, absorbent and quicker to dry between wears. It has an adjustable tie waist, wide sleeve cuffs you can adjust for a custom fit, and deep pockets for a phone or a pair of glasses. The fit is relaxed and unisex, true to size, and worth sizing up if you like a roomier wrap. OEKO-TEX certified and machine washable, it is the kind of robe that earns its hook on the bathroom door.",
+      "seo_title": "Brooklinen Super-Plush Bathrobe, Unisex 400 GSM Cotton",
+      "seo_description": "Brooklinen's Super-Plush robe in 100% Aegean Turkish cotton at 400 GSM, with a tie waist, deep pockets and a relaxed unisex fit. Soft, absorbent and quick to dry.",
+      "pinterest_description": "The Brooklinen Super-Plush bathrobe in 100% Aegean Turkish cotton at 400 GSM. A relaxed unisex robe with deep pockets, wide adjustable cuffs and a tie waist.",
+      "ai_keywords": [
+        "super plush bathrobe",
+        "brooklinen bathrobe",
+        "turkish cotton robe",
+        "unisex bathrobe",
+        "plush cotton robe"
+      ],
+      "image_alt": "Brooklinen Super-Plush Bathrobe, plush white textile styled in a bedroom at Evergreen House",
+      "price": 126.65,
+      "rating": 4.5,
+      "review_count": 337,
+      "price_checked_at": "2026-12-19"
+    }
+  }
+}
