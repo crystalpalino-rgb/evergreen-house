@@ -434,6 +434,14 @@ async function main() {
       changefreq: "monthly",
     },
     {
+      /* The Small Bathroom companion post (Crystal's pick 2026-12-20:
+         headline 1): a real page in this build, so it belongs here with the
+         other Journal posts. */
+      loc: "/blog/small-bathroom-ideas",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-january-reset-room-by-room-checklist",
       priority: "0.7",
       changefreq: "monthly",

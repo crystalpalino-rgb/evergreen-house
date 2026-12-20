@@ -44,6 +44,19 @@ const teenRoomsPost = teenRoomsPostData as unknown as {
 export const JOURNAL_POSTS: JournalPost[] = [
   ...STAGED_POSTS,
   {
+    /* The Small Bathroom companion post (Crystal's pick 2026-12-20: headline
+       1). Eight pieces on /small-bathroom-organization, all read live on
+       December 5, 2026. Gated to join the index on Monday, December 21, 2026. */
+    title: "Eight Pieces, No Holes in the Wall, $198.92",
+    description:
+      "Eight pieces, $198.92 together, every figure read live on Amazon on December 5, 2026. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.",
+    href: "/blog/small-bathroom-ideas",
+    date: "December 21, 2026",
+    image: "/images/small-bathroom-hero-2026-12.jpg",
+    topics: ["bathroom", "organization"],
+    publishDate: "2026-12-21",
+  },
+  {
     /* The Kids Room Makeovers companion post (Crystal's ruling 2026-12-19:
        headline 1). Thirteen pieces on /kids-room-makeovers, twelve read on
        December 7, 2026 and the Humble Crew toy organizer on December 16,
