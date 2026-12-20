@@ -57,8 +57,8 @@ data = {
         "permission to stop before it is perfect."
     ),
     "author": "Crystal Costa",
-    "publishDate": "2026-12-26",
-    "publishDateLabel": "December 26, 2026",
+    "publishDate": "2026-12-23",
+    "publishDateLabel": "December 23, 2026",
     "intro": intro,
     "sections": sections,
 }

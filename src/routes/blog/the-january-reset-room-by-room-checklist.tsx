@@ -9,8 +9,8 @@ import postData from "~/data/blog/january-reset-room-by-room-checklist.json";
 /**
  * Blog post: "The January Reset: A Room-by-Room Checklist for a Calmer Home".
  *
- * The owner's own essay, staged for December 26, 2026 so it goes live with the
- * December 26 hero flip and nobody has to ask for a deploy that day. Her copy
+ * The owner's own essay, staged for December 23, 2026 (owner decision
+ * 2026-12-20: moved from December 26, the homepage flip stays where it is). Her copy
  * arrives verbatim from /home/team/shared/content/january-reset-blog-2026-12-07.md
  * and is parsed into src/data/blog/january-reset-room-by-room-checklist.json by
  * scripts/parse-january-reset-post.py: not a word of it is edited here. The only
