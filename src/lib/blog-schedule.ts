@@ -34,12 +34,12 @@ export interface ScheduledPost {
 
 export const SCHEDULED_POSTS: ScheduledPost[] = [
   {
-    publishDate: "2026-12-26",
+    publishDate: "2026-12-23",
     title: "The January Reset: A Room-by-Room Checklist for a Calmer Home",
     description:
       "January is my reset month, and not in the glossy, new year new me way. The reset I actually do, one room at a time, in small pieces, with permission to stop before it is perfect.",
     href: "/blog/the-january-reset-room-by-room-checklist",
-    dateLabel: "December 26, 2026",
+    dateLabel: "December 23, 2026",
     image: "/images/hero-reset-january-desktop.jpg",
     topics: ["january-reset", "organization"],
   },
