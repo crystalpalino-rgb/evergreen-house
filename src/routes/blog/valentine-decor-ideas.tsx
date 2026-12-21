@@ -11,7 +11,7 @@ import postData from "~/data/valentine-posts/valentine-decor-ideas.json";
 import listManifest from "~/data/valentine-decor/list-manifest.json";
 
 /**
- * Blog post: "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
+ * Blog post: "Valentine Decor: Eleven Pieces for a Blush and Cream Mantel",
  * the companion post to /valentine-decor. The body is the approved draft in
  * /home/team/shared/curation/valentine-2026-11-27/valentine-decor-post-draft.md,
  * parsed verbatim into src/data/valentine-posts/valentine-decor-ideas.json.
