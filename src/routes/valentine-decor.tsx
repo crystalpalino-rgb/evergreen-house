@@ -27,16 +27,16 @@ import cardCopy from "~/data/valentine-decor/card-copy.json";
  *
  * The page opens on its own Amazon list card, which carries the list name, one
  * line, its own 4:5 scene and one crystalpalino-20 link, and no rating, count or
- * price. The hero is her own 1500x1500 photograph, and since 2026-12-16 the
- * frame holds the 16:9 shape the five seasonal pages share, so the band no
- * longer runs a full screen before the first card.
+ * price. The hero is her own 1600x900 photograph (2026-12-21), and the frame
+ * holds the 16:9 shape the five seasonal pages share, so the band no longer
+ * runs a full screen before the first card.
  */
 
 const PAGE_PATH = "/valentine-decor";
-const HERO_JPG = "/images/valentine-hero-2026-12.jpg";
-const HERO_WEBP = "/images/valentine-hero-2026-12.webp";
+const HERO_JPG = "/images/valentine-hero-2026-12-21.jpg";
+const HERO_WEBP = "/images/valentine-hero-2026-12-21.webp";
 const HERO_ALT =
-  "Two cream heart textured pillows on a white sofa with a soft pink heart hanging above and a single red rose on the seat.";
+  "A cream mantel with pink blossom branches in a white pitcher, brass candleholders with pink tapers, mercury-glass votives, burgundy roses, wooden hearts and an arched brass mirror.";
 
 const rawCopy = cardCopy as unknown as StockingCardCopy;
 const manifest = listManifest as unknown as StockingManifest;
@@ -94,14 +94,12 @@ const guide: StockingGuide = {
   heroAlt: HERO_ALT,
   /**
    * One band shape across the five seasonal pages (owner, 2026-12-16): the
-   * frame holds 16:9 like Pantry, Closet and Small Bathroom, because a square
-   * band put a full screen of art before the first card. The file stays her
-   * 1500x1500 photograph, unedited, and the frame crops it rather than the
-   * other way around.
+   * frame holds 16:9 like Pantry, Closet and Small Bathroom. The file is her
+   * own 1600x900 photograph (2026-12-21), placed unedited, so the width and
+   * height attributes carry the band's own 1600x900 shape.
    */
   heroWidth: 1600,
   heroHeight: 900,
-  heroIntrinsicSize: { width: 1500, height: 1500 },
   verifiedDate,
   verifiedDateLabel,
   analyticsContext: "guide:valentine-decor",

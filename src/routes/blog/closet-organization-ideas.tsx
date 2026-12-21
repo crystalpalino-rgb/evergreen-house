@@ -35,10 +35,10 @@ const DATE_PUBLISHED = "2026-11-23";
 const DATE_PUBLISHED_LABEL = "November 23, 2026";
 const AUTHOR_NAME = "Crystal Costa";
 
-const HERO_JPG = "/images/blog-closet-organization-v3.jpg";
-const HERO_WEBP = "/images/blog-closet-organization-v3.webp";
+const HERO_JPG = "/images/closet-hero-2026-12-21.jpg";
+const HERO_WEBP = "/images/closet-hero-2026-12-21.webp";
 const HERO_ALT =
-  "A bright walk-in closet with a pale oak dresser below a rod of cream and sage knit sweaters on wooden hangers, folded knit throws on white open shelves, woven baskets overhead and a plant trailing down, with a window and a vase of hydrangeas at the left.";
+  "A bright walk-in closet with folded towels, hanging knits, a fabric shelf organizer and a trailing pothos.";
 
 /** Day every rating, review count and price below was read on Amazon. */
 const VERIFIED_DATE = "2026-12-05";
@@ -333,10 +333,10 @@ function ClosetOrganizationPost() {
                 src={HERO_JPG}
                 alt={HERO_ALT}
                 width={1600}
-                height={1100}
+                height={900}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[16/11] w-full rounded-2xl object-cover"
+                className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
               />
             </picture>
             <p className="mt-7 text-lg leading-relaxed text-warm-gray">

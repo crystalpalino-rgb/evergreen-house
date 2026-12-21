@@ -152,7 +152,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
       "Twelve pieces from my own closet list, read on their live listings in December 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
     href: "/blog/closet-organization-ideas",
     date: "November 23, 2026",
-    image: "/images/blog-closet-organization-v3.jpg",
+    image: "/images/closet-hero-2026-12-21.jpg",
     topics: ["closet", "organization"],
   },
   {

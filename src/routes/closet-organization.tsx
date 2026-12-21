@@ -47,15 +47,14 @@ import cardCopy from "~/data/closet-organization/card-copy.json";
 
 const PAGE_PATH = "/closet-organization";
 /**
- * The bright window-lit closet with white built-ins, already live on the site,
- * chosen by the owner on 2026-12-14 over the dark scene it replaces. Existing
- * file, wired as it stands: 1600x900, WebP first with a JPEG fallback, never
- * re-cropped or re-encoded.
+ * Her own new closet hero (owner, 2026-12-21), replacing the 2026-12-14
+ * window-lit built-in scene: 1600x900, WebP first with a JPEG fallback, wired
+ * as supplied and never re-cropped or re-encoded.
  */
-const HERO_JPG = "/images/blog-closet-organization-v3.jpg";
-const HERO_WEBP = "/images/blog-closet-organization-v3.webp";
+const HERO_JPG = "/images/closet-hero-2026-12-21.jpg";
+const HERO_WEBP = "/images/closet-hero-2026-12-21.webp";
 const HERO_ALT =
-  "A bright closet with white built-in shelving, folded knits stacked on the shelves, clothes on wood hangers and daylight from a window at the end.";
+  "A bright walk-in closet with folded towels, hanging knits, a fabric shelf organizer and a trailing pothos.";
 
 const copy = cardCopy as unknown as StockingCardCopy;
 

@@ -66,9 +66,9 @@ const POSTS: JournalPost[] = [
     href: "/blog/closet-organization-ideas",
     excerpt:
       "Twelve pieces from my own closet list, read on their live listings in November and December 2026. Not one of them is decorative, and that is exactly why the closet still looks right in February.",
-    image: "/images/blog-closet-organization-v3.jpg",
+    image: "/images/closet-hero-2026-12-21.jpg",
     imageAlt:
-      "A bright walk-in closet with a pale oak dresser below a rod of cream and sage knit sweaters on wooden hangers, folded knit throws on white open shelves, woven baskets overhead and a plant trailing down, with a window and a vase of hydrangeas at the left.",
+      "A bright walk-in closet with folded towels, hanging knits, a fabric shelf organizer and a trailing pothos.",
     date: "November 23, 2026",
   },
   {
