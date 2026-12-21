@@ -1,9 +1,9 @@
 {
-  "h1": "New Year, Organized Home: Eleven Finds for a Fresh Start",
-  "intro": "This is the January page, the one to start with. Eleven pieces that do the unglamorous work: containers that hold a whole bag of flour, labels that make the shelves make sense, drawers that stop being a place things go to disappear. None of it is a system you have to keep up with. It is the same shelves, finally doing what you meant them to.",
-  "seo_title": "New Year, Organized Home: 11 Finds for a Fresh Start",
-  "seo_description": "Eleven organizing pieces for a fresh start in January: containers, labels, drawer trays, a turntable and pants hangers, all verified editor picks from Evergreen House.",
-  "list_card_line": "Eleven pieces for the January reset: containers, labels, drawers and hangers that make the shelves finally make sense.",
+  "h1": "New Year, Organized Home: {Count} Finds for a Fresh Start",
+  "intro": "This is the January page, the one to start with. {Count} pieces that do the unglamorous work: containers that hold a whole bag of flour, labels that make the shelves make sense, drawers that stop being a place things go to disappear. None of it is a system you have to keep up with. It is the same shelves, finally doing what you meant them to.",
+  "seo_title": "New Year, Organized Home: {Count} Finds for a Fresh Start",
+  "seo_description": "{Count} organizing pieces for a fresh start in January: containers, labels, drawer trays, a turntable and pants hangers, all verified editor picks from Evergreen House.",
+  "list_card_line": "{Count} pieces for the January reset: containers, labels, drawers and hangers that make the shelves finally make sense.",
   "cards": {
     "B0C4PRH1NT": "Ten containers that turn a bag of flour into a shelf you are glad to open.",
     "B07J4XKTZP": "157 labels, so every jar and bin finally says what it holds, in a script worth reading.",

@@ -43,6 +43,12 @@ import januaryResetManifestJson from "~/data/new-year-organized-home/list-manife
 import januaryResetCardCopyJson from "~/data/new-year-organized-home/card-copy.json";
 import galentinesManifestJson from "~/data/galentines-day-gifts/list-manifest.json";
 import galentinesCardCopyJson from "~/data/galentines-day-gifts/card-copy.json";
+import mealPrepManifestJson from "~/data/meal-prep-kitchen-reset/list-manifest.json";
+import mealPrepCardCopyJson from "~/data/meal-prep-kitchen-reset/card-copy.json";
+import wellnessManifestJson from "~/data/wellness-at-home/list-manifest.json";
+import wellnessCardCopyJson from "~/data/wellness-at-home/card-copy.json";
+import smallSpaceManifestJson from "~/data/small-space-home-fitness/list-manifest.json";
+import smallSpaceCardCopyJson from "~/data/small-space-home-fitness/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -56,6 +62,9 @@ export const LIST_PAGE = {
   teenRooms: "/teen-rooms",
   laundryRoom: "/laundry-room",
   januaryReset: "/new-year-organized-home",
+  mealPrep: "/meal-prep-kitchen-reset",
+  wellness: "/wellness-at-home",
+  smallSpace: "/small-space-home-fitness",
   galentines: "/galentines-day-gifts",
 } as const;
 
@@ -398,11 +407,11 @@ const LIST_PAGES: ListPageConfig[] = [
     },
   },
   {
-    /* The January Reset (owner decision, 2026-12-15). The page has rendered its
-       cards from its own checked-in manifest since it was built, so only the
-       two pieces wired on 2026-12-15 get a product page here: the rest of the
-       page keeps the cards it already had, unchanged. A pin can be tagged to
-       these two and nowhere else. */
+    /* The January Reset (owner decision, 2026-12-15; every card wired 2026-12-21,
+       AdSense fix 5). All thirteen pieces on the page have their own product page,
+       so every card links through to /product/<slug> and a pin can be tagged to
+       any of them. The imageSize dimensions were measured off the files the
+       manifest image_url points at, never typed by guess. */
     pagePath: LIST_PAGE.januaryReset,
     pageLabel: "The January Reset",
     relatedLine:
@@ -410,10 +419,130 @@ const LIST_PAGES: ListPageConfig[] = [
     room: "new-year-organized-home",
     manifest: januaryResetManifestJson as unknown as Manifest,
     cardCopy: januaryResetCardCopyJson as unknown as CardCopy,
-    onlyAsins: ["B07NP8R47X", "B0CJ6FXSQD"],
+    onlyAsins: [
+      "B0C4PRH1NT",
+      "B07J4XKTZP",
+      "B0B1L3BL1G",
+      "B075L8HKHK",
+      "B0F6X8NS1K",
+      "B0GRD61712",
+      "B0BR1RYYFQ",
+      "B0CL24M642",
+      "B0FQ1LS1F3",
+      "B0B6N7CR8C",
+      "B07QXC72NK",
+      "B07NP8R47X",
+      "B0CJ6FXSQD",
+    ],
     imageSize: {
+      B0C4PRH1NT: [1500, 1430],
+      B07J4XKTZP: [1489, 1500],
+      B0B1L3BL1G: [1500, 1342],
+      B075L8HKHK: [1207, 1500],
+      B0F6X8NS1K: [1500, 949],
+      B0GRD61712: [976, 1500],
+      B0BR1RYYFQ: [1500, 1350],
+      B0CL24M642: [1500, 1271],
+      B0FQ1LS1F3: [1200, 1500],
+      B0B6N7CR8C: [1500, 1497],
+      B07QXC72NK: [1459, 1343],
       B07NP8R47X: [1500, 1491],
       B0CJ6FXSQD: [1427, 1342],
+    },
+  },
+  {
+    /* Meal Prep Kitchen Reset (AdSense fix 5, 2026-12-21). All eight pieces on the
+       page have their own product page, so every card links through to
+       /product/<slug>. The imageSize dimensions were measured off the files the
+       manifest image_url points at. */
+    pagePath: LIST_PAGE.mealPrep,
+    pageLabel: "Meal Prep Kitchen Reset",
+    relatedLine:
+      "The other pieces from the Meal Prep Kitchen Reset list, every rating, count and price read live and dated.",
+    room: "meal-prep-kitchen-reset",
+    manifest: mealPrepManifestJson as unknown as Manifest,
+    cardCopy: mealPrepCardCopyJson as unknown as CardCopy,
+    onlyAsins: [
+      "B07JK1LGHQ",
+      "B00004OCIU",
+      "B081PQTKSZ",
+      "B09K7CVJ89",
+      "B00TO8X0BA",
+      "B0GQGBTPCT",
+      "B0CN9PPZCJ",
+      "B08B7GLYZC",
+    ],
+    imageSize: {
+      B07JK1LGHQ: [1254, 1200],
+      B00004OCIU: [940, 1500],
+      B081PQTKSZ: [1277, 1500],
+      B09K7CVJ89: [1500, 1500],
+      B00TO8X0BA: [1500, 1060],
+      B0GQGBTPCT: [1500, 1428],
+      B0CN9PPZCJ: [1500, 1500],
+      B08B7GLYZC: [1500, 1023],
+    },
+  },
+  {
+    /* Wellness at Home (AdSense fix 5, 2026-12-21). All seven pieces on the page
+       have their own product page, so every card links through to
+       /product/<slug>. The imageSize dimensions were measured off the files the
+       manifest image_url points at. */
+    pagePath: LIST_PAGE.wellness,
+    pageLabel: "Wellness at Home",
+    relatedLine:
+      "The other pieces from the Wellness at Home list, every rating, count and price read live and dated.",
+    room: "wellness-at-home",
+    manifest: wellnessManifestJson as unknown as Manifest,
+    cardCopy: wellnessCardCopyJson as unknown as CardCopy,
+    onlyAsins: [
+      "B0F999PHLV",
+      "B09S2ZGMKZ",
+      "B081CHLF46",
+      "B000I68NCS",
+      "B08PP48979",
+      "B00S5Q826U",
+      "B0C2C9NHZW",
+    ],
+    imageSize: {
+      B0F999PHLV: [1116, 1500],
+      B09S2ZGMKZ: [1500, 1456],
+      B081CHLF46: [1387, 1500],
+      B000I68NCS: [1431, 1500],
+      B08PP48979: [1055, 1500],
+      B00S5Q826U: [1500, 637],
+      B0C2C9NHZW: [1142, 1500],
+    },
+  },
+  {
+    /* Small-Space Home Fitness (AdSense fix 5, 2026-12-21). All seven pieces on
+       the page have their own product page, so every card links through to
+       /product/<slug>. The imageSize dimensions were measured off the files the
+       manifest image_url points at. */
+    pagePath: LIST_PAGE.smallSpace,
+    pageLabel: "Small Space Home Fitness",
+    relatedLine:
+      "The other pieces from the Small Space Home Fitness list, every rating, count and price read live and dated.",
+    room: "small-space-home-fitness",
+    manifest: smallSpaceManifestJson as unknown as Manifest,
+    cardCopy: smallSpaceCardCopyJson as unknown as CardCopy,
+    onlyAsins: [
+      "B0CRYZBNV3",
+      "B0C8MVXKN2",
+      "B07H9PZ42P",
+      "B0040EGNIU",
+      "B071D6SX9K",
+      "B07DWSPQQY",
+      "B01AVDVHTI",
+    ],
+    imageSize: {
+      B0CRYZBNV3: [1500, 1493],
+      B0C8MVXKN2: [1500, 1496],
+      B07H9PZ42P: [1500, 1015],
+      B0040EGNIU: [1500, 678],
+      B071D6SX9K: [1000, 1000],
+      B07DWSPQQY: [1186, 1082],
+      B01AVDVHTI: [1404, 1500],
     },
   },
   {
