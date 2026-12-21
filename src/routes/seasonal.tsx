@@ -12,8 +12,10 @@ import { generateStaticMetadata } from "~/lib/seo";
  * The page used to be a four-gradient season index with no hero of its own and
  * a `noindex, follow` tag, kept out of sitemap-pages.xml. It is now a real
  * landing page: one 3:1 hero band, a kicker, one intro and one card per
- * destination, then the email capture. The copy, the card order and the SEO
- * title and description come from
+ * destination, then the email capture. The hero is Crystal's own January Reset
+ * photograph, replaced on 2026-12-21 with her 1600x533 export, WebP first with
+ * a JPEG fallback, placed as supplied in the 3:1 band. The copy, the card order
+ * and the SEO title and description come from
  * /home/team/shared/copy/seasonal-january-reset-2026-12-01.md and are used
  * word for word. Every card label is the destination page's own name, so cards
  * and pages agree.
@@ -23,10 +25,10 @@ import { generateStaticMetadata } from "~/lib/seo";
  */
 
 const PAGE_PATH = "/seasonal";
-const HERO_JPG = "/images/january-reset-hero-2026-12-01.jpg";
-const HERO_WEBP = "/images/january-reset-hero-2026-12-01.webp";
+const HERO_JPG = "/images/january-reset-hero-2026-12-21.jpg";
+const HERO_WEBP = "/images/january-reset-hero-2026-12-21.webp";
 const HERO_ALT =
-  "A pale oak bench against a warm plaster wall, holding a stack of folded linen, three stoneware vessels, a brass candlestick with one taper and a eucalyptus stem in a stoneware jug, with a linen curtain and a sunlit window at the right.";
+  "A bright marble kitchen counter holding a stack of three glass meal-prep containers of berries, chicken and greens beside a green notebook and a speckled mug, with a sunlit living room sofa behind.";
 
 /** The day every destination below was opened on the working site and answered
  * 200 (copy file, 2026-12-01). Each card prints it, in words. */
