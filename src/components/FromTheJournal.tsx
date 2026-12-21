@@ -29,10 +29,10 @@ type JournalPost = {
 const POSTS: JournalPost[] = [
   {
     category: "Valentine's Day",
-    title: "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
+    title: "Valentine Decor: Eleven Pieces for a Blush and Cream Mantel",
     href: "/blog/valentine-decor-ideas",
     excerpt:
-      "Ten pieces from my own Valentine list, read on their live listings between November 23 and December 12, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
+      "Eleven pieces from my own Valentine list, read on their live listings between November 23 and December 17, 2026. One warm mantel, two heights of candlelight, and the hearts kept to the details where they belong.",
     image: "/images/blog-valentine-decor-v3.jpg",
     imageAlt:
       "A cream paneled mantel with a gold mirror above it, a cream pitcher of blush roses and eucalyptus, four lit pillar candles, a woven wicker heart and a felt heart garland strung across the shelf, a lit fireplace below and a cream chair with blush cushions and a knit throw at the left.",

@@ -10,7 +10,7 @@ import {
 } from "~/components/StockingGiftGuide";
 import { generateStaticMetadata } from "~/lib/seo";
 import { GALENTINES_DAY_GIFTS_LIST, getListImage } from "~/lib/storefront-lists";
-import { countWord } from "~/lib/count-words";
+import { countWord, countWordCap } from "~/lib/count-words";
 import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import { LIST_PAGE, getListProducts, listProductPath } from "~/lib/list-products";
 import listManifest from "~/data/galentines-day-gifts/list-manifest.json";
@@ -61,6 +61,7 @@ const verifiedDateLabel =
 
 /** The Valentine Decor page's own card count, for the link that names it. */
 const VALENTINE_WORD = countWord(getListProducts(LIST_PAGE.valentine).length);
+const VALENTINE_WORD_CAP = countWordCap(getListProducts(LIST_PAGE.valentine).length);
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
@@ -83,9 +84,8 @@ const guide: StockingGuide = {
   copy,
   /**
    * Every card on this page whose piece has its own page links to it (owner,
-   * 2026-12-09). The lip mask was the first Galentine's piece wired, on
-   * 2026-12-17, so it is the one card that links through today; the rest go
-   * straight to Amazon until their own pages exist.
+   * 2026-12-09). All twelve Galentine's pieces have their own pages since
+   * 2026-12-21, so every card links through to /product/<slug>.
    */
   productHref: (item) => listProductPath(LIST_PAGE.galentines, item.asin),
   related: {
@@ -109,8 +109,7 @@ const guide: StockingGuide = {
         line: "The companion post: why twelve, which three carry thin numbers, and what to leave off the table.",
       },
       {
-        label:
-          "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
+        label: `Valentine Decor: ${VALENTINE_WORD_CAP} Pieces for a Blush and Cream Mantel`,
         href: "/blog/valentine-decor-ideas",
         line: "The decor companion post, for the mantel that carries the season.",
       },

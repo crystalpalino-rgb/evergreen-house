@@ -132,10 +132,9 @@ const guide: StockingGuide = {
         line: "Twelve gifts for a table of friends, every rating and price dated.",
       },
       {
-        label:
-          "Valentine Decor: Ten Pieces for a Blush and Cream Mantel",
+        label: `Valentine Decor: ${COUNT_TOKENS.Count} Pieces for a Blush and Cream Mantel`,
         href: "/blog/valentine-decor-ideas",
-        line: "The companion post: why ten, which three I would place carefully, and what to skip.",
+        line: `The companion post: why ${COUNT_TOKENS.count}, which three I would place carefully, and what to skip.`,
       },
       {
         label:
