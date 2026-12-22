@@ -14,6 +14,7 @@ import { PinUnavailableCard } from "~/components/PinUnavailableCard";
 import { getCuratedProducts, getEdit, type EditProduct } from "~/lib/edits";
 import { resolvePinSlug, type PinPage } from "~/lib/pins";
 import { generateStaticMetadata, SITE_URL } from "~/lib/seo";
+import { isNoindexPin } from "~/lib/noindex-pages";
 
 /**
  * Pinterest landing page: /pin/<slug> (project P3).
@@ -101,7 +102,10 @@ export const Route = createFileRoute("/pin/$slug")({
       ...seo.links,
       { rel: "preload", as: "image", href: pin.image, type: "image/jpeg" },
     ];
-    return { meta: seo.meta, links };
+    const meta = isNoindexPin(pin.slug)
+      ? [...seo.meta, { name: "robots", content: "noindex, follow" }]
+      : seo.meta;
+    return { meta, links };
   },
   component: PinLandingPage,
 });

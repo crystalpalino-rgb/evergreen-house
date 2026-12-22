@@ -29,6 +29,10 @@ import {
   CANONICAL_ROOM_SLUGS,
   RETIRED_COLLECTION_SLUGS,
 } from "../src/lib/legacy-redirects";
+// AdSense fix 8 (owner, 2026-12-21): the four season collection pages serve
+// noindex, follow, so they come out of this sitemap with the same list the
+// route reads (src/lib/noindex-pages.ts).
+import { NOINDEX_COLLECTION_SLUGS } from "../src/lib/noindex-pages";
 
 const SITE_URL = "https://evergreenhouse.co";
 
@@ -230,6 +234,7 @@ async function main() {
   const retiredSlugs = new Set([
     ...RETIRED_COLLECTION_SLUGS,
     ...CANONICAL_ROOM_SLUGS,
+    ...NOINDEX_COLLECTION_SLUGS,
   ]);
   const liveCollectionRows = collectionRows.filter(
     (c) => !retiredSlugs.has(c.slug),

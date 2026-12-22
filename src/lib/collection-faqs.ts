@@ -141,6 +141,28 @@ export const COLLECTION_FAQS: Record<string, FAQ[]> = {
         "Choose one palette and one material story, then repeat it. Real greenery, brass and wool hold up year after year and never look dated.",
     },
   ],
+  fall: [
+    {
+      question: "How do I make my home feel like fall without redecorating?",
+      answer:
+        "Change the soft things first: a wreath on the front door, a throw and pillow covers on the sofa, a few candle holders on the mantel or the dining table. Leave the furniture, the paint and the rugs exactly where they are. Fall reads through texture and light, not through a new room.",
+    },
+    {
+      question: "What colors work for fall decor?",
+      answer:
+        "Rust, terracotta, harvest orange, brown and beige carry most of this room, warmed by amber glass, acacia wood and gold-toned accents. Black and gold resin pumpkins and a black tartan throw suit a darker table or mantel if you want more drama. Pick one or two and repeat them rather than mixing every shade at once.",
+    },
+    {
+      question: "What should I buy first for fall?",
+      answer:
+        "Start with the front door and the table, the two places guests actually see. A full wreath and a runner with woven placemats and linen napkins do more for the season than a shelf of small figurines. Throws, pillow covers and candles come next, one layer at a time.",
+    },
+    {
+      question: "How should I store fall decor so it lasts?",
+      answer:
+        "Pack wreaths and garlands in a box or a breathable bag, and keep faux stems, pumpkins and dried bouquets out of direct sun and damp so the color holds. Wrap glass candle holders and votives in paper rather than stacking them bare. Label the box by room so next October is a ten-minute job.",
+    },
+  ],
 };
 
 /* Outdoor Living was folded into Patio and Outdoor (owner decision 37), so the

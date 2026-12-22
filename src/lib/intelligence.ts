@@ -400,7 +400,11 @@ export async function searchProducts(
   if (!trimmed) {
     // No query - return filtered products
     const { clauses, vals } = buildFilterClauses({ ...filters, isActive: true });
-    const where = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
+    // AdSense fix 9 (owner, 2026-12-21): the stale SUMMER card came off the
+    // search page. Summer is a hidden season (decision 101), so its rows are
+    // not offered in the unfiltered search listing.
+    const whereClauses = [...clauses, "room <> 'summer'"];
+    const where = `WHERE ${whereClauses.join(" AND ")}`;
     const countQuery = `SELECT count(*)::int as total FROM products ${where}`;
     const countRows = await db.query(countQuery, vals);
     const total = (countRows as any[])[0]?.total ?? 0;
@@ -446,7 +450,8 @@ export async function searchProducts(
     ? `(${termMatch} OR full_text_search @@ to_tsquery('english', ${tsParam}))`
     : termMatch;
 
-  const where = `WHERE ${[...clauses, searchClause].join(" AND ")}`;
+  // AdSense fix 9: a search never returns a hidden-season (summer) row either.
+  const where = `WHERE ${[...clauses, searchClause, "room <> 'summer'"].join(" AND ")}`;
 
   const countQuery = `SELECT count(*)::int as total FROM products ${where}`;
   const countRows = await db.query(countQuery, params);

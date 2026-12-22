@@ -21,6 +21,7 @@ import { getCollectionPageSchema, getFAQSchema, SITE_URL } from "~/lib/schema";
 import type { Product, Collection } from "~/lib/types";
 
 import { getCollectionFAQs } from "~/lib/collection-faqs";
+import { isNoindexCollection } from "~/lib/noindex-pages";
 
 export const Route = createFileRoute("/collection/$collection")({
   // Retired collection URLs first, before any lookup: By Style is gone and
@@ -98,7 +99,9 @@ export const Route = createFileRoute("/collection/$collection")({
         fetchpriority: "high",
       });
     }
-    const meta = loaderData?.unavailable
+    const noindex =
+      loaderData?.unavailable || isNoindexCollection(loaderData?.collection);
+    const meta = noindex
       ? [...seo.meta, { name: "robots", content: "noindex, follow" }]
       : seo.meta;
     return { meta, links };
