@@ -215,6 +215,16 @@ const roomEditorial: Record<string, { intro: string; whatToLookFor: string[] }> 
       "Adjustable shelving or drawer systems that adapt as your needs change",
     ],
   },
+  fall: {
+    intro: "Fall is the season the house turns inward - a wreath on the door, a throw over the arm of the chair, candles lit before the sun goes down. Our editors look for warmth in materials and light rather than in bright color: faux fur and plaid chenille, amber glass, acacia wood, woven water hyacinth and a table set for the people you love. Every piece here is meant to come back out year after year, not be replaced each October.",
+    whatToLookFor: [
+      "A wreath full enough to read from the sidewalk, in magnolia, olive or oak leaves",
+      "Textiles that layer - a plaid chenille or wool tartan throw, faux fur for a chair, pillow covers in rust or beige",
+      "Candlelight in amber glass or gold-toned hurricane holders, grouped at three heights on the mantel or the table",
+      "Tabletop pieces in warm, honest materials - acacia wood, stoneware, linen napkins and woven placemats",
+      "Faux and dried stems, pumpkins and garlands that pack away flat and come back out next year",
+    ],
+  },
 };
 
 export const Route = createFileRoute("/room/$room")({
