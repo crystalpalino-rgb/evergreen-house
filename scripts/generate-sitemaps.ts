@@ -32,7 +32,10 @@ import {
 // AdSense fix 8 (owner, 2026-12-21): the four season collection pages serve
 // noindex, follow, so they come out of this sitemap with the same list the
 // route reads (src/lib/noindex-pages.ts).
-import { NOINDEX_COLLECTION_SLUGS } from "../src/lib/noindex-pages";
+import {
+  NOINDEX_COLLECTION_SLUGS,
+  NOINDEX_PIN_SLUGS,
+} from "../src/lib/noindex-pages";
 
 const SITE_URL = "https://evergreenhouse.co";
 
@@ -577,7 +580,9 @@ async function main() {
     });
   }
 
-  // Pinterest landing pages: /pin/<pin-slug>, one per live pin.
+  // Pinterest landing pages: /pin/<pin-slug>, one per live pin. AdSense fix 8
+  // (owner, 2026-12-21) noindexed the five pin pages, so they are listed here
+  // and then dropped by the noindex filter below (fix 7 follow-up, 2026-12-22).
   for (const pin of pinsManifest.pages) {
     staticPages.push({
       loc: `/pin/${pin.slug}`,
@@ -586,9 +591,20 @@ async function main() {
     });
   }
 
+  // Anything noindexed in src/lib/noindex-pages.ts stays out of the pages
+  // sitemap, so a rebuild cannot put it back.
+  const noindexPaths = new Set([
+    ...NOINDEX_PIN_SLUGS.map((slug) => `/pin/${slug}`),
+    ...NOINDEX_COLLECTION_SLUGS.map((slug) => `/collection/${slug}`),
+  ]);
+  const listedPages = staticPages.filter((p) => !noindexPaths.has(p.loc));
+  console.log(
+    `sitemap-pages.xml: ${listedPages.length} URLs written, ${staticPages.length - listedPages.length} noindexed and left out`,
+  );
+
   const pagesSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${staticPages.map((p) => `  <url>
+${listedPages.map((p) => `  <url>
     <loc>${SITE_URL}${p.loc}</loc>
     <lastmod>${dateStr}</lastmod>
     <changefreq>${p.changefreq}</changefreq>

@@ -5,6 +5,8 @@ import { Footer } from "~/components/Footer";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { ChecklistSignup } from "~/components/ChecklistSignup";
 import { generateStaticMetadata } from "~/lib/seo";
+import { getFAQSchema } from "~/lib/schema";
+import seasonalEditorial from "~/data/seasonal-editorial.json";
 
 /**
  * /seasonal, rebuilt as the January Reset landing page (2026-12-01).
@@ -88,10 +90,17 @@ export const Route = createFileRoute("/seasonal")({
 });
 
 function SeasonalPage() {
+  const faqSchema = getFAQSchema(seasonalEditorial.faq.items);
   return (
     <>
       <Header />
       <main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqSchema),
+          }}
+        />
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "The January Reset" }]}
         />
@@ -153,6 +162,76 @@ function SeasonalPage() {
             </section>
           </div>
         </div>
+
+        {/* Editorial sections, below the destination cards. The copy is
+            authored verbatim in src/data/seasonal-editorial.json (AdSense fix 7,
+            2026-12-22) and rendered in the same rhythm as the room and
+            collection deep blocks. The page still carries no Amazon disclosure
+            and no product figures. */}
+        <section className="py-10 sm:py-14">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+              {seasonalEditorial.how_these_lists_were_chosen.heading}
+            </h2>
+            {seasonalEditorial.how_these_lists_were_chosen.paragraphs.map(
+              (paragraph) => (
+                <p
+                  key={paragraph.slice(0, 40)}
+                  className="mt-5 text-lg leading-relaxed text-warm-gray"
+                >
+                  {paragraph}
+                </p>
+              )
+            )}
+          </div>
+        </section>
+
+        <section className="border-y border-beige/20 bg-cream-dark/60 py-8 sm:py-10">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+              {seasonalEditorial.what_to_look_for.heading}
+            </h2>
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {seasonalEditorial.what_to_look_for.tips.map((tip, i) => (
+                <li key={i} className="flex items-start gap-3 text-warm-gray">
+                  <span className="mt-1.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-beige/30 text-xs font-semibold text-taupe">
+                    {i + 1}
+                  </span>
+                  <span className="text-base leading-relaxed">{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="faq-heading"
+          className="border-t border-beige/20 bg-cream/30 py-8 sm:py-12"
+        >
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2
+              id="faq-heading"
+              className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
+            >
+              {seasonalEditorial.faq.heading}
+            </h2>
+            <dl className="mt-8 space-y-6">
+              {seasonalEditorial.faq.items.map((faq, i) => (
+                <div
+                  key={i}
+                  className="rounded-xl border border-beige/20 bg-white p-5 shadow-sm"
+                >
+                  <dt className="font-serif text-base font-semibold text-warm-dark">
+                    {faq.question}
+                  </dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-warm-gray">
+                    {faq.answer}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
