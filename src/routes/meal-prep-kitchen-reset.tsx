@@ -4,16 +4,20 @@ import { Header } from "~/components/Header";
 
 import {
   StockingGiftGuide,
+  cardsFor,
   type StockingCardCopy,
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
+import { countWord, countWordCap } from "~/lib/count-words";
+import {
+  LIST_PAGE,
+  getListProducts,
+  listProductPath,
+} from "~/lib/list-products";
 import { cardReadDate, cardReadDateLabel } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
-import {
-  MEAL_PREP_KITCHEN_RESET_LIST,
-  SMALL_SPACE_HOME_FITNESS_LIST,
-} from "~/lib/storefront-lists";
+import { MEAL_PREP_KITCHEN_RESET_LIST } from "~/lib/storefront-lists";
 import listManifest from "~/data/meal-prep-kitchen-reset/list-manifest.json";
 import cardCopy from "~/data/meal-prep-kitchen-reset/card-copy.json";
 
@@ -34,14 +38,46 @@ const HERO_WEBP = "/images/january-meal-prep-kitchen-reset-hero.webp";
 const HERO_ALT =
   "Glass storage jars of grains and pasta, a wooden board and a bowl of fruit on a pale stone kitchen counter, with a folded linen towel and morning light from a side window.";
 
-const copy = cardCopy as unknown as StockingCardCopy;
+const rawCopy = cardCopy as unknown as StockingCardCopy;
+const manifest = listManifest as unknown as StockingManifest;
+
+/**
+ * The count the page states, read off the cards the grid renders (owner
+ * decision 113). The headline, intro, meta and list card line all carry the
+ * live card count, so none of them can disagree with the grid.
+ */
+const CARD_COUNT = cardsFor(manifest).length;
+const COUNT_TOKENS: Record<string, string> = {
+  count: countWord(CARD_COUNT),
+  Count: countWordCap(CARD_COUNT),
+};
+
+/** Fills the copy's {Count} / {count} tokens from the cards. */
+function fill(text: string): string {
+  return text.replace(/\{(count|Count)\}/g, (token) => COUNT_TOKENS[token.slice(1, -1)]);
+}
+
+const copy: StockingCardCopy = {
+  ...rawCopy,
+  h1: fill(rawCopy.h1),
+  intro: fill(rawCopy.intro),
+  seo_title: fill(rawCopy.seo_title),
+  seo_description: fill(rawCopy.seo_description),
+  list_card_line: fill(rawCopy.list_card_line),
+};
+
+/** The other January pages' own card counts, for the lines that name them. */
+const NEW_YEAR_WORD_CAP = countWordCap(getListProducts(LIST_PAGE.januaryReset).length);
+const WELLNESS_WORD_CAP = countWordCap(getListProducts(LIST_PAGE.wellness).length);
+const SMALL_SPACE_WORD_CAP = countWordCap(
+  getListProducts(LIST_PAGE.smallSpace).length,
+);
 
 /**
  * The page's verified stamp is taken from its own cards, never typed: the newest
  * read date on the cards that actually render is the day the page prints, so a
  * re-read moves the stamp with the cards and needs no second edit here.
  */
-const manifest = listManifest as unknown as StockingManifest;
 const pageReadDate =
   cardReadDate(
     manifest.items
@@ -65,6 +101,11 @@ const guide: StockingGuide = {
   analyticsContext: "guide:meal-prep-kitchen-reset",
   analyticsPrefix: "meal-prep-kitchen-reset",
   list: { ...MEAL_PREP_KITCHEN_RESET_LIST, line: copy.list_card_line },
+  /* Every piece on this page has its own /product/<slug> page since
+     2026-12-21 (AdSense fix 5), so every card links through to it and a pin
+     can be tagged to any piece on the page. */
+  productHref: (item: { asin: string }) =>
+    listProductPath(PAGE_PATH, item.asin),
   manifest,
   copy,
   related: {
@@ -74,17 +115,17 @@ const guide: StockingGuide = {
       {
         label: "New Year, Organized Home",
         href: "/new-year-organized-home",
-        line: "Eight pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.",
+        line: `${NEW_YEAR_WORD_CAP} pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.`,
       },
       {
         label: "Small-Space Home Fitness",
         href: "/small-space-home-fitness",
-        line: SMALL_SPACE_HOME_FITNESS_LIST.line,
+        line: `${SMALL_SPACE_WORD_CAP} pieces of workout gear that store away, for the room that has to be a living room the rest of the day.`,
       },
       {
         label: "Wellness at Home",
         href: "/wellness-at-home",
-        line: "Eight quiet pieces for the part of January that is not about doing more.",
+        line: `${WELLNESS_WORD_CAP} quiet pieces for the part of January that is not about doing more.`,
       },
       {
         label: "The Reset List: 17 Finds for a Home That Runs Itself",

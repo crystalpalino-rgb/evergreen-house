@@ -113,7 +113,7 @@ export const TEEN_GIRLS_STOCKING_LIST: StorefrontList = {
 export const NEW_YEAR_ORGANIZED_HOME_LIST: StorefrontList = {
   key: "new-year-organized-home",
   name: "New Year, Organized Home: Home Organization Finds for a Fresh Start",
-  line: "Eight pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.",
+  line: "Thirteen pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1C0RC9SUR9SST?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/new-year-organized-home",
 };
@@ -131,7 +131,7 @@ export const MEAL_PREP_KITCHEN_RESET_LIST: StorefrontList = {
 export const SMALL_SPACE_HOME_FITNESS_LIST: StorefrontList = {
   key: "small-space-home-fitness",
   name: "Small-Space Home Fitness: Apartment Friendly Workout Gear That Stores Away",
-  line: "Eight pieces of workout gear that store away, for the room that has to be a living room the rest of the day.",
+  line: "Seven pieces of workout gear that store away, for the room that has to be a living room the rest of the day.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1MXA4U6MM1SQH?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/small-space-home-fitness",
 };
@@ -140,7 +140,7 @@ export const SMALL_SPACE_HOME_FITNESS_LIST: StorefrontList = {
 export const WELLNESS_AT_HOME_LIST: StorefrontList = {
   key: "wellness-at-home",
   name: "Wellness at Home: Sleep, Calm and Self-Care Favorites for a Softer New Year",
-  line: "Eight quiet pieces for the part of January that is not about doing more.",
+  line: "Seven quiet pieces for the part of January that is not about doing more.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/32XY2XVINP1G7?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/wellness-at-home",
 };

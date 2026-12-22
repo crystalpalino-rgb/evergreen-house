@@ -4,10 +4,17 @@ import { Header } from "~/components/Header";
 
 import {
   StockingGiftGuide,
+  cardsFor,
   type StockingCardCopy,
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
+import { countWord, countWordCap } from "~/lib/count-words";
+import {
+  LIST_PAGE,
+  getListProducts,
+  listProductPath,
+} from "~/lib/list-products";
 import { cardReadDate, cardReadDateLabel } from "~/lib/card-copy";
 import { generateStaticMetadata } from "~/lib/seo";
 import { SMALL_SPACE_HOME_FITNESS_LIST } from "~/lib/storefront-lists";
@@ -31,14 +38,44 @@ const HERO_WEBP = "/images/january-small-space-home-fitness-hero.webp";
 const HERO_ALT =
   "A rolled cork mat, small green weights and a resistance band in the corner of a living room, with a folded linen towel, an olive tree and a linen sofa in soft afternoon light.";
 
-const copy = cardCopy as unknown as StockingCardCopy;
+const rawCopy = cardCopy as unknown as StockingCardCopy;
+const manifest = listManifest as unknown as StockingManifest;
+
+/**
+ * The count the page states, read off the cards the grid renders (owner
+ * decision 113). The headline, intro, meta and list card line all carry the
+ * live card count, so none of them can disagree with the grid.
+ */
+const CARD_COUNT = cardsFor(manifest).length;
+const COUNT_TOKENS: Record<string, string> = {
+  count: countWord(CARD_COUNT),
+  Count: countWordCap(CARD_COUNT),
+};
+
+/** Fills the copy's {Count} / {count} tokens from the cards. */
+function fill(text: string): string {
+  return text.replace(/\{(count|Count)\}/g, (token) => COUNT_TOKENS[token.slice(1, -1)]);
+}
+
+const copy: StockingCardCopy = {
+  ...rawCopy,
+  h1: fill(rawCopy.h1),
+  intro: fill(rawCopy.intro),
+  seo_title: fill(rawCopy.seo_title),
+  seo_description: fill(rawCopy.seo_description),
+  list_card_line: fill(rawCopy.list_card_line),
+};
+
+/** The other January pages' own card counts, for the lines that name them. */
+const NEW_YEAR_WORD_CAP = countWordCap(getListProducts(LIST_PAGE.januaryReset).length);
+const MEAL_PREP_WORD_CAP = countWordCap(getListProducts(LIST_PAGE.mealPrep).length);
+const WELLNESS_WORD_CAP = countWordCap(getListProducts(LIST_PAGE.wellness).length);
 
 /**
  * The page's verified stamp is taken from its own cards, never typed: the newest
  * read date on the cards that actually render is the day the page prints, so a
  * re-read moves the stamp with the cards and needs no second edit here.
  */
-const manifest = listManifest as unknown as StockingManifest;
 const pageReadDate =
   cardReadDate(
     manifest.items
@@ -61,7 +98,12 @@ const guide: StockingGuide = {
   verifiedDateLabel: pageReadDateLabel,
   analyticsContext: "guide:small-space-home-fitness",
   analyticsPrefix: "small-space-home-fitness",
-  list: SMALL_SPACE_HOME_FITNESS_LIST,
+  list: { ...SMALL_SPACE_HOME_FITNESS_LIST, line: copy.list_card_line },
+  /* Every piece on this page has its own /product/<slug> page since
+     2026-12-21 (AdSense fix 5), so every card links through to it and a pin
+     can be tagged to any piece on the page. */
+  productHref: (item: { asin: string }) =>
+    listProductPath(PAGE_PATH, item.asin),
   manifest,
   copy,
   related: {
@@ -71,17 +113,17 @@ const guide: StockingGuide = {
       {
         label: "New Year, Organized Home",
         href: "/new-year-organized-home",
-        line: "Eight pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.",
+        line: `${NEW_YEAR_WORD_CAP} pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.`,
       },
       {
         label: "Meal Prep Kitchen Reset",
         href: "/meal-prep-kitchen-reset",
-        line: "Eight kitchen pieces that shorten the distance between getting home and eating something good.",
+        line: `${MEAL_PREP_WORD_CAP} kitchen pieces that shorten the distance between getting home and eating something good.`,
       },
       {
         label: "Wellness at Home",
         href: "/wellness-at-home",
-        line: "Eight quiet pieces for the part of January that is not about doing more.",
+        line: `${WELLNESS_WORD_CAP} quiet pieces for the part of January that is not about doing more.`,
       },
       {
         label: "The Reset List: 17 Finds for a Home That Runs Itself",

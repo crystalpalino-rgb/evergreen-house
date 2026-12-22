@@ -5,7 +5,7 @@ import { EmailSignup } from "~/components/EmailSignup";
 import { PrintableDownload } from "~/components/PrintableDownload";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import { trackAffiliateClick } from "~/lib/analytics";
-import { cardPrice } from "~/lib/card-copy";
+import { cardPrice, cardVerifiedMonths } from "~/lib/card-copy";
 import { SITE_URL } from "~/lib/schema";
 import type {
   StorefrontList,
@@ -564,6 +564,14 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
       ? cards.map((item) => item.verified)
       : undefined;
 
+  /**
+   * The months this page's own cards were read in, derived from the cards, so
+   * the {{checked_months}} token in the deep sections below names the same
+   * months the page's disclosure does and can never claim another one.
+   */
+  const checkedMonths =
+    cardVerifiedMonths(cards.map((item) => item.verified)) ?? null;
+
   /** The hero frame: the 3:1 banner unless the page's own art is another shape. */
   const customHero =
     guide.heroWidth !== undefined || guide.heroHeight !== undefined;
@@ -739,6 +747,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               no links. */}
           <DeepSections
             page={guide.pagePath}
+            verifiedMonths={checkedMonths}
             className="border-t border-beige/30 pt-8"
           />
 
