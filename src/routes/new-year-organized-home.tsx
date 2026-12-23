@@ -33,10 +33,10 @@ import cardCopy from "~/data/new-year-organized-home/card-copy.json";
  */
 
 const PAGE_PATH = "/new-year-organized-home";
-const HERO_JPG = "/images/january-new-year-organized-home-hero.jpg";
-const HERO_WEBP = "/images/january-new-year-organized-home-hero.webp";
+const HERO_JPG = "/images/organized-home-hero-2026-12-23.jpg";
+const HERO_WEBP = "/images/organized-home-hero-2026-12-23.webp";
 const HERO_ALT =
-  "A linen file organizer, an open planner and small oak trays on a light wood desk in a corner office, with a brass lamp and a trailing plant beside a sunlit window.";
+  "Clear pantry containers labeled flour, sugar, brown sugar, powdered sugar and oats on light oak shelves, with glass jars of coffee beans, nuts, granola and pretzels below and a trailing plant beside a sunlit window.";
 
 const rawCopy = cardCopy as unknown as StockingCardCopy;
 const manifest = listManifest as unknown as StockingManifest;
@@ -145,7 +145,7 @@ export const Route = createFileRoute("/new-year-organized-home")({
       {
         image: HERO_JPG,
         imageWidth: 1600,
-        imageHeight: 1100,
+        imageHeight: 533,
       }
     );
     return { meta: seo.meta, links: seo.links };
