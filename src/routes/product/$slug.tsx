@@ -87,6 +87,24 @@ export const Route = createFileRoute("/product/$slug")({
           }
         }
 
+        // 3. Truncated old slugs: an indexed URL cut mid-slug still lands on
+        //    the product when the incoming slug is a strict prefix of exactly
+        //    one active product's canonical slug, and long enough (20+ chars)
+        //    that a false match is implausible. Two or more products sharing
+        //    the prefix never guess: they fall through to the 404 below.
+        if (slug.length >= 20) {
+          const prefixMatches = allProducts.filter((p) => {
+            const canonical = canonicalSlugOf(p);
+            return canonical.length > slug.length && canonical.startsWith(slug);
+          });
+          if (prefixMatches.length === 1) {
+            throw redirect({
+              href: `/product/${canonicalSlugOf(prefixMatches[0])}`,
+              statusCode: 301,
+            });
+          }
+        }
+
         // ── List-page pieces: their figures live in the checked-in
         //    merchandiser manifest, not in the products table, so they resolve
         //    from src/lib/list-products.ts. Because there is no row, no room
@@ -116,8 +134,10 @@ export const Route = createFileRoute("/product/$slug")({
       // Never swallow router control-flow signals (404 or 301 redirect).
       if (isNotFound(err)) throw err;
       if (isRedirect(err)) throw err;
+      // An unexpected error is a 500 (crawlers retry it), never a 200 page
+      // that says "Product Not Found".
       console.error("Product loader error:", err);
-      return { product: null, related: [], slug, listPage: null };
+      throw err;
     }
   },
   head: ({ loaderData }) => {

@@ -10,6 +10,7 @@
 // with an already-running server. Every sandbox user has passwordless sudo, so
 // the takeover works across user boundaries.
 import handler from "./dist/server/server.js";
+import { maskTemplateRouteIds } from "./src/lib/ssr-html-mask.ts";
 import { isAuthenticatedCookieHeader } from "./src/lib/admin-auth.ts";
 import { LEGACY_COLLECTION_REDIRECTS, MERGED_COLLECTION_REDIRECTS, RETIRED_EDIT_REDIRECTS, RETIRED_PRODUCT_REDIRECTS, RETIRED_STYLE_REDIRECTS, ROOM_ROUTE_REDIRECTS } from "./src/lib/legacy-redirects.ts";
 
@@ -803,7 +804,9 @@ for (let attempt = 1; ; attempt++) {
         const ssrResponse = await (
           handler as { fetch: (r: Request) => Response | Promise<Response> }
         ).fetch(req);
-        return applyHeaders(ssrResponse, pathname);
+        // Mask the /product/$slug route-id literal out of the SSR HTML (see
+        // src/lib/ssr-html-mask.ts). Status and headers are preserved.
+        return applyHeaders(await maskTemplateRouteIds(ssrResponse), pathname);
       },
     });
     break;
