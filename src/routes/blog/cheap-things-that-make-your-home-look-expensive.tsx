@@ -87,7 +87,7 @@ const SECTIONS: BlogSection[] = [
         productUrl: "/product/industrial-table-lamp-for-bedroom",
         amazonUrl: "https://www.amazon.com/dp/B0CYSJVJB7?tag=crystalcost09-20",
         imageUrl: "https://m.media-amazon.com/images/I/61-wRkKYyyL._AC_SL1500_.jpg",
-        note: "Two matching bedside lamps with clear glass shades and gold-toned bases are the fastest way to make a bedroom look finished - mismatched lamps are what make a room look improvised. These dim fully, and each base hides a USB port and an outlet so the charging-cable tangle disappears. Under $25 a lamp, and they read like proper lighting.",
+        note: "Two matching bedside lamps with clear glass shades and gold-toned bases are the fastest way to make a bedroom look finished - mismatched lamps are what make a room look improvised. These dim fully, and each base hides a USB port and an outlet so the charging-cable tangle disappears. About $30 a lamp, and they read like proper lighting.",
       },
     ],
   },
