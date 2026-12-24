@@ -345,8 +345,8 @@ function LaundryRoomPage() {
       <Header />
       <main>
         <Breadcrumbs items={breadcrumbItems} />
-        <div className="bg-cream py-8 sm:py-12">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="bg-cream py-6 sm:py-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <header>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 {copy.eyebrow}
@@ -365,13 +365,13 @@ function LaundryRoomPage() {
                   height={HERO_HEIGHT}
                   loading="eager"
                   decoding="async"
-                  className="mt-8 w-full rounded-2xl object-cover"
+                  className="mt-6 w-full rounded-2xl object-cover"
                 />
               </picture>
               {copy.intro.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="mt-7 text-lg leading-relaxed text-warm-gray"
+                  className="mt-5 text-lg leading-relaxed text-warm-gray"
                 >
                   {paragraph}
                 </p>
@@ -379,7 +379,7 @@ function LaundryRoomPage() {
             </header>
 
             {/* The cards, in the manifest's order. */}
-            <section className="mt-12 border-t border-beige/30 pt-10">
+            <section className="mt-8 border-t border-beige/30 pt-6">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {copy.grid_heading}
               </h2>
@@ -398,7 +398,7 @@ function LaundryRoomPage() {
                   {copy.shortfall_line}
                 </p>
               ) : null}
-              <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {CARDS.map((item) => (
                   <LaundryCard key={item.asin} item={item} />
                 ))}
@@ -406,7 +406,7 @@ function LaundryRoomPage() {
             </section>
 
             {/* The page's single Amazon Associates disclosure. */}
-            <div className="mt-12 border-t border-beige/30 pt-6">
+            <div className="mt-8 border-t border-beige/30 pt-5">
               <AmazonDisclosure
                 variant="inline"
                 checked={VERIFIED_DATES[VERIFIED_DATES.length - 1]}

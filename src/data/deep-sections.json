@@ -680,17 +680,17 @@
     ]
   },
   "/pantry-organization": {
-    "page_title": "Pantry Organization Ideas: Twelve Finds for a Shelf You Can Read",
+    "page_title": "Pantry Organization Ideas: Finds for a Shelf You Can Read",
     "verified_label": "December 5, 2026",
     "sections": [
       {
-        "id": "how-these-eleven-were-chosen",
-        "heading": "How these twelve pieces were chosen",
+        "id": "how-these-pieces-were-chosen",
+        "heading": "How these {{count}} pieces were chosen",
         "paragraphs": [
-          "This list is my own pantry list, and it is twelve pieces because twelve is what earned a place. A pantry page can always be longer, and longer is usually worse. Once the shelf is legible, the next organizer is not solving anything, it is just another thing to move when you want the rice.",
+          "This list is my own pantry list, and it is {{count}} pieces because {{count}} is what earned a place. A pantry page can always be longer, and longer is usually worse. Once the shelf is legible, the next organizer is not solving anything, it is just another thing to move when you want the rice.",
           "So the test was narrow. Does this piece remove a blind spot, or does it just hold more? The door rack takes the overflow the shelf cannot reach. The can rack feeds forward so the label you want is the label you see. The risers and the turntables all do the same trick in different shapes, which is to bring the back row to the front. The containers close the bags. The jars end the mismatched spice collection. Nothing here is on the page because a pantry is supposed to have one.",
-          "Every piece was read on its live listing: the star rating, the review count, the price and the buy box. The first eight were read on December 5, 2026, the ninth on December 9, 2026, the next two on December 12, 2026, and the last on December 16, 2026. All twelve came back at 4.3 stars or better with a live buy box, and eleven of the twelve are under forty two dollars. The review counts run from 3,236 to 63,464, and the prices run from $8.99 to $112.95. Nothing is rounded, and the number on each card is the number that was on the page that day.",
-          "And the look, plainly. Every one of these twelve is utility first: chrome wire, clear plastic, black steel. I am not going to tell you a can dispenser is a beautiful object. What I will tell you is that a pantry where you can see every jar at a glance reads calm in a way that a styled shelf does not, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday."
+          "Every piece was read on its live listing: the star rating, the review count, the price and the buy box. The pieces were read in batches, the first on {{read_first}} and the newest on {{read_last}}. All {{count}} came back at 4.3 stars or better with a live buy box, and most are under forty two dollars. The review counts run from {{review_min}} to {{review_max}}, and the prices run from {{price_min}} to {{price_max}}. Nothing is rounded, and the number on each card is the number that was on the page that day.",
+          "And the look, plainly. Every one of these {{count}} is utility first: chrome wire, clear plastic, black steel. I am not going to tell you a can dispenser is a beautiful object. What I will tell you is that a pantry where you can see every jar at a glance reads calm in a way that a styled shelf does not, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday."
         ]
       },
       {

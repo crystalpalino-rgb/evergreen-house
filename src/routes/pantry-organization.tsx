@@ -99,6 +99,9 @@ const verifiedDateLabel =
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
+  /* Owner, 2026-12-24: the editorial January pages read at the room pages'
+     max-w-7xl, with the gaps between sections trimmed. */
+  wideColumn: true,
   eyebrow: "The January Reset",
   breadcrumbParent: {
     label: "The Reset List",
@@ -137,21 +140,25 @@ const guide: StockingGuide = {
         label: "Closet Organization Ideas",
         href: "/closet-organization",
         line: `${CLOSET_FINDS_WORD_CAP} closet organizers chosen to keep a closet visible and easy to put back, read and dated December 5 and 9, 2026.`,
+        image: "/images/closet-hero-2026-12-21.jpg",
       },
       {
         label: PANTRY_POST_LABEL,
         href: "/blog/pantry-organization-ideas",
         line: "The companion post: why this many, and what to measure before you order.",
+        image: "/images/blog-pantry-organization-v3.jpg",
       },
       {
         label: CLOSET_POST_LABEL,
         href: "/blog/closet-organization-ideas",
         line: "The closet companion post, for the room with no shelf and no floor.",
+        image: "/images/closet-hero-2026-12-21.jpg",
       },
       {
         label: "The Reset List: 17 Finds for a Home That Runs Itself",
         href: "/blog/the-reset-list-17-finds",
         line: "The post the reset lists came out of: the systems that reset the week, one piece at a time.",
+        image: "/images/blog-reset-list-v2.jpg",
       },
     ],
   },

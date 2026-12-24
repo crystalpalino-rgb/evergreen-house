@@ -405,10 +405,13 @@ function RoomPage() {
             }}
           />
         )}
-        {/* Hero. With a room photo the picture runs full width behind the
-            title, kept centered, with a soft left-hand white scrim so the dark
-            type holds on bright and dark art alike. With no photo the header
-            is a compact text band, never a tall empty cream panel. */}
+        {/* Hero. With a room photo the picture runs full colour across the
+            whole hero (owner, 2026-12-24: the old pale wash blanked out the
+            left two-thirds). The text block sits on its own soft white scrim,
+            sized to the words rather than the screen, so the dark type holds on
+            bright and dark art alike and the photograph is left alone around
+            it. With no photo the header is a compact text band, never a tall
+            empty cream panel. */}
         {roomPhoto ? (
           <section className="relative overflow-hidden">
             <picture>
@@ -426,12 +429,11 @@ function RoomPage() {
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
             </picture>
-            <div className="absolute inset-0 bg-white/60 sm:bg-white/35" />
-            <div
-              className="absolute inset-0"
-              style={{ backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.72) 45%, rgba(255,255,255,0.32) 74%, rgba(255,255,255,0) 100%)" }}
-            />
-            <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">{heroBody}</div>
+            <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:py-10">
+              <div className="max-w-2xl rounded-2xl bg-white/80 p-6 shadow-sm ring-1 ring-white/50 backdrop-blur-sm sm:p-8">
+                {heroBody}
+              </div>
+            </div>
           </section>
         ) : (
           <section className="border-b border-beige/20 bg-cream/40">
@@ -476,8 +478,20 @@ function RoomPage() {
                   />
                 ) : (
                   <AnalyticsList id={`room-${room}`} name={`${roomLabels[room] || room} products`} items={products}>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                      {products.map((product) => (<ProductCard key={product.id} product={product} />))}
+                    {/* Same four card widths as the old four-column grid, laid
+                        out as a wrapping row centred on the page so a last row
+                        with one or two cards sits centred instead of leaving a
+                        blank band on the right (owner, 2026-12-24). A full row
+                        is unchanged. */}
+                    <div className="flex flex-wrap justify-center gap-4">
+                      {products.map((product) => (
+                        <div
+                          key={product.id}
+                          className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
+                        >
+                          <ProductCard product={product} />
+                        </div>
+                      ))}
                     </div>
                   </AnalyticsList>
                 )}
@@ -631,25 +645,44 @@ function RoomPage() {
               <p className="mt-2 text-warm-gray">
                 If you love {roomName.toLowerCase()} finds, you'll feel right at home in these spaces too.
               </p>
+              {/* Each card carries its room's own photo, read off the one
+                  canonical room list (owner, 2026-12-24), so the block is a set
+                  of real room cards rather than an empty beige plate. A room
+                  with no photo on that list falls back to the room photo map
+                  above. */}
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {relatedRooms.map((related) => (
-                  <a
-                    key={related.slug}
-                    href={`/room/${related.slug}`}
-                    className="group relative overflow-hidden rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-                  >
-                    <div className="absolute inset-0 bg-cream-dark" />
-                    <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 20% 30%, #3d322c 1px, transparent 1px), radial-gradient(circle at 80% 70%, #3d322c 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
-                    <div className="relative flex h-40 flex-col justify-end p-6">
-                      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
-                        {related.label}
-                      </h3>
-                      <p className="mt-1 text-sm text-taupe transition-colors group-hover:text-terracotta">
-                        Explore {related.label.toLowerCase()} →
-                      </p>
-                    </div>
-                  </a>
-                ))}
+                {relatedRooms.map((related) => {
+                  const photo = related.image ?? roomPhotos[related.slug] ?? null;
+                  return (
+                    <a
+                      key={related.slug}
+                      href={`/room/${related.slug}`}
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-beige/25 bg-white shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                    >
+                      {photo ? (
+                        <img
+                          src={photo}
+                          alt={`${related.label} - Evergreen House`}
+                          width={800}
+                          height={500}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div className="aspect-[16/10] w-full bg-cream-dark" />
+                      )}
+                      <div className="flex flex-1 flex-col justify-center p-5">
+                        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark transition-colors group-hover:text-burgundy-deep">
+                          {related.label}
+                        </h3>
+                        <p className="mt-1 text-sm text-taupe transition-colors group-hover:text-terracotta">
+                          Explore {related.label.toLowerCase()} →
+                        </p>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </section>

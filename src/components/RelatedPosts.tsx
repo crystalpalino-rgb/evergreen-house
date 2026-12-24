@@ -18,7 +18,7 @@ export function RelatedPosts({ pathname }: { pathname: string }) {
           More from the Journal
         </h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <a
               key={post.href}
               href={post.href}
@@ -32,7 +32,10 @@ export function RelatedPosts({ pathname }: { pathname: string }) {
                   alt={post.title}
                   width={800}
                   height={450}
-                  loading="lazy"
+                  /* The first card loads with the page, so its photo is never
+                     an empty frame at the foot of a long post (owner,
+                     2026-12-24). The other two stay lazy. */
+                  loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
                   className="aspect-[16/9] w-full object-cover"
                 />

@@ -13,6 +13,7 @@
  */
 
 import { sql } from "~/db";
+import { CANONICAL_ROOMS } from "~/lib/rooms-list";
 import { isRoomPublic } from "~/lib/room-visibility";
 
 /** A related product with its relationship type */
@@ -217,20 +218,34 @@ export const ROOM_LABELS: Record<string, string> = {
 };
 
 /**
+ * The photo for a room, read off the one canonical room list so the Browse
+ * More Rooms cards on /room/<slug> show the same art as /rooms and the
+ * homepage tiles (owner, 2026-12-24). A room whose page lives outside
+ * /room/<slug> (Laundry Room, at /laundry-room) is matched by its href.
+ */
+function roomPhoto(slug: string): string | undefined {
+  const entry =
+    CANONICAL_ROOMS.find((room) => room.slug === slug) ??
+    CANONICAL_ROOMS.find((room) => room.href === `/${slug}`) ??
+    CANONICAL_ROOMS.find((room) => room.href === `/${slug}-room`);
+  return entry?.image;
+}
+
+/**
  * Get related rooms for a given room slug.
- * Returns 2-3 related rooms with labels and slugs.
+ * Returns 2-3 related rooms with labels, slugs and their photo.
  */
 export function getRelatedRooms(
   room: string,
-): { slug: string; label: string }[] {
+): { slug: string; label: string; image?: string }[] {
   const related = ROOM_RELATIONSHIPS[room] || [];
   const seen = new Set<string>();
-  const result: { slug: string; label: string }[] = [];
+  const result: { slug: string; label: string; image?: string }[] = [];
 
   for (const r of related) {
     if (!seen.has(r) && isRoomPublic(r)) {
       seen.add(r);
-      result.push({ slug: r, label: ROOM_LABELS[r] || r });
+      result.push({ slug: r, label: ROOM_LABELS[r] || r, image: roomPhoto(r) });
     }
   }
 
@@ -240,7 +255,7 @@ export function getRelatedRooms(
     for (const d of defaults) {
       if (d !== room && !seen.has(d) && isRoomPublic(d)) {
         seen.add(d);
-        result.push({ slug: d, label: ROOM_LABELS[d] || d });
+        result.push({ slug: d, label: ROOM_LABELS[d] || d, image: roomPhoto(d) });
       }
     }
   }
