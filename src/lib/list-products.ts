@@ -283,6 +283,9 @@ const LIST_PAGES: ListPageConfig[] = [
       B0722LVW3B: [1200, 1500],
       B08616PS69: [1500, 1193],
       B01MFGN8S5: [1500, 1500],
+      /* The two satin pajama sets wired 2026-12-24, each measured off its own image file. */
+      B0F93M51BV: [673, 1000],
+      B0FQP6G43F: [474, 1000],
     },
   },
   {
@@ -443,6 +446,11 @@ const LIST_PAGES: ListPageConfig[] = [
       B0993C776X: [894, 889],
       B086WY4N2Y: [1000, 990],
       B0BG1WSDV4: [796, 1000],
+      /* The four pieces wired 2026-12-24 from the second-pass laundry read, each measured off its own image file. */
+      B0G58HHZNT: [894, 894],
+      B0HDSBWXYF: [894, 672],
+      B07Y7JQ66R: [894, 643],
+      B01C2NNZSG: [894, 812],
     },
   },
   {

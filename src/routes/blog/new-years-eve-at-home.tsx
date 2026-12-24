@@ -69,12 +69,28 @@ type ManifestItem = {
 const MANIFEST_ITEMS = (listManifest as unknown as { items: ManifestItem[] })
   .items;
 
-/** The eleven, in the page's order, gated as the page gates them. */
+/** The eleven pieces this post was written about, in the page's order. Pieces
+    wired onto the list page on 2026-12-24 stay on the page and out of this
+    post, which keeps the promise in its own headline and its own notes. */
+const POST_ASINS = [
+  "B0GK17R7Y1",
+  "B01BXZ1O0K",
+  "B01NA6IZ5Q",
+  "B00JR5N0JM",
+  "B0FQ5F85W7",
+  "B0CVSC4M9T",
+  "B09WQVY1HG",
+  "B09FHPF82P",
+  "B07R9NJWLM",
+  "B073JBVBT5",
+  "B0D62LR5DW",
+];
 const FINDS = MANIFEST_ITEMS.filter(
   (item) =>
     item.appears_on_page &&
     item.buy_box &&
-    (item.star_rating === null || item.star_rating >= 4.3),
+    (item.star_rating === null || item.star_rating >= 4.3) &&
+    POST_ASINS.includes(item.asin),
 );
 
 function itemByAsin(asin: string): ManifestItem {

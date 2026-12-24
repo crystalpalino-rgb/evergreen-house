@@ -4,10 +4,13 @@ import { Header } from "~/components/Header";
 
 import {
   StockingGiftGuide,
+  cardsFor,
   type StockingCardCopy,
   type StockingGuide,
   type StockingManifest,
 } from "~/components/StockingGiftGuide";
+import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
+import { countWord, countWordCap } from "~/lib/count-words";
 import { generateStaticMetadata } from "~/lib/seo";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import { SELF_CARE_GIFTS_LIST, getListImage } from "~/lib/storefront-lists";
@@ -32,7 +35,47 @@ const HERO_WEBP = "/images/self-care-gifts-hero-band.webp";
 const HERO_ALT =
   "A stone bath ledge in warm lamplight with a stack of folded waffle towels, a pillar candle in a brass dish, a stoneware tray holding a glass jar of bath salts and a folded linen cloth, and a single olive branch laid beside it.";
 
-const copy = cardCopy as unknown as StockingCardCopy;
+const rawCopy = cardCopy as unknown as StockingCardCopy;
+const manifest = listManifest as unknown as StockingManifest;
+
+/**
+ * The count the page states, read off the cards the grid renders (owner
+ * decision 113). Eleven pieces wired on 2026-12-24 took the page from eleven
+ * cards to twenty two, and the intro, meta and list card line follow the grid
+ * without anyone retyping a number. The read months come off the same cards,
+ * so no sentence can claim one month for a card read in another.
+ */
+const CARD_COUNT = cardsFor(manifest).length;
+const cardDates = manifest.items
+  .filter((item) => item.appears_on_page && item.buy_box)
+  .map((item) => item.verified);
+const verifiedDate = [...cardDates].sort().at(-1) ?? manifest.verified;
+const verifiedDateLabel =
+  cardVerifiedMonths(cardDates) ??
+  cardVerifiedMonth(manifest.verified) ??
+  "November and December 2026";
+const COPY_TOKENS: Record<string, string> = {
+  count: countWord(CARD_COUNT),
+  Count: countWordCap(CARD_COUNT),
+  read_months: verifiedDateLabel,
+};
+
+/** Fills the copy's {Count} / {count} / {read_months} tokens from the cards. */
+function fill(text: string): string {
+  return text.replace(
+    /\{(count|Count|read_months)\}/g,
+    (token) => COPY_TOKENS[token.slice(1, -1)],
+  );
+}
+
+const copy: StockingCardCopy = {
+  ...rawCopy,
+  h1: fill(rawCopy.h1),
+  intro: fill(rawCopy.intro),
+  seo_title: fill(rawCopy.seo_title),
+  seo_description: fill(rawCopy.seo_description),
+  list_card_line: fill(rawCopy.list_card_line),
+};
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
@@ -44,13 +87,13 @@ const guide: StockingGuide = {
   heroJpg: HERO_JPG,
   heroWebp: HERO_WEBP,
   heroAlt: HERO_ALT,
-  verifiedDate: "2026-11-23",
-  verifiedDateLabel: "November 23, 2026",
+  verifiedDate,
+  verifiedDateLabel,
   analyticsContext: "guide:self-care-gifts",
   analyticsPrefix: "self-care-gifts",
   list: { ...SELF_CARE_GIFTS_LIST, line: copy.list_card_line },
   listImage: getListImage(SELF_CARE_GIFTS_LIST.key),
-  manifest: listManifest as unknown as StockingManifest,
+  manifest,
   copy,
   /**
    * Every card links to its own piece's page on this site (owner, 2026-12-13),
