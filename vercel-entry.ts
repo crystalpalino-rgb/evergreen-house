@@ -11,6 +11,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 import handler from "./dist/server/server.js";
+import { maskTemplateRouteIds } from "./src/lib/ssr-html-mask";
 
 const fetchHandler = handler as {
   fetch: (request: Request) => Response | Promise<Response>;
@@ -82,7 +83,9 @@ export default async function vercelHandler(
     const webReq = toWebRequest(req);
     // Check API routes before SSR
     const apiRes = await handleApiRoutes(webReq);
-    const webRes = apiRes ?? (await fetchHandler.fetch(webReq));
+    const webRes = await maskTemplateRouteIds(
+      apiRes ?? (await fetchHandler.fetch(webReq)),
+    );
     res.statusCode = webRes.status;
     webRes.headers.forEach((value, key) => res.setHeader(key, value));
     if (webRes.body) {
