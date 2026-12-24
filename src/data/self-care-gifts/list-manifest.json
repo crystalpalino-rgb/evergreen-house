@@ -2,9 +2,9 @@
   "list_name": "Self-Care Gifts for Her",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/3Q4TGQ17XFL5Y",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 8,
-  "verified": "2026-11-23",
-  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day",
+  "list_item_count": 10,
+  "verified": "2026-12-24",
+  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further pieces added on 2026-12-24 from curation/wiring-batch-2026-12-24e, read live that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -17,13 +17,13 @@
     "year_rule": "no piece may read the outgoing year 2026 on its title, bullets or artwork"
   },
   "summary": {
-    "verified": 8,
-    "meets_star_and_buy_box_gates": 8,
-    "usable_on_page": 8,
+    "verified": 10,
+    "meets_star_and_buy_box_gates": 10,
+    "usable_on_page": 10,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
-    "under_100_reviews": 0
+    "under_100_reviews": 1
   },
   "items": [
     {
@@ -207,6 +207,57 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/91dSs7Lcs4L._AC_SL1500_.jpg",
       "image_alt": "Bath Bomb Gift Set, 12 Fizzies, from our Self-Care Gifts for Her list at Evergreen House"
+    },
+    {
+      "asin": "B0F93M51BV",
+      "title": "EPLAZA 2 Pcs Silk Pajamas for Women, Satin Pajama Set, Feather Trim, Pink",
+      "title_length": 73,
+      "listing_title": "EPLAZA 2 Pcs Silk Pajamas for Women Satin Pajama Set Feather Trim Pjs Set",
+      "brand": "EPLAZA",
+      "star_rating": 4.3,
+      "review_count": 193,
+      "price": "$28.99",
+      "price_usd": 28.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B0F93M51BV?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "price_delta",
+        "size_variant_read"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71HsXairNuL._AC_UY1000_.jpg",
+      "image_alt": "EPLAZA 2 Pcs Silk Pajamas for Women, Satin Pajama Set, Feather Trim, Pink, from our Self-Care Gifts for Her list at Evergreen House",
+      "variant_read": "color_name=Pink; size_name=S",
+      "note": "Fit. 4.3 stars on 193 reviews (exactly at the bar), $28.99, buy box live, In Stock, colour Pink, size S. Her $27.99 was not seen today. The non-feather EPLAZA 2 Pcs set B0GVCYQHN1 reads 4.4 on 579 reviews at $19.99 (colour Pink-bow-long, size M, only 2 left). Crystal to confirm which set she means."
+    },
+    {
+      "asin": "B0FQP6G43F",
+      "title": "ROAONOCOMO Women Feather Trim 2 Piece Pajama Set",
+      "title_length": 48,
+      "listing_title": "Women Feather Trim 2 Piece Pajama Set Long Sleeve Button Shirt Striped Silky Satin Pants Set Holiday Sleepwear",
+      "brand": "ROAONOCOMO",
+      "star_rating": 5.0,
+      "review_count": 3,
+      "price": "$24.99",
+      "price_usd": 24.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B0FQP6G43F?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "under_100_reviews"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/51OCdBrie8L._AC_UY1000_.jpg",
+      "image_alt": "ROAONOCOMO Women Feather Trim 2 Piece Pajama Set, from our Self-Care Gifts for Her list at Evergreen House",
+      "variant_read": "color_name=Eleven Pink; size_name=M",
+      "note": "Fit on the figures. 5.0 stars on 3 reviews (under 100, flag only), $24.99 with 11 percent savings, buy box live, In Stock, colour Eleven Pink, size M. Her $24.99 matched. Thin review base, Crystal to call."
     }
   ]
 }

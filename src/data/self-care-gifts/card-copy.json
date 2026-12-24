@@ -1,9 +1,9 @@
 {
-  "h1": "Self-Care Gifts for Her: Eight Pieces for an Evening Bath",
-  "intro": "Eight pieces from my own self-care list, and the room they are built around is the ledge in the photograph: a stack of waffle towels, one pillar candle in a brass dish, a stoneware tray with a glass jar of salts, a single olive branch, and the bath filling behind it. That is the standard I hold a self-care gift to. Not whether it looks like a gift, but whether it is still in the bathroom in April, half used, because it became part of an evening rather than a present.",
-  "seo_title": "Self-Care Gifts for Her: Eight Calm, Useful Pieces",
-  "seo_description": "Eight self-care gifts read live on November 23, 2026: a jade roller set, a sherpa throw, a jar candle, sheet masks, satin pillowcases. Dated ratings and prices.",
-  "list_card_line": "Eight self-care gifts chosen for the evening they belong to, every rating and price read and dated on November 23, 2026.",
+  "h1": "Self-Care Gifts for Her: {Count} Pieces for an Evening Bath",
+  "intro": "{Count} pieces from my own self-care list, and the room they are built around is the ledge in the photograph: a stack of waffle towels, one pillar candle in a brass dish, a stoneware tray with a glass jar of salts, a single olive branch, and the bath filling behind it. That is the standard I hold a self-care gift to. Not whether it looks like a gift, but whether it is still in the bathroom in April, half used, because it became part of an evening rather than a present.",
+  "seo_title": "Self-Care Gifts for Her: {Count} Calm, Useful Pieces",
+  "seo_description": "{Count} self-care gifts read live in {read_months}: a jade roller set, a sherpa throw, a jar candle, sheet masks, satin pillowcases, satin pajamas. Dated ratings and prices.",
+  "list_card_line": "{Count} self-care gifts chosen for the evening they belong to, every rating and price read and dated in {read_months}.",
   "cards": {
     "B09BCPD376": "A cool stone roller and a gua sha, for the ten minutes after a bath when the day finally comes off.",
     "B0158EQJSY": "The Bedsure sherpa in gray, the same throw that appears in pink on our Galentine's list, so buy one and not two.",
@@ -12,6 +12,8 @@
     "B07GH691SQ": "A lavender and thyme jar candle with fifty hours in it, and the piece that sets the whole ledge.",
     "B0722LVW3B": "Twenty four masks in one box, which turns a gift into a standing invitation to stop for twenty minutes.",
     "B08616PS69": "Beige satin pillowcases in queen, the least romantic thing here and the one she will use every night.",
-    "B01MFGN8S5": "Twelve fizzies, for the bath she takes when the door is closed and the house has gone quiet."
+    "B01MFGN8S5": "Twelve fizzies, for the bath she takes when the door is closed and the house has gone quiet.",
+    "B0F93M51BV": "A two piece satin set in pink with feather trim, the thing you change into when the bath is done.",
+    "B0FQP6G43F": "Long sleeves, a button front and striped satin with feather trim, cut for the cold end of the year."
   }
 }

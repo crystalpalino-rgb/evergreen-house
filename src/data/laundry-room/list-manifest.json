@@ -1,10 +1,10 @@
 {
   "list_name": "Laundry Room",
-  "list_status": "Crystal's pool grown by the December 24 wiring batch: 31 pieces on the page. The first eleven were read live on Amazon on 2026-12-18 and 2026-12-19 (the Molly's Suds wool dryer balls) and the TIPGO pods and dryer sheet holder on 2026-12-24; twenty more joined on 2026-12-24 from curation/wiring-batch-2026-12-24c (every fit row except the KALIDI tote B09ZL7TYSY, held for Crystal); the Vtopmart pod set stays parked off the page",
-  "page_item_count": 31,
-  "page_total_usd": 1295.22,
+  "list_status": "Crystal's pool grown by the December 24 wiring batches: 35 pieces on the page. The first eleven were read live on Amazon on 2026-12-18 and 2026-12-19 (the Molly's Suds wool dryer balls) and the TIPGO pods and dryer sheet holder on 2026-12-24; twenty more joined on 2026-12-24 from curation/wiring-batch-2026-12-24c (every fit row except the KALIDI tote B09ZL7TYSY, held for Crystal); four more from the second-pass read of the same batch joined on 2026-12-24 (the checkered runner, the 24x16 framed squirrel print, the two glass jars and the mini brush and dustpan); the Vtopmart pod set stays parked off the page",
+  "page_item_count": 35,
+  "page_total_usd": 1421.18,
   "verified": "2026-12-24",
-  "source": "/home/team/shared/curation/laundry-room-reread-2026-12-18.csv (live read of 2026-12-18, mobile and desktop product pages, buy box price); the tenth piece from /home/team/shared/curation/laundry-room-2026-12/replacement-tenth-2026-12-19.md (live read of 2026-12-19); the eleventh piece from /home/team/shared/curation/wiring-batch-2026-12-24b (live read of 2026-12-24); twenty pieces from /home/team/shared/curation/wiring-batch-2026-12-24c (live read of 2026-12-24)",
+  "source": "/home/team/shared/curation/laundry-room-reread-2026-12-18.csv (live read of 2026-12-18, mobile and desktop product pages, buy box price); the tenth piece from /home/team/shared/curation/laundry-room-2026-12/replacement-tenth-2026-12-19.md (live read of 2026-12-19); the eleventh piece from /home/team/shared/curation/wiring-batch-2026-12-24b (live read of 2026-12-24); twenty pieces from /home/team/shared/curation/wiring-batch-2026-12-24c (live read of 2026-12-24); four pieces from /home/team/shared/curation/wiring-batch-2026-12-24c second-pass read (live read of 2026-12-24)",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -13,9 +13,9 @@
     "price_source": "buy box price on the live product page, read twice where the figure moved by more than a dollar"
   },
   "summary": {
-    "verified": 31,
-    "meets_star_and_buy_box_gates": 31,
-    "usable_on_page": 31,
+    "verified": 35,
+    "meets_star_and_buy_box_gates": 35,
+    "usable_on_page": 35,
     "held": 1
   },
   "items": [
@@ -688,6 +688,94 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/614-eXmCIhL._AC_UF894,1000_QL80_.jpg",
       "image_alt": "Calindiana Laundry Detergent and Fabric Softener Dispenser Set, Clear, 64 oz, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0G58HHZNT",
+      "title": "Evyhood Black and White Checkered 2x5 Easy Jute Laundry Room Rug",
+      "listing_title": "Black and White Checkered 2x5 Easy Jute Laundry Room Rug Runner, Laundry Floor Mat, Washable Non Slip Diamond Boho Carpet for Entryway, Bathroom, Kitchen, Checkerboard Modern Farmhouse Mat",
+      "brand": "Evyhood",
+      "star_rating": 4.4,
+      "review_count": 240,
+      "price": "$37.99",
+      "price_usd": 37.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B0G58HHZNT?tag=crystalcost09-20",
+      "room_fit": "laundry room, the runner in front of the machines",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81BvDcjNZ0L._AC_UF894,1000_QL80_.jpg",
+      "image_alt": "Evyhood Black and White Checkered 2x5 Easy Jute Laundry Room Rug, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0HDSBWXYF",
+      "title": "YFvrPt Squirrel Laundry Room Wall Art, Vintage Animal, 24x16 Framed",
+      "listing_title": "Squirrel Laundry Room Wall Art Vintage Animal Bathroom Decor 24x16 Framed",
+      "brand": "YFvrPtYourFavoritePainting",
+      "star_rating": 4.7,
+      "review_count": 156,
+      "price": "$41.99",
+      "price_usd": 41.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B0HDSBWXYF?tag=crystalcost09-20",
+      "room_fit": "laundry room, the wall over the folding surface",
+      "gate_status": "pass",
+      "flags": [
+        "size_price_delta"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71jcxGqIRZL._AC_UF894,1000_QL80_.jpg",
+      "image_alt": "YFvrPt Squirrel Laundry Room Wall Art, Vintage Animal, 24x16 Framed, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B07Y7JQ66R",
+      "title": "Marbelous Set of 2 Glass Storage Jars with Lid, 2 Liter, Airtight",
+      "listing_title": "Set of 2 Glass Jar with Lid (2 Liter) | Airtight Glass Storage Cookie Jar for Flour, Pasta, Candy, Dog Treats, Snacks & More | Glass Organization Canisters for Kitchen & Pantry | 68 Ounces",
+      "brand": "Marbelous",
+      "star_rating": 4.7,
+      "review_count": 1607,
+      "price": "$32.99",
+      "price_usd": 32.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "Only 6 left in stock - order soon.",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B07Y7JQ66R?tag=crystalcost09-20",
+      "room_fit": "laundry room, the shelf over the machines",
+      "gate_status": "pass",
+      "flags": [
+        "low_stock_6_left"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/61moQd0JPVL._AC_UF894,1000_QL80_.jpg",
+      "image_alt": "Marbelous Set of 2 Glass Storage Jars with Lid, 2 Liter, Airtight, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B01C2NNZSG",
+      "title": "Full Circle Tiny Team Mini Compact Brush and Dustpan Set, White",
+      "listing_title": "Full Circle Tiny Team, Mini Compact Brush & Dustpan Set, White",
+      "brand": "FULLCIRCLE",
+      "star_rating": 4.6,
+      "review_count": 6930,
+      "price": "$12.99",
+      "price_usd": 12.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B01C2NNZSG?tag=crystalcost09-20",
+      "room_fit": "laundry room, the folding surface",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/61AX+2J0ntL._AC_UF894,1000_QL80_.jpg",
+      "image_alt": "Full Circle Tiny Team Mini Compact Brush and Dustpan Set, White, from our Laundry Room list at Evergreen House"
     }
   ]
 }
