@@ -2,9 +2,9 @@
   "list_name": "Pantry Organization Ideas",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/56861249GMTD",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 13,
-  "verified": "2026-12-23",
-  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 1 further piece added on 2026-12-09 from curation/wiring-batch-2026-12-09 (OXO Good Grips POP Container Set, 10 Piece), read live that day; 2 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day; 1 further piece added on 2026-12-16 from curation/wiring-batch-2026-12-16 (Zevro Indispensable Dry Food Dispenser, Dual Control, Silver), read live that day and moved here from /room/pantry by the owner's instruction; 1 further piece added on 2026-12-17 from curation/wiring-batch-2026-12-17 (Wildone Airtight Food Storage Containers with Lids, 14 Piece Set), read live that day; the Wildone Airtight Food Storage Containers with Lids, 14 Piece Set (B089LL8PTJ) trimmed off the page on 2026-12-19 to hold the page at twelve, its record parked in curation/pantry-organization-2026-12/trim-pantry-backup-2026-12-19.json; 1 further piece added on 2026-12-23 from curation/wiring-batch-2026-12-23 (Progressive ProKeeper Baker's Airtight Canister Set, 6 Piece, Black Latches), read live that day",
+  "list_item_count": 12,
+  "verified": "2026-12-16",
+  "source": "live Amazon product pages read on 2026-12-05, plain urllib with a desktop user agent, no browser; price read from the buy box price to pay accessibility label and confirmed against the same buy box whole and fraction digits on the same fetch; 1 further piece added on 2026-12-09 from curation/wiring-batch-2026-12-09 (OXO Good Grips POP Container Set, 10 Piece), read live that day; 2 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day; 1 further piece added on 2026-12-16 from curation/wiring-batch-2026-12-16 (Zevro Indispensable Dry Food Dispenser, Dual Control, Silver), read live that day and moved here from /room/pantry by the owner's instruction; 1 further piece added on 2026-12-17 from curation/wiring-batch-2026-12-17 (Wildone Airtight Food Storage Containers with Lids, 14 Piece Set), read live that day; the Wildone Airtight Food Storage Containers with Lids, 14 Piece Set (B089LL8PTJ) trimmed off the page on 2026-12-19 to hold the page at twelve, its record parked in curation/pantry-organization-2026-12/trim-pantry-backup-2026-12-19.json",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,9 +14,9 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 13,
-    "meets_star_and_buy_box_gates": 13,
-    "usable_on_page": 13,
+    "verified": 12,
+    "meets_star_and_buy_box_gates": 12,
+    "usable_on_page": 12,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -269,25 +269,6 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/717eCiquobL._AC_SL1500_.jpg",
       "image_alt": "Zevro Indispensable Dry Food Dispenser, Dual Control, Silver, from our Pantry Organization Ideas list at Evergreen House"
-    },
-    {
-      "asin": "B091VYKK5M",
-      "title": "Progressive ProKeeper Baker's Airtight Canister Set, 6 Piece, Black Latches",
-      "title_length": 75,
-      "star_rating": 4.7,
-      "review_count": 12020,
-      "price": "$62.99",
-      "price_usd": 62.99,
-      "currency": "USD",
-      "buy_box": true,
-      "stock_note": "Only 16 left in stock - order soon",
-      "verified": "2026-12-23",
-      "url": "https://www.amazon.com/dp/B091VYKK5M?tag=crystalcost09-20",
-      "gate_status": "pass",
-      "flags": [],
-      "appears_on_page": true,
-      "image_url": "https://m.media-amazon.com/images/I/61uIcePYHCL._AC_SL1500_.jpg",
-      "image_alt": "Progressive ProKeeper Baker's Airtight Canister Set, 6 Piece, Black Latches, from our Pantry Organization Ideas list at Evergreen House"
     }
   ]
 }

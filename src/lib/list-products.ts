@@ -255,8 +255,6 @@ const LIST_PAGES: ListPageConfig[] = [
       B08NDJNDNY: [1500, 1278],
       /* The Zevro dispenser moved here from /room/pantry on 2026-12-16. */
       B000OQGOEG: [1147, 1500],
-      /* The ProKeeper canister set, wired 2026-12-23 from the live read of that day. */
-      B091VYKK5M: [1500, 1000],
     },
   },
   {
@@ -306,8 +304,6 @@ const LIST_PAGES: ListPageConfig[] = [
       B08KXKVT4K: [1498, 1500],
       B0CRZ513SX: [1500, 1500],
       B07XGKZ2RC: [590, 1500],
-      /* The Veken shower caddy, wired 2026-12-23 from the live read of that day. */
-      B0H1WR8NSM: [1500, 1500],
     },
   },
   {
@@ -437,7 +433,6 @@ const LIST_PAGES: ListPageConfig[] = [
       "B07QXC72NK",
       "B07NP8R47X",
       "B0CJ6FXSQD",
-      "B01G1Y42H0",
     ],
     imageSize: {
       B0C4PRH1NT: [1500, 1430],
@@ -453,8 +448,6 @@ const LIST_PAGES: ListPageConfig[] = [
       B07QXC72NK: [1459, 1343],
       B07NP8R47X: [1500, 1491],
       B0CJ6FXSQD: [1427, 1342],
-      /* The Command broom and mop grippers, wired 2026-12-23 from the live read of that day. */
-      B01G1Y42H0: [1487, 1500],
     },
   },
   {

@@ -2,9 +2,9 @@
   "list_name": "New Year, Organized Home: Home Organization Finds for a Fresh Start",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/1C0RC9SUR9SST",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 14,
-  "verified": "2026-12-23",
-  "source": "live Amazon product pages re-read on 2026-12-09 in a browser; 3 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day; 1 further piece added on 2026-12-23 from curation/wiring-batch-2026-12-23 (Command Broom and Mop Grippers, 2 Pack, White), read live that day",
+  "list_item_count": 11,
+  "verified": "2026-12-15",
+  "source": "live Amazon product pages re-read on 2026-12-09 in a browser; 3 further piece(s) added on 2026-12-12 from curation/wiring-batches-3-4-5-2026-12, read live in a browser that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -14,9 +14,9 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 14,
-    "meets_star_and_buy_box_gates": 14,
-    "usable_on_page": 14,
+    "verified": 11,
+    "meets_star_and_buy_box_gates": 11,
+    "usable_on_page": 11,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -283,25 +283,6 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/71b6PIPBjML._AC_SL1500_.jpg",
       "image_alt": "AASLOB 100 Envelopes Money Saving Challenge Binder, Pink, from our January Reset list at Evergreen House"
-    },
-    {
-      "asin": "B01G1Y42H0",
-      "title": "Command Broom and Mop Grippers, 2 Pack, White",
-      "title_length": 45,
-      "star_rating": 4.7,
-      "review_count": 39491,
-      "price": "$8.59",
-      "price_usd": 8.59,
-      "currency": "USD",
-      "buy_box": true,
-      "stock_note": "In Stock",
-      "verified": "2026-12-23",
-      "url": "https://www.amazon.com/dp/B01G1Y42H0?tag=crystalcost09-20",
-      "gate_status": "pass",
-      "flags": [],
-      "appears_on_page": true,
-      "image_url": "https://m.media-amazon.com/images/I/71YN1naDXGL._AC_SL1500_.jpg",
-      "image_alt": "Command Broom and Mop Grippers, 2 Pack, White, from our January Reset list at Evergreen House"
     }
   ]
 }

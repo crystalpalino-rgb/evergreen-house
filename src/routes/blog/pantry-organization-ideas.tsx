@@ -162,7 +162,6 @@ const PROSE_NAMES: Record<string, string> = {
   B07QXC72NK: "the glass jars",
   B08NDJNDNY: "the CHEFSTORY containers",
   B000OQGOEG: "the countertop dispenser",
-  B091VYKK5M: "the ProKeeper canisters",
 };
 const proseName = (item: ManifestItem) => PROSE_NAMES[item.asin] ?? item.title;
 
@@ -175,8 +174,8 @@ const OPEN_PROSE = [
 ];
 
 const WHY_PARAGRAPHS = [
-  `A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding ${withArticle(NEXT_WORD)} organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you ${COUNT_WORD} pieces that each fix a specific blind spot than twenty that mostly rearrange it.`,
-  `Six of the ${COUNT_WORD} are utility first, and I am not going to pretend otherwise. The can rack is chrome wire, the turntables and the three container sets are clear plastic, the jar rack is black steel. Only the bamboo risers, the white metal door rack, the white and grey spice shelf and the glass jars sit quietly in a warm room. I am not going to tell you a can dispenser is a beautiful object either. What I will tell you is that a pantry where every jar is visible at a glance reads calm in a way a styled shelf never does, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday.`,
+  `A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding ${withArticle(NEXT_WORD)} organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you twelve pieces that each fix a specific blind spot than twenty that mostly rearrange it.`,
+  "Six of the twelve are utility first, and I am not going to pretend otherwise. The can rack is chrome wire, the turntables and the three container sets are clear plastic, the jar rack is black steel. Only the bamboo risers, the white metal door rack, the white and grey spice shelf and the glass jars sit quietly in a warm room. I am not going to tell you a can dispenser is a beautiful object either. What I will tell you is that a pantry where every jar is visible at a glance reads calm in a way a styled shelf never does, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday.",
 ];
 
 const CHECKS_PARAGRAPHS = [
@@ -213,8 +212,6 @@ const FIND_NOTES: Record<string, string> = {
     "Fourteen airtight containers and twenty four labels in one box, which means the shelf can be named the day the order arrives. This is the set for the person who wants the whole pantry matched at once rather than one jar at a time, and at $25.26 it is the least expensive of the container sets here. It is clear plastic rather than glass, which is the honest choice for the cupboard nobody sees.",
   B000OQGOEG:
     "A countertop dispenser with two compartments and a dial for each, for the cereal and the oats you pour every morning. It keeps them dry and within reach, which is the point, and it sits on the counter rather than behind a door. Silver, and nobody is going to call it beautiful, but two dials mean the oats stop living in a bag with a clip on it, and at $24.49 it earns its place by being used twice a day.",
-  B091VYKK5M:
-    "Black-latched airtight canisters that turn the pantry shelf into one matched, readable row.",
 };
 
 const LAST_PARAGRAPHS = [
