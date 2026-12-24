@@ -199,7 +199,7 @@ const SMALL_THINGS_TOTAL =
   priceOf("B0188PM1VY") + priceOf("B01MEFCY88") + priceOf("B07CS733HB") + priceOf("B0DXT26K3L");
 
 const BLOG_TITLE = `${COUNT_WORD_CAP} Pieces That Take the Laundry Off the Floor`;
-const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} laundry room pieces read live on ${DATE_BREAKDOWN}, ${usd(TOTAL_USD)} together: two hampers, a slim cart, a drying rack, wool dryer balls, an oak folding surface, a shelf over the machines and a holder for the pods and dryer sheets.`;
+const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} laundry room pieces read live: ${DATE_BREAKDOWN}, ${usd(TOTAL_USD)} together: two hampers, a slim cart, a drying rack, wool dryer balls, an oak folding surface, a shelf over the machines and a holder for the pods and dryer sheets.`;
 const DEK = `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live on Amazon: ${DATE_BREAKDOWN}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`;
 
 const OPENING = [
@@ -288,7 +288,7 @@ const FIRST_PARAGRAPHS = [
 ];
 
 const WHERE_HEADING = "Where it all lives";
-const CLOSING = `Prices and ratings above were read on Amazon on ${DATE_BREAKDOWN} and can change. The pieces on the page will be re-read before the next season turns.`;
+const CLOSING = `Prices and ratings above were read on Amazon: ${DATE_BREAKDOWN}, and can change. The pieces on the page will be re-read before the next season turns.`;
 
 const breadcrumbItems = [
   { label: "Home", href: "/" },
@@ -541,7 +541,7 @@ function LaundryRoomPost() {
                 {GUIDE_LABEL}
               </a>
               .{" "}
-              {`${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, read on ${WINDOW_SHORT}: ${FIRST_DAY_WORD} pieces on ${FIRST_MONTH_DAY} and the wool dryer balls on ${LAST_MONTH_DAY}.`}
+              {`${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live: ${DATE_BREAKDOWN}.`}
             </p>
           </section>
 
