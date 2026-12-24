@@ -438,60 +438,93 @@ function Prose({ lines }: { lines: string[] }) {
   );
 }
 
-/** One piece: the manifest's facts, the draft's note, and its own product page. */
-function FindCard({ find, index }: { find: ManifestItem; index: number }) {
+/** One piece: the manifest's facts, the listing photo, the draft's note and its
+    own product page. The photo is the listing image the manifest carries, the
+    same one /small-bathroom-organization shows on its card, so the two pages
+    cannot disagree about the piece. */
+function FindCard({
+  find,
+  index,
+  wide = false,
+}: {
+  find: ManifestItem;
+  index: number;
+  /** The odd card in a section: it takes the full row, photo beside the text. */
+  wide?: boolean;
+}) {
   const productHref = listProductPath(LIST_PAGE.smallBathroom, find.asin);
   const note = FIND_NOTES[find.asin] ?? CARD_LINES[find.asin] ?? "";
   return (
     <div
       id={`find-${find.asin}`}
-      className="rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
+      className={`flex flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+        wide ? "sm:col-span-2 sm:flex-row" : ""
+      }`}
     >
-      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
-        {`${index}. ${find.title}`}
-      </h3>
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {find.star_rating !== null && (
-          <>
-            <RatingStars rating={find.star_rating} />
-            <span className="text-sm text-warm-gray">
-              {find.review_count === null
-                ? "Review count not shown on the listing"
-                : `${find.review_count.toLocaleString("en-US")} ratings`}
-            </span>
-          </>
-        )}
-        <span className="text-sm font-semibold text-terracotta">
-          {find.price}
-        </span>
-      </div>
-      <p className="mt-1 text-xs text-taupe">
-        {`Verified ${verifiedDayLabel(find.verified)}`}
-      </p>
-      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
-        {note}
-      </p>
-      <a
-        href={productHref ?? LIST_PAGE.smallBathroom}
-        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
-      >
-        View this piece
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width={13}
-          height={13}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+      {find.image_url && (
+        <div
+          className={`shrink-0 bg-soft-white ${
+            wide ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72" : "aspect-square w-full"
+          }`}
         >
-          <line x1="5" y1="12" x2="19" y2="12" />
-          <polyline points="12 5 19 12 12 19" />
-        </svg>
-      </a>
+          <img
+            src={find.image_url}
+            alt={find.image_alt ?? find.title}
+            width={1000}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain p-4"
+          />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+          {`${index}. ${find.title}`}
+        </h3>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {find.star_rating !== null && (
+            <>
+              <RatingStars rating={find.star_rating} />
+              <span className="text-sm text-warm-gray">
+                {find.review_count === null
+                  ? "Review count not shown on the listing"
+                  : `${find.review_count.toLocaleString("en-US")} ratings`}
+              </span>
+            </>
+          )}
+          <span className="text-sm font-semibold text-terracotta">
+            {find.price}
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-taupe">
+          {`Verified ${verifiedDayLabel(find.verified)}`}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+          {note}
+        </p>
+        <a
+          href={productHref ?? LIST_PAGE.smallBathroom}
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+        >
+          View this piece
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={13}
+            height={13}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }
@@ -504,7 +537,11 @@ function SmallBathroomPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        {/* The article column runs at max-w-5xl (owner, 2026-12-24: at
+            max-w-3xl the column read at under half the screen and the product
+            cards sat in a narrow text list). The prose keeps its own measure
+            through the paragraph styling; the card grid uses the full width. */}
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -567,23 +604,31 @@ function SmallBathroomPost() {
             />
           </div>
 
-          {PIECE_SECTIONS.map((section) => (
-            <section key={section.heading} className="mt-12">
-              <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-                {section.heading}
-              </h2>
-              {section.intro ? <Prose lines={[section.intro]} /> : null}
-              <div className="mt-6 space-y-8">
-                {section.asins.map((asin) => {
-                  const find = BY_ASIN.get(asin);
-                  if (!find) return null;
-                  const index =
-                    CARDS.findIndex((item) => item.asin === asin) + 1;
-                  return <FindCard key={asin} find={find} index={index} />;
-                })}
-              </div>
-            </section>
-          ))}
+          {PIECE_SECTIONS.map((section) => {
+            const items = section.asins
+              .map((asin) => BY_ASIN.get(asin))
+              .filter((find): find is ManifestItem => Boolean(find));
+            return (
+              <section key={section.heading} className="mt-12">
+                <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                  {section.heading}
+                </h2>
+                {section.intro ? <Prose lines={[section.intro]} /> : null}
+                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                  {items.map((find, i) => (
+                    <FindCard
+                      key={find.asin}
+                      find={find}
+                      index={
+                        CARDS.findIndex((item) => item.asin === find.asin) + 1
+                      }
+                      wide={items.length % 2 === 1 && i === items.length - 1}
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">

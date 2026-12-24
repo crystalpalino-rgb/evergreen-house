@@ -70,22 +70,43 @@ function PieceLines({ pieces }: { pieces: DeepSection["pieces"] }) {
  */
 const CHECKED_MONTHS_TOKEN = "{{checked_months}}";
 
-function fillCopy(text: string, verifiedMonths?: string | null): string {
-  if (!text.includes(CHECKED_MONTHS_TOKEN)) return text;
-  return text
-    .split(CHECKED_MONTHS_TOKEN)
-    .join(verifiedMonths ?? "the month each card was read");
+/**
+ * Fills the tokens a page passes in ({{count}}, {{review_min}} and the like,
+ * read off that page's own cards) and the shared {{checked_months}} token. A
+ * page that passes no tokens renders its copy exactly as written.
+ */
+function fillCopy(
+  text: string,
+  verifiedMonths?: string | null,
+  tokens?: Record<string, string>,
+): string {
+  let out = text;
+  if (out.includes(CHECKED_MONTHS_TOKEN)) {
+    out = out
+      .split(CHECKED_MONTHS_TOKEN)
+      .join(verifiedMonths ?? "the month each card was read");
+  }
+  if (tokens) {
+    for (const [key, value] of Object.entries(tokens)) {
+      const token = `{{${key}}}`;
+      if (out.includes(token)) out = out.split(token).join(value);
+    }
+  }
+  return out;
 }
 
 export function DeepSections({
   page,
   verifiedMonths,
+  tokens,
   className = "",
 }: {
   /** The page path the copy is keyed by, e.g. "/stocking-stuffers". */
   page: string;
   /** The months the page's own cards were read in, for {{checked_months}}. */
   verifiedMonths?: string | null;
+  /** Card facts read off the page's own cards, keyed by token name. */
+  tokens?: Record<string, string>;
   className?: string;
 }) {
   const sections = getDeepSections(page);
@@ -100,14 +121,14 @@ export function DeepSections({
             className={index === 0 ? undefined : "mt-12"}
           >
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              {fillCopy(section.heading, verifiedMonths)}
+              {fillCopy(section.heading, verifiedMonths, tokens)}
             </h2>
             {section.paragraphs?.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
                 className="mt-5 text-lg leading-relaxed text-warm-gray"
               >
-                {fillCopy(paragraph, verifiedMonths)}
+                {fillCopy(paragraph, verifiedMonths, tokens)}
               </p>
             ))}
             {section.checklist && section.checklist.length > 0 && (

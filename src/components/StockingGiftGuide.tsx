@@ -6,6 +6,7 @@ import { PrintableDownload } from "~/components/PrintableDownload";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import { trackAffiliateClick } from "~/lib/analytics";
 import { cardPrice, cardVerifiedMonths } from "~/lib/card-copy";
+import { countWord, countWordCap } from "~/lib/count-words";
 import { SITE_URL } from "~/lib/schema";
 import type {
   StorefrontList,
@@ -135,12 +136,19 @@ export type GuideCrumb = { label: string; href: string };
 export type GuideRelated = {
   heading: string;
   body: string;
-  links: { label: string; href: string; line: string }[];
+  links: { label: string; href: string; line: string; image?: string }[];
 };
 
 export type StockingGuide = {
   /** The page's own path, for the canonical and the schema. */
   pagePath: string;
+  /**
+   * A wider content column with tighter section spacing (owner, 2026-12-24).
+   * The editorial January pages (pantry, closet) read at max-w-7xl so the
+   * page does not leave 350 to 500px of blank on each side; every page that
+   * does not pass it keeps the max-w-5xl column it shipped with.
+   */
+  wideColumn?: boolean;
   /** Small caps line above the h1. Defaults to "Gift Guide". */
   eyebrow?: string;
   /** The crumb above this page. Defaults to the Stocking Stuffers hub; pass null for none. */
@@ -547,6 +555,35 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
       .filter((item): item is ManifestItem => Boolean(item)),
   }));
   const cards = sections ? sections.flatMap((entry) => entry.items) : pageCards;
+  /* The card facts the long-form editorial copy below may quote, read off the
+     cards this page renders so a sentence in that copy can never disagree with
+     the grid above it (owner decision 113; the pantry count fix, 2026-12-24).
+     Only the pages whose deep-section copy carries a token use them. */
+  const ratedCards = cards.filter(
+    (item): item is ManifestItem & { review_count: number } =>
+      item.review_count !== null,
+  );
+  const cardDates = cards
+    .map((item) => item.verified)
+    .filter((iso) => /^\d{4}-\d{2}-\d{2}$/.test(iso))
+    .sort();
+  const cardPrices = cards
+    .map((item) => Number(item.price_usd))
+    .filter((value) => Number.isFinite(value));
+  const cardTokens: Record<string, string> = {
+    count: countWord(cards.length),
+    Count: countWordCap(cards.length),
+    review_min: ratedCards.length
+      ? Math.min(...ratedCards.map((item) => item.review_count)).toLocaleString("en-US")
+      : "",
+    review_max: ratedCards.length
+      ? Math.max(...ratedCards.map((item) => item.review_count)).toLocaleString("en-US")
+      : "",
+    price_min: cardPrices.length ? `$${Math.min(...cardPrices).toFixed(2)}` : "",
+    price_max: cardPrices.length ? `$${Math.max(...cardPrices).toFixed(2)}` : "",
+    read_first: verifiedLabel(cardDates[0], guide.verifiedDateLabel),
+    read_last: verifiedLabel(cardDates[cardDates.length - 1], guide.verifiedDateLabel),
+  };
   // When every card was read on one date the footer keeps the page's own date.
   // A page that took one piece in a later pass points at the card instead.
   const readDates = new Set(
@@ -563,6 +600,19 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
     sections || readDates.size > 1
       ? cards.map((item) => item.verified)
       : undefined;
+
+  /* Owner, 2026-12-24: the editorial January pages pass wideColumn, which
+     widens the column to the room pages' max-w-7xl and trims the gaps between
+     sections. Every other page keeps exactly the column it shipped with. */
+  const wide = guide.wideColumn === true;
+  const columnClass = wide
+    ? "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+    : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
+  const blockClass = wide ? "mt-6" : "mt-10";
+  const gapClass = wide ? "mt-8" : "mt-12";
+  const ruleClass = wide
+    ? "border-t border-beige/30 pt-6"
+    : "border-t border-beige/30 pt-8";
 
   /**
    * The months this page's own cards were read in, derived from the cards, so
@@ -618,8 +668,8 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   return (
     <main>
       <Breadcrumbs items={breadcrumbItems} />
-      <div className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className={`bg-cream ${wide ? "py-6 sm:py-8" : "py-8 sm:py-12"}`}>
+        <div className={columnClass}>
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               {guide.eyebrow ?? "Gift Guide"}
@@ -641,8 +691,8 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                   decoding="async"
                   className={
                     customHero
-                      ? "mt-8 w-full rounded-2xl object-cover"
-                      : "mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                      ? `${wide ? "mt-6" : "mt-8"} w-full rounded-2xl object-cover`
+                      : `${wide ? "mt-6" : "mt-8"} aspect-[3/1] w-full rounded-2xl object-cover`
                   }
                   style={
                     customHero
@@ -652,7 +702,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                 />
               </picture>
             ) : null}
-            <p className="mt-7 text-lg leading-relaxed text-warm-gray">
+            <p className={`${wide ? "mt-5" : "mt-7"} text-lg leading-relaxed text-warm-gray`}>
               {copy.intro}
             </p>
           </header>
@@ -675,7 +725,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
 
           {/* The list card comes first: one name, one line, one link out. */}
           {guide.list ? (
-            <section className="mt-10">
+            <section className={blockClass}>
               <StorefrontListCard
                 list={guide.list}
                 level={2}
@@ -697,7 +747,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               />
             ))
           ) : (
-            <section className="mt-10">
+            <section className={blockClass}>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {cards.map((item) => (
                   <GiftCard
@@ -719,7 +769,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               saying how the two sit together, then the card. It stays below the
               grid so the page never opens on two cards. */}
           {guide.secondList ? (
-            <section className="mt-12 border-t border-beige/30 pt-8">
+            <section className={`${gapClass} ${ruleClass}`}>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe">
                 A second list
               </p>
@@ -748,13 +798,14 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
           <DeepSections
             page={guide.pagePath}
             verifiedMonths={checkedMonths}
-            className="border-t border-beige/30 pt-8"
+            tokens={cardTokens}
+            className={`border-t border-beige/30 ${wide ? "pt-6" : "pt-8"}`}
           />
 
           {/* The page's one disclosure, when the page puts it at the foot
               instead of in the header. Same component, same date logic. */}
           {guide.disclosurePlacement === "footer" ? (
-            <div className="mt-12 border-t border-beige/30 pt-6">
+            <div className={`${gapClass} border-t border-beige/30 pt-6`}>
               <AmazonDisclosure
                 variant="inline"
                 checked={guide.verifiedDate}
@@ -763,11 +814,11 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             </div>
           ) : null}
 
-          <p className="mt-12 border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe">
+          <p className={`${gapClass} border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe`}>
             {`Prices and ratings above were read on Amazon on ${readOn} and can change.`}
           </p>
           {guide.related ? (
-            <section className="mt-12 border-t border-beige/30 pt-8">
+            <section className={`${gapClass} ${ruleClass}`}>
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {guide.related.heading}
               </h2>
@@ -778,17 +829,34 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                 {guide.related.links.map((link) => (
                   <li
                     key={link.href}
-                    className="rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10"
+                    className="overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10"
                   >
-                    <a
-                      href={link.href}
-                      className="font-serif text-lg font-semibold text-warm-dark underline-offset-4 hover:text-burgundy hover:underline"
-                    >
-                      {link.label}
-                    </a>
-                    <p className="mt-1 text-sm leading-relaxed text-warm-gray">
-                      {link.line}
-                    </p>
+                    {/* A related card carries its own photo when the page
+                        supplies one (owner, 2026-12-24: the pantry and closet
+                        cards were text only, with an empty bottom half). A link
+                        with no photo renders exactly as it did before. */}
+                    {link.image ? (
+                      <img
+                        src={link.image}
+                        alt={link.label}
+                        width={800}
+                        height={450}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    ) : null}
+                    <div className="p-5">
+                      <a
+                        href={link.href}
+                        className="font-serif text-lg font-semibold text-warm-dark underline-offset-4 hover:text-burgundy hover:underline"
+                      >
+                        {link.label}
+                      </a>
+                      <p className="mt-1 text-sm leading-relaxed text-warm-gray">
+                        {link.line}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>
