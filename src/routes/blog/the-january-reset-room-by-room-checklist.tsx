@@ -1,10 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { ChecklistSignup } from "~/components/ChecklistSignup";
 import { generateStaticMetadata } from "~/lib/seo";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import postData from "~/data/blog/january-reset-room-by-room-checklist.json";
+import organizedHomeManifest from "~/data/new-year-organized-home/list-manifest.json";
+import organizedHomeCardCopy from "~/data/new-year-organized-home/card-copy.json";
+import mealPrepManifest from "~/data/meal-prep-kitchen-reset/list-manifest.json";
+import mealPrepCardCopy from "~/data/meal-prep-kitchen-reset/card-copy.json";
+import smallSpaceManifest from "~/data/small-space-home-fitness/list-manifest.json";
+import smallSpaceCardCopy from "~/data/small-space-home-fitness/card-copy.json";
+import wellnessManifest from "~/data/wellness-at-home/list-manifest.json";
+import wellnessCardCopy from "~/data/wellness-at-home/card-copy.json";
 
 /**
  * Blog post: "The January Reset: A Room-by-Room Checklist for a Calmer Home".
@@ -18,12 +28,21 @@ import postData from "~/data/blog/january-reset-room-by-room-checklist.json";
  * section title renders as a heading in her exact words.
  *
  * The page is live at its URL now and enters the Journal index by itself on its
- * date, through src/lib/blog-schedule.ts. It is an essay, so it carries no
- * products, no affiliate links and no affiliate disclosure.
+ * date, through src/lib/blog-schedule.ts.
  *
- * The checklist capture slot at the foot of the post is the same component
- * /seasonal renders (src/components/ChecklistSignup.tsx), which is where the
- * owner's Kit form will drop in.
+ * Product cards added 2026-12-24 (Crystal's ask): the post names four January
+ * Reset lists in its closing section, so below her copy sit the live cards of
+ * those four lists, in the order she names them. Every figure (title, stars,
+ * review count, price, verified date) is read off each list's list-manifest.json
+ * and every card line off its card-copy.json, the same files the list pages
+ * render, so no card here can disagree with the page it points at. Each card
+ * links to its own /product/<slug> page through listProductPath (the tagged
+ * Amazon button lives there), so the post carries no bare Amazon link. One
+ * AmazonDisclosure sits before the first shoppable link.
+ *
+ * The checklist capture slot is the same component /seasonal renders
+ * (src/components/ChecklistSignup.tsx). It sits after her copy and before the
+ * disclosure and the cards, as on the other companion posts.
  */
 
 interface PostData {
@@ -109,6 +128,110 @@ function withNamedLinks(text: string) {
   return nodes;
 }
 
+/* ---------------------------------------------------------------------------
+   The four January Reset lists the post's closing section names, in the order
+   it names them. Every figure and every card line comes from the same
+   manifest and card-copy files each list page renders, gated the same way, so
+   a card here cannot disagree with the card on its list page. Counts are
+   derived from the cards, never typed.
+   ------------------------------------------------------------------------- */
+
+type ListManifestItem = {
+  asin: string;
+  title: string;
+  star_rating: number | null;
+  review_count: number | null;
+  price: string;
+  price_usd: number;
+  buy_box: boolean;
+  verified: string;
+  appears_on_page: boolean;
+};
+
+type ListManifest = { items: ListManifestItem[] };
+type ListCardCopy = { cards: Record<string, string> };
+
+/** The star gate every list page applies. */
+const MIN_STARS = 4.3;
+
+type PostCard = ListManifestItem & { note: string; href: string };
+type CardGroup = { heading: string; pagePath: string; cards: PostCard[] };
+
+function buildGroup(
+  heading: string,
+  pagePath: string,
+  manifest: ListManifest,
+  cardCopy: ListCardCopy,
+): CardGroup {
+  const cards = manifest.items
+    .filter(
+      (item) =>
+        item.appears_on_page &&
+        item.buy_box &&
+        (item.star_rating === null || item.star_rating >= MIN_STARS),
+    )
+    .map((item) => {
+      const note = cardCopy.cards[item.asin];
+      if (!note) {
+        throw new Error(
+          `January Reset post: no card line for ASIN ${item.asin} on ${pagePath}`,
+        );
+      }
+      const href = listProductPath(pagePath, item.asin);
+      if (!href) {
+        throw new Error(
+          `January Reset post: ASIN ${item.asin} has no product page on ${pagePath}`,
+        );
+      }
+      return { ...item, note, href };
+    });
+  if (cards.length === 0) {
+    throw new Error(`January Reset post: no live cards on ${pagePath}`);
+  }
+  return { heading, pagePath, cards };
+}
+
+const CARD_GROUPS: CardGroup[] = [
+  buildGroup(
+    "Organized Home",
+    LIST_PAGE.januaryReset,
+    organizedHomeManifest as unknown as ListManifest,
+    organizedHomeCardCopy as unknown as ListCardCopy,
+  ),
+  buildGroup(
+    "Meal Prep Kitchen Reset",
+    LIST_PAGE.mealPrep,
+    mealPrepManifest as unknown as ListManifest,
+    mealPrepCardCopy as unknown as ListCardCopy,
+  ),
+  buildGroup(
+    "Small-Space Home Fitness",
+    LIST_PAGE.smallSpace,
+    smallSpaceManifest as unknown as ListManifest,
+    smallSpaceCardCopy as unknown as ListCardCopy,
+  ),
+  buildGroup(
+    "Wellness at Home",
+    LIST_PAGE.wellness,
+    wellnessManifest as unknown as ListManifest,
+    wellnessCardCopy as unknown as ListCardCopy,
+  ),
+];
+
+/** Every card on the post, in the post's order, for the one disclosure. */
+const ALL_CARDS = CARD_GROUPS.flatMap((group) => group.cards);
+
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** "December 9, 2026" from the manifest's "YYYY-MM-DD" verified date. */
+function verifiedDayLabel(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
+}
+
 const breadcrumbItems = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
@@ -161,6 +284,88 @@ export const Route = createFileRoute(
   },
   component: JanuaryResetPost,
 });
+
+/** Rating stars - same markup and styling as the other companion posts. */
+function RatingStars({ rating }: { rating: number }) {
+  return (
+    <div className="flex items-center gap-1">
+      <span className="text-xs font-medium text-warm-dark">{rating}</span>
+      <div className="flex" aria-hidden="true">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <svg
+            key={i}
+            xmlns="http://www.w3.org/2000/svg"
+            width={12}
+            height={12}
+            viewBox="0 0 24 24"
+            fill={i < Math.round(rating) ? "#C9B99A" : "none"}
+            stroke="#C9B99A"
+            strokeWidth={1.5}
+          >
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        ))}
+      </div>
+      <span className="sr-only">{rating} out of 5 stars</span>
+    </div>
+  );
+}
+
+/** One piece: the manifest's facts, its card line, and its own product page. */
+function FindCard({ card, index }: { card: PostCard; index: number }) {
+  return (
+    <div
+      id={`find-${card.asin}`}
+      className="rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
+    >
+      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+        {`${index}. ${card.title}`}
+      </h3>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+        {card.star_rating !== null && (
+          <>
+            <RatingStars rating={card.star_rating} />
+            <span className="text-sm text-warm-gray">
+              {card.review_count === null
+                ? "Review count not shown on the listing"
+                : `${card.review_count.toLocaleString("en-US")} ratings`}
+            </span>
+          </>
+        )}
+        <span className="text-sm font-semibold text-terracotta">
+          {card.price}
+        </span>
+      </div>
+      <p className="mt-1 text-xs text-taupe">
+        {`Verified ${verifiedDayLabel(card.verified)}`}
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+        {card.note}
+      </p>
+      <a
+        href={card.href}
+        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+      >
+        View this piece
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width={13}
+          height={13}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
+    </div>
+  );
+}
 
 function JanuaryResetPost() {
   /* The last section is the one that names the January Reset page and the four
@@ -250,14 +455,41 @@ function JanuaryResetPost() {
             )}
           </section>
 
+          {/* January Reset checklist signup, at the break after her copy and
+              before the disclosure and the shoppable cards (the pattern the
+              other companion posts use, owner decision 133). */}
+          <div className="mt-12">
+            <ChecklistSignup />
+          </div>
+
+          {/* The post's single Amazon disclosure, before the first shoppable
+              link on the page. The cards carry no second one. */}
+          <div className="mt-10 border-t border-beige/30 pt-5">
+            <AmazonDisclosure
+              variant="inline"
+              dates={ALL_CARDS.map((card) => card.verified)}
+            />
+          </div>
+
+          {CARD_GROUPS.map((group) => (
+            <section key={group.heading} className="mt-12">
+              <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                {group.heading}
+              </h2>
+              <div className="mt-6 space-y-8">
+                {group.cards.map((card, i) => (
+                  <FindCard key={card.asin} card={card} index={i + 1} />
+                ))}
+              </div>
+            </section>
+          ))}
+
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
           />
         </div>
       </article>
-
-      <ChecklistSignup />
     </main>
   );
 }
