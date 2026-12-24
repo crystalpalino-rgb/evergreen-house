@@ -50,9 +50,8 @@ const HERO_ALT =
 const HERO_WIDTH = 1600;
 const HERO_HEIGHT = 900;
 
-/** The date every card on this page was read: December 5, 2026. */
+/** Fallback read date, used only if a card ever carries none of its own. */
 const VERIFIED_DATE = "2026-12-05";
-const VERIFIED_DATE_LABEL = "December 5, 2026";
 
 /** House gates: 4.3 stars or better, a live buy box, no padding. */
 const MIN_STARS = 4.3;
@@ -127,6 +126,50 @@ const CARDS = manifest.items
     return { ...item, copy: line };
   });
 
+/** The card count and the total, summed from the cards, never typed. */
+const PIECE_COUNT = CARDS.length;
+const PIECE_TOTAL = CARDS.reduce((sum, item) => sum + item.price_usd, 0);
+const PIECE_TOTAL_LABEL = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+}).format(PIECE_TOTAL);
+
+/** The count in words, filled from the cards, never typed into the copy file. */
+const COUNT_WORDS = [
+  "Zero", "One", "Two", "Three", "Four", "Five", "Six",
+  "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+];
+const COUNT_WORD = COUNT_WORDS[PIECE_COUNT] ?? String(PIECE_COUNT);
+
+/** The dates the cards were actually read, read off the cards themselves. */
+const VERIFIED_DATES = [...new Set(CARDS.map((item) => item.verified))].sort();
+
+function dateLabel(iso: string): string {
+  const date = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+const VERIFIED_LABEL = VERIFIED_DATES.map(dateLabel).join(" and ");
+const VERIFIED_LATEST = VERIFIED_DATES[VERIFIED_DATES.length - 1] ?? VERIFIED_DATE;
+
+/** Fills the copy's tokens from the cards (owner decision 113). */
+function fill(text: string): string {
+  return text
+    .replaceAll("{count_word}", COUNT_WORD)
+    .replaceAll("{count_word_lower}", COUNT_WORD.toLowerCase())
+    .replaceAll("{total}", PIECE_TOTAL_LABEL)
+    .replaceAll("{verified}", VERIFIED_LABEL);
+}
+
+const SEO_TITLE = fill(copy.seo_title);
+const SEO_DESCRIPTION = fill(copy.seo_description);
+
 /** The list card: her own storefront list, on this page's own line. */
 const LIST_CARD = { ...SMALL_BATHROOM_LIST, line: copy.list_card.line };
 
@@ -139,7 +182,7 @@ const pageSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: copy.page_title,
-  description: copy.seo_description,
+  description: SEO_DESCRIPTION,
   inLanguage: "en-US",
   numberOfItems: CARDS.length,
   image: `${SITE_URL}${HERO_JPG}`,
@@ -157,8 +200,8 @@ const pageSchema = {
 export const Route = createFileRoute("/small-bathroom-organization")({
   head: () => {
     const seo = generateStaticMetadata(
-      copy.seo_title,
-      copy.seo_description,
+      SEO_TITLE,
+      SEO_DESCRIPTION,
       PAGE_PATH,
       {
         image: HERO_JPG,
@@ -256,7 +299,7 @@ function OrganizerCard({
           </span>
         </div>
         <p className="mt-1 text-xs text-taupe">
-          {`Verified ${VERIFIED_DATE_LABEL}`}
+          {`Verified ${dateLabel(item.verified)}`}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
           {item.copy.editorial_line}
@@ -323,10 +366,10 @@ function SmallBathroomOrganizationPage() {
             </picture>
             {copy.intro.map((paragraph) => (
               <p
-                key={paragraph}
+                key={fill(paragraph)}
                 className="mt-7 text-lg leading-relaxed text-warm-gray"
               >
-                {paragraph}
+                {fill(paragraph)}
               </p>
             ))}
           </header>
@@ -334,10 +377,10 @@ function SmallBathroomOrganizationPage() {
           {/* The eight pieces, in the manifest's order. */}
           <section className="mt-12 border-t border-beige/30 pt-10">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              {copy.grid_heading}
+              {fill(copy.grid_heading)}
             </h2>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
-              {copy.grid_line}
+              {fill(copy.grid_line)}
             </p>
             <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {CARDS.map((item) => (
@@ -354,11 +397,11 @@ function SmallBathroomOrganizationPage() {
 
           {/* The page's single Amazon Associates disclosure, at the bottom. */}
           <div className="mt-12 border-t border-beige/30 pt-6">
-            <AmazonDisclosure variant="inline" checked={VERIFIED_DATE} />
+            <AmazonDisclosure variant="inline" checked={VERIFIED_LATEST} />
           </div>
 
           <p className="mt-4 text-xs italic leading-relaxed text-taupe">
-            {`Prices and ratings above were read on Amazon on ${VERIFIED_DATE_LABEL} and can change.`}
+            {`Prices and ratings above were read on Amazon on ${VERIFIED_LABEL} and can change.`}
           </p>
 
           <script
