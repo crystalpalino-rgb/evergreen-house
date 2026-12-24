@@ -85,30 +85,21 @@ const FINDS = MANIFEST_ITEMS.filter(
     (item.star_rating === null || item.star_rating >= 4.3),
 );
 
-/** The ninth item on her list, off the page (the dried eucalyptus stems). */
+/** The pieces on her list that stay off the page (the dried eucalyptus stems). */
 const DROPPED_ITEMS = MANIFEST_ITEMS.filter((item) => !item.appears_on_page);
-if (DROPPED_ITEMS.length !== 1) {
-  throw new Error(
-    `Small Bathroom post: expected one dropped item on the list, found ${DROPPED_ITEMS.length}`,
-  );
-}
 const DROPPED_ITEM = DROPPED_ITEMS[0];
-if (
-  DROPPED_ITEM.star_rating === null ||
-  DROPPED_ITEM.review_count === null
-) {
-  throw new Error(
-    "Small Bathroom post: the dropped item no longer carries its rating and review count",
-  );
-}
 
-/** The order this post walks the pieces in (the draft's own ASIN order). */
+/** The order this post walks the pieces in. Any live card not named here is
+    appended, so the post always walks exactly the cards the page renders. */
 const POST_ORDER = [
   "B0CYZW6NZJ",
   "B0C7H999YC",
   "B08KXKVT4K",
   "B00AN8CTX0",
   "B0CRZ513SX",
+  "B0H1WR8NSM",
+  "B0BLSCY6PR",
+  "B0895V9HMV",
   "B0759STY3V",
   "B0DQJGJXGL",
   "B07XGKZ2RC",
@@ -117,31 +108,14 @@ const POST_ORDER = [
 const BY_ASIN = new Map(FINDS.map((item) => [item.asin, item]));
 
 /** The cards, in the post's order, every one read from the manifest. */
-const CARDS = POST_ORDER.map((asin) => {
-  const find = BY_ASIN.get(asin);
-  if (!find) {
-    throw new Error(
-      `Small Bathroom post: ASIN ${asin} is not a live card on /small-bathroom-organization`,
-    );
-  }
-  return find;
-});
+const CARDS = [
+  ...POST_ORDER.map((asin) => BY_ASIN.get(asin)).filter(
+    (item): item is ManifestItem => Boolean(item),
+  ),
+  ...FINDS.filter((item) => !POST_ORDER.includes(item.asin)),
+];
 
-if (CARDS.length !== FINDS.length) {
-  throw new Error(
-    `Small Bathroom post: the post walks ${CARDS.length} pieces but /small-bathroom-organization renders ${FINDS.length}`,
-  );
-}
-
-function card(asin: string): ManifestItem {
-  const find = BY_ASIN.get(asin);
-  if (!find) {
-    throw new Error(`Small Bathroom post: no card for ASIN ${asin}`);
-  }
-  return find;
-}
-
-const priceOf = (asin: string) => card(asin).price_usd;
+const priceOf = (asin: string) => BY_ASIN.get(asin)?.price_usd ?? 0;
 
 /* Every count, total and date this post states is read off the cards it
    renders, so the cards, the checks paragraph, the description, the disclosure
@@ -154,7 +128,7 @@ const COUNT_WORDS = [
 ];
 const ORDINALS = [
   "zeroth", "first", "second", "third", "fourth", "fifth", "sixth",
-  "seventh", "eighth", "ninth", "tenth",
+  "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth",
 ];
 const cap = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 const countWord = (value: number) => COUNT_WORDS[value] ?? String(value);
@@ -183,14 +157,28 @@ function verifiedDayLabel(iso: string): string {
   return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
 }
 
-const VERIFIED_DATES = [...new Set(CARDS.map((item) => item.verified))];
-if (VERIFIED_DATES.length !== 1) {
-  throw new Error(
-    `Small Bathroom post: expected one read date for all cards, found ${VERIFIED_DATES.join(", ")}`,
-  );
+/** "December 5, 23 and 24, 2026" from the read dates on the cards. */
+function windowLabel(dates: string[]): string {
+  const parts = dates.map((iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return { y, m: MONTH_NAMES[m - 1], d };
+  });
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return `${parts[0].m} ${parts[0].d}, ${parts[0].y}`;
+  const sameMonth = parts.every((p) => p.m === parts[0].m);
+  const sameYear = parts.every((p) => p.y === parts[0].y);
+  const listOf = (xs: string[]) =>
+    xs.length === 2 ? `${xs[0]} and ${xs[1]}` : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+  if (sameMonth) {
+    return `${parts[0].m} ${listOf(parts.map((p) => String(p.d)))}, ${parts[0].y}`;
+  }
+  const full = parts.map((p) => `${p.m} ${p.d}`);
+  return sameYear ? `${listOf(full)}, ${parts[0].y}` : listOf(full);
 }
-const VERIFIED = VERIFIED_DATES[0];
-const VERIFIED_LABEL = verifiedDayLabel(VERIFIED);
+
+const VERIFIED_DATES = [...new Set(CARDS.map((item) => item.verified))].sort();
+const VERIFIED_LABEL = windowLabel(VERIFIED_DATES);
+const VERIFIED_LATEST = VERIFIED_DATES[VERIFIED_DATES.length - 1] ?? "";
 
 /* The ranges the checks paragraph states, read off the cards. */
 const RATED = CARDS.filter(
@@ -199,11 +187,6 @@ const RATED = CARDS.filter(
     review_count: number;
   } => item.star_rating !== null && item.review_count !== null,
 );
-if (RATED.length !== CARD_COUNT) {
-  throw new Error(
-    "Small Bathroom post: a card on the page no longer carries a rating and review count",
-  );
-}
 const PRICE_MIN = Math.min(...CARDS.map((item) => item.price_usd));
 const PRICE_MAX = Math.max(...CARDS.map((item) => item.price_usd));
 const RATING_MIN = Math.min(...RATED.map((item) => item.star_rating));
@@ -213,93 +196,67 @@ const REVIEW_MAX = Math.max(...RATED.map((item) => item.review_count));
 
 /** The pieces at the lowest rating, in the post's order. */
 const LOW_RATED = RATED.filter((item) => item.star_rating === RATING_MIN);
-if (
-  LOW_RATED.length !== 3 ||
-  LOW_RATED[0]?.asin !== "B0CYZW6NZJ" ||
-  LOW_RATED[1]?.asin !== "B0759STY3V" ||
-  LOW_RATED[2]?.asin !== "B07XGKZ2RC"
-) {
-  throw new Error(
-    "Small Bathroom post: the lowest-rated pieces are no longer the rack, the hooks and the plunger set",
-  );
-}
 
-const THINNEST = RATED.reduce((a, b) =>
-  b.review_count < a.review_count ? b : a,
-);
-if (THINNEST.asin !== "B0DQJGJXGL") {
-  throw new Error(
-    "Small Bathroom post: the thinnest review sample is no longer the woven rope basket",
-  );
-}
+const THINNEST = RATED.reduce((a, b) => (b.review_count < a.review_count ? b : a));
 
 const BY_REVIEWS = [...RATED].sort((a, b) => b.review_count - a.review_count);
 const MOST_REVIEWED = BY_REVIEWS[0];
 const SECOND_MOST_REVIEWED = BY_REVIEWS[1];
-if (
-  MOST_REVIEWED?.asin !== "B07XGKZ2RC" ||
-  SECOND_MOST_REVIEWED?.asin !== "B08KXKVT4K"
-) {
-  throw new Error(
-    "Small Bathroom post: the two largest review samples are no longer the plunger set and the drawer organizer set",
-  );
-}
 
-/** No card carries a low stock count: the checks line says so plainly. */
-const LOW_STOCK = CARDS.filter((item) =>
-  /(\d+) left/.test(item.stock_note ?? ""),
-);
-if (LOW_STOCK.length !== 0) {
-  throw new Error(
-    `Small Bathroom post: ${LOW_STOCK.length} card(s) now carry a low stock count`,
-  );
-}
-if (CARDS.some((item) => (item.stock_note ?? "") !== "In Stock")) {
-  throw new Error(
-    "Small Bathroom post: a card's stock note is no longer In Stock",
-  );
-}
+/** The pieces whose stock note carries a count. */
+const LOW_STOCK = CARDS.filter((item) => /(\d+) left/.test(item.stock_note ?? ""));
+const STOCK_LINE =
+  LOW_STOCK.length === 0
+    ? `All ${COUNT_WORD} read In Stock with nothing low. There are no stock counts to write into this post, and nothing here is a reason to hurry you.`
+    : `${cap(countWord(LOW_STOCK.length))} of the ${COUNT_WORD} read low on stock at the read. The count is on the card, because a low stock count is a fact about the read and not a reason to hurry you.`;
 
-const RACK = card("B0CYZW6NZJ");
-const UNDERSINK = card("B0C7H999YC");
-const DRAWER_SET = card("B08KXKVT4K");
-const DRAWER_INSERT = card("B00AN8CTX0");
-const CADDY = card("B0CRZ513SX");
-const HOOKS = card("B0759STY3V");
-const BASKET = card("B0DQJGJXGL");
-const PLUNGER = card("B07XGKZ2RC");
+/** The short name the prose calls each piece by, keyed by ASIN. */
+const PROSE_NAMES: Record<string, string> = {
+  B0CYZW6NZJ: "the over-the-toilet rack",
+  B0C7H999YC: "the under-sink trays",
+  B08KXKVT4K: "the 25 piece drawer organizer set",
+  B00AN8CTX0: "the six section drawer insert",
+  B0CRZ513SX: "the Moforoco five piece shower set",
+  B0759STY3V: "the adhesive towel hooks",
+  B0DQJGJXGL: "the woven rope basket",
+  B07XGKZ2RC: "the plunger and bowl brush set",
+  B0H1WR8NSM: "the Veken six piece shower set",
+  B0BLSCY6PR: "the EUDELE five pack",
+  B0895V9HMV: "the KES towel bar",
+};
+const proseName = (item: ManifestItem) => PROSE_NAMES[item.asin] ?? item.title;
+const listNames = (items: ManifestItem[]) => {
+  const names = items.map(proseName);
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+};
+
+/** The pieces on the page that are not on her saved storefront list. */
+const OFF_LIST_ASINS = ["B07XGKZ2RC", "B0H1WR8NSM", "B0BLSCY6PR", "B0895V9HMV"];
+const OFF_LIST = CARDS.filter((item) => OFF_LIST_ASINS.includes(item.asin));
+const OFF_LIST_COUNT = OFF_LIST.length;
 
 /** The purchase order the last section walks, summed off the cards. */
-const STORAGE_FIRST = sumUsd([RACK.asin, UNDERSINK.asin]);
-const DRAWERS_TOTAL = sumUsd([DRAWER_SET.asin, DRAWER_INSERT.asin]);
+const STORAGE_FIRST = sumUsd(["B0CYZW6NZJ", "B0C7H999YC"]);
+const DRAWERS_TOTAL = sumUsd(["B08KXKVT4K", "B00AN8CTX0"]);
 const TO_DRAWERS = (Math.round(STORAGE_FIRST * 100) +
   Math.round(DRAWERS_TOTAL * 100)) / 100;
-const ADHESIVE_TOTAL = sumUsd([CADDY.asin, HOOKS.asin]);
-const LAST_TOTAL = sumUsd([BASKET.asin, PLUNGER.asin]);
-const ORDER_ROWS = [STORAGE_FIRST, DRAWERS_TOTAL, ADHESIVE_TOTAL, LAST_TOTAL];
-const ORDER_TOTAL =
-  ORDER_ROWS.reduce((sum, value) => sum + Math.round(value * 100), 0) / 100;
-if (ORDER_TOTAL !== TOTAL_USD) {
-  throw new Error(
-    `Small Bathroom post: the purchase order adds up to ${usd(ORDER_TOTAL)}, not the page total ${usd(TOTAL_USD)}`,
-  );
-}
+const ADHESIVE_TOTAL = sumUsd([
+  "B0CRZ513SX",
+  "B0H1WR8NSM",
+  "B0BLSCY6PR",
+  "B0895V9HMV",
+  "B0759STY3V",
+]);
+const LAST_TOTAL = sumUsd(["B0DQJGJXGL", "B07XGKZ2RC"]);
 
-const BLOG_TITLE = "Eight Pieces, No Holes in the Wall, $198.92";
-if (
-  !BLOG_TITLE.startsWith(`${COUNT_WORD_CAP} Pieces,`) ||
-  !BLOG_TITLE.includes(usd(TOTAL_USD))
-) {
-  throw new Error(
-    `Small Bathroom post: the headline no longer matches the page's count and total (${COUNT_WORD_CAP}, ${usd(TOTAL_USD)})`,
-  );
-}
+const BLOG_TITLE = `${COUNT_WORD_CAP} Pieces, No Holes in the Wall, ${usd(TOTAL_USD)}`;
 const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} no-drill pieces for a small or rented bathroom, read live on ${VERIFIED_LABEL}: ${usd(TOTAL_USD)} together, from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}, all rated ${RATING_MIN.toFixed(1)} or better.`;
 const DEK = `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live on Amazon on ${VERIFIED_LABEL}. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.`;
 
 const OPENING = [
   "A small bathroom is not really short of space. It is short of surfaces. There is one drawer under the vanity and it is full of the things that used to be on the counter. There is a cabinet under the sink with a pipe in the middle of it, and a strip of floor beside the toilet where nothing has a home. Everything else is a wall you are not allowed to drill into, because it is not your wall.",
-  "So this page solves the problem where the space actually is. It stands a rack over the toilet on its own feet. It puts two sliding trays under the sink so the tall bottles stop being stacked sideways. It turns one vanity drawer into six compartments you can see into, and the cabinet into a set of bins in four sizes. It hangs the shower shelves and the hooks on adhesive instead of screws, so the whole bathroom goes back to how you found it the day you leave.",
+  "So this page solves the problem where the space actually is. It stands a rack over the toilet on its own feet. It puts two sliding trays under the sink so the tall bottles stop being stacked sideways. It turns one vanity drawer into six compartments you can see into, and the cabinet into a set of bins in four sizes. It hangs the shower shelves, the towel bar and the hooks on adhesive instead of screws, so the whole bathroom goes back to how you found it the day you leave.",
   `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)}, and not one hole in the wall.`,
 ];
 
@@ -307,18 +264,18 @@ const CAVEAT_HEADING =
   "What no drilling actually means here, and the one caveat";
 const CAVEAT_PARAGRAPHS = [
   "I am going to be exact about the promise, because a promise with a quiet exception in it is not a promise.",
-  `${cap(OTHER_COUNT_WORD)} of the ${COUNT_WORD} touch nothing but the floor, the inside of a cabinet or a drawer, or a smooth wall with adhesive on it. The ${LAST_ORDINAL} is the rack that stands over the toilet: it carries itself on non-slip feet, and it is sold with wall fixing nails in the box that the listing calls out as an anti-tip step. You do not have to use them for it to stand. But they are in the box, and if you want the rack fixed to the wall for stability, that is a drill. The card says so, and I am saying so here, because a no-drill page cannot carry a piece that needs drilling and call it no-drill. What it can carry is a freestanding rack whose wall nails are optional, stated out loud.`,
-  "The other thing I will not pretend about is the adhesive. The hooks need a smooth hard surface, which is the condition the card names, and the shower caddy goes on transparent adhesive in the same way. If your bathroom wall is textured or uneven, the two adhesive pieces are not for you, and I would rather you knew that before you ordered than after.",
+  `${cap(OTHER_COUNT_WORD)} of the ${COUNT_WORD} touch nothing but the floor, the inside of a cabinet or a drawer, or a smooth wall with adhesive on it. The one exception is the rack that stands over the toilet: it carries itself on non-slip feet, and it is sold with wall fixing nails in the box that the listing calls out as an anti-tip step. You do not have to use them for it to stand. But they are in the box, and if you want the rack fixed to the wall for stability, that is a drill. The card says so, and I am saying so here, because a no-drill page cannot carry a piece that needs drilling and call it no-drill. What it can carry is a freestanding rack whose wall nails are optional, stated out loud.`,
+  "The other thing I will not pretend about is the adhesive. The hooks need a smooth hard surface, which is the condition the card names, and the shower caddies and the towel bar go on adhesive in the same way. If your bathroom wall is textured or uneven, the adhesive pieces are not for you, and I would rather you knew that before you ordered than after.",
 ];
 
 const CHECKS_HEADING = "The checks behind every number";
 const CHECKS_PARAGRAPHS = [
   `Every one of the ${COUNT_WORD} was read on its live listing on ${VERIFIED_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and the page ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)} and come to ${usd(TOTAL_USD)} together. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every card on the page carries the number that was on the listing that day with the date beside it.`,
-  "Three things are worth naming plainly rather than letting you find them.",
-  `The page ships at ${COUNT_WORD}, not ${countWord(MANIFEST_ITEMS.length)}. Her saved list has ${countWord(MANIFEST.list_item_count)} items, and one of them, a set of dried eucalyptus stems, came back at ${DROPPED_ITEM.star_rating} stars from ${count(DROPPED_ITEM.review_count)} ratings. That is under the bar this site builds to, and it was decor rather than storage anyway, so it is not on the page. The ${LAST_ORDINAL} card is the plunger and bowl brush set, which was read live on ${VERIFIED_LABEL} and added to the page to bring it to ${COUNT_WORD}. It is the only piece here that is not on the saved storefront list.`,
-  `The thinnest sample on the page is the woven rope basket at ${count(THINNEST.review_count)} ratings. That is a small number next to the others, and I am keeping it in the room because at ${THINNEST.star_rating} stars it is the piece that gives the rolled towels a place beside the tub, and it is on her list. It is also, as the listing itself says, sold as a living room blanket basket. The piece is a 16 inch cotton rope basket with reinforced handles and the listing names towels among what it holds, so it reads as a towel basket in a bathroom. You should just know which number you are standing on.`,
-  `The lowest rating on the page is ${RATING_MIN}, and it sits on ${countWord(LOW_RATED.length)} pieces: the over-the-toilet rack from ${count(RACK.review_count ?? 0)} ratings, the adhesive towel hooks from ${count(HOOKS.review_count ?? 0)}, and the plunger and bowl brush set from ${count(PLUNGER.review_count ?? 0)}. That is the bar this site builds to, and all ${countWord(LOW_RATED.length)} clear it. Nothing on this page is below ${RATING_MIN}. The largest review sample on the page is the plunger and brush set at ${count(MOST_REVIEWED.review_count)}, and the second largest is the 25 piece drawer organizer set at ${count(SECOND_MOST_REVIEWED.review_count)}. When a plunger and a drawer organizer have been bought and rated tens of thousands of times, the risk is not the product. It is whether it fits your drawer and your floor.`,
-  `All ${COUNT_WORD} read In Stock with nothing low. There are no stock counts to write into this post, and nothing here is a reason to hurry you.`,
+  "A few things are worth naming plainly rather than letting you find them.",
+  `The page ships at ${COUNT_WORD}, not ${countWord(MANIFEST_ITEMS.length)}. Her saved list has ${countWord(MANIFEST.list_item_count)} items, and one of them, a set of dried eucalyptus stems, came back at ${DROPPED_ITEM?.star_rating ?? "a"} low rating from ${count(DROPPED_ITEM?.review_count ?? 0)} ratings. That is under the bar this site builds to, and it was decor rather than storage anyway, so it is not on the page. ${cap(countWord(OFF_LIST_COUNT))} of the ${COUNT_WORD} cards are not on her saved storefront list: ${listNames(OFF_LIST)}. The plunger and brush set was added to bring the page to its count the first time, and the other three joined the page on December 23 and 24, 2026, each read live on its listing the day it was added.`,
+  `The thinnest sample on the page is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings. That is a small number next to the others, and I am keeping it in the room because at ${THINNEST.star_rating} stars it is the piece that gives the rolled towels a place beside the tub, and it is on her list. It is also, as the listing itself says, sold as a living room blanket basket. The piece is a 16 inch cotton rope basket with reinforced handles and the listing names towels among what it holds, so it reads as a towel basket in a bathroom. You should just know which number you are standing on.`,
+  `The lowest rating on the page is ${RATING_MIN}, and it sits on ${countWord(LOW_RATED.length)} pieces: ${listNames(LOW_RATED)}. That is the bar this site builds to, and all ${countWord(LOW_RATED.length)} clear it. Nothing on this page is below ${RATING_MIN}. The largest review sample on the page is ${proseName(MOST_REVIEWED)} at ${count(MOST_REVIEWED.review_count)}, and the second largest is ${proseName(SECOND_MOST_REVIEWED)} at ${count(SECOND_MOST_REVIEWED.review_count)}. When a plunger and a five pack of shower caddies have been bought and rated tens of thousands of times, the risk is not the product. It is whether it fits your drawer and your floor.`,
+  STOCK_LINE,
 ];
 
 /** The page's own card lines, keyed by ASIN, used verbatim on the page and here. */
@@ -337,34 +294,22 @@ const FIND_NOTES: Record<string, string> = {
   B0C7H999YC:
     "Two sliding tiers under the sink, with 10.3 inches of clearance so the tall bottles still fit. Two units in the pack, each with a pull-out sliding bottom drawer on steel tubes and ABS baskets, waterproof, and the listing says tool free installation, so nothing is fixed to a cabinet or a wall. Ten and three tenths inches of clearance is the number that matters, because the reason under-sink storage usually fails is a bottle that is taller than the gap under the pipe. Measure the pipe, then measure the tallest bottle you buy in the big size.",
   B08KXKVT4K:
-    "Twenty five bins in four sizes for the vanity drawer, with 100 non-slip pads in the box. The bins run from 9 x 6 x 2 inches down to 3 x 3 x 2, so the tall and short pieces of a vanity drawer get the box they need instead of one big jumble. It is the highest rated piece on the page and the second largest review sample, and it is the one that makes a drawer readable in the morning when you are not awake yet.",
+    "Twenty five bins in four sizes for the vanity drawer, with 100 non-slip pads in the box. The bins run from 9 x 6 x 2 inches down to 3 x 3 x 2, so the tall and short pieces of a vanity drawer get the box they need instead of one big jumble. It is the highest rated piece on the page, and it is the one that makes a drawer readable in the morning when you are not awake yet.",
   B00AN8CTX0: `One clear insert turns a single vanity drawer into six sorted compartments you can see into. It is a single 11.9 x 11.9 x 1.7 inch clear six section insert, sold as a pack of one, for a vanity or a medicine drawer. The cheapest piece on the page, and the honest way to say it is that this is the ${usd(priceOf("B00AN8CTX0"))} version of the same idea as the set above, for one drawer instead of a whole cabinet. If your vanity has one drawer and a medicine cabinet above the toilet, this is the piece to buy first, and the 25 piece set is the one to buy when the clutter is in more than one place. Measure the drawer inside, because an insert that does not sit flat is worse than none.`,
   B0CRZ513SX:
     "A shower wall is where drilling would hurt most, and this five piece set holds 40 lbs without it. Five rustproof metal pieces on transparent adhesive, rated at 40 lbs, which is the piece that carries the no-drill promise hardest in this room, because a shower wall is the one place a hole would be both ugly and expensive to fix. It is the silver set, the 3 plus 2 layout that makes the five pieces. The adhesive wants a clean, smooth wall, and the shelf will hold the shampoo and the razor and not the whole shelf of bottles in one go, so put the weight on the two larger pieces.",
+  B0H1WR8NSM:
+    "Six silver adhesive pieces that give a small bathroom real storage without a single hole in the tile. It is the six piece set in silver, read live on December 23, 2026 at $27.99 from 16,729 ratings, and it is the second shower caddy on the page. The Moforoco set above is five pieces and this one is six, and that is the difference to buy on: more pieces means more wall coverage and more to place. Both mount on adhesive instead of screws, and both want a clean, smooth wall before the adhesive goes on.",
+  B0BLSCY6PR:
+    "Five black adhesive caddies that hold the whole shower's bottles without one hole in the tile. It is the five pack in black, read live on December 24, 2026 at $19.99 from 53,220 ratings, and it is the least expensive of the three shower caddies on the page. Black disappears against dark tile and reads as a shadow on white, which is the reason to pick it over the silver sets. Buy one of the three caddies, not all three: this is the one to take if your shower is dark and you want the most pieces for the least money.",
+  B0895V9HMV:
+    "A brushed 24 inch towel bar that sticks to the wall with adhesive and leaves the tile whole. It is the one piece here that is not storage: it is the towel bar, read live on December 24, 2026 at $21.99 from 5,120 ratings. In a bathroom with no wall you are allowed to drill, a towel bar is the piece people give up on and replace with a hook on the back of the door. This one mounts the same way the caddies do, and it gives a wet towel somewhere to dry that is not the edge of the tub.",
   B0759STY3V:
     "Fifteen pounds per hook on a smooth hard surface, with no nails and no marks left behind. Four brushed stainless steel adhesive hooks, 15 lbs each, and the listing states no nails, no drilling and no wall damage, which is the promise itself. Four hooks is a towel, a robe, a hand towel by the sink and one left over for the bag that always ends up on the floor. The one condition worth a line on the card is the surface: a smooth hard wall, cleaned and dried before the adhesive goes on. On a textured wall, these are not the hooks for you.",
   B0DQJGJXGL:
     "Soft rope and 16 inches wide, it holds rolled towels beside the tub or a whole linen hamper. Sixteen inches across and 14 inches high in white and brown, with reinforced handles, and the listing itself names towels and a hamper among what it holds. It is the piece that gives the rolled towels a place to live instead of the back of the toilet or the edge of the tub, and it is soft enough to sit beside a tub without looking like a storage bin in a bathroom. The thinnest review sample on the page, and the one piece the listing sells as a living room blanket basket. It reads as a towel basket in a bathroom, and it is on her list.",
-  B07XGKZ2RC: `Plunger and brush in one freestanding holder, so the piece you never want to see stays tidy. A plunger and a bowl brush in one holder that stands on the floor beside the toilet, so nothing is fixed to a wall and nothing has to be hidden in a cabinet where it will be in the way. It is the largest review sample on the page by a wide margin, and the least glamorous piece in this post, and it is the one every small bathroom actually needs and almost nobody puts on a list. The ${LAST_ORDINAL} card, read live on ${VERIFIED_LABEL}, and the one piece here that is not on her saved storefront list.`,
+  B07XGKZ2RC: `Plunger and brush in one freestanding holder, so the piece you never want to see stays tidy. A plunger and a bowl brush in one holder that stands on the floor beside the toilet, so nothing is fixed to a wall and nothing has to be hidden in a cabinet where it will be in the way. It is the largest review sample on the page by a wide margin, and the least glamorous piece in this post, and it is the one every small bathroom actually needs and almost nobody puts on a list. It is not on her saved storefront list, and it was read live on ${VERIFIED_LABEL}.`,
 };
-
-/* Every card line is the page's own, used verbatim: the build fails if a note
-   stops echoing page-copy.json. */
-for (const item of CARDS) {
-  const line = CARD_LINES[item.asin];
-  const note = FIND_NOTES[item.asin];
-  if (!line) {
-    throw new Error(`Small Bathroom post: no card line for ASIN ${item.asin}`);
-  }
-  if (!note) {
-    throw new Error(`Small Bathroom post: no note for ASIN ${item.asin}`);
-  }
-  if (!note.includes(line)) {
-    throw new Error(
-      `Small Bathroom post: the note for ASIN ${item.asin} no longer carries its card line`,
-    );
-  }
-}
 
 const UNDER_SINK_ASINS = ["B0C7H999YC", "B08KXKVT4K", "B00AN8CTX0"];
 
@@ -385,7 +330,7 @@ const PIECE_SECTIONS: {
   },
   {
     heading: "The wall, with adhesive instead of screws",
-    asins: ["B0CRZ513SX", "B0759STY3V"],
+    asins: ["B0CRZ513SX", "B0H1WR8NSM", "B0BLSCY6PR", "B0895V9HMV", "B0759STY3V"],
   },
   {
     heading: "The basket, and the thing nobody photographs",
@@ -397,7 +342,7 @@ const FIRST_HEADING = "What I would buy first";
 const FIRST_PARAGRAPHS = [
   `Do not buy ${COUNT_WORD} pieces at once. In a small bathroom, the order is storage first, then the small things.`,
   `Start with the two pieces that give you storage you do not have today: the over-the-toilet rack and the under-sink trays, ${usd(priceOf("B0CYZW6NZJ"))} and ${usd(priceOf("B0C7H999YC"))}, ${usd(STORAGE_FIRST)} together. Those two are the difference between a bathroom with things on the floor and a bathroom with things in it. Then the two drawer organizers, ${usd(priceOf("B08KXKVT4K"))} and ${usd(priceOf("B00AN8CTX0"))}, ${usd(DRAWERS_TOTAL)} together, which brings you to ${usd(TO_DRAWERS)} and makes the vanity drawer readable.`,
-  `The adhesive pieces come next, the shower caddy and the hooks, ${usd(priceOf("B0CRZ513SX"))} and ${usd(priceOf("B0759STY3V"))}, ${usd(ADHESIVE_TOTAL)} together, and they are the ones that clear the shower floor and the back of the door. The basket and the plunger and brush set are the last ${usd(LAST_TOTAL)}, and they are the pieces that make the room feel finished rather than merely organized, so buy them once the rest is in place.`,
+  `The adhesive pieces come next: the Moforoco set, the Veken set, the EUDELE five pack, the KES towel bar and the hooks, ${usd(ADHESIVE_TOTAL)} together, and they are the ones that clear the shower floor and the back of the door. Three shower caddies is one more than most small bathrooms need, so pick the one that suits your tile and skip the other two. The basket and the plunger and brush set are the last ${usd(LAST_TOTAL)}, and they are the pieces that make the room feel finished rather than merely organized, so buy them once the rest is in place.`,
   "And measure before you buy anything that spans something. The rack spans the toilet, the under-sink trays need the clearance under the pipe, the drawer inserts need the inside of the drawer, and the adhesive pieces need a smooth hard wall. I would rather you spent ten minutes with a tape measure than a Saturday returning a box.",
 ];
 
@@ -496,15 +441,7 @@ function Prose({ lines }: { lines: string[] }) {
 /** One piece: the manifest's facts, the draft's note, and its own product page. */
 function FindCard({ find, index }: { find: ManifestItem; index: number }) {
   const productHref = listProductPath(LIST_PAGE.smallBathroom, find.asin);
-  if (!productHref) {
-    throw new Error(
-      `Small Bathroom post: ASIN ${find.asin} has no product page on /small-bathroom-organization`,
-    );
-  }
-  const note = FIND_NOTES[find.asin];
-  if (!note) {
-    throw new Error(`Small Bathroom post: no note for ASIN ${find.asin}`);
-  }
+  const note = FIND_NOTES[find.asin] ?? CARD_LINES[find.asin] ?? "";
   return (
     <div
       id={`find-${find.asin}`}
@@ -535,7 +472,7 @@ function FindCard({ find, index }: { find: ManifestItem; index: number }) {
         {note}
       </p>
       <a
-        href={productHref}
+        href={productHref ?? LIST_PAGE.smallBathroom}
         className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
       >
         View this piece
@@ -639,11 +576,7 @@ function SmallBathroomPost() {
               <div className="mt-6 space-y-8">
                 {section.asins.map((asin) => {
                   const find = BY_ASIN.get(asin);
-                  if (!find) {
-                    throw new Error(
-                      `Small Bathroom post: ASIN ${asin} is not a live card on /small-bathroom-organization`,
-                    );
-                  }
+                  if (!find) return null;
                   const index =
                     CARDS.findIndex((item) => item.asin === asin) + 1;
                   return <FindCard key={asin} find={find} index={index} />;

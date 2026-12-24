@@ -47,9 +47,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     /* The Small Bathroom companion post (Crystal's pick 2026-12-20: headline
        1). Eight pieces on /small-bathroom-organization, all read live on
        December 5, 2026. Gated to join the index on Monday, December 21, 2026. */
-    title: "Eight Pieces, No Holes in the Wall, $198.92",
+    title: "Eleven Pieces, No Holes in the Wall, $268.89",
     description:
-      "Eight pieces, $198.92 together, every figure read live on Amazon on December 5, 2026. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.",
+      "Eleven pieces, $268.89 together, every figure read live on Amazon on December 5, 23 and 24, 2026. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.",
     href: "/blog/small-bathroom-ideas",
     date: "December 21, 2026",
     image: "/images/small-bathroom-hero-2026-12.jpg",
@@ -73,9 +73,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     /* The Laundry Room companion post (Crystal's ruling 2026-12-19): ten
        pieces on /laundry-room, nine read on December 18, 2026 and the wool
        dryer balls on December 19, 2026. */
-    title: "Ten Pieces That Take the Laundry Off the Floor",
+    title: "Eleven Pieces That Take the Laundry Off the Floor",
     description:
-      "Ten pieces, $492.54 together, every figure read live on Amazon on December 18 and 19, 2026: nine of the pieces on December 18, the wool dryer balls on December 19. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.",
+      "Eleven pieces, $529.53 together, every figure read live on Amazon: eight on December 18, the wool dryer balls on December 19 and the pods and dryer sheet holder on December 24, 2026. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.",
     href: "/blog/laundry-room-ideas",
     date: "December 19, 2026",
     image: "/images/laundry-room-hero-2026-12.jpg",

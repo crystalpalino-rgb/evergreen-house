@@ -162,6 +162,13 @@ const PROSE_NAMES: Record<string, string> = {
   B07QXC72NK: "the glass jars",
   B08NDJNDNY: "the CHEFSTORY containers",
   B000OQGOEG: "the countertop dispenser",
+  B091VYKK5M: "the ProKeeper canisters",
+  B072N4Y9XY: "the AOZITA spice jars",
+  B00YAZMZ0E: "the expandable shelf",
+  B0B1ZN1C1T: "the VITEVER jars",
+  B08XXRMCTV: "the Talented Kitchen labels",
+  B0CZ2ZNP3Y: "the acacia lid jars",
+  B0H1C8QKG8: "the bamboo spice rack",
 };
 const proseName = (item: ManifestItem) => PROSE_NAMES[item.asin] ?? item.title;
 
@@ -174,8 +181,8 @@ const OPEN_PROSE = [
 ];
 
 const WHY_PARAGRAPHS = [
-  `A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding ${withArticle(NEXT_WORD)} organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you twelve pieces that each fix a specific blind spot than twenty that mostly rearrange it.`,
-  "Six of the twelve are utility first, and I am not going to pretend otherwise. The can rack is chrome wire, the turntables and the three container sets are clear plastic, the jar rack is black steel. Only the bamboo risers, the white metal door rack, the white and grey spice shelf and the glass jars sit quietly in a warm room. I am not going to tell you a can dispenser is a beautiful object either. What I will tell you is that a pantry where every jar is visible at a glance reads calm in a way a styled shelf never does, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday.",
+  `A pantry page can always be longer. Longer is usually worse. The moment a shelf is legible, adding ${withArticle(NEXT_WORD)} organizer stops being a solution and becomes something else to shift when you want the rice. I would rather hand you ${COUNT_WORD} pieces that each fix a specific blind spot than twenty that mostly rearrange it.`,
+  `Most of the ${COUNT_WORD} are utility first, and I am not going to pretend otherwise. The can rack is chrome wire, the turntables and the clear container sets are clear plastic, the jar rack is black steel. The bamboo risers, the white metal door rack, the white and grey spice shelf, the glass jars and the bamboo spice rack sit quietly in a warm room. I am not going to tell you a can dispenser is a beautiful object either. What I will tell you is that a pantry where every jar is visible at a glance reads calm in a way a styled shelf never does, because the styled shelf only looks that way until someone cooks. This is the version that still looks right on a Wednesday.`,
 ];
 
 const CHECKS_PARAGRAPHS = [
@@ -212,6 +219,20 @@ const FIND_NOTES: Record<string, string> = {
     "Fourteen airtight containers and twenty four labels in one box, which means the shelf can be named the day the order arrives. This is the set for the person who wants the whole pantry matched at once rather than one jar at a time, and at $25.26 it is the least expensive of the container sets here. It is clear plastic rather than glass, which is the honest choice for the cupboard nobody sees.",
   B000OQGOEG:
     "A countertop dispenser with two compartments and a dial for each, for the cereal and the oats you pour every morning. It keeps them dry and within reach, which is the point, and it sits on the counter rather than behind a door. Silver, and nobody is going to call it beautiful, but two dials mean the oats stop living in a bag with a clip on it, and at $24.49 it earns its place by being used twice a day.",
+  B091VYKK5M:
+    "Black-latched airtight canisters that turn the pantry shelf into one matched, readable row.",
+  B072N4Y9XY:
+    "Twenty four glass spice jars with labels, read live on December 24, 2026 at $22.99 from 36,715 ratings. This is the set that replaces the mismatched supermarket jars in one order: the jars are glass, the lids seal, and the labels are in the box so the shelf can be named the day it arrives. It is the largest review sample among the spice pieces here, and the one to buy first if the spice shelf is the problem.",
+  B00YAZMZ0E:
+    "An expandable cabinet shelf in bronze that widens to fit the cupboard you actually have. Read live on December 24, 2026 at $19.87 from 12,378 ratings. It does the job of the bamboo risers in a darker metal, which makes it the one for the cupboard with the darker shelves, and it is the piece that turns a tall shelf into two shorter ones without buying a new cabinet.",
+  B0B1ZN1C1T:
+    "Three 92 ounce glass jars with airtight lids, read live on December 24, 2026 at $29.99 from 823 ratings. This is the big size for the flour, the oats and the rice, in glass so you can see the level before you write the list. Three jars is the right number for a pantry that buys in bags rather than in boxes.",
+  B08XXRMCTV:
+    "A hundred and forty minimalist spice labels in black on white, read live on December 24, 2026 at $7.99 from 1,638 ratings. It is the cheapest piece on the page and the one that makes the spice jars readable from the door. Buy it after the jars, so the names fit what you actually bought.",
+  B0CZ2ZNP3Y:
+    "Three 50 ounce glass jars with acacia airtight lids, read live on December 24, 2026 at $37.99 from 521 ratings. The acacia lid is the warm detail on a shelf otherwise made of clear plastic, and the 50 ounce size is the one for the things you pour every morning. It is the middle of the list on price.",
+  B0H1C8QKG8:
+    "A two tier bamboo spice rack with a paper towel holder, read live on December 24, 2026 at $40.99 from 6 ratings. That is the smallest sample on the page, and I am saying so plainly: the rack is bamboo, it holds the spices in two tiers and the paper towels on the side, and it is the only piece here that puts the paper towels in the pantry instead of on the counter. Know which number you are standing on before you buy it.",
 };
 
 const LAST_PARAGRAPHS = [

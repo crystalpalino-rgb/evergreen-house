@@ -255,6 +255,15 @@ const LIST_PAGES: ListPageConfig[] = [
       B08NDJNDNY: [1500, 1278],
       /* The Zevro dispenser moved here from /room/pantry on 2026-12-16. */
       B000OQGOEG: [1147, 1500],
+      /* The ProKeeper canister set, wired 2026-12-23 from the live read of that day. */
+      B091VYKK5M: [1500, 1000],
+      /* Six more pantry pieces wired 2026-12-24. */
+      B072N4Y9XY: [350, 350],
+      B00YAZMZ0E: [350, 200],
+      B0B1ZN1C1T: [334, 350],
+      B08XXRMCTV: [894, 892],
+      B0CZ2ZNP3Y: [894, 979],
+      B0H1C8QKG8: [894, 894],
     },
   },
   {
@@ -304,6 +313,11 @@ const LIST_PAGES: ListPageConfig[] = [
       B08KXKVT4K: [1498, 1500],
       B0CRZ513SX: [1500, 1500],
       B07XGKZ2RC: [590, 1500],
+      /* The Veken shower caddy, wired 2026-12-23 from the live read of that day. */
+      B0H1WR8NSM: [1500, 1500],
+      /* The EUDELE five pack and the KES towel bar, wired 2026-12-24. */
+      B0BLSCY6PR: [350, 350],
+      B0895V9HMV: [350, 350],
     },
   },
   {
@@ -404,6 +418,8 @@ const LIST_PAGES: ListPageConfig[] = [
       B06Y3WVSFB: [1037, 1500],
       /* The tenth piece, wired 2026-12-19 from the live read of that day. */
       B07CS733HB: [970, 1500],
+      /* The TIPGO pods and dryer sheet holder, wired 2026-12-24. */
+      B0DXT26K3L: [894, 895],
     },
   },
   {
@@ -433,6 +449,7 @@ const LIST_PAGES: ListPageConfig[] = [
       "B07QXC72NK",
       "B07NP8R47X",
       "B0CJ6FXSQD",
+      "B01G1Y42H0",
     ],
     imageSize: {
       B0C4PRH1NT: [1500, 1430],
@@ -448,6 +465,8 @@ const LIST_PAGES: ListPageConfig[] = [
       B07QXC72NK: [1459, 1343],
       B07NP8R47X: [1500, 1491],
       B0CJ6FXSQD: [1427, 1342],
+      /* The Command broom and mop grippers, wired 2026-12-23 from the live read of that day. */
+      B01G1Y42H0: [1487, 1500],
     },
   },
   {
