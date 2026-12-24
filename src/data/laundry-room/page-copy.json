@@ -1,7 +1,7 @@
 {
   "slug": "/laundry-room",
   "source_manifest": "/home/team/shared/curation/laundry-room-2026-12/laundry-room-verification-2026-12-14.csv",
-  "verified": "2026-12-14",
+  "verified": "2026-12-24",
   "page_title": "The Laundry Room",
   "eyebrow": "Where the Week Turns Over",
   "intro": [
@@ -15,7 +15,7 @@
     "line": "One email, once a month, with the pieces that earned a second look in our own homes."
   },
   "seo_title": "Laundry Room Organization: {count_word} Pieces That Earn Their Place",
-  "seo_description": "{count_word} laundry room pieces read live on {verified}: rolling and lidded hampers, a slim cart, a gullwing drying rack, mesh wash bags, a fabric shaver, an oak countertop and a shelf over the machines.",
+  "seo_description": "{count_word} laundry room pieces read live on {verified}: rolling and lidded hampers, a slim cart, a gullwing drying rack, mesh wash bags, a fabric shaver, an oak countertop, shelves over the machines, magnetic lint bins, pod and detergent holders, a wall drying rack and an over the door ironing board.",
   "items": [
     {
       "asin": "B0F1FZYZL1",
@@ -83,6 +83,126 @@
       "title": "TIPGO 3 Pack Glass Jars and Acrylic Dryer Sheet Holder, Laundry Pods Container with Bamboo Lid and Measuring Cups",
       "editorial_line": "A three piece set with bamboo lids that lines up the laundry pods and dryer sheets on one shelf.",
       "image_alt": "TIPGO 3 Pack Glass Jars and Acrylic Dryer Sheet Holder, Laundry Pods Container with Bamboo Lid and Measuring Cups, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0B6TK767D",
+      "title": "REALINN Under Sink Organizer, L-Shaped 2 Tier, Black",
+      "editorial_line": "An L-shaped two tier pull out that fits around the sink pipes and brings the bottles under the utility sink back within reach.",
+      "image_alt": "REALINN Under Sink Organizer, L-Shaped 2 Tier, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0B6P3NGN7",
+      "title": "MONJITA Magnetic Lint Bin with Brush, White",
+      "editorial_line": "Sticks to the side of the dryer with a magnet, so lint comes off the screen and drops straight into the bin instead of onto the floor.",
+      "image_alt": "MONJITA Magnetic Lint Bin with Brush, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0FGDT2PWW",
+      "title": "Downy Unstopables In-Wash Scent Booster Beads, N. 26 Rose, 21.1 oz",
+      "editorial_line": "A scoop of rose scented beads in the wash keeps towels and sheets smelling fresh long after they leave the dryer.",
+      "image_alt": "Downy Unstopables In-Wash Scent Booster Beads, N. 26 Rose, 21.1 oz, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0B72CWNZS",
+      "title": "niziyue Magnetic Hanger Organizer, White",
+      "editorial_line": "A magnetic rack on the side of the washing machine that keeps empty hangers stacked in one place instead of tangled in the closet.",
+      "image_alt": "niziyue Magnetic Hanger Organizer, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0DCBVLMC6",
+      "title": "Minimis Magnetic Lint Bin with Lid",
+      "editorial_line": "A lidded lint bin that mounts to the dryer with a magnet, so the lint stays out of sight and off the floor.",
+      "image_alt": "Minimis Magnetic Lint Bin with Lid, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0B7KKV7VX",
+      "title": "IMPRESA Laundry Detergent Stand, 2 Pack, White",
+      "editorial_line": "Two raised stands with drip catchers keep the detergent bottles off the shelf and the mess off the wood.",
+      "image_alt": "IMPRESA Laundry Detergent Stand, 2 Pack, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0FR8DM32R",
+      "title": "Homykic Bamboo Double Tilt Out Laundry Hamper Cabinet, Espresso",
+      "editorial_line": "A bamboo cabinet that hides two full hampers behind tilt out doors, so the sorting happens inside the furniture instead of beside it.",
+      "image_alt": "Homykic Bamboo Double Tilt Out Laundry Hamper Cabinet, Espresso, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0BBLW9H6R",
+      "title": "SACREDAY Laundry Pods Holder with Hinged Lid, Green",
+      "editorial_line": "A metal pods tin with a hinged lid that stands on the shelf and keeps the pods dry and out of reach.",
+      "image_alt": "SACREDAY Laundry Pods Holder with Hinged Lid, Green, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0CBWTQLH3",
+      "title": "SUBEKYU 54 oz Laundry Detergent Dispenser, 3 Pack, White",
+      "editorial_line": "Three tall dispensers with spigots let you pour straight into the cup instead of hefting a jug off the shelf.",
+      "image_alt": "SUBEKYU 54 oz Laundry Detergent Dispenser, 3 Pack, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0BQ8Z8SZV",
+      "title": "Tajsoon 4 Bag Laundry Sorter Cart, Black",
+      "editorial_line": "Four separate bags on one rolling frame do the sorting for you, so each load is already separated by the time it reaches the machine.",
+      "image_alt": "Tajsoon 4 Bag Laundry Sorter Cart, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0FVYBY4Y4",
+      "title": "LEAPOAK Over the Washer and Dryer Storage Shelf, Black",
+      "editorial_line": "A shelf that spans the top of the washer and dryer and turns the empty gap above them into storage for baskets and bottles.",
+      "image_alt": "LEAPOAK Over the Washer and Dryer Storage Shelf, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0GJD217Z1",
+      "title": "LEAPOAK Over the Washer and Dryer Storage Shelf, White",
+      "editorial_line": "The same over the machine shelf in white, for a lighter laundry room with white appliances.",
+      "image_alt": "LEAPOAK Over the Washer and Dryer Storage Shelf, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0GHVFKJSB",
+      "title": "cocolanco 3+2 Pack Laundry Pods Containers and Dryer Sheet Holder, Black",
+      "editorial_line": "Three lidded jars for pods, powder and scent booster plus two holders for dryer sheets, all lined up in one matching set.",
+      "image_alt": "cocolanco 3+2 Pack Laundry Pods Containers and Dryer Sheet Holder, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0DGF3WJ76",
+      "title": "Vikaqi Wall Mounted Clothes Drying Rack, 32 Inch, White",
+      "editorial_line": "A fold down rack on the wall beside the dryer gives hand wash a place to air and folds flat against the wall when it is empty.",
+      "image_alt": "Vikaqi Wall Mounted Clothes Drying Rack, 32 Inch, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B00BZH4PFS",
+      "title": "Household Essentials Over the Door Ironing Board with Iron Holder, Silver",
+      "editorial_line": "Hangs over the door with the iron in its own holder, so the board stops living leaned against the wall.",
+      "image_alt": "Household Essentials Over the Door Ironing Board with Iron Holder, Silver, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0721JLHJ5",
+      "title": "Geniusidea Shirt Folding Board, Black",
+      "editorial_line": "A folding board that turns a stack of tees into a drawer of even, uniform folds in a few minutes.",
+      "image_alt": "Geniusidea Shirt Folding Board, Black, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0C4YKBLK5",
+      "title": "Shoe Washing Bag for the Washing Machine, White",
+      "editorial_line": "A zip bag that lets sneakers go through the wash with the rest of the load, with adjustable trees inside to hold their shape.",
+      "image_alt": "Shoe Washing Bag for the Washing Machine, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0993C776X",
+      "title": "JiatuA Plastic Storage Basket with Handle, Green",
+      "editorial_line": "A handled basket that carries the laundry from room to room and then sits on the shelf holding the odds and ends.",
+      "image_alt": "JiatuA Plastic Storage Basket with Handle, Green, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B086WY4N2Y",
+      "title": "ORDORA Pet Hair Remover Roller",
+      "editorial_line": "A reusable roller that lifts pet hair off the sofa and the laundry without sticky sheets to peel and throw away.",
+      "image_alt": "ORDORA Pet Hair Remover Roller, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0BG1WSDV4",
+      "title": "Calindiana Laundry Detergent and Fabric Softener Dispenser Set, Clear, 64 oz",
+      "editorial_line": "Two clear 64 ounce dispensers with water resistant labels, so the detergent and softener look like a matched set on the shelf instead of two mismatched jugs.",
+      "image_alt": "Calindiana Laundry Detergent and Fabric Softener Dispenser Set, Clear, 64 oz, from our Laundry Room list at Evergreen House"
     }
   ]
 }

@@ -318,6 +318,8 @@ const LIST_PAGES: ListPageConfig[] = [
       /* The EUDELE five pack and the KES towel bar, wired 2026-12-24. */
       B0BLSCY6PR: [350, 350],
       B0895V9HMV: [350, 350],
+      /* The mDesign countertop canister, wired 2026-12-24. */
+      B07YDZFDLW: [894, 780],
     },
   },
   {
@@ -420,6 +422,27 @@ const LIST_PAGES: ListPageConfig[] = [
       B07CS733HB: [970, 1500],
       /* The TIPGO pods and dryer sheet holder, wired 2026-12-24. */
       B0DXT26K3L: [894, 895],
+      /* The twenty pieces wired 2026-12-24 from the batch 6 laundry read, each measured off its own image file. */
+      B0B6TK767D: [894, 894],
+      B0B6P3NGN7: [894, 896],
+      B0FGDT2PWW: [492, 1000],
+      B0B72CWNZS: [737, 1000],
+      B0DCBVLMC6: [894, 845],
+      B0B7KKV7VX: [894, 894],
+      B0FR8DM32R: [894, 894],
+      B0BBLW9H6R: [894, 870],
+      B0CBWTQLH3: [894, 957],
+      B0BQ8Z8SZV: [894, 753],
+      B0FVYBY4Y4: [894, 885],
+      B0GJD217Z1: [894, 898],
+      B0GHVFKJSB: [894, 954],
+      B0DGF3WJ76: [894, 898],
+      B00BZH4PFS: [626, 1000],
+      B0721JLHJ5: [894, 871],
+      B0C4YKBLK5: [1027, 1000],
+      B0993C776X: [894, 889],
+      B086WY4N2Y: [1000, 990],
+      B0BG1WSDV4: [796, 1000],
     },
   },
   {

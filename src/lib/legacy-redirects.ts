@@ -264,4 +264,15 @@ export const RETIRED_PRODUCT_REDIRECTS: Record<string, string> = {
   // ASIN B0BXYFFXZ6, spill-free flexible cocktail funnel.
   "/product/durable-flexible-easy-to-use-spill-dining-room":
     "/product/durable-flexible-easy-to-use-spill",
+  /* 2026-12-24, Pinterest catalog warning: two parked rows whose product pages
+     still took links from the homepage and the journal. Row 34 (ASIN
+     B0C14TLV13, LOMANTO olive tree) lost its buy box, and row 114 (ASIN
+     B0CCJNRTRK, JOBOSI door bell) has no live buy box either, so both stay
+     parked and each old URL lands on the live replacement wired that day:
+     row 821 (ASIN B0D5YLKY54, VIVATREES 7 ft faux olive tree) and row 822
+     (ASIN B0B4PLTJV7, Deco 79 gold cow bell). Both targets are active rows. */
+  "/product/artificial-olive-trees-7-ft-tall":
+    "/product/vivatrees-olive-trees-artificial-indoor-7ft-tall-faux-olive-tree-with-white-tall-planter",
+  "/product/bell-door-decor-bells-christmas-bells":
+    "/product/deco-79-gold-cow-bell-4-bells-on-jute-hanging-rope",
 };

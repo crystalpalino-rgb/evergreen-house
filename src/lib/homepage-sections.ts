@@ -134,10 +134,10 @@ export const CURRENT_EDIT: HomepageSection = {
       hook: "Gathers and drapes instead of lying flat.",
     },
     {
-      id: 114,
-      slug: "bell-door-decor-bells-christmas-bells",
-      display_title: "Vintage Gold Christmas Cow Bell",
-      hook: "A handmade gold cow bell that announces every arrival at the door.",
+      id: 822,
+      slug: "deco-79-gold-cow-bell-4-bells-on-jute-hanging-rope",
+      display_title: "Gold Cow Bell, 4 Bells on Jute Rope",
+      hook: "Four gold cow bells on a jute rope that announce every arrival at the door.",
     },
     {
       id: 491,
