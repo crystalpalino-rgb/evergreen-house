@@ -320,6 +320,16 @@ cat > .vercel/output/config.json <<'JSON'
       "source": "/product/durable-flexible-easy-to-use-spill-dining-room",
       "destination": "/product/durable-flexible-easy-to-use-spill",
       "statusCode": 301
+    },
+    {
+      "source": "/product/artificial-olive-trees-7-ft-tall",
+      "destination": "/product/vivatrees-olive-trees-artificial-indoor-7ft-tall-faux-olive-tree-with-white-tall-planter",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bell-door-decor-bells-christmas-bells",
+      "destination": "/product/deco-79-gold-cow-bell-4-bells-on-jute-hanging-rope",
+      "statusCode": 301
     }
   ],
   "routes": [

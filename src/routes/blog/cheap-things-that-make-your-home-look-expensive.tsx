@@ -94,14 +94,15 @@ const SECTIONS: BlogSection[] = [
     heading: "One tall green thing",
     products: [
       {
-        id: 34,
-        name: "Artificial Olive Trees 7 ft Tall",
-        price: 84.99,
-        rating: 4.6,
-        productUrl: "/product/artificial-olive-trees-7-ft-tall",
-        amazonUrl: "https://www.amazon.com/dp/B0C14TLV13?tag=crystalcost09-20",
-        imageUrl: "https://m.media-amazon.com/images/I/61kC2GJETiL._AC_SL1500_.jpg",
-        note: "Faux plants usually announce themselves; olive foliage is sparse and silvery enough that it doesn't. This seven-footer with variegated leaves and a slim trunk is the closest we've found to the real thing, and it arrives in a white planter. It adds height to a living room corner without blocking the light that makes everything else in the room look good.",
+        id: 821,
+        name: "VIVATREES 7 ft Faux Olive Tree with White Tall Planter",
+        price: 99.99,
+        rating: 4.5,
+        productUrl:
+          "/product/vivatrees-olive-trees-artificial-indoor-7ft-tall-faux-olive-tree-with-white-tall-planter",
+        amazonUrl: "https://www.amazon.com/dp/B0D5YLKY54?tag=crystalcost09-20",
+        imageUrl: "https://m.media-amazon.com/images/I/71H4SEoKkBL._AC_UF894,1000_QL80_.jpg",
+        note: "Faux plants usually announce themselves, and a seven foot one has to earn its corner. This faux olive tree arrives with a white tall planter, so it stands as one finished piece in the living room, adding height without blocking the light that makes everything else in the room look good.",
       },
       {
         id: 37,
