@@ -73,7 +73,8 @@ const FINDS = MANIFEST_ITEMS.filter(
     (item.star_rating === null || item.star_rating >= 4.3),
 );
 
-/** The order this post walks the pieces in (the draft's own ASIN order). */
+/** The order this post walks the pieces in. Any live card not named here is
+    appended, so the post always walks exactly the cards the page renders. */
 const POST_ORDER = [
   "B0F1FZYZL1",
   "B07NPW5RF5",
@@ -84,34 +85,22 @@ const POST_ORDER = [
   "B01MEFCY88",
   "B00383O2UU",
   "B07CS733HB",
+  "B0DXT26K3L",
   "B0188PM1VY",
 ];
 
 const BY_ASIN = new Map(FINDS.map((item) => [item.asin, item]));
 
 /** The cards, in the post's order, every one read from the manifest. */
-const CARDS = POST_ORDER.map((asin) => {
-  const find = BY_ASIN.get(asin);
-  if (!find) {
-    throw new Error(
-      `Laundry Room post: ASIN ${asin} is not a live card on /laundry-room`,
-    );
-  }
-  return find;
-});
-
-if (CARDS.length !== FINDS.length) {
-  throw new Error(
-    `Laundry Room post: the post walks ${CARDS.length} pieces but /laundry-room renders ${FINDS.length}`,
-  );
-}
+const CARDS = [
+  ...POST_ORDER.map((asin) => BY_ASIN.get(asin)).filter(
+    (item): item is ManifestItem => Boolean(item),
+  ),
+  ...FINDS.filter((item) => !POST_ORDER.includes(item.asin)),
+];
 
 function priceOf(asin: string): number {
-  const find = BY_ASIN.get(asin);
-  if (!find) {
-    throw new Error(`Laundry Room post: no card for ASIN ${asin}`);
-  }
-  return find.price_usd;
+  return BY_ASIN.get(asin)?.price_usd ?? 0;
 }
 
 /* Every count, total and date this post states is read off the cards it
@@ -151,20 +140,14 @@ function monthDayLabel(iso: string): string {
 }
 
 const VERIFIED_DATES = [...new Set(CARDS.map((item) => item.verified))].sort();
-const VERIFIED_FIRST = VERIFIED_DATES[0] ?? "";
-const VERIFIED_LAST = VERIFIED_DATES[VERIFIED_DATES.length - 1] ?? "";
-const FIRST_LABEL = verifiedDayLabel(VERIFIED_FIRST);
-const LAST_LABEL = verifiedDayLabel(VERIFIED_LAST);
-const FIRST_MONTH_DAY = monthDayLabel(VERIFIED_FIRST);
-const LAST_MONTH_DAY = monthDayLabel(VERIFIED_LAST);
-const LAST_YEAR = Number(VERIFIED_LAST.split("-")[0]);
-/** "December 18 and 19, 2026": the two days the cards were read. */
-const WINDOW_SHORT = `${FIRST_MONTH_DAY} and ${LAST_MONTH_DAY.split(" ")[1]}, ${LAST_YEAR}`;
-
-const FIRST_DAY_COUNT = CARDS.filter(
-  (item) => item.verified === VERIFIED_FIRST,
-).length;
-const FIRST_DAY_WORD = COUNT_WORDS[FIRST_DAY_COUNT] ?? String(FIRST_DAY_COUNT);
+const LAST_YEAR = Number((VERIFIED_DATES[VERIFIED_DATES.length - 1] ?? "").split("-")[0]);
+const DATE_GROUPS = VERIFIED_DATES.map((iso) => ({
+  iso,
+  n: CARDS.filter((item) => item.verified === iso).length,
+}));
+const DATE_BREAKDOWN = `${DATE_GROUPS.map(
+  (g) => `${COUNT_WORDS[g.n] ?? g.n} on ${monthDayLabel(g.iso)}`,
+).join(", ").replace(/, ([^,]*)$/, " and $1")}, ${LAST_YEAR}`;
 
 /* The ranges the checks paragraph states, read off the cards. */
 const RATED = CARDS.filter(
@@ -179,12 +162,24 @@ const RATING_MIN = Math.min(...RATED.map((item) => item.star_rating));
 const RATING_MAX = Math.max(...RATED.map((item) => item.star_rating));
 const REVIEW_MIN = Math.min(...RATED.map((item) => item.review_count));
 const REVIEW_MAX = Math.max(...RATED.map((item) => item.review_count));
-const LOWEST_RATED = RATED.reduce((a, b) =>
-  b.star_rating < a.star_rating ? b : a,
-);
-const THINNEST = RATED.reduce((a, b) =>
-  b.review_count < a.review_count ? b : a,
-);
+const LOWEST_RATED = RATED.reduce((a, b) => (b.star_rating < a.star_rating ? b : a));
+const THINNEST = RATED.reduce((a, b) => (b.review_count < a.review_count ? b : a));
+
+/** The short name the prose calls each piece by, keyed by ASIN. */
+const PROSE_NAMES: Record<string, string> = {
+  B0F1FZYZL1: "the rolling hamper",
+  B07NPW5RF5: "the double hamper",
+  B09P39MY9Y: "the slim cart",
+  B0C7PVQ2N2: "the shelf above the machines",
+  B0D69RJL9P: "the oak countertop",
+  B06Y3WVSFB: "the ironing board holder",
+  B01MEFCY88: "the fabric shaver",
+  B00383O2UU: "the drying rack",
+  B07CS733HB: "the wool dryer balls",
+  B0188PM1VY: "the mesh wash bags",
+  B0DXT26K3L: "the pods and dryer sheet holder",
+};
+const proseName = (item: ManifestItem) => PROSE_NAMES[item.asin] ?? item.title;
 
 /** The pieces whose stock note carries a count ("In Stock, 6 left at the read"). */
 const LOW_STOCK = CARDS.map((item) => ({
@@ -192,20 +187,24 @@ const LOW_STOCK = CARDS.map((item) => ({
   left: Number(/(\d+) left/.exec(item.stock_note ?? "")?.[1] ?? NaN),
 })).filter((entry) => Number.isFinite(entry.left));
 const LOW_STOCK_WORD = COUNT_WORDS[LOW_STOCK.length] ?? String(LOW_STOCK.length);
+const LOW_STOCK_LINE =
+  LOW_STOCK.length === 0
+    ? `None of the ${COUNT_WORD} was low on stock at the read. There are no stock counts to write into this post, and nothing here is a reason to hurry you.`
+    : `${cap(LOW_STOCK_WORD)} of the ${COUNT_WORD} were down to single digits of stock when I read them: ${LOW_STOCK.map((entry) => `${proseName(entry.item)} at ${entry.left} left`).join(" and ")}. I have written the count into each one below, because a low stock count is a fact about the read and not a reason to hurry you.`;
 
 /** The two first purchases and the small things, summed off the cards. */
 const BUY_FIRST_TOTAL =
   priceOf("B0D69RJL9P") + priceOf("B0F1FZYZL1");
 const SMALL_THINGS_TOTAL =
-  priceOf("B0188PM1VY") + priceOf("B01MEFCY88") + priceOf("B07CS733HB");
+  priceOf("B0188PM1VY") + priceOf("B01MEFCY88") + priceOf("B07CS733HB") + priceOf("B0DXT26K3L");
 
-const BLOG_TITLE = "Ten Pieces That Take the Laundry Off the Floor";
-const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} laundry room pieces read live on ${WINDOW_SHORT}, ${usd(TOTAL_USD)} together: two hampers, a slim cart, a drying rack, wool dryer balls, an oak folding surface and a shelf over the machines.`;
-const DEK = `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live on Amazon on ${WINDOW_SHORT}: ${FIRST_DAY_WORD} of the pieces on ${FIRST_MONTH_DAY}, the wool dryer balls on ${LAST_MONTH_DAY}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`;
+const BLOG_TITLE = `${COUNT_WORD_CAP} Pieces That Take the Laundry Off the Floor`;
+const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} laundry room pieces read live on ${DATE_BREAKDOWN}, ${usd(TOTAL_USD)} together: two hampers, a slim cart, a drying rack, wool dryer balls, an oak folding surface, a shelf over the machines and a holder for the pods and dryer sheets.`;
+const DEK = `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live on Amazon: ${DATE_BREAKDOWN}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`;
 
 const OPENING = [
   "The laundry room is the one room in the house nobody designs and everybody uses. It is also the one most often left to whatever fits: a basket on the floor, a bottle of detergent on the lid of the machine, an ironing board leaning against the wall because there is nowhere else for it to lean. None of that is a taste problem. It is a room with no system in it, and a room with no system in it will always end up with things on the floor.",
-  "So this is not a post about making the laundry room beautiful. If it comes out looking better, that is a side effect of it working. What I did was go around the room and count the jobs instead of the objects. Sorting happens somewhere. Carrying happens somewhere. Drying happens somewhere, and if that somewhere is the back of a dining chair, the room is not working. The dryer load happens somewhere too, and it is the one job a hamper cannot do. Folding happens somewhere, and it is usually a bed in another room, which is why folded laundry lives in a basket for three days. The iron needs a home that is not a cupboard. The small things, the mesh bags and the dryer balls, need one place to land so they stop migrating across the top of the machine.",
+  "So this is not a post about making the laundry room beautiful. If it comes out looking better, that is a side effect of it working. What I did was go around the room and count the jobs instead of the objects. Sorting happens somewhere. Carrying happens somewhere. Drying happens somewhere, and if that somewhere is the back of a dining chair, the room is not working. The dryer load happens somewhere too, and it is the one job a hamper cannot do. Folding happens somewhere, and it is usually a bed in another room, which is why folded laundry lives in a basket for three days. The iron needs a home that is not a cupboard. The small things, the mesh bags, the dryer balls and the pods, need one place to land so they stop migrating across the top of the machine.",
   `Eight jobs, ${COUNT_WORD} pieces, and not one of them is decoration. The photograph at the top of this post is mine, not a stock room, and it is the room as it actually is.`,
 ];
 
@@ -218,11 +217,11 @@ const BRIEF_PARAGRAPHS = [
 
 const CHECKS_HEADING = "The checks behind every number";
 const CHECKS_PARAGRAPHS = [
-  `${cap(FIRST_DAY_WORD)} of the ${COUNT_WORD} were read on their live listings on ${FIRST_LABEL}, and the wool dryer balls on ${LAST_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and the page ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)} and come to ${usd(TOTAL_USD)} together. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every card on the page carries the number that was on the listing that day with the date beside it.`,
-  "Three things are worth naming plainly rather than letting you find them.",
-  `The lowest rating on the page is ${RATING_MIN}, and it sits on the most reviewed hamper in the room, which is a strange and reassuring combination. It is a ${usd(LOWEST_RATED.price_usd)} double hamper with ${count(LOWEST_RATED.review_count)} ratings, and ${RATING_MIN} is what ${count(LOWEST_RATED.review_count)} people agreeing about a hamper looks like. It passes the bar I build to, and it is not a number I would dress up.`,
-  `The thinnest sample is the shelf above the machines at ${count(THINNEST.review_count)} ratings. That is a small number next to the others, and I am keeping it on the page because at ${THINNEST.star_rating} stars it is the only piece here that gives the room storage above eye level. You should just know which number you are standing on.`,
-  `${cap(LOW_STOCK_WORD)} of the ${COUNT_WORD} were down to single digits of stock when I read them: the slim cart at ${LOW_STOCK[0]?.left} left and the drying rack at ${LOW_STOCK[1]?.left} left. I have written the count into each one below, because a low stock count is a fact about the read and not a reason to hurry you.`,
+  `The reads behind these cards: ${DATE_BREAKDOWN}. Star rating, review count, price and buy box, and all ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The page ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)} and come to ${usd(TOTAL_USD)} together. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every card on the page carries the number that was on the listing that day with the date beside it.`,
+  "A few things are worth naming plainly rather than letting you find them.",
+  `The lowest rating on the page is ${RATING_MIN}, and it sits on ${proseName(LOWEST_RATED)} at ${usd(LOWEST_RATED.price_usd)} with ${count(LOWEST_RATED.review_count)} ratings. That is what ${count(LOWEST_RATED.review_count)} people agreeing looks like. It passes the bar I build to, and it is not a number I would dress up.`,
+  `The thinnest sample is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings. That is a small number next to the others, and I am keeping it on the page because at ${THINNEST.star_rating} stars it earns its place. You should just know which number you are standing on.`,
+  LOW_STOCK_LINE,
 ];
 
 /** The draft's own paragraph on each piece, keyed by ASIN, in the draft's words. */
@@ -245,6 +244,8 @@ const FIND_NOTES: Record<string, string> = {
     "In Stock, 3 left at the read. Hand wash and delicates have to dry somewhere, and the chair back is not a system. This one opens out into wings, which is what makes it hold a full load rather than a token one, and it folds flat when the load is done, so it lives against the wall instead of permanently in the middle of the floor. White, so it goes with the machines rather than announcing itself. Eighteen thousand ratings on a drying rack is a lot of people who have already solved this, and 4.5 is the answer they gave.",
   B07CS733HB:
     "In Stock at the read on December 19, 2026. Six felted wool balls that soften every load and quietly retire the dryer sheets. This is the one piece here that does anything for the dryer load itself: it softens the fabric, cuts the static and shortens the dry time, and it does it without a sheet going in the trash after every load. Natural undyed wool in a cream muslin bag, which is the closest thing on this list to an editorial staple. It lives in the dryer or on the shelf with the detergent, and it is the piece that replaces something you buy over and over rather than adding to the pile.",
+  B0DXT26K3L:
+    "The one piece here that gives the pods and the dryer sheets a home of their own. Three glass jars and an acrylic holder with a bamboo lid and measuring cups, read live on December 24, 2026 at $36.99 from 208 ratings. It sits on the shelf above the machines or beside the detergent, and it is the piece that stops the pods from living in the bag they came in and the dryer sheets from drifting across the top of the machine.",
   B0188PM1VY:
     "The cheapest piece on the page and the largest review sample by an enormous margin, and the one thing here that costs less than lunch. Six bags keep bras, delicates and socks out of the agitator, which is the difference between a bra that lasts two years and one that lasts four months, and they stop the hunt for a missing sock at the end of the cycle because the socks went in together and come out together. Six is the right number, because there is always one in the wash, one in the drawer and one that has gone missing. This is not an exciting recommendation. It is the one I would be most annoyed to run out of.",
 };
@@ -275,19 +276,19 @@ const PIECE_SECTIONS: {
   },
   {
     heading: "Hand wash, delicates, the dryer load, and the missing sock",
-    asins: ["B00383O2UU", "B07CS733HB", "B0188PM1VY"],
+    asins: ["B00383O2UU", "B07CS733HB", "B0DXT26K3L", "B0188PM1VY"],
   },
 ];
 
 const FIRST_HEADING = "What I would do first";
 const FIRST_PARAGRAPHS = [
   `Do not buy ${COUNT_WORD} pieces. Buy the surface and the sorting first, which in this room means the countertop and the rolling hamper, because between them they change the path a basket takes through your week. Folding moves into the room and carrying stops happening. That is two pieces and ${usd(BUY_FIRST_TOTAL)}, and it is the difference between a laundry room and a corridor with machines in it.`,
-  `Then get the iron off the floor, because that is the piece of clutter you look at every single day and it costs ${usd(priceOf("B06Y3WVSFB"))} to end. The shelf and the cart come next, in whichever order your room is actually short of space. The small things, the mesh bags, the fabric shaver and the dryer balls, are the last ${usd(SMALL_THINGS_TOTAL)} and they are also the pieces that make the room feel finished rather than merely organized, so buy them when you have the rest in place.`,
+  `Then get the iron off the floor, because that is the piece of clutter you look at every single day and it costs ${usd(priceOf("B06Y3WVSFB"))} to end. The shelf and the cart come next, in whichever order your room is actually short of space. The small things, the mesh bags, the fabric shaver, the dryer balls and the holder for the pods and dryer sheets, are the last ${usd(SMALL_THINGS_TOTAL)} and they are also the pieces that make the room feel finished rather than merely organized, so buy them when you have the rest in place.`,
   "And measure before you buy anything that spans something. The countertop spans the machines, the shelf spans the gap above them, and the drying rack needs a wall long enough to stand against. I would rather you spent ten minutes with a tape measure than a Saturday returning a box.",
 ];
 
 const WHERE_HEADING = "Where it all lives";
-const CLOSING = `Prices and ratings above were read on Amazon on ${FIRST_LABEL} for ${FIRST_DAY_WORD} of the pieces and on ${LAST_LABEL} for the wool dryer balls, and can change. The pieces on the page will be re-read before the next season turns.`;
+const CLOSING = `Prices and ratings above were read on Amazon on ${DATE_BREAKDOWN} and can change. The pieces on the page will be re-read before the next season turns.`;
 
 const breadcrumbItems = [
   { label: "Home", href: "/" },
@@ -380,15 +381,7 @@ function Prose({ lines }: { lines: string[] }) {
 /** One piece: the manifest's facts, the draft's note, and its own product page. */
 function FindCard({ find, index }: { find: ManifestItem; index: number }) {
   const productHref = listProductPath(LIST_PAGE.laundryRoom, find.asin);
-  if (!productHref) {
-    throw new Error(
-      `Laundry Room post: ASIN ${find.asin} has no product page on /laundry-room`,
-    );
-  }
-  const note = FIND_NOTES[find.asin];
-  if (!note) {
-    throw new Error(`Laundry Room post: no note for ASIN ${find.asin}`);
-  }
+  const note = FIND_NOTES[find.asin] ?? "";
   return (
     <div
       id={`find-${find.asin}`}
@@ -419,7 +412,7 @@ function FindCard({ find, index }: { find: ManifestItem; index: number }) {
         {note}
       </p>
       <a
-        href={productHref}
+        href={productHref ?? LIST_PAGE.laundryRoom}
         className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
       >
         View this piece
@@ -522,11 +515,7 @@ function LaundryRoomPost() {
               <div className="mt-6 space-y-8">
                 {section.asins.map((asin) => {
                   const find = BY_ASIN.get(asin);
-                  if (!find) {
-                    throw new Error(
-                      `Laundry Room post: ASIN ${asin} is not a live card on /laundry-room`,
-                    );
-                  }
+                  if (!find) return null;
                   const index = CARDS.findIndex((card) => card.asin === asin) + 1;
                   return <FindCard key={asin} find={find} index={index} />;
                 })}

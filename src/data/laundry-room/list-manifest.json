@@ -1,10 +1,10 @@
 {
   "list_name": "Laundry Room",
-  "list_status": "Crystal's ten piece pool, all ten on the page: nine pieces read live on Amazon on 2026-12-18 and the Molly's Suds wool dryer balls read live on 2026-12-19; the Vtopmart pod set stays parked off the page",
-  "page_item_count": 10,
-  "page_total_usd": 492.54,
-  "verified": "2026-12-18",
-  "source": "/home/team/shared/curation/laundry-room-reread-2026-12-18.csv (live read of 2026-12-18, mobile and desktop product pages, buy box price); the tenth piece from /home/team/shared/curation/laundry-room-2026-12/replacement-tenth-2026-12-19.md (live read of 2026-12-19)",
+  "list_status": "Crystal's eleven piece pool, all ten on the page: nine pieces read live on Amazon on 2026-12-18 and the Molly's Suds wool dryer balls read live on 2026-12-19; the Vtopmart pod set stays parked off the page; the TIPGO pods and dryer sheet holder joined the page on 2026-12-24",
+  "page_item_count": 11,
+  "page_total_usd": 529.53,
+  "verified": "2026-12-24",
+  "source": "/home/team/shared/curation/laundry-room-reread-2026-12-18.csv (live read of 2026-12-18, mobile and desktop product pages, buy box price); the tenth piece from /home/team/shared/curation/laundry-room-2026-12/replacement-tenth-2026-12-19.md (live read of 2026-12-19);\nthe eleventh piece from /home/team/shared/curation/wiring-batch-2026-12-24b (live read of 2026-12-24)",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -13,9 +13,9 @@
     "price_source": "buy box price on the live product page, read twice where the figure moved by more than a dollar"
   },
   "summary": {
-    "verified": 10,
-    "meets_star_and_buy_box_gates": 10,
-    "usable_on_page": 10,
+    "verified": 11,
+    "meets_star_and_buy_box_gates": 11,
+    "usable_on_page": 11,
     "held": 1
   },
   "items": [
@@ -77,7 +77,9 @@
       "url": "https://www.amazon.com/dp/B09P39MY9Y?tag=crystalcost09-20",
       "room_fit": "laundry room, the strip beside the dryer",
       "gate_status": "pass",
-      "flags": ["low_stock_at_read"],
+      "flags": [
+        "low_stock_at_read"
+      ],
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/61XPtT8ykKL._AC_SL1500_.jpg",
       "image_alt": "Pipishell Slim Storage Cart, 4 Tier, Black, from our Laundry Room list at Evergreen House"
@@ -98,7 +100,9 @@
       "url": "https://www.amazon.com/dp/B00383O2UU?tag=crystalcost09-20",
       "room_fit": "laundry room, drying",
       "gate_status": "pass",
-      "flags": ["low_stock_at_read"],
+      "flags": [
+        "low_stock_at_read"
+      ],
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/71UVqAu0OyL._AC_SL1500_.jpg",
       "image_alt": "Honey-Can-Do Gullwing Drying Rack, White, from our Laundry Room list at Evergreen House"
@@ -203,7 +207,9 @@
       "url": "https://www.amazon.com/dp/B06Y3WVSFB?tag=crystalcost09-20",
       "room_fit": "laundry room, ironing board off the floor",
       "gate_status": "pass",
-      "flags": ["finish_mismatch_accepted"],
+      "flags": [
+        "finish_mismatch_accepted"
+      ],
       "owner_note": "This ASIN is the Chrome finish at $34.99, not the White at $18.39 she supplied. The owner answered on 2026-12-14 that it is carded as Chrome, so it is on the page.",
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/71GtcDLUA0L._AC_SL1500_.jpg",
@@ -229,6 +235,27 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/813r+5+i-JL._AC_SL1500_.jpg",
       "image_alt": "Molly's Suds Wool Dryer Balls, Set of 6, White, from our Laundry Room list at Evergreen House"
+    },
+    {
+      "asin": "B0DXT26K3L",
+      "title": "TIPGO 3 Pack Glass Jars and Acrylic Dryer Sheet Holder, Laundry Pods Container with Bamboo Lid and Measuring Cups",
+      "listing_title": "TIPGO 3 Pack Glass Jars and Acrylic Dryer Sheet Holder, Laundry Pods Container with Bamboo Lid and Measuring Cups",
+      "brand": "TIPGO",
+      "star_rating": 4.6,
+      "review_count": 208,
+      "price": "$36.99",
+      "price_usd": 36.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B0DXT26K3L?tag=crystalcost09-20",
+      "room_fit": "laundry room, pods and dryer sheets",
+      "gate_status": "pass",
+      "flags": [],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/716YDsPThZL._AC_UF894,1000_QL80_.jpg",
+      "image_alt": "TIPGO 3 Pack Glass Jars and Acrylic Dryer Sheet Holder, Laundry Pods Container with Bamboo Lid and Measuring Cups, from our Laundry Room list at Evergreen House"
     }
   ]
 }
