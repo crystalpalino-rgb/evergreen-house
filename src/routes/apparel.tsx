@@ -16,12 +16,12 @@ import {
 } from "~/lib/apparel";
 import type { Product } from "~/lib/types";
 
-const APPAREL_TITLE = "Apparel & Loungewear";
-/* Rewritten 2026-12-09 (owner ruling 102): the intro and the meta description
-   both promised boots, and there is no footwear edit yet. Footwear wording
-   comes back with the pieces, not before them. */
+/* Widened 2026-12-25 from "Apparel & Loungewear" to "Apparel & Accessories":
+   the page now carries clothing, shoes and accessories (apparel batches 9 and
+   10, 67 verified pieces), so the old title no longer named the page. */
+const APPAREL_TITLE = "Apparel & Accessories";
 const APPAREL_INTRO =
-  "The pieces our editors actually wear while living in the rooms we write about: soft pajama sets and robes for slow mornings, and cardigans and oversize sweatshirts for the cold months. Same standard as everything else in the house - natural fabrics where they matter, colors that stay quiet, and cuts that will still look right in five years.";
+  "The pieces our editors actually wear while living in the rooms we write about: soft pajama sets and robes for slow mornings, cardigans and knit layers for the cold months, boots, loafers and flats that finish the look, and the bags, belts and small jewelry that pull it together. Same standard as everything else in the house - natural fabrics where they matter, colors that stay quiet, and cuts that will still look right in five years.";
 /* Crystal's 2026-12-13 apparel art. The page had no hero photo before this, so
    the art is an addition inside the band it already had: the band keeps its
    content driven height and the copy keeps its place. */
@@ -31,7 +31,7 @@ const APPAREL_HERO_ALT =
   "A brass clothing rack holding cream, brown, green and blush sweatshirts on wood hangers beside a shelf of folded knits.";
 
 const APPAREL_DESCRIPTION =
-  "Shop our editors' apparel and loungewear finds for women: pajama sets, robes, cardigans, sweaters, jackets, and everyday basics chosen to feel as considered as the rest of your home.";
+  "Shop our editors' apparel and accessories finds for women: pajama sets, robes, cardigans, sweaters, jackets, boots, flats, bags and everyday jewelry chosen to feel as considered as the rest of your home.";
 
 const APPAREL_FAQS = [
   {
@@ -173,7 +173,7 @@ function ApparelPage() {
               {APPAREL_TITLE}
             </h1>
             <p className="mt-4 text-lg text-warm-gray">
-              {products.length} {products.length === 1 ? "piece" : "pieces"} chosen for softness,
+              {products.length} {products.length === 1 ? "piece" : "pieces"} chosen for comfort,
               fit, and a quiet palette
             </p>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-warm-gray">
