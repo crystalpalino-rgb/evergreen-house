@@ -10,6 +10,7 @@ import { canonicalProductSlug } from "~/lib/product-slug";
 import { dedupeProductsByListing } from "~/lib/product-dedupe";
 import { orderForLead } from "~/lib/lead-order";
 import { hideUnbuyableHolidayProducts } from "~/lib/holiday";
+import roomCrossList from "~/data/room-cross-list.json";
 import type { Product, Collection, CollectionRule, FilterOptions, FilterOption } from "~/lib/types";
 
 // ── Filter types ──
@@ -235,9 +236,52 @@ export async function getProductsByRoom(room: string): Promise<Product[]> {
   // keep the order stable between requests instead of leaving it to the plan.
   const rows =
     await db`SELECT * FROM products WHERE room = ${room} AND is_active = true ORDER BY pin_rank NULLS LAST, quality_score DESC NULLS LAST, id DESC`;
+  // Named exception to the one-room rule (Crystal, 2026-12-25): a piece that
+  // belongs to another room can also show as a card on this room page. The
+  // map is checked in at src/data/room-cross-list.json, keyed by the room page
+  // that shows the card and holding ASINs only, so each piece keeps its ONE
+  // products row and its ONE /product/ page. Cross-listed cards are sorted into
+  // the same pinned-first then quality order the room query uses.
+  let all = rows as unknown as Product[];
+  const crossAsins = (roomCrossList as Record<string, string[]>)[room] ?? [];
+  if (crossAsins.length > 0) {
+    const seen = new Set(all.map((row) => String(row.id)));
+    for (const asin of crossAsins) {
+      const found = (await db`
+        SELECT * FROM products WHERE is_active = true AND room <> ${room}
+        AND amazon_url ILIKE ${"%" + asin + "%"} LIMIT 1`) as unknown as Product[];
+      if (found.length === 0) continue;
+      if (seen.has(String(found[0].id))) continue;
+      seen.add(String(found[0].id));
+      all.push(found[0]);
+    }
+    if (all.length !== rows.length) all = sortRoomRows(all);
+  }
   // Then the lead gate (shop audit item 8): no page opens on a price outlier,
   // an unreviewed card or an off-brief one. Pin rank still outranks it.
-  return orderForLead(rows as unknown as Product[], room);
+  return orderForLead(all, room);
+}
+
+/** The room query's order, in JS: pin_rank asc NULLS LAST, quality DESC NULLS LAST, id DESC. */
+function sortRoomRows(rows: Product[]): Product[] {
+  const rank = (v: unknown) => (v == null || v === "" ? null : Number(v));
+  return [...rows].sort((a, b) => {
+    const pa = rank(a.pin_rank);
+    const pb = rank(b.pin_rank);
+    if (pa !== pb) {
+      if (pa === null) return 1;
+      if (pb === null) return -1;
+      return pa - pb;
+    }
+    const qa = rank(a.quality_score);
+    const qb = rank(b.quality_score);
+    if (qa !== qb) {
+      if (qa === null) return 1;
+      if (qb === null) return -1;
+      return qb - qa;
+    }
+    return Number(b.id) - Number(a.id);
+  });
 }
 
 export async function getProductsByStyle(style: string): Promise<Product[]> {
