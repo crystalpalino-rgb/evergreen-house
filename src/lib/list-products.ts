@@ -49,6 +49,8 @@ import wellnessManifestJson from "~/data/wellness-at-home/list-manifest.json";
 import wellnessCardCopyJson from "~/data/wellness-at-home/card-copy.json";
 import smallSpaceManifestJson from "~/data/small-space-home-fitness/list-manifest.json";
 import smallSpaceCardCopyJson from "~/data/small-space-home-fitness/card-copy.json";
+import visionBoardManifestJson from "~/data/vision-board/list-manifest.json";
+import visionBoardCardCopyJson from "~/data/vision-board/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -66,6 +68,7 @@ export const LIST_PAGE = {
   wellness: "/wellness-at-home",
   smallSpace: "/small-space-home-fitness",
   galentines: "/galentines-day-gifts",
+  visionBoard: "/vision-board",
 } as const;
 
 type ManifestItem = {
@@ -635,6 +638,40 @@ const LIST_PAGES: ListPageConfig[] = [
       B0B2P4P2R4: [1200, 1200],
       B014E2D6BY: [1121, 1403],
       B00GSO1D9O: [1461, 613],
+    },
+  },
+  {
+    /* The 2027 Vision Board (Crystal, 2026-12-25, brief
+       /home/team/shared/briefs/vision-board-2026-12-25-engineer.md). All
+       seventeen pieces on the page have their own product page, so every card
+       links through to /product/<slug> and a pin can be tagged to any of them.
+       The imageSize dimensions were measured off the files the manifest
+       image_url points at. */
+    pagePath: LIST_PAGE.visionBoard,
+    pageLabel: "The 2027 Vision Board",
+    relatedLine:
+      "The other pieces from the 2027 Vision Board list, every rating, count and price read live and dated.",
+    room: "vision-board",
+    manifest: visionBoardManifestJson as unknown as Manifest,
+    cardCopy: visionBoardCardCopyJson as unknown as CardCopy,
+    imageSize: {
+      B0GVTCGM4Z: [800, 1000],
+      B09X2YFFD3: [894, 911],
+      B0H2DD5HB8: [773, 1000],
+      B0BHTXDTJ1: [798, 1000],
+      B08NWYJQCB: [894, 894],
+      B0FY4CLDBC: [894, 785],
+      B0H8PK71V2: [894, 729],
+      B0C8J5D2WT: [894, 894],
+      B0CQ87Q8KL: [894, 730],
+      B0HRPFPYHK: [1000, 1293],
+      B0CTTVNK2Y: [894, 878],
+      B0BGM5XPQZ: [504, 1000],
+      B0DCZVF1HP: [894, 894],
+      B095STP4CZ: [894, 784],
+      B0GK1GP6T1: [894, 869],
+      B003ULCZ7M: [894, 863],
+      B0B193C2FZ: [894, 900],
     },
   },
 ];

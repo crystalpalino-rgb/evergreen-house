@@ -37,9 +37,16 @@ const HERO_ALT =
 const CHECKED_LABEL = "December 1, 2026";
 
 const INTRO =
-  "January is the month that asks you to start again, and most of us answer with a list we cannot keep. This is the quieter version. Four small lists, each one a single part of the house: the shelves, the kitchen, the corner where you move, the evening you finally rest. Two more pages sit alongside them, one for the room that has been waiting to be sorted, one for the night the year turns. Choose the page that matches the week you are having, and start there.";
+  "January is the month that asks you to start again, and most of us answer with a list we cannot keep. This is the quieter version. Four small lists, each one a single part of the house: the shelves, the kitchen, the corner where you move, the evening you finally rest. Three more pages sit alongside them: the room that has been waiting to be sorted, the night the year turns, and the board the year gets put up on. Choose the page that matches the week you are having, and start there.";
 
-const DESTINATIONS = [
+const DESTINATIONS: {
+  label: string;
+  href: string;
+  line: string;
+  /** The day this destination was opened and answered 200, when it is not the
+   *  December 1 check the rest of the group carries. */
+  checked?: string;
+}[] = [
   {
     label: "New Year, Organized Home",
     href: "/new-year-organized-home",
@@ -70,13 +77,19 @@ const DESTINATIONS = [
     href: "/new-years-eve",
     line: "Black and gold, one night only: a grown-up countdown at home, with the year where you can see it.",
   },
+  {
+    label: "The 2027 Vision Board",
+    href: "/vision-board",
+    line: "Clip art books, cork tiles, tape, glue and a printer: the seventeen pieces that get the board made.",
+    checked: "December 25, 2026",
+  },
 ];
 
 export const Route = createFileRoute("/seasonal")({
   head: () => {
     const seo = generateStaticMetadata(
       "The January Reset: Four Lists, One Home",
-      "Four January reset lists: the shelves, the kitchen, the corner where you move, the evening you rest, plus the room to sort and the night the year turns.",
+      "Four January reset lists: the shelves, the kitchen, the corner where you move, the evening you rest, plus the room to sort, the night the year turns and the 2027 vision board.",
       PAGE_PATH,
       {
         image: HERO_JPG,
@@ -154,7 +167,7 @@ function SeasonalPage() {
                       {destination.line}
                     </p>
                     <p className="mt-5 text-xs uppercase tracking-[0.18em] text-taupe">
-                      {`Checked live ${CHECKED_LABEL}`}
+                      {`Checked live ${destination.checked ?? CHECKED_LABEL}`}
                     </p>
                   </a>
                 ))}
