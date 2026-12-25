@@ -3,8 +3,9 @@
  *
  * Owner decision 47 (the flip calendar) says the homepage changes on fixed
  * dates: the Moody Thanksgiving Edit comes off on 2026-11-27 with the Heritage
- * Christmas Edit taking its place, the Christmas hero comes down on 2026-12-26
- * with the Reset hero up the same day, and the January lists are featured from
+ * Christmas Edit taking its place, the Christmas hero comes down on 2026-12-25
+ * (owner call 2026-12-25: moved up from 2026-12-26) with the Reset hero up the
+ * same day, and the January lists are featured from
  * 2026-12-28. Nobody should have to remember any of that, and none of it should
  * live in the route as an `if`.
  *
@@ -149,7 +150,7 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
     featuredLists: ["under19", "reset-list"],
     /* The holiday gifting area is where the Gifts for Her guide sits (owner,
        2026-12-05): a page card under the two list cards, since the page is on
-       this site and carries no affiliate tag. The 2026-12-26 row clears it. */
+       this site and carries no affiliate tag. The 2026-12-25 row clears it. */
     featuredPages: [
       {
         key: "gifts-for-her",
@@ -180,10 +181,13 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
   },
   {
     /* Owner decision 47: the Christmas hero comes down the day after Christmas
-       and the Reset hero goes up the same day. Since 2026-12-02 the art is the
-       owner's own living room photograph, cut to the hero crops by the designer
-       (the "reset" concept), so one scene carries the flip. */
-    from: "2026-12-26",
+       and the Reset hero goes up the same day. Owner call 2026-12-25: the flip
+       moved up to the evening of December 25, since everything it was waiting
+       on (the room template fixes and the batch 12 load) is live. Since
+       2026-12-02 the art is the owner's own living room photograph, cut to the
+       hero crops by the designer (the "reset" concept), so one scene carries
+       the flip. */
+    from: "2026-12-25",
     note: "Christmas hero down, Reset hero up, holiday strip to the Reset List, Under $19 card off.",
     announcement: {
       text: "The Reset is here. Planners, meal prep, and a home that runs itself.",

@@ -13,7 +13,7 @@
  * Seasonal placements:
  *   homepage THE CURRENT EDIT       the dated table in ~/data/homepage-schedule
  *                                   decides which cards show, and from which day
- *                                   (the Under $19 card comes off 2026-12-26)
+ *                                   (the Under $19 card comes off 2026-12-25)
  *   SHOW_UNDER19_ON_HOLIDAY_ROOM    one flag, flipped by hand in January
  * The Heritage edit card has no switch-off date (owner, 2026-11-13).
  */
