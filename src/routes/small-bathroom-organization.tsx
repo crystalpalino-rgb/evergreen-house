@@ -167,6 +167,33 @@ function fill(text: string): string {
     .replaceAll("{verified}", VERIFIED_LABEL);
 }
 
+/** Splits the filled intro into sentences (a period, question mark or
+    exclamation point followed by a space or the end of the text). */
+function splitSentences(text: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    current += ch;
+    const next = text[i + 1];
+    if ((ch === "." || ch === "!" || ch === "?") && (next === undefined || next === " ")) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts.length > 0 ? parts : [text.trim()];
+}
+
+/* Editorial-header intro (owner, 2026-12-25): the first three sentences print
+   under the heading, the rest below the cards and before the list card and
+   disclosure. An intro of three sentences or fewer prints no block below. */
+const INTRO_SENTENCES = copy.intro.flatMap((paragraph) =>
+  splitSentences(fill(paragraph)),
+);
+const INTRO_ABOVE = INTRO_SENTENCES.slice(0, 3).join(" ");
+const INTRO_BELOW = INTRO_SENTENCES.length > 3 ? INTRO_SENTENCES.slice(3).join(" ") : "";
+
 const SEO_TITLE = fill(copy.seo_title);
 const SEO_DESCRIPTION = fill(copy.seo_description);
 
@@ -344,12 +371,12 @@ function SmallBathroomOrganizationPage() {
       <main>
       <Breadcrumbs items={breadcrumbItems} />
       <div className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               {copy.eyebrow}
             </p>
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
               {copy.page_title}
             </h1>
             <picture>
@@ -364,14 +391,9 @@ function SmallBathroomOrganizationPage() {
                 className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
               />
             </picture>
-            {copy.intro.map((paragraph) => (
-              <p
-                key={fill(paragraph)}
-                className="mt-7 text-lg leading-relaxed text-warm-gray"
-              >
-                {fill(paragraph)}
-              </p>
-            ))}
+            <p className="mt-7 text-lg leading-relaxed text-warm-gray">
+              {INTRO_ABOVE}
+            </p>
           </header>
 
           {/* The eight pieces, in the manifest's order. */}
@@ -388,6 +410,16 @@ function SmallBathroomOrganizationPage() {
               ))}
             </div>
           </section>
+
+          {/* The rest of the intro, after the cards and before the list card
+              and disclosure (owner, 2026-12-25). */}
+          {INTRO_BELOW ? (
+            <section className="mt-12 border-t border-beige/30 pt-8">
+              <p className="text-lg leading-relaxed text-warm-gray">
+                {INTRO_BELOW}
+              </p>
+            </section>
+          ) : null}
 
           {/* Her storefront list, the shopping home behind this page: one
               heading, one line, one link out to Amazon, and no product data. */}

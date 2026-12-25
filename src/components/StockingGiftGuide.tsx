@@ -539,6 +539,25 @@ function SectionBlock({
   );
 }
 
+/** Splits copy into sentences: a period, question mark or exclamation point
+    followed by a space or the end of the text, the same rule the room page
+    uses. */
+function splitSentences(text: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    current += ch;
+    const next = text[i + 1];
+    if ((ch === "." || ch === "!" || ch === "?") && (next === undefined || next === " ")) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts.length > 0 ? parts : [text.trim()];
+}
+
 export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   const { copy, manifest } = guide;
   const pageCards = cardsFor(manifest);
@@ -603,11 +622,26 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
 
   /* Owner, 2026-12-24: the editorial January pages pass wideColumn, which
      widens the column to the room pages' max-w-7xl and trims the gaps between
-     sections. Every other page keeps exactly the column it shipped with. */
+     sections. Every other page keeps exactly the column it shipped with.
+     Owner, 2026-12-25: the editorial-header pages (no photo band, no wideColumn:
+     /teen-rooms and /kids-room-makeovers) get the wider 1600px cap the room
+     page carries, a capped h1 and an intro trimmed to its first three
+     sentences, with the rest printed below the grid. */
   const wide = guide.wideColumn === true;
+  const editorial = !wide && !guide.heroJpg;
   const columnClass = wide
     ? "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-    : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
+    : editorial
+      ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
+      : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
+  /* The editorial-header split: the first three sentences stay under the
+     heading, the remaining sentences print below the cards and before the
+     disclosure and related block. An intro of three sentences or fewer stays
+     whole above and prints no block below. */
+  const introSentences = editorial ? splitSentences(copy.intro) : [];
+  const introAbove = editorial ? introSentences.slice(0, 3).join(" ") : copy.intro;
+  const introBelow =
+    editorial && introSentences.length > 3 ? introSentences.slice(3).join(" ") : "";
   const blockClass = wide ? "mt-6" : "mt-10";
   const gapClass = wide ? "mt-8" : "mt-12";
   const ruleClass = wide
@@ -674,7 +708,11 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               {guide.eyebrow ?? "Gift Guide"}
             </p>
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+            <h1
+              className={`mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl ${
+                editorial ? "lg:text-[42px]" : "lg:text-5xl"
+              }`}
+            >
               {copy.h1}
             </h1>
             {guide.heroJpg ? (
@@ -703,7 +741,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               </picture>
             ) : null}
             <p className={`${wide ? "mt-5" : "mt-7"} text-lg leading-relaxed text-warm-gray`}>
-              {copy.intro}
+              {introAbove}
             </p>
           </header>
 
@@ -760,6 +798,16 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               </div>
             </section>
           )}
+
+          {/* The rest of the editorial-header intro, after the cards and
+              before the disclosure and related block (owner, 2026-12-25). */}
+          {introBelow ? (
+            <section className={`${gapClass} ${ruleClass}`}>
+              <p className="text-base leading-relaxed text-warm-gray sm:text-lg">
+                {introBelow}
+              </p>
+            </section>
+          ) : null}
 
           {guide.printable ? (
             <PrintableDownload className="mt-12" />
