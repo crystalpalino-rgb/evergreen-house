@@ -48,7 +48,7 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
     collectionSlug: "living-room",
     description:
       "The heart of the home - comfortable seating, warm lighting, and pieces that invite conversation",
-    image: "/images/living-room.jpg",
+    image: "/images/room-card-living-room-2026-12-25.jpg",
   },
   {
     label: "Bedroom",
@@ -57,21 +57,21 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
     collectionSlug: "bedroom",
     description:
       "A restful retreat with layered bedding, soft textures, and calming neutrals",
-    image: "/images/bedroom.jpg",
+    image: "/images/room-card-bedroom-2026-12-25.jpg",
   },
   {
     label: "Kids Room Makeovers",
     href: "/kids-room-makeovers",
     description:
       "Styled rooms to aim for, and the finds that build the look piece by piece",
-    image: "/images/kids-room-makeovers-boy.jpg",
+    image: "/images/room-card-kids-room-makeovers-2026-12-25.jpg",
   },
   {
     label: "Teen Rooms",
     href: "/teen-rooms",
     description:
       "Two rooms, two points of view: eight pieces for a teen boy's room and eight for a teen girl's",
-    image: "/images/teen-rooms-boys-room.jpg",
+    image: "/images/room-card-teen-rooms-2026-12-25.jpg",
   },
   {
     label: "Kitchen",
@@ -89,7 +89,7 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
     collectionSlug: "bathroom",
     description:
       "Spa-like touches, plush towels, and storage that feels intentional",
-    image: "/images/bathroom.jpg",
+    image: "/images/room-card-bathroom-2026-12-25.jpg",
   },
   {
     /* Owner decision 123, 2026-12-14: Laundry Room joins the room list, and
@@ -110,7 +110,7 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
     collectionSlug: "dining-room",
     description:
       "Tablescapes, lighting, and serveware for everyday meals and special gatherings",
-    image: "/images/dining-room.jpg",
+    image: "/images/room-card-dining-room-2026-12-25.jpg",
   },
   {
     label: "Home Office",

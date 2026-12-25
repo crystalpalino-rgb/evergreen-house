@@ -11,14 +11,14 @@ const rooms = CANONICAL_ROOMS;
    lay it out before the file arrives. Every file is unchanged; these are its
    own dimensions. */
 const ROOM_IMAGE_SIZE: Record<string, { width: number; height: number }> = {
-  "/images/living-room.jpg": { width: 800, height: 550 },
-  "/images/bedroom.jpg": { width: 800, height: 969 },
-  "/images/kids-room-makeovers-boy.jpg": { width: 1536, height: 512 },
-  "/images/teen-rooms-boys-room.jpg": { width: 1500, height: 500 },
+  "/images/room-card-living-room-2026-12-25.jpg": { width: 800, height: 550 },
+  "/images/room-card-bedroom-2026-12-25.jpg": { width: 800, height: 969 },
+  "/images/room-card-kids-room-makeovers-2026-12-25.jpg": { width: 1536, height: 512 },
+  "/images/room-card-teen-rooms-2026-12-25.jpg": { width: 1500, height: 500 },
   "/images/kitchen.jpg": { width: 800, height: 534 },
-  "/images/bathroom.jpg": { width: 800, height: 533 },
+  "/images/room-card-bathroom-2026-12-25.jpg": { width: 800, height: 533 },
   "/images/laundry-room-hero-2026-12.jpg": { width: 1672, height: 941 },
-  "/images/dining-room.jpg": { width: 800, height: 586 },
+  "/images/room-card-dining-room-2026-12-25.jpg": { width: 800, height: 586 },
   "/images/home-office.jpg": { width: 1254, height: 836 },
   "/images/edit-entryway-edit-hero-hallway.jpg": { width: 1600, height: 533 },
   "/images/patio.jpg": { width: 800, height: 533 },
@@ -61,9 +61,11 @@ export function BrowseByRoom() {
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   )}
-                  {/* Overlay for every tile, photo or plate, so the white text
-                      stays readable on both. */}
-                  <div className="absolute inset-0 bg-black/40" />
+                  {/* Bottom-weighted scrim, not a flat 40% black over the whole
+                      photo: the upper part of the tile stays clear and only the
+                      label band is darkened. White label contrast measured on the
+                      eleven tiles, 2026-12-25: 4.60:1 (Bathroom) to 9.02:1. */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/62 via-black/10 via-45% to-transparent" />
                   <h3 className="relative z-10 font-serif text-base font-semibold text-white drop-shadow-sm transition-colors group-hover:text-cream sm:text-lg">
                     {room.label}
                   </h3>

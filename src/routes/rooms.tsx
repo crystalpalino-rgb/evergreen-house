@@ -109,9 +109,9 @@ function RoomsPage() {
                         : { background: room.gradient }
                     }
                   />
-                  {/* Overlay for every tile, photo or plate, so the white text
-                      stays readable on both. */}
-                  <div className="absolute inset-0 bg-black/40" />
+                  {/* Same bottom-weighted scrim as the homepage Explore by Room
+                      tiles, so the two pages do not disagree (owner, 2026-12-25). */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/62 via-black/10 via-45% to-transparent" />
                   <div className="relative flex h-52 flex-col justify-end p-6 sm:h-56">
                     <h3 className="font-serif text-xl font-semibold leading-snug text-white drop-shadow-sm">
                       {room.label}
