@@ -472,6 +472,14 @@ async function main() {
       changefreq: "monthly",
     },
     {
+      /* The Bill Calendar post (Crystal's, goes live Monday, December 28,
+         2026): a real page in this build, so it belongs here with the other
+         Journal posts. */
+      loc: "/blog/the-bill-calendar-budgeting-paycheck-first",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-reset-list-17-finds",
       priority: "0.7",
       changefreq: "monthly",

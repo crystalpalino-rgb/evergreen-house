@@ -54,6 +54,16 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     topics: ["dining-room"],
   },
   {
+    publishDate: "2026-12-28",
+    title: "Bill Calendar and Monthly Budget Planner: Paycheck First",
+    description:
+      "A bill calendar that starts on payday, not the 1st. My three-step system for a monthly budget planner that fits real pay cycles.",
+    href: "/blog/the-bill-calendar-budgeting-paycheck-first",
+    dateLabel: "December 28, 2026",
+    image: "/images/bill-calendar-hero.jpg",
+    topics: ["budget"],
+  },
+  {
     publishDate: "2027-01-02",
     title: "A January Reset for the House and the Budget",
     description:
