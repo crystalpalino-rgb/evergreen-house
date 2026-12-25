@@ -2,9 +2,9 @@
   "list_name": "Teen Rooms: Teen Boys Room and Teen Girls Room",
   "list_url": "",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 41,
+  "list_item_count": 46,
   "verified": "2026-12-25",
-  "source": "Merchandiser live reads of the two owner storefront lists, 2026-12-16: /home/team/shared/curation/teen-rooms-reread-2026-12-16.csv. The 97 Decor sneaker print set (B0BDRYVFDQ) went out of stock with no buy box and no readable price on 2026-12-16, so its card is parked here, not deleted, and returns when it restocks (owner decision, 2026-12-16). The ropoda mini hoop (B0FL173PN5) and the VIFULIN neon heart (B09G2XL3JQ) came off by owner decision 2026-12-09 and are not in this file. Twenty five further pieces from Crystal's own teen picks, read live on 2026-12-25 (/home/team/shared/curation/teen-batch-14/teen14-read-2026-12-25.json), joined the Teen Girls Room section the same day; the five whose colour or price did not match her list (source numbers 1, 5, 9, 23 and 28) are held and not in this file, and the two fails and two skips are not loaded.",
+  "source": "Merchandiser live reads of the two owner storefront lists, 2026-12-16: /home/team/shared/curation/teen-rooms-reread-2026-12-16.csv. The 97 Decor sneaker print set (B0BDRYVFDQ) went out of stock with no buy box and no readable price on 2026-12-16, so its card is parked here, not deleted, and returns when it restocks (owner decision, 2026-12-16). The ropoda mini hoop (B0FL173PN5) and the VIFULIN neon heart (B09G2XL3JQ) came off by owner decision 2026-12-09 and are not in this file. Twenty five further pieces from Crystal's own teen picks, read live on 2026-12-25 (/home/team/shared/curation/teen-batch-14/teen14-read-2026-12-25.json), joined the Teen Girls Room section the same day; the five whose colour or price did not match her list (source numbers 1, 5, 9, 23 and 28) were held that day and loaded the same evening on her call, at the live listing variant and the live price read that day (/home/team/shared/curation/held-variants-19/read-2026-12-25.json); the two fails and two skips are not loaded.",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "storefront_lists": {
     "Teen Boys Room": "https://www.amazon.com/shop/evergreenhouseco/list/398HMRV0O2GWW?tag=crystalpalino-20",
@@ -12,7 +12,7 @@
   },
   "verified_totals": {
     "Teen Boys Room": "$149.86",
-    "Teen Girls Room": "$1192.27"
+    "Teen Girls Room": "$1393.22"
   },
   "items": [
     {
@@ -689,7 +689,7 @@
       "url": "https://www.amazon.com/dp/B0BV1HZ4ZZ?tag=crystalcost09-20",
       "gate_status": "pass",
       "flags": [
-        "Black colourway; same parent listing as the held item 23"
+        "Black colourway; Cream White B0GXDZ1TBG is the other colourway on the same parent listing"
       ],
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81wqw5piEQL._AC_UF894,1000_QL80_.jpg",
@@ -796,6 +796,108 @@
       "appears_on_page": true,
       "image_url": "https://m.media-amazon.com/images/I/81ZCE76iiVL._AC_UF894,1000_QL80_.jpg",
       "image_alt": "Bedsure Cloud Comforter 2-in-1 with Bubble Blanket, Queen, from our Teen Girls Room list at Evergreen House"
+    },
+    {
+      "asin": "B0861152SV",
+      "room": "Teen Girls Room",
+      "title": "Bedsure Satin Pillowcases, Queen, Set of 2, Peach Pink",
+      "star_rating": 4.5,
+      "review_count": 325057,
+      "price": "$11.99",
+      "price_usd": 11.99,
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-25",
+      "url": "https://www.amazon.com/dp/B0861152SV?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "Peach Pink Queen reads $11.99; the Pink Queen colourway did not resolve"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81nZPdSTPFL._AC_SL1500_.jpg",
+      "image_alt": "Bedsure Satin Pillowcases, Queen, Set of 2, Peach Pink, from our Teen Girls Room list at Evergreen House"
+    },
+    {
+      "asin": "B0H13V8R5G",
+      "room": "Teen Girls Room",
+      "title": "Candle Warmer Lamp with Timer, Pink",
+      "star_rating": 4.7,
+      "review_count": 56,
+      "price": "$29.99",
+      "price_usd": 29.99,
+      "list_price_usd": 33.99,
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-25",
+      "url": "https://www.amazon.com/dp/B0H13V8R5G?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "colourway read Pink Silk Weave",
+        "thin base: 56 reviews"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71x6Ql60p0L._AC_SL1500_.jpg",
+      "image_alt": "Candle Warmer Lamp with Timer, Pink, from our Teen Girls Room list at Evergreen House"
+    },
+    {
+      "asin": "B0F26C8H9W",
+      "room": "Teen Girls Room",
+      "title": "Personalized Initial Makeup Bag, Beige",
+      "star_rating": 4.7,
+      "review_count": 758,
+      "price": "$23.99",
+      "price_usd": 23.99,
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-25",
+      "url": "https://www.amazon.com/dp/B0F26C8H9W?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "colourway read Beige; live $23.99 against her $22.99"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/61mh0YpS+lL._AC_SL1500_.jpg",
+      "image_alt": "Personalized Initial Makeup Bag, Beige, from our Teen Girls Room list at Evergreen House"
+    },
+    {
+      "asin": "B0GXDZ1TBG",
+      "room": "Teen Girls Room",
+      "title": "Wavy Full Length Mirror 63x24, Cream White",
+      "star_rating": 4.7,
+      "review_count": 1105,
+      "price": "$109.99",
+      "price_usd": 109.99,
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-25",
+      "url": "https://www.amazon.com/dp/B0GXDZ1TBG?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "Cream White colourway; the Black B0BV1HZ4ZZ is the other colourway on the same parent listing"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/71v7nBIGuGL._AC_SL1500_.jpg",
+      "image_alt": "Wavy Full Length Mirror 63x24, Cream White, from our Teen Girls Room list at Evergreen House"
+    },
+    {
+      "asin": "B0GX4Y4LFW",
+      "room": "Teen Girls Room",
+      "title": "Linen Decorative Books, Set of 3, Hidden Storage",
+      "star_rating": 4.6,
+      "review_count": 54,
+      "price": "$24.99",
+      "price_usd": 24.99,
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-25",
+      "url": "https://www.amazon.com/dp/B0GX4Y4LFW?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "colourway read Brown; live $24.99 against the $16.99 Crystal wrote"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/81gCgvp9gjL._AC_SL1500_.jpg",
+      "image_alt": "Linen Decorative Books, Set of 3, Hidden Storage, from our Teen Girls Room list at Evergreen House"
     }
   ]
 }

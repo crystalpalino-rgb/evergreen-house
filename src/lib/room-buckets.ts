@@ -100,7 +100,7 @@ const KITCHEN: RoomBucketScheme = {
          would otherwise pull it into Dinnerware). A "bakeware rack" is storage,
          so bakeware only counts when no rack follows. Vacuum sealers and the
          salt block cook with the appliances (batch 12, 2026-12-25). */
-      match: /griddler|grill|air fryer|\boven\b|kettle|toaster|mixer|nespresso|pie dish|skillet|saucepan|ninja|vacuum sealer|bakeware(?!\s*rack)|salt block/i,
+      match: /griddler|grill|air fryer|\boven\b|kettle|toaster|mixer|nespresso|pie dish|skillet|saucepan|ninja|vacuum sealer|bakeware(?!\s*rack)|salt block|knife set/i,
     },
     {
       id: "dinnerware-glassware",
@@ -110,7 +110,7 @@ const KITCHEN: RoomBucketScheme = {
          glass butter dish belong to their own sections, not here. Pitchers,
          wine appetizer plates, a chip and dip server and the ice stamp tray
          serve at the table (batch 12, 2026-12-25). */
-      match: /dinnerware|plates? (and|&) bowls?|wine glasses?|whiskey glasses?|shot glasses?|stemless|tumbler|drinking|yeti|flask|rambler|pitcher|wine appetizer|chip and dip|ice stamp/i,
+      match: /dinnerware|plates? (and|&) bowls?|wine glasses?|whiskey glasses?|shot glasses?|stemless|tumbler|drinking|yeti|flask|rambler|pitcher|wine appetizer|chip and dip|ice stamp|coaster/i,
     },
     {
       id: "storage-organization",
@@ -119,7 +119,7 @@ const KITCHEN: RoomBucketScheme = {
       /* "fridge organizer" rather than bare "fridge" keeps the magnetic fridge
          frames in the catch-all; "bakeware rack" rather than bare "rack" keeps
          the dish drying rack in Prep. */
-      match: /storage|container|\bjars?\b|canister|cereal|spice|organizer|divider|shelf|shelves|drawer|turntable|lazy susan|basket|bread box|fridge organizer|bakeware rack|\bbin\b/i,
+      match: /storage|container|\bjars?\b|canister|cereal|spice|organizer|divider|shelf|shelves|drawer|turntable|lazy susan|basket|bread box|fridge organizer|bakeware rack|\bbin\b|island/i,
     },
     {
       id: "prep-countertop",

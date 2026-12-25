@@ -421,6 +421,13 @@ const LIST_PAGES: ListPageConfig[] = [
       B0FPXMCN6Z: [894, 894],
       B0BV6L58QW: [665, 1000],
       B0H6MCPFMW: [894, 894],
+      /* Five held teen batch 14 pieces, loaded 2026-12-25 at the live
+         variant and price. Measured off the file each image_url points at. */
+      B0861152SV: [1500, 1197],
+      B0H13V8R5G: [1500, 1500],
+      B0F26C8H9W: [1500, 1479],
+      B0GXDZ1TBG: [1500, 1500],
+      B0GX4Y4LFW: [1500, 1500],
     },
   },
   {
