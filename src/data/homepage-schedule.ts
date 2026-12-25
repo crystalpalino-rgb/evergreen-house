@@ -142,10 +142,10 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
       /* The Timeless Bedroom Edit is live in /collections with no homepage card
          yet (owner, 2026-11-20). Taking it off this list gives it its card. */
       exclude: ["timeless-bedroom-edit"],
-      /* The Vintage Christmas Edit is never excluded, on this row or any row
-         after it (owner, 2026-11-22): it keeps its card in SHOP THE EDITS
-         beside the Heritage Christmas Edit, through the November and December
-         flips. Nothing in this table takes it off. */
+      /* The Vintage Christmas Edit stayed on the row through November and
+         December (owner, 2026-11-22). Superseded on 2026-12-25: the owner moved
+         all five Christmas edits off the featured row once the January Reset
+         flip went live. Their pages stay live and stay listed in /collections. */
     },
     featuredLists: ["under19", "reset-list"],
     /* The holiday gifting area is where the Gifts for Her guide sits (owner,
@@ -188,7 +188,7 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
        hero crops by the designer (the "reset" concept), so one scene carries
        the flip. */
     from: "2026-12-25",
-    note: "Christmas hero down, Reset hero up, holiday strip to the Reset List, Under $19 card off.",
+    note: "Christmas hero down, Reset hero up, holiday strip to the Reset List, Under $19 card off, the three January edits lead SHOP THE EDITS and the five Christmas edits come off the row.",
     announcement: {
       text: "The Reset is here. Planners, meal prep, and a home that runs itself.",
       label: "Read the Reset List",
@@ -201,6 +201,21 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
       ctaLabel: "READ THE RESET LIST",
       ctaHref: "/blog/the-reset-list-17-finds",
       concept: "reset",
+    },
+    /* Owner call 2026-12-25, right after the flip went live: SHOP THE EDITS
+       leads with the January edits and the five Christmas edits come off the
+       featured row. They stay published, on /collections and at their own
+       URLs. The 2026-12-28 row names no featuredEdits, so this lead and these
+       exclusions carry into January. */
+    featuredEdits: {
+      lead: ["entryway-edit", "kitchen-organization-edit", "cozy-bedroom-edit"],
+      exclude: [
+        "heritage-christmas-edit",
+        "cozy-christmas-bedroom-edit",
+        "holiday-hosting-edit",
+        "luxe-christmas-tree-edit",
+        "vintage-christmas-edit",
+      ],
     },
     featuredLists: ["reset-list"],
     /* The holiday gifting area goes with the Christmas hero: the Gifts for Her
