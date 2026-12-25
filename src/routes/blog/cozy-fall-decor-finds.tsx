@@ -351,7 +351,7 @@ function ProductEntry({
   return (
     <div
       id={`product-${product.id}`}
-      className="rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
+      className="flex h-full flex-col rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
     >
       <div className="flex flex-col gap-5 sm:flex-row">
         <a
@@ -369,7 +369,7 @@ function ProductEntry({
           />
         </a>
         <div className="min-w-0 flex-1">
-          <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+          <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
             <span className="mr-1.5 text-taupe">{index}.</span>
             <a
               href={product.productUrl}
@@ -389,14 +389,14 @@ function ProductEntry({
               {priceLabel}
             </span>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
             {product.note}
           </p>
           <a
             href={product.amazonUrl}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+            className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
             onClick={() =>
               trackAffiliateClick({
                 productId: product.id,

@@ -326,19 +326,19 @@ function GiftCard({
    */
   const pageHref = guide.productHref?.(item) ?? null;
   const linkClass =
-    "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark";
+    "mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark";
   return (
     <div
       id={`gift-${item.asin}`}
-      className="mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
+      className="mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
     >
       {/* The product photo, same treatment as the edit cards
           (src/components/EditProductCard.tsx): square frame on soft white, the
           listing image contained inside it, sized for the layout and lazily
           loaded. The photo is not a second outbound link: "Shop on Amazon"
           stays the card's only affiliate anchor. */}
-      {item.image_url && (
-        <div className="aspect-square w-full shrink-0 bg-soft-white">
+      <div className="aspect-square w-full shrink-0 bg-soft-white">
+        {item.image_url ? (
           <img
             src={item.image_url}
             alt={item.image_alt ?? item.title}
@@ -348,10 +348,16 @@ function GiftCard({
             decoding="async"
             className="h-full w-full object-contain p-3"
           />
-        </div>
-      )}
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <span aria-hidden="true" className="font-serif text-4xl italic text-warm-gray">
+              {item.title.charAt(0)}
+            </span>
+          </div>
+        )}
+      </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <CardTitle className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+        <CardTitle className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
           {item.title}
         </CardTitle>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -378,11 +384,11 @@ function GiftCard({
         <p className="mt-1 text-xs text-taupe">
           {`Verified ${verifiedLabel(item.verified, guide.verifiedDateLabel)}`}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
           {note}
         </p>
         {cardNote ? (
-          <p className="mt-2 text-sm leading-relaxed text-taupe">{cardNote}</p>
+          <p className="mt-2 text-sm leading-relaxed text-taupe line-clamp-3">{cardNote}</p>
         ) : null}
         <a
           href={pageHref ?? item.url}

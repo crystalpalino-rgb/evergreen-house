@@ -65,7 +65,7 @@ export function PinUnavailableCard({
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe">
           {label}
         </p>
-        <h3 className="mt-1 font-serif text-sm leading-snug text-warm-dark sm:text-base">
+        <h3 className="mt-1 font-serif text-sm leading-snug text-warm-dark line-clamp-2">
           {displayTitle}
         </h3>
         <p className="mt-auto pt-2 text-xs leading-relaxed text-warm-gray">

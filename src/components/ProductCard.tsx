@@ -132,11 +132,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/25 bg-white shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:-translate-y-1 hover:border-antique-gold/50 hover:shadow-md lg:max-w-[320px]">
       {/* Photo plate - consistent 1:1 frame on every renderer, image contained.
           Primary outbound target when the row has a real Amazon URL. */}
-      <div
-        className={`pin-image-wrapper w-full shrink-0 bg-soft-white ${
-          imageUrl ? "aspect-square" : "h-16 sm:h-20"
-        }`}
-      >
+      <div className="pin-image-wrapper aspect-square w-full shrink-0 bg-soft-white">
         {hasRealUrl ? (
           <a
             href={amazonUrl}
@@ -153,11 +149,7 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       {/* Content */}
-      <div
-        className={`flex flex-1 flex-col p-3.5 sm:p-5 ${
-          imageUrl ? "" : "justify-center"
-        }`}
-      >
+      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
         {roomLabel && (
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-burgundy">
             {roomLabel}
@@ -175,11 +167,12 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
         {/* One-line styling hook. Always present: stored card_hook first, derived
             from the editor note otherwise, and never an empty line. */}
-        <p className="mt-1 text-xs leading-relaxed text-warm-gray line-clamp-2">{hook}</p>
+        <p className="mt-1 text-xs leading-relaxed text-warm-gray line-clamp-3">{hook}</p>
         {/* Verified facts: star rating, review count, price. Each prints only when
             the row actually carries the number - no placeholder, no estimate. */}
+        <div className="mt-auto pt-2">
         {(ratingValue || priceLabel) && (
-          <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             {ratingValue && (
               <span className="flex items-center gap-1">
                 <span aria-hidden="true" className="flex">
@@ -213,7 +206,7 @@ export function ProductCard({ product }: { product: Product }) {
         {/* CTA - full width, bottom aligned, thumb reachable. Rendered only when
             the row carries a real Amazon URL, so a related card on the PDP never
             shows an empty or dead outbound button. */}
-        <div className={imageUrl ? "mt-auto pt-3" : "mt-3"}>
+        <div className="pt-3">
           {hasRealUrl && (
             <a
               href={amazonUrl}
@@ -242,6 +235,7 @@ export function ProductCard({ product }: { product: Product }) {
               </svg>
             </a>
           )}
+        </div>
         </div>
       </div>
     </article>
