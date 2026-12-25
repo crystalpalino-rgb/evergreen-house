@@ -212,12 +212,17 @@ function repeatsEarlier(sentence: string, earlier: string[]): boolean {
 }
 
 export const Route = createFileRoute("/room/$room")({
-  /* ?view=all shows the whole room as one grid (owner, 2026-12-25): every card
-     once, in the room's own order, no section headings. Anything else, or no
-     param, keeps the sectioned view. Canonical, title and meta ignore the
-     param, so the one canonical URL for a room stays /room/<room>. */
-  validateSearch: (search: Record<string, unknown>): { view?: "all" } =>
-    search.view === "all" ? { view: "all" } : {},
+  /* Shop All is the landing view (owner decision 176, 2026-12-25): no param
+     opens the room's full set in one grid. A category chip narrows that grid
+     through ?category=<bucket id>. ?view=all from links already out there
+     renders the same full grid. Canonical, title and meta ignore both params,
+     so the one canonical URL for a room stays /room/<room>. */
+  validateSearch: (search: Record<string, unknown>): { view?: "all"; category?: string } => {
+    const next: { view?: "all"; category?: string } = {};
+    if (search.view === "all") next.view = "all";
+    if (typeof search.category === "string" && search.category) next.category = search.category;
+    return next;
+  },
   /* Permanent redirects off this route, from the same maps /collection/<slug>
      and serve.ts read, so the dev server and the published server agree instead
      of one redirecting and the other rendering an empty page.
@@ -283,7 +288,7 @@ export const Route = createFileRoute("/room/$room")({
 
 function RoomPage() {
   const { products, room, unavailable } = Route.useLoaderData();
-  const { view } = Route.useSearch();
+  const { category } = Route.useSearch();
   const roomName =
     roomLabels[room] ||
     room.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -326,30 +331,12 @@ function RoomPage() {
   const faqItems = getCollectionFAQs(room);
   const faqSchema = faqItems.length > 0 ? getFAQSchema(faqItems) : null;
 
-  const productSchema = getProductGraphSchema(
-    products.map((product) => ({
-      name: product.name,
-      displayTitle: product.display_title,
-      cardHook: product.card_hook,
-      editorNote: product.editor_note,
-      room: product.room,
-      imageUrl: product.image_url,
-      price: product.price,
-      availability: product.availability,
-      productUrl: `${SITE_URL}/product/${canonicalProductSlug(product)}`,
-    })),
-  );
-
-  /* Category sections (owner decision, 2026-12-25): the five big rooms break
-     their flat grid into named, anchored sections with a jump bar, the same
-     pattern /apparel uses. Buckets live in ~/lib/room-buckets, first match
-     wins, and a catch-all bucket holds whatever no earlier bucket matched, so
-     every card still renders exactly once. Every other room stays flat. */
+  /* Category sections (owner decision 176, 2026-12-25): the five big rooms
+     keep their category buckets in ~/lib/room-buckets, first match wins, with a
+     catch-all bucket so every card lands somewhere and renders exactly once.
+     The chips narrow the one grid rather than jumping to sections. Every other
+     room stays flat and carries no chip row. */
   const bucketScheme = getRoomBucketScheme(room);
-  /* Shop All view (owner, 2026-12-25): the sectioned rooms can show every card
-     in one grid at /room/<room>?view=all. The flat rooms already show every
-     card in one grid and carry no chip row, so the param does nothing there. */
-  const shopAllView = view === "all" && Boolean(bucketScheme);
   const roomSections = bucketScheme
     ? (() => {
         const grouped = new Map<string, Product[]>();
@@ -363,6 +350,33 @@ function RoomPage() {
           .filter((section) => section.items.length > 0);
       })()
     : null;
+  /* The active category, when a chip has narrowed the grid. An unknown bucket
+     falls back to the full Shop All grid rather than an empty page. */
+  const activeSection =
+    roomSections && category
+      ? roomSections.find((section) => section.bucket.id === category) ?? null
+      : null;
+  const visibleProducts = activeSection ? activeSection.items : products;
+  const gridListId = activeSection
+    ? `room-${room}-${activeSection.bucket.id}`
+    : `room-${room}-all`;
+  const gridListName = activeSection
+    ? `${roomLabels[room] || room} ${activeSection.bucket.label}`
+    : `${roomLabels[room] || room} all products`;
+
+  const productSchema = getProductGraphSchema(
+    visibleProducts.map((product) => ({
+      name: product.name,
+      displayTitle: product.display_title,
+      cardHook: product.card_hook,
+      editorNote: product.editor_note,
+      room: product.room,
+      imageUrl: product.image_url,
+      price: product.price,
+      availability: product.availability,
+      productUrl: `${SITE_URL}/product/${canonicalProductSlug(product)}`,
+    })),
+  );
 
   /* One header body for both hero states: only the band around the title
      changes when a room has no photo. The panel is a compact teaser now (owner
@@ -382,7 +396,8 @@ function RoomPage() {
     : "";
 
   /* Category chips, unchanged in size and padding (owner, 2026-12-25). The
-     current chip (Shop All on ?view=all) swaps the beige ring for terracotta. */
+     active chip (Shop All on the landing grid, or the narrowed category) swaps
+     the beige ring for terracotta. */
   const chipClass =
     "rounded-full border border-beige/50 bg-white px-3 py-1 text-xs font-medium text-warm-gray transition-colors hover:border-terracotta hover:text-terracotta sm:px-4 sm:py-1.5 sm:text-sm";
   const currentChipClass =
@@ -495,98 +510,65 @@ function RoomPage() {
                   />
                 ) : roomSections ? (
                   <>
-                    {/* Jump bar to the category sections below (owner decision,
-                        2026-12-25), the same pill row /apparel carries. Every
-                        card stays visible in its section: no filters, no tabs.
-                        Shop All leads the row (owner, 2026-12-25): a real URL,
-                        /room/<room>?view=all, that shows the whole room as one
-                        grid. The bottom margin on sm and up is trimmed and the
-                        first section's top padding carries the gap instead, so
-                        the rule sits about 24px above the first heading. */}
+                    {/* Category chips (owner decision 176, 2026-12-25): the room
+                        opens on the full Shop All grid and a chip narrows that
+                        same grid to one category through ?category=<bucket id>.
+                        Shop All is the active chip on landing and one click back
+                        from any category. Counts are the bucket sizes. */}
                     <nav
                       aria-label={`${roomName} categories`}
                       className="mb-4 flex flex-wrap gap-2 border-b border-beige/20 pb-6 sm:mb-0"
                     >
                       <a
-                        href={`/room/${room}?view=all`}
-                        aria-current={shopAllView ? "page" : undefined}
-                        className={shopAllView ? currentChipClass : chipClass}
+                        href={`/room/${room}`}
+                        aria-current={activeSection ? undefined : "page"}
+                        className={activeSection ? chipClass : currentChipClass}
                       >
                         Shop All ({products.length})
                       </a>
-                      {roomSections.map(({ bucket, items }) => (
-                        <a
-                          key={bucket.id}
-                          href={shopAllView ? `/room/${room}#${bucket.id}` : `#${bucket.id}`}
-                          className={chipClass}
-                        >
-                          {bucket.label} ({items.length})
-                        </a>
-                      ))}
-                    </nav>
-                    {shopAllView ? (
-                      /* Shop All: every card once, in the room's own order
-                         (pin rank, then quality score), one grid, no section
-                         headings. One AnalyticsList for the whole view. */
-                      <AnalyticsList
-                        id={`room-${room}-all`}
-                        name={`${roomLabels[room] || room} all products`}
-                        items={products}
-                      >
-                        <div className="flex flex-wrap justify-center gap-4 pt-4 sm:pt-6">
-                          {products.map((product) => (
-                            <div
-                              key={product.id}
-                              className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
-                            >
-                              <ProductCard product={product} />
-                            </div>
-                          ))}
-                        </div>
-                      </AnalyticsList>
-                    ) : (
-                    roomSections.map(({ bucket, items }, index) => (
-                      <section
-                        key={bucket.id}
-                        id={bucket.id}
-                        aria-labelledby={`${bucket.id}-heading`}
-                        className={`scroll-mt-24 border-b border-beige/20 py-8 last:border-b-0 ${
-                          index === 0 ? "pt-4 sm:pt-6" : ""
-                        }`}
-                      >
-                        <h2
-                          id={`${bucket.id}-heading`}
-                          className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
-                        >
-                          {bucket.label}
-                        </h2>
-                        <p className="mt-2 max-w-3xl text-warm-gray">{bucket.intro}</p>
-                        <p className="mt-2 text-sm text-taupe">
-                          {items.length} {items.length === 1 ? "product" : "products"}
-                        </p>
-                        <div className="mt-6">
-                          <AnalyticsList
-                            id={`room-${room}-${bucket.id}`}
-                            name={`${roomLabels[room] || room} ${bucket.label}`}
-                            items={items}
+                      {roomSections.map(({ bucket, items }) => {
+                        const active = activeSection?.bucket.id === bucket.id;
+                        return (
+                          <a
+                            key={bucket.id}
+                            href={`/room/${room}?category=${bucket.id}`}
+                            aria-current={active ? "page" : undefined}
+                            className={active ? currentChipClass : chipClass}
                           >
-                            {/* Same centred wrapping card row the flat grid
-                                used, so a short last row still sits centred. */}
-                            <div className="flex flex-wrap justify-center gap-4">
-                              {items.map((product) => (
-                                <div
-                                  key={product.id}
-                                  className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
-                                >
-                                  <ProductCard product={product} />
-                                </div>
-                              ))}
-                            </div>
-                          </AnalyticsList>
-                        </div>
-                      </section>
-                    ))
+                            {bucket.label} ({items.length})
+                          </a>
+                        );
+                      })}
+                    </nav>
+                    {activeSection && (
+                      /* The narrowed category keeps its heading and editorial
+                         line above the one grid, so the copy that used to head
+                         the anchored section still reads. */
+                      <div className="border-b border-beige/20 pb-6 pt-4 sm:pt-6">
+                        <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                          {activeSection.bucket.label}
+                        </h2>
+                        <p className="mt-2 max-w-3xl text-warm-gray">{activeSection.bucket.intro}</p>
+                        <p className="mt-2 text-sm text-taupe">
+                          {activeSection.items.length} {activeSection.items.length === 1 ? "product" : "products"}
+                        </p>
+                      </div>
                     )}
+                    {/* One grid, one AnalyticsList: the full room on landing,
+                        the narrowed category after a chip. Cards keep the room's
+                        own order (pin rank, then quality score). */}
+                    <AnalyticsList id={gridListId} name={gridListName} items={visibleProducts}>
+                      <div className="flex flex-wrap justify-center gap-4 pt-4 sm:pt-6">
+                        {visibleProducts.map((product) => (
+                          <div
+                            key={product.id}
+                            className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
+                          >
+                            <ProductCard product={product} />
+                          </div>
+                        ))}
+                      </div>
+                    </AnalyticsList>
                   </>
                 ) : (
                   <AnalyticsList id={`room-${room}`} name={`${roomLabels[room] || room} products`} items={products}>
@@ -623,7 +605,7 @@ function RoomPage() {
                     names each one ("November and December 2026") instead of
                     printing a month half the page disagrees with. */}
                 <div className="mt-8">
-                  <AmazonDisclosure dates={products.map((product) => product.price_checked_at)} />
+                  <AmazonDisclosure dates={visibleProducts.map((product) => product.price_checked_at)} />
                 </div>
               </>
             ) : (
