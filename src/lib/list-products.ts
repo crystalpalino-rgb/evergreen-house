@@ -289,6 +289,8 @@ const LIST_PAGES: ListPageConfig[] = [
       /* The two satin pajama sets wired 2026-12-24, each measured off its own image file. */
       B0F93M51BV: [673, 1000],
       B0FQP6G43F: [474, 1000],
+      /* The pink under eye masks, wired 2026-12-25, measured off its own image file. */
+      B01DZ7C502: [804, 1000],
     },
   },
   {

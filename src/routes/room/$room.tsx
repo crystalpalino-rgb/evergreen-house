@@ -430,7 +430,10 @@ function RoomPage() {
               />
             </picture>
             <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:py-10">
-              <div className="max-w-2xl rounded-2xl bg-white/80 p-6 shadow-sm ring-1 ring-white/50 backdrop-blur-sm sm:p-8">
+              {/* On a phone the panel is narrowed and lightened so the room
+                  photograph reads beside it (owner, 2026-12-25). Desktop keeps
+                  the wider, heavier panel. */}
+              <div className="max-w-[18rem] rounded-2xl bg-white/65 p-5 shadow-sm ring-1 ring-white/40 backdrop-blur-sm sm:max-w-2xl sm:bg-white/80 sm:p-8 sm:ring-white/50">
                 {heroBody}
               </div>
             </div>
