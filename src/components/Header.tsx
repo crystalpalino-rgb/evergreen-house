@@ -55,8 +55,9 @@ const SHOP_CATEGORIES: ShopCategory[] = [
 /* Apparel keeps its /apparel groups as links, folded into the SHOP THE EDITS
    dropdown and the mobile drawer. The bucket ids come from ~/lib/apparel, which
    is also what the /apparel page renders its sections from, so the menu can
-   never drift from the anchors that exist on the page. Shoes & Boots is not in
-   the menu until there is a real footwear edit (owner ruling 2026-12-09). */
+   never drift from the anchors that exist on the page. Shoes & Boots is back
+   in the menu since 2026-12-25: 16 pairs of footwear arrived with the apparel
+   batches 9 and 10, which is the condition owner ruling 102 set for it. */
 const APPAREL_LINKS: ShopSubItem[] = [
   { label: "All Apparel", href: "/apparel" },
   ...MENU_APPAREL_BUCKETS.map((bucket) => ({
