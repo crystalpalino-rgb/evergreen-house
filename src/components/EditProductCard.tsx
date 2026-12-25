@@ -149,7 +149,7 @@ export function EditProductCard({
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
         {number !== undefined && <PinNumberChip number={number} />}
         {/* The card's one internal link. */}
-        <h3 className="font-serif text-sm leading-snug text-warm-dark sm:text-base">
+        <h3 className="font-serif text-sm leading-snug text-warm-dark line-clamp-2">
           <a
             href={`/product/${product.slug}`}
             className="transition-colors hover:text-burgundy-deep"
@@ -159,7 +159,7 @@ export function EditProductCard({
           </a>
         </h3>
         {product.hook && (
-          <p className="mt-1.5 text-xs leading-relaxed text-warm-gray">
+          <p className="mt-1.5 text-xs leading-relaxed text-warm-gray line-clamp-3">
             {product.hook}
           </p>
         )}
@@ -167,8 +167,9 @@ export function EditProductCard({
             formatting to the room card (src/components/ProductCard.tsx), and each
             value prints only when the row actually carries the number - no
             placeholder, no estimate, no zero for a missing rating. */}
+        <div className="mt-auto pt-2">
         {(ratingValue || priceLabel) && (
-          <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             {ratingValue && (
               <span className="flex items-center gap-1">
                 <span aria-hidden="true" className="flex">
@@ -215,7 +216,7 @@ export function EditProductCard({
               ))}
           </div>
         )}
-        <div className="mt-auto pt-3">
+        <div className="pt-3">
           {product.hasRealUrl && (
             <a
               href={product.amazonUrl}
@@ -244,6 +245,7 @@ export function EditProductCard({
               </svg>
             </a>
           )}
+        </div>
         </div>
       </div>
     </article>

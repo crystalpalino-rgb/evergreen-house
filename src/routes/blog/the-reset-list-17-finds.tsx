@@ -360,9 +360,9 @@ function FindCard({ find }: { find: ResetFind }) {
   return (
     <div
       id={`find-${find.asin}`}
-      className="rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
+      className="flex h-full flex-col rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
     >
-      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
         {find.title}
       </h3>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -377,14 +377,14 @@ function FindCard({ find }: { find: ResetFind }) {
       <p className="mt-1 text-xs text-taupe">
         {`Verified ${VERIFIED_DATE_LABEL}`}
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
         {find.note}
       </p>
       <a
         href={amazonUrl}
         target="_blank"
         rel="noopener noreferrer sponsored"
-        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+        className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
         onClick={() =>
           trackAffiliateClick({
             productId: find.asin,

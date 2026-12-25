@@ -457,16 +457,16 @@ function FindCard({
   return (
     <div
       id={`find-${find.asin}`}
-      className={`flex flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
         wide ? "sm:col-span-2 sm:flex-row" : ""
       }`}
     >
-      {find.image_url && (
-        <div
-          className={`shrink-0 bg-soft-white ${
-            wide ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72" : "aspect-square w-full"
-          }`}
-        >
+      <div
+        className={`shrink-0 bg-soft-white ${
+          wide ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72" : "aspect-square w-full"
+        }`}
+      >
+        {find.image_url ? (
           <img
             src={find.image_url}
             alt={find.image_alt ?? find.title}
@@ -476,10 +476,16 @@ function FindCard({
             decoding="async"
             className="h-full w-full object-contain p-4"
           />
-        </div>
-      )}
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <span aria-hidden="true" className="font-serif text-4xl italic text-warm-gray">
+              {find.title.charAt(0)}
+            </span>
+          </div>
+        )}
+      </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
           {`${index}. ${find.title}`}
         </h3>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -500,12 +506,12 @@ function FindCard({
         <p className="mt-1 text-xs text-taupe">
           {`Verified ${verifiedDayLabel(find.verified)}`}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
           {note}
         </p>
         <a
           href={productHref ?? LIST_PAGE.smallBathroom}
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+          className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
         >
           View this piece
           <svg

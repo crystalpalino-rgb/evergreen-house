@@ -144,16 +144,16 @@ function FindCard({
   anchor: string;
 }) {
   return (
-    <div className="rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6">
-      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+    <div className="flex h-full flex-col rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6">
+      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
         {lead}
       </h3>
-      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
         {note}
       </p>
       <a
         href={`${GUIDE_PATH}#${anchor}`}
-        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+        className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
       >
         See it on the teen rooms page
         <svg

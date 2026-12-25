@@ -167,7 +167,7 @@ function GiftCard({ item }: { item: CardItem }) {
   return (
     <div
       id={`gift-${item.asin}`}
-      className="mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
+      className="mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
     >
       {/* The product photo, same treatment as every other gift card: a square
           frame on soft white, the listing image contained inside it, lazily
@@ -184,7 +184,7 @@ function GiftCard({ item }: { item: CardItem }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
           {item.title}
         </h3>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -201,14 +201,14 @@ function GiftCard({ item }: { item: CardItem }) {
         <p className="mt-1 text-xs text-taupe">
           {`Verified ${data.verified_label}`}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
           {copy.cards[item.asin]}
         </p>
         <a
           href={item.url}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+          className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
           onClick={() =>
             trackAffiliateClick({
               productId: item.asin,

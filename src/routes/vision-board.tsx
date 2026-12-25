@@ -248,14 +248,14 @@ function VisionBoardCard({
   return (
     <div
       id={`find-${item.asin}`}
-      className="mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
+      className="mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
     >
       {/* The product photo, same treatment as every other list page: square
           frame on soft white, the listing image contained inside it, lazily
           loaded. The photo is not a second outbound link: the one affiliate
           anchor is on the product page. */}
-      {item.image_url && (
-        <div className="aspect-square w-full shrink-0 bg-soft-white">
+      <div className="aspect-square w-full shrink-0 bg-soft-white">
+        {item.image_url ? (
           <img
             src={item.image_url}
             alt={item.image_alt ?? item.title}
@@ -265,10 +265,16 @@ function VisionBoardCard({
             decoding="async"
             className="h-full w-full object-contain p-3"
           />
-        </div>
-      )}
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <span aria-hidden="true" className="font-serif text-4xl italic text-warm-gray">
+              {item.title.charAt(0)}
+            </span>
+          </div>
+        )}
+      </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
           {item.title}
         </h3>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -295,7 +301,7 @@ function VisionBoardCard({
         <p className="mt-1 text-xs text-taupe">
           {`Verified ${dateLabel(item.verified)}`}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
           {item.line}
         </p>
         <a
@@ -303,7 +309,7 @@ function VisionBoardCard({
           {...(productHref
             ? {}
             : { target: "_blank", rel: "noopener noreferrer sponsored" })}
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+          className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
         >
           {productHref ? "View this piece" : "Shop on Amazon"}
           <svg

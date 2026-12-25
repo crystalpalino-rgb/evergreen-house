@@ -326,19 +326,19 @@ function GiftCard({
    */
   const pageHref = guide.productHref?.(item) ?? null;
   const linkClass =
-    "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark";
+    "mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark";
   return (
     <div
       id={`gift-${item.asin}`}
-      className="mx-auto flex w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
+      className="mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
     >
       {/* The product photo, same treatment as the edit cards
           (src/components/EditProductCard.tsx): square frame on soft white, the
           listing image contained inside it, sized for the layout and lazily
           loaded. The photo is not a second outbound link: "Shop on Amazon"
           stays the card's only affiliate anchor. */}
-      {item.image_url && (
-        <div className="aspect-square w-full shrink-0 bg-soft-white">
+      <div className="aspect-square w-full shrink-0 bg-soft-white">
+        {item.image_url ? (
           <img
             src={item.image_url}
             alt={item.image_alt ?? item.title}
@@ -348,10 +348,16 @@ function GiftCard({
             decoding="async"
             className="h-full w-full object-contain p-3"
           />
-        </div>
-      )}
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <span aria-hidden="true" className="font-serif text-4xl italic text-warm-gray">
+              {item.title.charAt(0)}
+            </span>
+          </div>
+        )}
+      </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <CardTitle className="font-serif text-lg font-semibold leading-snug text-warm-dark">
+        <CardTitle className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
           {item.title}
         </CardTitle>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -378,11 +384,11 @@ function GiftCard({
         <p className="mt-1 text-xs text-taupe">
           {`Verified ${verifiedLabel(item.verified, guide.verifiedDateLabel)}`}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
           {note}
         </p>
         {cardNote ? (
-          <p className="mt-2 text-sm leading-relaxed text-taupe">{cardNote}</p>
+          <p className="mt-2 text-sm leading-relaxed text-taupe line-clamp-3">{cardNote}</p>
         ) : null}
         <a
           href={pageHref ?? item.url}
@@ -539,6 +545,25 @@ function SectionBlock({
   );
 }
 
+/** Splits copy into sentences: a period, question mark or exclamation point
+    followed by a space or the end of the text, the same rule the room page
+    uses. */
+function splitSentences(text: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    current += ch;
+    const next = text[i + 1];
+    if ((ch === "." || ch === "!" || ch === "?") && (next === undefined || next === " ")) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts.length > 0 ? parts : [text.trim()];
+}
+
 export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   const { copy, manifest } = guide;
   const pageCards = cardsFor(manifest);
@@ -603,11 +628,26 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
 
   /* Owner, 2026-12-24: the editorial January pages pass wideColumn, which
      widens the column to the room pages' max-w-7xl and trims the gaps between
-     sections. Every other page keeps exactly the column it shipped with. */
+     sections. Every other page keeps exactly the column it shipped with.
+     Owner, 2026-12-25: the editorial-header pages (no photo band, no wideColumn:
+     /teen-rooms and /kids-room-makeovers) get the wider 1600px cap the room
+     page carries, a capped h1 and an intro trimmed to its first three
+     sentences, with the rest printed below the grid. */
   const wide = guide.wideColumn === true;
+  const editorial = !wide && !guide.heroJpg;
   const columnClass = wide
     ? "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-    : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
+    : editorial
+      ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
+      : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
+  /* The editorial-header split: the first three sentences stay under the
+     heading, the remaining sentences print below the cards and before the
+     disclosure and related block. An intro of three sentences or fewer stays
+     whole above and prints no block below. */
+  const introSentences = editorial ? splitSentences(copy.intro) : [];
+  const introAbove = editorial ? introSentences.slice(0, 3).join(" ") : copy.intro;
+  const introBelow =
+    editorial && introSentences.length > 3 ? introSentences.slice(3).join(" ") : "";
   const blockClass = wide ? "mt-6" : "mt-10";
   const gapClass = wide ? "mt-8" : "mt-12";
   const ruleClass = wide
@@ -674,7 +714,11 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               {guide.eyebrow ?? "Gift Guide"}
             </p>
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+            <h1
+              className={`mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl ${
+                editorial ? "lg:text-[42px]" : "lg:text-5xl"
+              }`}
+            >
               {copy.h1}
             </h1>
             {guide.heroJpg ? (
@@ -703,7 +747,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               </picture>
             ) : null}
             <p className={`${wide ? "mt-5" : "mt-7"} text-lg leading-relaxed text-warm-gray`}>
-              {copy.intro}
+              {introAbove}
             </p>
           </header>
 
@@ -760,6 +804,16 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               </div>
             </section>
           )}
+
+          {/* The rest of the editorial-header intro, after the cards and
+              before the disclosure and related block (owner, 2026-12-25). */}
+          {introBelow ? (
+            <section className={`${gapClass} ${ruleClass}`}>
+              <p className="text-base leading-relaxed text-warm-gray sm:text-lg">
+                {introBelow}
+              </p>
+            </section>
+          ) : null}
 
           {guide.printable ? (
             <PrintableDownload className="mt-12" />
