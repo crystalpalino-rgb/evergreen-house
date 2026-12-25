@@ -2,9 +2,9 @@
   "list_name": "New Year's Eve at Home: Black and Gold Party Finds for a Grown-Up Countdown",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/26YM6D7RDM1CD",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 22,
+  "list_item_count": 23,
   "verified": "2026-12-24",
-  "source": "live Amazon product pages read on 2026-11-23, plain curl and urllib, desktop user agent, no browser; 11 further pieces added on 2026-12-24 from curation/wiring-batch-2026-12-24e, read live that day",
+  "source": "live Amazon product pages read on 2026-11-23, plain curl and urllib, desktop user agent, no browser; 11 further pieces added on 2026-12-24 from curation/wiring-batch-2026-12-24e, read live that day; 1 further piece added on 2026-12-25 from curation/wiring-batch-2026-12-24e row 23 (silver colourway), read live 2026-12-24",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -15,15 +15,15 @@
     "price_source": "buy box price, cross-checked against the page display price on the same fetch"
   },
   "summary": {
-    "verified": 23,
-    "meets_star_and_buy_box_gates": 22,
-    "usable_on_page": 22,
+    "verified": 24,
+    "meets_star_and_buy_box_gates": 23,
+    "usable_on_page": 23,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 1,
     "no_buy_box": 0,
-    "under_100_reviews": 2,
+    "under_100_reviews": 3,
     "year_gate_failures": 1,
-    "year_confirmed_2027": 2,
+    "year_confirmed_2027": 3,
     "year_free": 9
   },
   "items": [
@@ -556,6 +556,33 @@
       "image_alt": "xo, Fetti Gold Foil Cheers Napkins, 3-ply, 50 pcs, from our New Year's Eve at Home list at Evergreen House",
       "variant_read": "size_name=5 x 5 inches",
       "note": "Fit. 4.8 stars on 27 reviews (under 100, flag only), $9.99, buy box live, In Stock, size 5 x 5 inches. Her $9.99 matched."
+    },
+    {
+      "asin": "B0DFH29N9J",
+      "title": "IWERP Silver 2027 Balloon Numbers, 40 Inch",
+      "title_length": 42,
+      "listing_title": "Silver 2027 Balloon Numbers, Nye Decor Party Decorations Happy New Year",
+      "brand": "IWERP",
+      "star_rating": 4.5,
+      "review_count": 89,
+      "price": "$9.99",
+      "price_usd": 9.99,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B0DFH29N9J?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "under_100_reviews",
+        "colourway_sibling_on_nye_page"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/61AwwLy8V1L._AC_UF894,1000_QL80_.jpg",
+      "image_alt": "IWERP Silver 2027 Balloon Numbers, 40 Inch, from our New Year's Eve at Home list at Evergreen House",
+      "variant_read": "color_name=Silver",
+      "note": "Fit. 4.5 stars on 89 reviews (under 100, flag only), $9.99, buy box live, In Stock, colour Silver. Her $9.99 matched. The New Years Eve page already carries a Gold 2027 Foil Number Balloons 42 Inch (B0GK17R7Y1, $12.99), a colourway sibling; Crystal to say if she wants both.",
+      "year_finding": "Reads 2027. Title: 'Silver 2027 Balloon Numbers, Nye Decor Party Decorations Happy New Year'. Bullets and artwork were not recorded in the 2026-12-24 read."
     }
   ],
   "findings_note": "Addendum 2026-11-23. The owner put Chef Craft Hammered Champagne Bucket, 4 Quart (B073JBVBT5) in place of the 4.0 star beverage tub. Live read on the day: 4.5 stars, 514 ratings, $30.07, In Stock, buy box present, Amazon as seller, no year anywhere in the title, the bullets or the artwork. It passes the gate and goes on the page as piece ten. The 4.0 tub row is kept here as the record of the replacement and stays off the page. Arch B0D62LR5DW re-read the same day: 4.5 stars, 1,217 ratings, $8.39 (16 percent off $9.99), In Stock, buy box present, and bullet 3 still reads \"Party Balloons for 2026 Graduations Decor\". Nothing on the numbers changed. By owner decision it stays on the page as piece eleven and the row keeps its year note. So eleven pieces go on the page. Capacity: this is a 4 quart bucket and the listing itself says it fits one bottle of champagne with room for ice, so no copy may print a count above one bottle. Card line: \"Hammered stainless that picks up the gold and the glass on the table, holding a bottle on ice where everyone can reach it. This is the piece that makes the table read as a bar rather than a decorated table.\" List check: amazon.com/shop/evergreenhouseco/list/26YM6D7RDM1CD still shows the original eleven pieces as of today and B073JBVBT5 is not on it yet, so the owner has not saved it to the list on her side. That is her step, not a defect. The link in this row works today. Addendum 2026-12-24. Eleven further pieces from /home/team/shared/curation/wiring-batch-2026-12-24e were read live on Amazon that day and wired onto the page, so the page carries twenty two cards. The original eleven and the parked 4.0 star tub row are unchanged.",

@@ -2,9 +2,9 @@
   "list_name": "Self-Care Gifts for Her",
   "list_url": "https://www.amazon.com/shop/evergreenhouseco/list/3Q4TGQ17XFL5Y",
   "list_url_tag": "crystalpalino-20",
-  "list_item_count": 10,
+  "list_item_count": 11,
   "verified": "2026-12-24",
-  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further pieces added on 2026-12-24 from curation/wiring-batch-2026-12-24e, read live that day",
+  "source": "live Amazon product pages read on 2026-11-23 with plain urllib and a desktop user agent, no browser; list contents read from the list page itself on the same day; 2 further pieces added on 2026-12-24 from curation/wiring-batch-2026-12-24e, read live that day; 1 further piece added on 2026-12-25 from curation/wiring-batch-2026-12-24e row 35 (pink colourway), read live 2026-12-24",
   "affiliate_tag_on_product_links": "crystalcost09-20",
   "house_gates": {
     "min_star_rating": 4.3,
@@ -17,9 +17,9 @@
     "year_rule": "no piece may read the outgoing year 2026 on its title, bullets or artwork"
   },
   "summary": {
-    "verified": 10,
-    "meets_star_and_buy_box_gates": 10,
-    "usable_on_page": 10,
+    "verified": 11,
+    "meets_star_and_buy_box_gates": 11,
+    "usable_on_page": 11,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 0,
     "no_buy_box": 0,
@@ -258,6 +258,31 @@
       "image_alt": "ROAONOCOMO Women Feather Trim 2 Piece Pajama Set, from our Self-Care Gifts for Her list at Evergreen House",
       "variant_read": "color_name=Eleven Pink; size_name=M",
       "note": "Fit on the figures. 5.0 stars on 3 reviews (under 100, flag only), $24.99 with 11 percent savings, buy box live, In Stock, colour Eleven Pink, size M. Her $24.99 matched. Thin review base, Crystal to call."
+    },
+    {
+      "asin": "B01DZ7C502",
+      "title": "grace & stella Award Winning Moisturizing Under Eye Masks, 24 Pairs, Pink",
+      "title_length": 73,
+      "listing_title": "grace & stella Award Winning Moisturizing Under Eye Masks (24 Pairs, Pink)",
+      "brand": "gracestella",
+      "star_rating": 4.4,
+      "review_count": 8118,
+      "price": "$23.95",
+      "price_usd": 23.95,
+      "currency": "USD",
+      "buy_box": true,
+      "stock_note": "In Stock",
+      "verified": "2026-12-24",
+      "url": "https://www.amazon.com/dp/B01DZ7C502?tag=crystalcost09-20",
+      "gate_status": "pass",
+      "flags": [
+        "duplicate_family_with_galentines"
+      ],
+      "appears_on_page": true,
+      "image_url": "https://m.media-amazon.com/images/I/61X3eJq4HGL._AC_UF1000,1000_QL80_.jpg",
+      "image_alt": "grace & stella Award Winning Moisturizing Under Eye Masks, 24 Pairs, Pink, from our Self-Care Gifts for Her list at Evergreen House",
+      "variant_read": "pattern_name=Pink; size_name=24 Count (Pack of 1)",
+      "note": "Fit. 4.4 stars on 8,118 reviews, $23.95, buy box live, In Stock, pattern Pink, size 24 Count. Her $23.95 matched. The galentines-day-gifts list already carries the Gold 24 Pairs (B014E2D6BY, $20.35), a colourway sibling; Crystal to say if she wants both."
     }
   ]
 }
