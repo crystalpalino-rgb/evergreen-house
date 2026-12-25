@@ -141,9 +141,32 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
   },
 ];
 
-/** Label plus href for the dropdowns, the drawer and the footer. */
-export const ROOM_MENU_ITEMS: { label: string; href: string }[] =
-  CANONICAL_ROOMS.map(({ label, href }) => ({ label, href }));
+/**
+ * Label plus href for the dropdowns, the drawer and the footer.
+ *
+ * Pantry and Closet joined the menu on 2026-12-25 (owner decision, flip pass).
+ * They are menu entries only: they stay out of CANONICAL_ROOMS so the homepage
+ * Explore by Room grid and /rooms keep their eleven tiles. Both pages are live
+ * and stocked at their own list URLs.
+ */
+const ROOM_MENU_EXTRAS: { label: string; href: string; after: string }[] = [
+  { label: "Pantry", href: "/pantry-organization", after: "/laundry-room" },
+  { label: "Closet", href: "/closet-organization", after: "/pantry-organization" },
+];
+
+export const ROOM_MENU_ITEMS: { label: string; href: string }[] = (() => {
+  const items: { label: string; href: string }[] = CANONICAL_ROOMS.map(({ label, href }) => ({
+    label,
+    href,
+  }));
+  for (const extra of ROOM_MENU_EXTRAS) {
+    const at = items.findIndex((item) => item.href === extra.after);
+    const entry = { label: extra.label, href: extra.href };
+    if (at === -1) items.push(entry);
+    else items.splice(at + 1, 0, entry);
+  }
+  return items;
+})();
 
 /** Room label by /room/<slug> or collections slug, for headings and chips. */
 export const ROOM_LABELS_BY_SLUG: Record<string, string> = CANONICAL_ROOMS.reduce(

@@ -27,6 +27,7 @@ import {
 import { getRelatedRooms, ROOM_LABELS } from "~/lib/related";
 import { getProductGraphSchema } from "~/lib/product-jsonld";
 import { canonicalProductSlug } from "~/lib/product-slug";
+import { getRoomBucketScheme, roomBucketId, roomBucketTitle } from "~/lib/room-buckets";
 import {
   getRoomStorefrontList,
   SHOW_UNDER19_ON_HOLIDAY_ROOM,
@@ -293,6 +294,26 @@ function RoomPage() {
     })),
   );
 
+  /* Category sections (owner decision, 2026-12-25): the five big rooms break
+     their flat grid into named, anchored sections with a jump bar, the same
+     pattern /apparel uses. Buckets live in ~/lib/room-buckets, first match
+     wins, and a catch-all bucket holds whatever no earlier bucket matched, so
+     every card still renders exactly once. Every other room stays flat. */
+  const bucketScheme = getRoomBucketScheme(room);
+  const roomSections = bucketScheme
+    ? (() => {
+        const grouped = new Map<string, Product[]>();
+        for (const product of products) {
+          const id = roomBucketId(room, roomBucketTitle(product));
+          if (!grouped.has(id)) grouped.set(id, []);
+          grouped.get(id)!.push(product);
+        }
+        return [...bucketScheme.buckets, bucketScheme.fallback]
+          .map((bucket) => ({ bucket, items: grouped.get(bucket.id) || [] }))
+          .filter((section) => section.items.length > 0);
+      })()
+    : null;
+
   /* One header body for both hero states: only the band around the title
      changes when a room has no photo. */
   const heroBody = (
@@ -402,6 +423,65 @@ function RoomPage() {
                     listPrefix={`room-${room}`}
                     giftingList={SHOW_UNDER19_ON_HOLIDAY_ROOM ? UNDER19_LIST : null}
                   />
+                ) : roomSections ? (
+                  <>
+                    {/* Jump bar to the category sections below (owner decision,
+                        2026-12-25), the same pill row /apparel carries. Every
+                        card stays visible in its section: no filters, no tabs. */}
+                    <nav
+                      aria-label={`${roomName} categories`}
+                      className="mb-8 flex flex-wrap gap-2 border-b border-beige/20 pb-6"
+                    >
+                      {roomSections.map(({ bucket, items }) => (
+                        <a
+                          key={bucket.id}
+                          href={`#${bucket.id}`}
+                          className="rounded-full border border-beige/50 bg-white px-4 py-1.5 text-sm font-medium text-warm-gray transition-colors hover:border-terracotta hover:text-terracotta"
+                        >
+                          {bucket.label} ({items.length})
+                        </a>
+                      ))}
+                    </nav>
+                    {roomSections.map(({ bucket, items }) => (
+                      <section
+                        key={bucket.id}
+                        id={bucket.id}
+                        aria-labelledby={`${bucket.id}-heading`}
+                        className="scroll-mt-24 border-b border-beige/20 py-8 last:border-b-0"
+                      >
+                        <h2
+                          id={`${bucket.id}-heading`}
+                          className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
+                        >
+                          {bucket.label}
+                        </h2>
+                        <p className="mt-2 max-w-3xl text-warm-gray">{bucket.intro}</p>
+                        <p className="mt-2 text-sm text-taupe">
+                          {items.length} {items.length === 1 ? "product" : "products"}
+                        </p>
+                        <div className="mt-6">
+                          <AnalyticsList
+                            id={`room-${room}-${bucket.id}`}
+                            name={`${roomLabels[room] || room} ${bucket.label}`}
+                            items={items}
+                          >
+                            {/* Same centred wrapping card row the flat grid
+                                used, so a short last row still sits centred. */}
+                            <div className="flex flex-wrap justify-center gap-4">
+                              {items.map((product) => (
+                                <div
+                                  key={product.id}
+                                  className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
+                                >
+                                  <ProductCard product={product} />
+                                </div>
+                              ))}
+                            </div>
+                          </AnalyticsList>
+                        </div>
+                      </section>
+                    ))}
+                  </>
                 ) : (
                   <AnalyticsList id={`room-${room}`} name={`${roomLabels[room] || room} products`} items={products}>
                     {/* Same four card widths as the old four-column grid, laid
