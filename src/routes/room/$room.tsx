@@ -172,6 +172,45 @@ const roomEditorial: Record<string, { intro: string; whatToLookFor: string }> = 
   },
 };
 
+/* Slim room hero (owner direction, 2026-12-25). The hero panel carries the
+   first two sentences of the room's intro; the block below the grid carries the
+   full intro, and any What to Look For sentence that repeats an intro sentence
+   is cut so the block reads once. Copy itself is untouched: the sentences are
+   read from roomEditorial as written. */
+function splitSentences(text: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    current += ch;
+    const next = text[i + 1];
+    if ((ch === "." || ch === "!" || ch === "?") && (next === undefined || next === " ")) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts.length > 0 ? parts : [text.trim()];
+}
+
+function contentWords(text: string): string[] {
+  return text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(" ").filter(Boolean);
+}
+
+function repeatsEarlier(sentence: string, earlier: string[]): boolean {
+  const words = [...new Set(contentWords(sentence))];
+  if (words.length === 0) return true;
+  for (const other of earlier) {
+    const otherWords = new Set(contentWords(other));
+    let shared = 0;
+    for (const word of words) {
+      if (otherWords.has(word)) shared += 1;
+    }
+    if (shared / words.length >= 0.75) return true;
+  }
+  return false;
+}
+
 export const Route = createFileRoute("/room/$room")({
   /* Permanent redirects off this route, from the same maps /collection/<slug>
      and serve.ts read, so the dev server and the published server agree instead
@@ -315,27 +354,32 @@ function RoomPage() {
     : null;
 
   /* One header body for both hero states: only the band around the title
-     changes when a room has no photo. */
+     changes when a room has no photo. The panel is a compact teaser now (owner
+     direction, 2026-12-25): room name, count, and the first two sentences of
+     the room's intro. The Back to Home link left the panel because the
+     breadcrumb trail already sits right above the hero and the slim band has no
+     room for it. */
+  const introSentences = editorial ? splitSentences(editorial.intro) : [];
+  const heroIntro = introSentences.slice(0, 2).join(" ");
+  const belowNote = editorial
+    ? splitSentences(editorial.whatToLookFor)
+        .filter((sentence) => !repeatsEarlier(sentence, introSentences))
+        .join(" ")
+    : "";
+
   const heroBody = (
     <>
-      <a href="/" className="inline-flex items-center gap-1.5 text-sm text-taupe transition-colors hover:text-terracotta mb-6">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12" />
-          <polyline points="12 19 5 12 12 5" />
-        </svg>
-        Back to Home
-      </a>
-      <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-6xl">{roomName}</h1>
+      <h1 className="font-serif text-2xl font-bold leading-tight text-warm-dark sm:text-3xl lg:text-4xl">{roomName}</h1>
       {unavailable ? (
-        <p className="mt-4 text-lg text-warm-gray">
+        <p className="mt-1.5 text-xs text-warm-gray sm:mt-2 sm:text-sm">
           Our product library is temporarily unavailable. Please try this page again in a moment.
         </p>
       ) : (
-        <p className="mt-4 text-lg text-warm-gray">{products.length} {products.length === 1 ? "product" : "products"} curated for your {roomName.toLowerCase()}</p>
+        <p className="mt-1.5 text-xs text-warm-gray sm:mt-2 sm:text-sm">{products.length} {products.length === 1 ? "product" : "products"} curated for your {roomName.toLowerCase()}</p>
       )}
-      {editorial && (
-        <p className="mt-6 max-w-3xl text-base leading-relaxed text-warm-gray">
-          {editorial.intro}
+      {heroIntro && (
+        <p className="mt-1.5 max-w-3xl text-xs leading-[1.5] text-warm-gray sm:mt-2 sm:text-[13px]">
+          {heroIntro}
         </p>
       )}
     </>
@@ -378,7 +422,11 @@ function RoomPage() {
             it. With no photo the header is a compact text band, never a tall
             empty cream panel. */}
         {roomPhoto ? (
-          <section className="relative overflow-hidden">
+          /* Slim hero band (owner direction, 2026-12-25): the band has an
+             explicit height so the photograph crops to it (object-cover
+             object-center, the art file is untouched) instead of the panel
+             setting the height, and the panel sits centred inside it. */
+          <section className="relative flex h-[310px] items-center overflow-hidden sm:h-[250px]">
             <picture>
               {roomPhotoWebpSrc ? (
                 <source srcSet={roomPhotoWebpSrc} type="image/webp" />
@@ -394,22 +442,23 @@ function RoomPage() {
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
             </picture>
-            <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:py-10">
-              {/* On a phone the panel is narrowed and lightened so the room
-                  photograph reads beside it (owner, 2026-12-25). Desktop keeps
-                  the wider, heavier panel. */}
-              <div className="max-w-[18rem] rounded-2xl bg-white/65 p-5 shadow-sm ring-1 ring-white/40 backdrop-blur-sm sm:max-w-2xl sm:bg-white/80 sm:p-8 sm:ring-white/50">
+            <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
+              {/* Narrowed frosted panel (owner, 2026-12-25): 60vw on a phone so
+                  the room photograph reads beside it, 520px on desktop. */}
+              <div className="w-[60vw] max-w-[15rem] rounded-2xl bg-white/65 p-2.5 shadow-sm ring-1 ring-white/40 backdrop-blur-sm sm:w-[520px] sm:max-w-none sm:bg-white/80 sm:p-5 sm:ring-white/50">
                 {heroBody}
               </div>
             </div>
           </section>
         ) : (
           <section className="border-b border-beige/20 bg-cream/40">
-            <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">{heroBody}</div>
+            <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5">{heroBody}</div>
           </section>
         )}
 
-        <section className="py-8 sm:py-12">
+        {/* Top padding trimmed so the category pills sit right under the slim
+            hero band, with no gap band between them (owner, 2026-12-25). */}
+        <section className="pt-3 pb-8 sm:pt-4 sm:pb-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {unavailable ? (
               <ContentUnavailable message="Our product library could not be reached just now, so the products for this room are not loading. Nothing has been lost - please try this page again in a moment." />
@@ -530,19 +579,25 @@ function RoomPage() {
         </section>
 
         {/* What to Look For. Owner direction, 2026-12-25: the numbered list
-            that used to sit between the hero and the grid is gone. The short
-            version, two or three sentences drawn from this room's own intro
-            copy, sits below the grid so the page opens on the hero and then
-            the products. */}
-        {editorial && editorial.whatToLookFor && (
+            that used to sit between the hero and the grid is gone, and the
+            longer version of the room's intro now lives here with the note. The
+            note is read against the intro and any sentence that repeats it is
+            cut (today the note is drawn from the intro's own tail), so the
+            block reads once. */}
+        {editorial && (editorial.intro || belowNote) && (
           <section className="border-y border-beige/20 bg-cream-dark/60 py-8 sm:py-10">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 What to Look For
               </h2>
               <p className="mt-4 max-w-3xl text-base leading-relaxed text-warm-gray">
-                {editorial.whatToLookFor}
+                {editorial.intro}
               </p>
+              {belowNote && (
+                <p className="mt-4 max-w-3xl text-base leading-relaxed text-warm-gray">
+                  {belowNote}
+                </p>
+              )}
             </div>
           </section>
         )}
