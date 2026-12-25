@@ -479,7 +479,7 @@ function RoomPage() {
                         card stays visible in its section: no filters, no tabs. */}
                     <nav
                       aria-label={`${roomName} categories`}
-                      className="mb-8 flex flex-wrap gap-2 border-b border-beige/20 pb-6"
+                      className="mb-4 flex flex-wrap gap-2 border-b border-beige/20 pb-6 sm:mb-8"
                     >
                       {roomSections.map(({ bucket, items }) => (
                         <a
