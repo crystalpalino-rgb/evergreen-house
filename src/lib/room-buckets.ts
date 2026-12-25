@@ -96,15 +96,21 @@ const KITCHEN: RoomBucketScheme = {
       id: "cookware-appliances",
       label: "Cookware & Appliances",
       intro: "The tools that do the cooking: griddle, air fryer, kettle, toaster and mixer.",
-      match: /griddler|grill|air fryer|\boven\b|kettle|toaster|mixer|nespresso|pie dish|skillet|saucepan/i,
+      /* Ninja covers the SLUSHi, PREPi and BlendBOSS (the blender's "tumbler"
+         would otherwise pull it into Dinnerware). A "bakeware rack" is storage,
+         so bakeware only counts when no rack follows. Vacuum sealers and the
+         salt block cook with the appliances (batch 12, 2026-12-25). */
+      match: /griddler|grill|air fryer|\boven\b|kettle|toaster|mixer|nespresso|pie dish|skillet|saucepan|ninja|vacuum sealer|bakeware(?!\s*rack)|salt block/i,
     },
     {
       id: "dinnerware-glassware",
       label: "Dinnerware & Glassware",
       intro: "Plates, bowls, glasses and drinkware for the table.",
       /* Named glass types only: a glass jar, a glass soap dispenser and a
-         glass butter dish belong to their own sections, not here. */
-      match: /dinnerware|plates? (and|&) bowls?|wine glasses?|whiskey glasses?|shot glasses?|stemless|tumbler|drinking|yeti|flask|rambler/i,
+         glass butter dish belong to their own sections, not here. Pitchers,
+         wine appetizer plates, a chip and dip server and the ice stamp tray
+         serve at the table (batch 12, 2026-12-25). */
+      match: /dinnerware|plates? (and|&) bowls?|wine glasses?|whiskey glasses?|shot glasses?|stemless|tumbler|drinking|yeti|flask|rambler|pitcher|wine appetizer|chip and dip|ice stamp/i,
     },
     {
       id: "storage-organization",
@@ -119,13 +125,17 @@ const KITCHEN: RoomBucketScheme = {
       id: "prep-countertop",
       label: "Prep & Countertop",
       intro: "Utensils, boards, butter dishes and the small tools that earn counter space.",
-      match: /utensil|spoon rest|cutting board|knife block|olive oil|oil dispenser|vinegar|drying|butter|egg|can opener|countertop/i,
+      /* Measuring cups and spoons, the garlic twister and the ice cream scoop
+         are the hand tools that live by the board (batch 12, 2026-12-25). */
+      match: /utensil|spoon rest|cutting board|knife block|olive oil|oil dispenser|vinegar|drying|butter|egg|can opener|countertop|measuring|garlic|ice cream scoop/i,
     },
     {
       id: "cleaning-sink",
       label: "Cleaning & Sink",
       intro: "Soap dispensers, sink accessories and a quiet step recycler.",
-      match: /soap dispenser|sink|trash|recycler|step can/i,
+      /* Reusable paper towels wipe down the counter and the sink. A paper towel
+         holder with a spice rack stays in Storage, which matches first. */
+      match: /soap dispenser|sink|trash|recycler|step can|paper towel/i,
     },
   ],
   fallback: {
