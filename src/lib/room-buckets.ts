@@ -141,7 +141,9 @@ const DINING_ROOM: RoomBucketScheme = {
       id: "tables-seating",
       label: "Tables & Seating",
       intro: "Dining tables, chairs and bar stools for the room.",
-      match: /\btable\b|chair|stool|bench|\bseat\b/i,
+      /* "Oven to Table" bakeware is serveware, not a table, so the word table
+         only counts when the title is not a bakeware set. */
+      match: /^(?!.*bakeware).*(\btable\b|chair|stool|bench|\bseat\b)/i,
     },
     {
       id: "lighting",
@@ -153,14 +155,18 @@ const DINING_ROOM: RoomBucketScheme = {
       id: "tabletop-serveware",
       label: "Tabletop & Serveware",
       intro: "Bowls, trays, coasters, placemats and serving pieces.",
-      match: /cake stand|ice cream cups|bowl|coaster|tray|placemat|pasta|salt and pepper/i,
+      /* Charcuterie toppers are appetizer plates, tablecloths sit with the
+         placemats they cover, and oven to table bakeware is a serving piece. */
+      match: /cake stand|ice cream cups|bowl|coaster|tray|placemat|pasta|salt and pepper|charcuterie|tablecloth|table linen|bakeware|casserole|baking dish/i,
     },
     {
       id: "glassware-bar",
       label: "Glassware & Bar",
       intro: "Wine glasses and whiskey glasses for the table and the bar.",
-      /* Named glass types only, so a "Glass Candle Dish" stays with the candles. */
-      match: /wine glass|whiskey|stemless|tumbler|glassware|cocktail|\bbar\b/i,
+      /* Named glass types only, so a "Glass Candle Dish" stays with the candles.
+         Martini glasses, champagne barrels, wine coolers and drink dispensers
+         are barware for the same table. */
+      match: /wine glass|whiskey|stemless|tumbler|glassware|cocktail|\bbar\b|martini|champagne|ice bucket|wine cooler|drink dispenser|beverage dispenser/i,
     },
     {
       id: "decor-candlelight",
