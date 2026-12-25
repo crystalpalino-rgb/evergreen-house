@@ -212,6 +212,12 @@ function repeatsEarlier(sentence: string, earlier: string[]): boolean {
 }
 
 export const Route = createFileRoute("/room/$room")({
+  /* ?view=all shows the whole room as one grid (owner, 2026-12-25): every card
+     once, in the room's own order, no section headings. Anything else, or no
+     param, keeps the sectioned view. Canonical, title and meta ignore the
+     param, so the one canonical URL for a room stays /room/<room>. */
+  validateSearch: (search: Record<string, unknown>): { view?: "all" } =>
+    search.view === "all" ? { view: "all" } : {},
   /* Permanent redirects off this route, from the same maps /collection/<slug>
      and serve.ts read, so the dev server and the published server agree instead
      of one redirecting and the other rendering an empty page.
@@ -277,6 +283,7 @@ export const Route = createFileRoute("/room/$room")({
 
 function RoomPage() {
   const { products, room, unavailable } = Route.useLoaderData();
+  const { view } = Route.useSearch();
   const roomName =
     roomLabels[room] ||
     room.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -339,6 +346,10 @@ function RoomPage() {
      wins, and a catch-all bucket holds whatever no earlier bucket matched, so
      every card still renders exactly once. Every other room stays flat. */
   const bucketScheme = getRoomBucketScheme(room);
+  /* Shop All view (owner, 2026-12-25): the sectioned rooms can show every card
+     in one grid at /room/<room>?view=all. The flat rooms already show every
+     card in one grid and carry no chip row, so the param does nothing there. */
+  const shopAllView = view === "all" && Boolean(bucketScheme);
   const roomSections = bucketScheme
     ? (() => {
         const grouped = new Map<string, Product[]>();
@@ -369,6 +380,13 @@ function RoomPage() {
         .filter((sentence) => !repeatsEarlier(sentence, introSentences))
         .join(" ")
     : "";
+
+  /* Category chips, unchanged in size and padding (owner, 2026-12-25). The
+     current chip (Shop All on ?view=all) swaps the beige ring for terracotta. */
+  const chipClass =
+    "rounded-full border border-beige/50 bg-white px-3 py-1 text-xs font-medium text-warm-gray transition-colors hover:border-terracotta hover:text-terracotta sm:px-4 sm:py-1.5 sm:text-sm";
+  const currentChipClass =
+    "rounded-full border border-terracotta bg-white px-3 py-1 text-xs font-medium text-terracotta sm:px-4 sm:py-1.5 sm:text-sm";
 
   const heroBody = (
     <>
@@ -445,7 +463,7 @@ function RoomPage() {
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
             </picture>
-            <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
+            <div className="relative mx-auto w-full max-w-[1600px] px-4 sm:px-6">
               {/* Narrowed frosted panel (owner, 2026-12-25): 60vw on a phone so
                   the room photograph reads beside it, 520px on desktop. */}
               <div className="w-[60vw] max-w-[15rem] rounded-2xl bg-white/65 p-2.5 shadow-sm ring-1 ring-white/40 backdrop-blur-sm sm:w-[520px] sm:max-w-none sm:bg-white/80 sm:p-5 sm:ring-white/50">
@@ -455,14 +473,14 @@ function RoomPage() {
           </section>
         ) : (
           <section className="border-b border-beige/20 bg-cream/40">
-            <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5">{heroBody}</div>
+            <div className="mx-auto max-w-[1600px] px-4 py-4 sm:px-6 sm:py-5">{heroBody}</div>
           </section>
         )}
 
         {/* Top padding trimmed so the category pills sit right under the slim
             hero band, with no gap band between them (owner, 2026-12-25). */}
         <section className="pt-3 pb-8 sm:pt-4 sm:pb-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             {unavailable ? (
               <ContentUnavailable message="Our product library could not be reached just now, so the products for this room are not loading. Nothing has been lost - please try this page again in a moment." />
             ) : products.length > 0 ? (
@@ -479,27 +497,62 @@ function RoomPage() {
                   <>
                     {/* Jump bar to the category sections below (owner decision,
                         2026-12-25), the same pill row /apparel carries. Every
-                        card stays visible in its section: no filters, no tabs. */}
+                        card stays visible in its section: no filters, no tabs.
+                        Shop All leads the row (owner, 2026-12-25): a real URL,
+                        /room/<room>?view=all, that shows the whole room as one
+                        grid. The bottom margin on sm and up is trimmed and the
+                        first section's top padding carries the gap instead, so
+                        the rule sits about 24px above the first heading. */}
                     <nav
                       aria-label={`${roomName} categories`}
-                      className="mb-4 flex flex-wrap gap-2 border-b border-beige/20 pb-6 sm:mb-8"
+                      className="mb-4 flex flex-wrap gap-2 border-b border-beige/20 pb-6 sm:mb-0"
                     >
+                      <a
+                        href={`/room/${room}?view=all`}
+                        aria-current={shopAllView ? "page" : undefined}
+                        className={shopAllView ? currentChipClass : chipClass}
+                      >
+                        Shop All ({products.length})
+                      </a>
                       {roomSections.map(({ bucket, items }) => (
                         <a
                           key={bucket.id}
-                          href={`#${bucket.id}`}
-                          className="rounded-full border border-beige/50 bg-white px-3 py-1 text-xs font-medium text-warm-gray transition-colors hover:border-terracotta hover:text-terracotta sm:px-4 sm:py-1.5 sm:text-sm"
+                          href={shopAllView ? `/room/${room}#${bucket.id}` : `#${bucket.id}`}
+                          className={chipClass}
                         >
                           {bucket.label} ({items.length})
                         </a>
                       ))}
                     </nav>
-                    {roomSections.map(({ bucket, items }) => (
+                    {shopAllView ? (
+                      /* Shop All: every card once, in the room's own order
+                         (pin rank, then quality score), one grid, no section
+                         headings. One AnalyticsList for the whole view. */
+                      <AnalyticsList
+                        id={`room-${room}-all`}
+                        name={`${roomLabels[room] || room} all products`}
+                        items={products}
+                      >
+                        <div className="flex flex-wrap justify-center gap-4 pt-4 sm:pt-6">
+                          {products.map((product) => (
+                            <div
+                              key={product.id}
+                              className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
+                            >
+                              <ProductCard product={product} />
+                            </div>
+                          ))}
+                        </div>
+                      </AnalyticsList>
+                    ) : (
+                    roomSections.map(({ bucket, items }, index) => (
                       <section
                         key={bucket.id}
                         id={bucket.id}
                         aria-labelledby={`${bucket.id}-heading`}
-                        className="scroll-mt-24 border-b border-beige/20 py-8 last:border-b-0"
+                        className={`scroll-mt-24 border-b border-beige/20 py-8 last:border-b-0 ${
+                          index === 0 ? "pt-4 sm:pt-6" : ""
+                        }`}
                       >
                         <h2
                           id={`${bucket.id}-heading`}
@@ -532,7 +585,8 @@ function RoomPage() {
                           </AnalyticsList>
                         </div>
                       </section>
-                    ))}
+                    ))
+                    )}
                   </>
                 ) : (
                   <AnalyticsList id={`room-${room}`} name={`${roomLabels[room] || room} products`} items={products}>
@@ -589,7 +643,7 @@ function RoomPage() {
             block reads once. */}
         {(belowIntro || belowNote) && (
           <section className="border-y border-beige/20 bg-cream-dark/60 py-8 sm:py-10">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 What to Look For
               </h2>
@@ -617,7 +671,7 @@ function RoomPage() {
             aria-labelledby="onward-heading"
             className="border-t border-beige/20 bg-cream-dark/40 py-8 sm:py-10"
           >
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
               <h2
                 id="onward-heading"
                 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
@@ -719,7 +773,7 @@ function RoomPage() {
         {/* Browse More Rooms */}
         {relatedRooms.length > 0 && (
           <section aria-labelledby="more-rooms-heading" className="border-t border-beige/20 bg-cream/30 py-8 sm:py-12">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
               <h2
                 id="more-rooms-heading"
                 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
