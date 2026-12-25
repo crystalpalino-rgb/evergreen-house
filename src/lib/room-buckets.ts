@@ -156,8 +156,10 @@ const DINING_ROOM: RoomBucketScheme = {
       label: "Tabletop & Serveware",
       intro: "Bowls, trays, coasters, placemats and serving pieces.",
       /* Charcuterie toppers are appetizer plates, tablecloths sit with the
-         placemats they cover, and oven to table bakeware is a serving piece. */
-      match: /cake stand|ice cream cups|bowl|coaster|tray|placemat|pasta|salt and pepper|charcuterie|tablecloth|table linen|bakeware|casserole|baking dish/i,
+         placemats they cover, and oven to table bakeware is a serving piece.
+         The ice stamp tray is barware (Glassware & Bar), not a serving tray,
+         and a chip and dip server sits here with the bowls and trays. */
+      match: /^(?!.*ice stamp).*(cake stand|ice cream cups|bowl|coaster|tray|placemat|pasta|salt and pepper|charcuterie|tablecloth|table linen|bakeware|casserole|baking dish|chip and dip)/i,
     },
     {
       id: "glassware-bar",
@@ -165,14 +167,15 @@ const DINING_ROOM: RoomBucketScheme = {
       intro: "Wine glasses and whiskey glasses for the table and the bar.",
       /* Named glass types only, so a "Glass Candle Dish" stays with the candles.
          Martini glasses, champagne barrels, wine coolers and drink dispensers
-         are barware for the same table. */
-      match: /wine glass|whiskey|stemless|tumbler|glassware|cocktail|\bbar\b|martini|champagne|ice bucket|wine cooler|drink dispenser|beverage dispenser/i,
+         are barware for the same table. Pitchers, the ice stamp tray and the
+         wine appetizer plates sit here too (batch 12 cross-list, 2026-12-25). */
+      match: /wine glass|wine appetizer|whiskey|stemless|tumbler|glassware|cocktail|\bbar\b|martini|champagne|ice bucket|ice stamp|wine cooler|drink dispenser|beverage dispenser|pitcher/i,
     },
     {
       id: "decor-candlelight",
       label: "Decor & Candlelight",
       intro: "Candle holders, vases and flowers for the centerpiece.",
-      match: /candle|vase|tulip|pear|flower|stem|wreath|plant|greenery|artificial|fake/i,
+      match: /candle|vase|tulip|pear|flower|stem|wreath|plant|greenery|artificial|fake|hydrangea|bouquet/i,
     },
   ],
   fallback: {
