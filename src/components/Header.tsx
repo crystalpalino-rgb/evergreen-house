@@ -8,23 +8,21 @@ interface ShopSubItem {
   href: string;
 }
 
-interface ShopCategory {
-  category: string;
-  items: ShopSubItem[];
-}
-
 /* Top level nav. The three shop paths come first, then the Journal and About
    (owner rulings 2026-12-09): the Journal is one of our three shopping paths
    and was only reachable from the footer and the homepage, and About moves out
-   of the SHOP THE EDITS dropdown into the nav proper. Holiday appears once,
-   here, and not again inside the By Season group. */
+   of the SHOP THE EDITS dropdown into the nav proper. January Reset appears
+   once, here, and not again inside the SHOP THE EDITS dropdown (owner call
+   2026-12-25: it took the HOLIDAY slot when the Christmas surfaces came off
+   the homepage; /collection/holiday stays live and listed on /collections). */
 const NAV_ITEMS = [
   { label: "SHOP THE EDITS", href: "/collections" },
   { label: "BY ROOM", href: "/rooms" },
-  /* Ratified order (owner decision 115): JOURNAL comes before HOLIDAY. Both the
-     desktop bar and the mobile drawer read this one list, so they cannot drift. */
+  /* Ratified order (owner decision 115): JOURNAL comes before the seasonal
+     link. Both the desktop bar and the mobile drawer read this one list, so
+     they cannot drift. */
   { label: "JOURNAL", href: "/blog" },
-  { label: "HOLIDAY", href: "/collection/holiday" },
+  { label: "JANUARY RESET", href: "/seasonal" },
   { label: "ABOUT", href: "/about" },
 ];
 
@@ -36,21 +34,14 @@ const NAV_LINK_CLASS =
    about how many rooms there are or what they are called. */
 const ROOM_ITEMS: ShopSubItem[] = ROOM_MENU_ITEMS;
 
-const SHOP_CATEGORIES: ShopCategory[] = [
-  {
-    category: "By Season",
-    items: [
-      /* Holiday is the top level link, so it is not repeated here. Spring and
-         Summer are hidden until their season (owner ruling 2026-12-09); their
-         pages stay live and keep their URLs, and they come back to this list
-         when the season turns. */
-      { label: "January Reset", href: "/seasonal" },
-    ],
-  },
-  /* By Lifestyle is retired (owner decision 2026-12-10): the four /lifestyle
-     pages stay live and keep their URLs, but they are noindex and no longer
-     linked from the nav or the footer. */
-];
+/* The SHOP THE EDITS dropdown carries no By Season group (owner call
+   2026-12-25): January Reset is the top level link, so it is not repeated
+   here, the same rule Holiday followed. Spring and Summer are hidden until
+   their season (owner ruling 2026-12-09); their pages stay live and keep their
+   URLs, and they come back to this list when the season turns. By Lifestyle is
+   retired (owner decision 2026-12-10): the four /lifestyle pages stay live and
+   keep their URLs, but they are noindex and no longer linked from the nav or
+   the footer. Apparel is the only group left in the dropdown. */
 
 /* Apparel keeps its /apparel groups as links, folded into the SHOP THE EDITS
    dropdown and the mobile drawer. The bucket ids come from ~/lib/apparel, which
@@ -162,29 +153,7 @@ export function Header() {
                 <div className="absolute left-1/2 top-full hidden -translate-x-1/2 pt-3 group-hover:block group-focus-within:block">
                   {isShop ? (
                     <div className="w-[42rem] max-w-[calc(100vw_-_3rem)] rounded-xl border border-midnight/10 bg-soft-white p-6 shadow-lg shadow-midnight/10">
-                      <div className="grid grid-cols-3 gap-x-6">
-                        {SHOP_CATEGORIES.map((cat) => (
-                          <div key={cat.category}>
-                            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-burgundy">
-                              {cat.category}
-                            </h4>
-                            <ul className="space-y-1">
-                              {cat.items.map((it) => (
-                                <li key={it.label}>
-                                  <a
-                                    href={it.href}
-                                    className="block py-1 text-sm font-medium text-midnight/80 transition-colors hover:text-burgundy"
-                                  >
-                                    {it.label}
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-midnight/10 pt-4">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <span className="text-xs font-semibold uppercase tracking-wider text-burgundy">
                           Apparel
                         </span>
@@ -403,52 +372,6 @@ export function Header() {
                 ))}
               </div>
             )}
-          </div>
-
-          {/* Shop accordion */}
-          <div className="border-t border-midnight/10 pt-1">
-            <p className="py-2 text-xs font-semibold uppercase tracking-wider text-burgundy">
-              Shop by
-            </p>
-            {SHOP_CATEGORIES.map((cat) => (
-              <div key={cat.category} className="mb-1">
-                <button
-                  onClick={() => toggleCategory(cat.category)}
-                  className="flex w-full items-center justify-between py-2 text-sm font-medium text-midnight transition-colors hover:text-burgundy"
-                  aria-expanded={expandedCategories[cat.category] || false}
-                >
-                  <span>{cat.category}</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={`transition-transform duration-200 ${expandedCategories[cat.category] ? "rotate-180" : ""}`}
-                  >
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
-                </button>
-                {expandedCategories[cat.category] && (
-                  <div className="ml-4 space-y-0.5 pb-1">
-                    {cat.items.map((it) => (
-                      <a
-                        key={it.label}
-                        href={it.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="block py-1.5 text-sm text-midnight/80 transition-colors hover:text-burgundy"
-                      >
-                        {it.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
           </div>
 
           {/* Apparel accordion */}

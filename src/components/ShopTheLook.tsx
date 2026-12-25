@@ -4,29 +4,29 @@ import { AnalyticsList } from "./AnalyticsList";
 import { EditProductCard } from "./EditProductCard";
 
 /**
- * Homepage SHOP THE LOOK: one scene, one table.
+ * Homepage SHOP THE LOOK: one scene, one hallway.
  *
- * The section is a single full-bleed tablescape photograph (the holiday hosting
- * table from /collections/holiday-hosting-edit) with six curated pieces below it,
- * not a stack of mini collection cards: every product in the list physically sits
- * on that one table, so the picture and the list are the same idea.
+ * The section is a single full-bleed hallway photograph (the entryway edit hero
+ * from /collections/entryway-edit) with six curated pieces below it, not a stack
+ * of mini collection cards: every product in the list belongs in that one
+ * scene, so the picture and the list are the same idea. Replaced The Holiday
+ * Hosting Table on 2026-12-25 (owner call).
  *
- * Art: Crystal's own bright hosting photograph (the regraded bright2 files),
- * webp first with a jpg fallback, both shipped sizes used. The 4:5 crop
- * (800x1000) carries the band on phones; the 16:9 hero (1600x900) takes over
- * from the sm breakpoint.
+ * Art: the entryway edit hero, 1600x533, webp first with a jpg fallback, for
+ * both the phone source and the desktop source.
  *
- * Height: a fixed banner height, not the art's aspect ratio. The 16:9 frame at
- * 1280 wide rendered 720px tall and outranked the 680px hero, so the band is
- * capped at 420px on phones and 435px from sm up, with object-cover holding the
- * crop. Nothing distorts, and the section stays clearly under the hero.
+ * Height: a fixed banner height, not the art's aspect ratio. The band is capped
+ * at 420px on phones and 435px from sm up, with object-cover holding the crop.
+ * The 3:1 art is cropped horizontally on a phone, so the object-position sits a
+ * little right of center (55%) to keep the console and the candle in the frame.
+ * Nothing distorts, and the section stays clearly under the hero.
  *
- * Type over the art: the headline sits left aligned over the photograph behind
- * the same midnight gradient the Holiday Hosting edit hero wears over this same
- * frame, because the bright left third cannot carry white type on its own. On
- * phones the copy drops below the art instead of sitting on the 4:5 crop, so the
- * gradient is desktop only and the art stays clean. No text is baked into the
- * image.
+ * Type over the art: the hallway photograph is bright, so the midnight scrim and
+ * white type of the holiday version would not carry. The headline sits left
+ * aligned over a soft-white wash from the left, in charcoal with a burgundy
+ * eyebrow, the same light treatment the site uses over bright art. On phones the
+ * copy drops below the art instead of sitting on the crop, so the wash is
+ * desktop only and the art stays clean. No text is baked into the image.
  *
  * All copy comes from the curation file via src/lib/homepage-sections.ts.
  */
@@ -42,52 +42,56 @@ export function ShopTheLook({
   const analyticsItems = products.map((p) => ({ id: p.id, name: p.title }));
 
   return (
-    <section className="bg-midnight">
+    <section className="bg-soft-white">
       <div className="relative isolate">
         <div className="relative h-[420px] w-full sm:h-[435px]">
           <picture>
             <source
               media="(max-width: 639px)"
-              srcSet="/images/home-shop-the-look-card-bright2.webp"
+              srcSet="/images/edit-entryway-edit-hero-hallway.webp"
               type="image/webp"
             />
-            <source media="(max-width: 639px)" srcSet="/images/home-shop-the-look-card-bright2.jpg" />
-            <source srcSet="/images/home-shop-the-look-hero-bright2.webp" type="image/webp" />
+            <source
+              media="(max-width: 639px)"
+              srcSet="/images/edit-entryway-edit-hero-hallway.jpg"
+              type="image/jpeg"
+            />
+            <source srcSet="/images/edit-entryway-edit-hero-hallway.webp" type="image/webp" />
             <img
-              src="/images/home-shop-the-look-hero-bright2.jpg"
-              alt="A Christmas dining table set with holly banded china, a berry and evergreen centerpiece in a stoneware urn, brass taper candlesticks and plaid placemats, with a lit tree behind."
+              src="/images/edit-entryway-edit-hero-hallway.jpg"
+              alt="A hallway bench with cream and olive pillows under coats on wall hooks, beside a pale console table holding a lit candle and a stoneware jug of greenery, with a dark front door to the right."
               width={1600}
-              height={900}
+              height={533}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
-              data-pin-description="The Holiday Hosting Table: holly banded china, brass tapers, a berry centerpiece and candlelight. Shop the look at Evergreen House."
+              className="absolute inset-0 h-full w-full object-cover object-[55%_50%]"
+              data-pin-description="The Entryway, Reset: a pale console with a lit candle and a jug of greenery, coats on wall hooks, a bench with cream and olive pillows, and a dark front door. Shop the look at Evergreen House."
             />
           </picture>
-          {/* Scrim: Crystal's bright photograph is not the moody art the copy
-              was measured against, so the left band needs the same midnight
-              gradient the Holiday Hosting edit hero wears over this frame.
-              Phones keep the art clean: the copy sits below it there. */}
-          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-midnight/85 via-midnight/50 to-midnight/15 sm:block" />
+          {/* Wash: the hallway photograph is bright, so the left band takes a
+              soft-white gradient instead of the old midnight scrim and the type
+              turns charcoal. Phones keep the art clean: the copy sits below it
+              there. */}
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-soft-white/90 via-soft-white/55 to-soft-white/10 sm:block" />
         </div>
         {/* Copy: in the quiet left band over the art from sm up, below the art on
-            phones. No scrim (measured 9.1:1 against white type). */}
+            phones. */}
         <div className="mx-auto flex max-w-7xl flex-col justify-center px-4 py-7 sm:absolute sm:inset-0 sm:px-6 sm:py-10 lg:px-8">
           <div className="max-w-[34rem]">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-antique-gold">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-burgundy">
               {eyebrow}
             </p>
-            <h2 className="mt-2.5 max-w-[26rem] font-serif text-3xl font-semibold leading-[1.1] text-soft-white sm:mt-3 sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2.5 max-w-[26rem] font-serif text-3xl font-semibold leading-[1.1] text-midnight sm:mt-3 sm:text-4xl lg:text-5xl">
               {title}
             </h2>
-            <p className="mt-3 max-w-[32rem] text-sm leading-relaxed text-soft-white/90 sm:text-base">
+            <p className="mt-3 max-w-[32rem] text-sm leading-relaxed text-midnight/80 sm:text-base">
               {subcopy}
             </p>
           </div>
         </div>
       </div>
 
-      {/* The six pieces on that table, in curated order. */}
+      {/* The six pieces in that hallway, in curated order. */}
       <div className="bg-soft-white pb-12 pt-8 sm:pb-16 sm:pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

@@ -3,8 +3,7 @@ import homepageHiddenFile from "~/data/homepage/hidden-items.json";
 
 /**
  * The two curated homepage merchandising sections that follow the SHOP THE EDITS
- * row: shop_the_look (The Holiday Hosting Table) and current_edit (The Current
- * Edit).
+ * row: shop_the_look (The Entryway, Reset) and current_edit (The Current Edit).
  *
  * The copy, the order and the product ids are the checked-in curation from
  * /home/team/shared/collections/homepage-manifest-2026-10-10.json (marketing,
@@ -43,65 +42,65 @@ export interface HomepageSection {
 }
 
 /**
- * SHOP THE LOOK: one scene, one table. The six pieces all sit on the same
- * holiday hosting tablescape (the delivered art in /images/shop-the-look-*), so
- * the section reads as a single styled photograph rather than a goods list.
+ * SHOP THE LOOK: one scene, one hallway. The six pieces all sit in the entryway
+ * scene the entryway edit hero shows (/images/edit-entryway-edit-hero-hallway),
+ * so the section reads as a single styled photograph rather than a goods list.
+ * Replaced The Holiday Hosting Table on 2026-12-25 (owner call: the Christmas
+ * surfaces come off the homepage once the January Reset flip is live).
  */
 export const SHOP_THE_LOOK: HomepageSection = {
   key: "shop_the_look",
   eyebrow: "Shop the Look",
-  title: "The Holiday Hosting Table",
+  title: "The Entryway, Reset",
   subcopy:
-    "One table, set the way a holiday dinner deserves: holly banded china, walnut tapers and a long run of candlelight.",
-  link: { href: "/collections/holiday-hosting-edit", label: "Shop the full edit" },
+    "One small hallway set right for January: a console for the keys, hooks for the coats, and a basket for the shoes by the door.",
+  link: { href: "/collections/entryway-edit", label: "Shop the full edit" },
   items: [
     {
-      id: 482,
-      slug: "lenox-holiday-porcelain-dinner-plates-set-of-6",
-      display_title: "Lenox Holiday Porcelain Dinner Plates, Set of 6",
-      hook: "Holly banded porcelain plates that finish the table before the food arrives.",
+      id: 660,
+      slug: "classic-console-table-46-inch-blonde",
+      display_title: "Classic Console Table, 46 Inch, Blonde",
+      hook: "A long blonde top that finally gives the keys, the mail and a lamp somewhere to land.",
     },
     {
-      id: 521,
-      slug: "dii-farmhouse-christmas-plaid-placemats-set-of-6",
-      display_title: "DII Christmas Plaid Placemats, Set of 6",
-      hook: "Six placemats that sit under the six plates and finish the setting.",
+      id: 688,
+      slug: "webi-rustic-coat-rack-5-triple-hooks-brown",
+      display_title: "WEBI Rustic Coat Rack, 5 Triple Hooks, Brown",
+      hook: "Gives the entryway a place for coats and bags without a floor stand in the way.",
     },
     {
-      id: 490,
-      slug: "wooden-christmas-tree-charcuterie-platter",
-      display_title: "Wooden Christmas Tree Charcuterie Platter",
-      hook: "A tree shaped wooden platter that arranges the cheese for you.",
+      id: 659,
+      slug: "hall-tree-with-shoe-bench-9-hooks-rustic-brown-and-black",
+      display_title: "Hall Tree with Shoe Bench, 9 Hooks, Rustic Brown and Black",
+      hook: "Bench, hooks and shoe shelf in one narrow footprint, for the wall that does all the work.",
     },
     {
-      id: 419,
-      slug: "nuptio-wooden-taper-candle-holders-set-of-3-brown-candlesticks",
-      display_title: "NUPTIO Wooden Taper Candle Holders, Set of 3",
-      hook: "Warm walnut tapers spaced down the table for the long evenings.",
+      id: 665,
+      slug: "indressme-90l-woven-jute-basket-white",
+      display_title: "INDRESSME 90L Woven Jute Basket, White",
+      hook: "The basket that swallows the shoes by the door, in jute that warms the whole hall.",
     },
     {
-      id: 90,
-      slug: "24-pack-votive-candle-holders-clear",
-      display_title: "Clear Glass Votive Candle Holders, Set of 24",
-      hook: "Twenty four clear votives so the whole run of table glows.",
+      id: 276,
+      slug: "black-beige-striped-rug-3-x5-front-door-rugs-outdoor-washable-area-rug-for-front-porch-spring-summer-welcome-mats-outdoo",
+      display_title: "Striped Washable Front Door Rug, 3 x 5, Light Beige",
+      hook: "Low pile, machine washable, and the first thing anyone steps on coming in.",
     },
     {
-      id: 102,
-      slug: "libbey-stemless-wine-glasses",
-      display_title: "Libbey Stemless Wine Glasses",
-      hook: "Stemless glasses for twelve, steady in the hand and dishwasher safe.",
+      id: 661,
+      slug: "round-wall-mirror-37-inch-black",
+      display_title: "Round Wall Mirror, 37 Inch, Black",
+      hook: "Round and generous, hung low enough to check the whole coat on the way out the door.",
     },
   ],
 };
 
 /**
- * THE CURRENT EDIT: the pieces we would buy again, five of them, spanning the
- * seasonal collections by design. Replaces the auto-picked Trending Finds row.
- *
- * The 6 ft fall garland that used to lead this row came off on 2026-11-15 (shop
- * audit item 7: fall and Halloween out), so the row now opens on the strongest
- * Christmas piece in it: the knit tree skirt, first on pin rank and then on
- * rating (4.8 with 1,503 reviews, ahead of the ceramic trees at 4.8 with 101).
+ * THE CURRENT EDIT: the five January Reset pieces we would buy again, all
+ * already live in the catalog. Replaced the four Christmas pieces on 2026-12-25
+ * (owner call: the Christmas surfaces come off the homepage once the January
+ * Reset flip is live). A meal plan on the fridge, a label on everything, and a
+ * place for the keys.
  *
  * Kicker: the curation file names "The Current Edit" as both the h2 and the
  * kicker, and explicitly allows a separate kicker from its alternatives list so
@@ -113,37 +112,37 @@ export const CURRENT_EDIT: HomepageSection = {
   eyebrow: "In the Edit",
   title: "The Current Edit",
   subcopy:
-    "Warm light, quiet texture and a little evergreen: the pieces we would buy again, chosen to sit well past December.",
+    "The pieces that make January feel handled: a meal plan on the fridge, a label on everything, and a place for the keys.",
   items: [
     {
-      id: 421,
-      slug: "knit-christmas-tree-skirts-neutral-tree-skirt-cozy-christmas-decorations",
-      display_title: "Knit Christmas Tree Skirt, Neutral Cream",
-      hook: "Cream cable knit tree skirt with the weight of a good sweater.",
+      id: 763,
+      slug: "neatsure-acrylic-magnetic-meal-planner-menu-board-for-kitchen-fridge-12-x-9-in",
+      display_title: "Neatsure Acrylic Magnetic Meal Planner Menu Board",
+      hook: "An acrylic menu board that clings to the fridge and sets the week out where everyone sees it.",
     },
     {
-      id: 439,
-      slug: "velvet-ceramic-christmas-trees-set-of-3",
-      display_title: "Velvet Ceramic Christmas Trees, Set of 3",
-      hook: "Three sage ceramic trees for a mantel, shelf or sideboard.",
+      id: 950,
+      slug: "niimbot-b21-label-maker-white",
+      display_title: "NIIMBOT B21 Label Maker, White",
+      hook: "A white label maker that prints inkless labels from a phone, for pantry jars, school folders and file tabs.",
     },
     {
-      id: 415,
-      slug: "fall-table-runner-terracotta-cheesecloth-boho-wedding-thanksgiving-decor",
-      display_title: "Terracotta Cheesecloth Table Runner, 120 In",
-      hook: "Gathers and drapes instead of lying flat.",
+      id: 299,
+      slug: "mr-pen-transparent-sticky-notes-set-1000-sheets-transparent-sticky-notes-tabs-with-marker-pen-for-bible-study-office-sch",
+      display_title: "Transparent Sticky Notes Set with Marker",
+      hook: "Clear sticky notes that mark a page without covering the words.",
     },
     {
-      id: 822,
-      slug: "deco-79-gold-cow-bell-4-bells-on-jute-hanging-rope",
-      display_title: "Gold Cow Bell, 4 Bells on Jute Rope",
-      hook: "Four gold cow bells on a jute rope that announce every arrival at the door.",
+      id: 305,
+      slug: "farmhouse-key-holder-wall-mount-modern-key-holder-for-living-room-and-mail-organizer-with-shelf-hooks-for-apartment-esse",
+      display_title: "Key Holder Wall Mount with Mail Shelf, Black",
+      hook: "Hooks, a shelf and a mail slot on one 10 inch black rail by the door.",
     },
     {
-      id: 491,
-      slug: "thymes-frasier-fir-pine-needle-candle",
-      display_title: "Thymes Frasier Fir Pine Needle Candle",
-      hook: "Frasier fir candle that gives a room the smell of a real tree.",
+      id: 913,
+      slug: "stori-simplesort-drawer-organizers-18-piece",
+      display_title: "STORi SimpleSort Drawer Organizers, 18 Piece",
+      hook: "Eighteen clear stackable trays that sort a desk drawer into clips, cords, pens and the small things.",
     },
   ],
 };
