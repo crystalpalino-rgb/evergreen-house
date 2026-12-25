@@ -420,6 +420,13 @@ async function main() {
       changefreq: "weekly",
     },
     {
+      /* The 2027 Vision Board (Crystal, 2026-12-25): a list page in the
+         /new-years-eve family, so it belongs in the sitemap with the others. */
+      loc: "/vision-board",
+      priority: "0.8",
+      changefreq: "weekly",
+    },
+    {
       /* The Teen Rooms companion post (owner decision 127, 2026-12-16): a real
          page in this build, so it belongs here with the other Journal posts. */
       loc: "/blog/teen-rooms-ideas",

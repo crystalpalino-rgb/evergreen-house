@@ -98,13 +98,18 @@ const guide: StockingGuide = {
   copy,
   related: {
     heading: "The notes behind this page",
-    body: "The companion post walks eleven of these pieces in the order I would set them out, with what came off the list and why.",
+    body: "The companion post walks eleven of these pieces in the order I would set them out, with what came off the list and why. The vision board is where the year goes next.",
     links: [
       {
         label:
           "A Grown-Up Countdown at Home: Eleven Black and Gold Pieces for 2027",
         href: "/blog/new-years-eve-at-home",
         line: "The original eleven pieces, the year in the two places it belongs, and the order to set the room out in.",
+      },
+      {
+        label: "The 2027 Vision Board",
+        href: "/vision-board",
+        line: "The board the year goes up on: clip art books, cork tiles, tape, glue and a printer, every piece read live on its listing.",
       },
     ],
   },
