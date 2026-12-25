@@ -33,7 +33,7 @@ type HomeSearch = { hero?: "b" | "c" | "reset" };
 
 export const Route = createFileRoute("/")({
   /* ?hero=a|b|c|reset selects one of the owner-reviewable hero directions.
-     `reset` is the owner's own living room photograph, the art the 2026-12-26
+     `reset` is the owner's own living room photograph, the art the 2026-12-25
      flip row uses, so she can see that hero before the flip happens; it changes
      the art only, never the copy, which stays whatever the day's row sets.
      Anything else (including no param) falls back to the season's own art. */
@@ -111,7 +111,7 @@ function Home() {
   const { edits, shopTheLook, currentEdit, season } = Route.useLoaderData();
   const { hero } = Route.useSearch();
   const heroConcept = hero ?? season.hero.concept;
-  /* ?hero=reset is the owner's preview of the 2026-12-26 flip: the art AND the
+  /* ?hero=reset is the owner's preview of the 2026-12-25 flip: the art AND the
      four lines of copy that row sets, so she judges the hero as it will read on
      the day. Everything below the hero stays today's page; only the hero block
      previews. No param, or b/c, leaves the hero exactly as the season resolved. */
