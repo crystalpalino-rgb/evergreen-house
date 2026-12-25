@@ -107,7 +107,7 @@ const guide: StockingGuide = {
         line: "The original eleven pieces, the year in the two places it belongs, and the order to set the room out in.",
       },
       {
-        label: "The 2027 Vision Board: Seventeen Pieces That Get It Made",
+        label: "The 2027 Vision Board",
         href: "/vision-board",
         line: "The board the year goes up on: clip art books, cork tiles, tape, glue and a printer, every piece read live on its listing.",
       },
