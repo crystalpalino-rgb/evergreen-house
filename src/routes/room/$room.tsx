@@ -361,6 +361,9 @@ function RoomPage() {
      room for it. */
   const introSentences = editorial ? splitSentences(editorial.intro) : [];
   const heroIntro = introSentences.slice(0, 2).join(" ");
+  /* The block below the grid carries only what the hero did not already say:
+     the intro from sentence 3 on, so no sentence prints twice. */
+  const belowIntro = introSentences.slice(2).join(" ");
   const belowNote = editorial
     ? splitSentences(editorial.whatToLookFor)
         .filter((sentence) => !repeatsEarlier(sentence, introSentences))
@@ -485,7 +488,7 @@ function RoomPage() {
                         <a
                           key={bucket.id}
                           href={`#${bucket.id}`}
-                          className="rounded-full border border-beige/50 bg-white px-4 py-1.5 text-sm font-medium text-warm-gray transition-colors hover:border-terracotta hover:text-terracotta"
+                          className="rounded-full border border-beige/50 bg-white px-3 py-1 text-xs font-medium text-warm-gray transition-colors hover:border-terracotta hover:text-terracotta sm:px-4 sm:py-1.5 sm:text-sm"
                         >
                           {bucket.label} ({items.length})
                         </a>
@@ -584,15 +587,17 @@ function RoomPage() {
             note is read against the intro and any sentence that repeats it is
             cut (today the note is drawn from the intro's own tail), so the
             block reads once. */}
-        {editorial && (editorial.intro || belowNote) && (
+        {(belowIntro || belowNote) && (
           <section className="border-y border-beige/20 bg-cream-dark/60 py-8 sm:py-10">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 What to Look For
               </h2>
-              <p className="mt-4 max-w-3xl text-base leading-relaxed text-warm-gray">
-                {editorial.intro}
-              </p>
+              {belowIntro && (
+                <p className="mt-4 max-w-3xl text-base leading-relaxed text-warm-gray">
+                  {belowIntro}
+                </p>
+              )}
               {belowNote && (
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-warm-gray">
                   {belowNote}
