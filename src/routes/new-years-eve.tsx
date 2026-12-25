@@ -11,6 +11,7 @@ import {
 } from "~/components/StockingGiftGuide";
 import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import { countWord, countWordCap } from "~/lib/count-words";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import { generateStaticMetadata } from "~/lib/seo";
 import { NEW_YEARS_EVE_LIST, getListImage } from "~/lib/storefront-lists";
 import listManifest from "~/data/new-years-eve/list-manifest.json";
@@ -96,6 +97,13 @@ const guide: StockingGuide = {
   listImage: getListImage(NEW_YEARS_EVE_LIST.key),
   manifest,
   copy,
+  /**
+   * Every card links to its own piece's page on this site (owner decision 97,
+   * 2026-12-09), so a New Year's Eve pin can be product-tagged and the shopper
+   * lands on our page. The path is read from the same manifest record the card
+   * prints, so a card can never point at a page that does not exist.
+   */
+  productHref: (item) => listProductPath(LIST_PAGE.newYearsEve, item.asin),
   related: {
     heading: "The notes behind this page",
     body: "The companion post walks eleven of these pieces in the order I would set them out, with what came off the list and why. The vision board is where the year goes next.",

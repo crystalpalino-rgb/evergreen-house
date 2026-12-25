@@ -51,6 +51,8 @@ import smallSpaceManifestJson from "~/data/small-space-home-fitness/list-manifes
 import smallSpaceCardCopyJson from "~/data/small-space-home-fitness/card-copy.json";
 import visionBoardManifestJson from "~/data/vision-board/list-manifest.json";
 import visionBoardCardCopyJson from "~/data/vision-board/card-copy.json";
+import newYearsEveManifestJson from "~/data/new-years-eve/list-manifest.json";
+import newYearsEveCardCopyJson from "~/data/new-years-eve/card-copy.json";
 import { productNameToSlug } from "~/lib/product-slug";
 
 /** The pages a piece can belong to. A page links through with its own path. */
@@ -69,6 +71,7 @@ export const LIST_PAGE = {
   smallSpace: "/small-space-home-fitness",
   galentines: "/galentines-day-gifts",
   visionBoard: "/vision-board",
+  newYearsEve: "/new-years-eve",
 } as const;
 
 type ManifestItem = {
@@ -674,6 +677,48 @@ const LIST_PAGES: ListPageConfig[] = [
       B0GK1GP6T1: [894, 869],
       B003ULCZ7M: [894, 863],
       B0B193C2FZ: [894, 900],
+    },
+  },
+  {
+    /* New Year's Eve at Home (owner decision 97, 2026-12-09; wired 2026-12-25,
+       brief /home/team/shared/briefs/nye-product-pages-2026-12-25-engineer.md).
+       Every card the page renders has its own product page, so every card links
+       through to /product/<slug> and a pin can be tagged to any of them. The
+       beverage tub (B07GH6C9LJ, 4.0 stars) reads appears_on_page: false, the
+       same flag the page's own card filter skips, so it gets no card and no
+       product page. The imageSize dimensions were measured off the files the
+       manifest image_url points at. */
+    pagePath: LIST_PAGE.newYearsEve,
+    pageLabel: "New Year's Eve at Home",
+    relatedLine:
+      "The other pieces from the New Year's Eve at Home list, every rating, count and price read live and dated.",
+    room: "new-years-eve",
+    manifest: newYearsEveManifestJson as unknown as Manifest,
+    cardCopy: newYearsEveCardCopyJson as unknown as CardCopy,
+    imageSize: {
+      B0GK17R7Y1: [1500, 1500],
+      B01BXZ1O0K: [1500, 1369],
+      B01NA6IZ5Q: [1500, 857],
+      B00JR5N0JM: [1500, 1391],
+      B0FQ5F85W7: [1500, 1500],
+      B0CVSC4M9T: [1125, 1500],
+      B09WQVY1HG: [1487, 1236],
+      B09FHPF82P: [1332, 1500],
+      B07R9NJWLM: [1500, 1500],
+      B073JBVBT5: [1412, 1500],
+      B0D62LR5DW: [1500, 1500],
+      B07W8MW37C: [894, 859],
+      B09TR4QC2M: [894, 896],
+      B0BWR49R77: [1000, 1000],
+      B0761HGMBR: [894, 894],
+      B0BJ1RZ1GF: [894, 894],
+      B0H7WQ6JLP: [894, 894],
+      B07PF4WG97: [894, 978],
+      B0FDFMYHHG: [767, 1000],
+      B0BPBTQ2VD: [995, 1000],
+      B0DSJ9Q9DK: [894, 894],
+      B0DCCJM4R4: [979, 1000],
+      B0DFH29N9J: [894, 366],
     },
   },
 ];
