@@ -12,7 +12,7 @@ import listManifest from "~/data/vision-board/list-manifest.json";
 import cardCopy from "~/data/vision-board/card-copy.json";
 
 /**
- * "The 2027 Vision Board: Seventeen Pieces That Get It Made" at /vision-board
+ * "The 2027 Vision Board" at /vision-board
  * (brief /home/team/shared/briefs/vision-board-2026-12-25-engineer.md).
  *
  * Crystal approved a new page for the vision board pieces she sent on December
