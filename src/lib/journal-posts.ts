@@ -368,13 +368,16 @@ export const JOURNAL_POSTS: JournalPost[] = [
 
 /* The two Christmas posts come off the Journal index and the More from the
    Journal strip for the season (owner call 2026-12-26): Secret Santa Gifts and
-   Cozy Neutral Holiday Decor. Listing-only: this list lives here and nowhere
-   else, so the posts stay published at their own URLs with no redirect and
-   nothing is deleted. They return to the rotation next fall: delete an href
-   from this list and the post is back on both surfaces. */
+   Cozy Neutral Holiday Decor. Cozy Fall Decor Finds joins them the same day
+   (owner call 2026-12-26, Phase 6): autumn comes off the listing the way
+   Christmas did. Listing-only: this list lives here and nowhere else, so the
+   posts stay published at their own URLs with no redirect and nothing is
+   deleted. They return to the rotation next fall: delete an href from this
+   list and the post is back on both surfaces. */
 const LISTING_HIDDEN_POST_HREFS: readonly string[] = [
   "/blog/secret-santa-gifts-under-25",
   "/blog/cozy-neutral-holiday-decor-finds",
+  "/blog/cozy-fall-decor-finds",
 ];
 
 /**

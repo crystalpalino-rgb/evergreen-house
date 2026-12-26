@@ -310,13 +310,17 @@ function ApparelPage() {
               Keep Exploring the House
             </h2>
             <p className="mt-2 text-warm-gray">
-              The rooms these pieces belong to, and the seasonal edits they pair with.
+              The rooms these pieces belong to, and the full edit index.
             </p>
+            {/* The Autumn Warmth card (/collection/fall) came off this row for
+                the season (owner call 2026-12-26, Phase 6): autumn comes off
+                the menus, indexes, related strips and the sitemap display the
+                way Christmas did. Card-only: the page stays live at its own
+                URL, and the card returns next fall. */}
             <div className="lone-sm2 lone-lg4 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { label: "Bedroom", href: "/room/bedroom" },
                 { label: "Living Room", href: "/room/living-room" },
-                { label: "Autumn Warmth", href: "/collection/fall" },
                 { label: "All Edits", href: "/collections" },
               ].map((link) => (
                 <a

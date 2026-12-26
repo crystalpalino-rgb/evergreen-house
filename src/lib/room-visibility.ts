@@ -80,11 +80,14 @@ const HIDDEN_ROOM_SET = new Set<string>(HIDDEN_ROOMS);
 /* Rooms whose pages stay live but which are listed nowhere for now (owner call
    2026-12-26, audit item A6). /room/spring still presents Easter stock as the
    current season and /room/summer holds the summer rows, and nothing links to
-   either. They come out of sitemap-rooms.xml and every room listing, and the
-   pages themselves stay reachable at their own URLs (isRoomPublic is
-   untouched), so no URL changes and no product row is touched. They return next
-   season: delete a line below and the room is listed again. */
-export const UNLISTED_ROOMS: readonly string[] = ["spring", "summer"];
+   either. /room/fall joined them the same day (owner call 2026-12-26, Phase 6):
+   autumn comes off the menus, indexes, related strips and the sitemap display
+   the way Christmas did, and its page stays live at its own URL. They come out
+   of sitemap-rooms.xml and every room listing, and the pages themselves stay
+   reachable at their own URLs (isRoomPublic is untouched), so no URL changes
+   and no product row is touched. They return next season: delete a line below
+   and the room is listed again. */
+export const UNLISTED_ROOMS: readonly string[] = ["spring", "summer", "fall"];
 
 const UNLISTED_ROOM_SET = new Set<string>(UNLISTED_ROOMS);
 

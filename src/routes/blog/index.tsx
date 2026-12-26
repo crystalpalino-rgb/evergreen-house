@@ -7,6 +7,13 @@ import { getBlogPosts, deleteBlogPost, type BlogPost } from "~/lib/blog";
 import { liveJournalPosts } from "~/lib/journal-posts";
 import { getAdminSession } from "~/lib/admin-fns";
 
+/* The fall database post (id 34, "Cozy Fall Home Decor From Amazon") comes off
+   the Journal index for the season (owner call 2026-12-26, Phase 6): autumn
+   comes off the listing the way Christmas did. Listing-only: the post stays
+   live at /blog/34, nothing is deleted, and it returns to the index next fall:
+   delete the id from this list. */
+const LISTING_HIDDEN_DB_POST_IDS: readonly number[] = [34];
+
 export const Route = createFileRoute("/blog/")({
   head: () => {
     const seo = generateStaticMetadata(
@@ -24,7 +31,9 @@ export const Route = createFileRoute("/blog/")({
     // has the right list and a staged post joins on its own day.
     const journal = liveJournalPosts();
     try {
-      const posts = await getBlogPosts();
+      const posts = (await getBlogPosts()).filter(
+        (post) => !LISTING_HIDDEN_DB_POST_IDS.includes(post.id),
+      );
       return { posts, isAdmin: session.authenticated, journal };
     } catch (err) {
       console.error("Blog loader error:", err);
