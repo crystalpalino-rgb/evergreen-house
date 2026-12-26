@@ -79,7 +79,7 @@ function LifestylePage() {
             </svg>
             Back to Home
           </a>
-          <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-6xl">
+          <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
             Shop by Lifestyle
           </h1>
           <p className="mt-4 text-lg text-warm-gray">

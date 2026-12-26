@@ -217,7 +217,7 @@ function BlogPostPage() {
                 <header className="mb-10">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h1 className="font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+                      <h1 className="font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
                         {post.title}
                       </h1>
                       <p className="mt-4 text-sm font-medium uppercase tracking-wide text-taupe">

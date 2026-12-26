@@ -148,7 +148,7 @@ function ApparelPage() {
               backgroundSize: "60px 60px",
             }}
           />
-          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
+          <div className="relative mx-auto flex min-h-[250px] max-w-[1600px] items-center px-4 py-8 sm:px-6 sm:py-10">
             <a
               href="/"
               className="mb-6 inline-flex items-center gap-1.5 text-sm text-taupe transition-colors hover:text-terracotta"
@@ -169,7 +169,7 @@ function ApparelPage() {
               </svg>
               Back to Home
             </a>
-            <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-6xl">
+            <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
               {APPAREL_TITLE}
             </h1>
             <p className="mt-4 text-lg text-warm-gray">
@@ -189,7 +189,7 @@ function ApparelPage() {
         {/* Jump links to the groups below */}
         {sections.length > 0 && (
           <section aria-label="Apparel categories" className="border-b border-beige/20 bg-cream/40 py-6">
-            <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-[1600px] flex-wrap gap-2 px-4 sm:px-6 lg:px-8">
               {sections.map(({ bucket, items }) => (
                 <a
                   key={bucket.id}
@@ -213,7 +213,7 @@ function ApparelPage() {
               aria-labelledby={`${bucket.id}-heading`}
               className="scroll-mt-24 border-b border-beige/20 py-8 sm:py-12"
             >
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
                 <h2
                   id={`${bucket.id}-heading`}
                   className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"
@@ -252,7 +252,7 @@ function ApparelPage() {
           </>
         ) : (
           <section className="py-12">
-            <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 text-center sm:px-6 lg:px-8">
               <p className="text-lg text-warm-gray">Apparel picks are being restocked.</p>
               <a
                 href="/rooms"
@@ -284,7 +284,7 @@ function ApparelPage() {
 
         {/* Keep exploring the house */}
         <section aria-labelledby="more-rooms-heading" className="border-t border-beige/20 py-8 sm:py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <h2
               id="more-rooms-heading"
               className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"

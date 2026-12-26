@@ -76,6 +76,26 @@ const INTRO_PARAGRAPHS = [
   "This is that list, all seventeen finds of it, on my own Amazon storefront. It starts with the magnetic menu board on my fridge, because that board is the one piece that makes the week visible before it gets busy. January is when I go through it, but there is no rule that says you have to wait.",
 ];
 
+const RESET_IMAGES: Record<string, string> = {
+  B07XCRZ56Z: "https://m.media-amazon.com/images/I/41Mfp3C50gL._AC_.jpg",
+  B0GLR8B1SP: "https://m.media-amazon.com/images/I/51wib2Ckq1L._AC_.jpg",
+  B0GLRHK4C7: "https://m.media-amazon.com/images/I/31Uc6AFGtWL._AC_.jpg",
+  B0D1BR3ZHM: "https://m.media-amazon.com/images/I/41jBf6Ag2IL._AC_.jpg",
+  B0DQ4LF48Y: "https://m.media-amazon.com/images/I/41o6wZBODXL._AC_.jpg",
+  B01B25NN64: "https://m.media-amazon.com/images/I/41jug45aRSL._AC_.jpg",
+  B00ACDNP70: "https://m.media-amazon.com/images/I/31FUJtGMhfL._AC_.jpg",
+  B0B9S5HZ26: "https://m.media-amazon.com/images/I/51zAy4lO15L._AC_.jpg",
+  B0BX9QKX8K: "https://m.media-amazon.com/images/I/41uROz88AyL._AC_.jpg",
+  B0GWMC6X7W: "https://m.media-amazon.com/images/I/31KX3VKMDlL._AC_.jpg",
+  B0B6HXQV6N: "https://m.media-amazon.com/images/I/51kOpwywDZL._AC_.jpg",
+  B08DXHFKB1: "https://m.media-amazon.com/images/I/31KX3VKMDlL._AC_.jpg",
+  B08KXKVT4K: "https://m.media-amazon.com/images/I/51mI0S7YbZL._AC_.jpg",
+  B0H2H79FHK: "https://m.media-amazon.com/images/I/41FJ80STGhL._AC_.jpg",
+  B0DSTQG9ZQ: "https://m.media-amazon.com/images/I/41FJ80STGhL._AC_.jpg",
+  B0DGXD6WVW: "https://m.media-amazon.com/images/I/31uf3vZ2iZL._AC_.jpg",
+  B0HP89D5DC: "https://m.media-amazon.com/images/I/41YnZMLJqWL._AC_.jpg",
+};
+
 type ResetFind = {
   /** ASIN, used as the product id in the affiliate_click event. */
   asin: string;
@@ -360,8 +380,20 @@ function FindCard({ find }: { find: ResetFind }) {
   return (
     <div
       id={`find-${find.asin}`}
-      className="flex h-full flex-col rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
+      className="flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10"
     >
+      <div className="aspect-square w-full shrink-0 bg-soft-white">
+        <img
+          src={RESET_IMAGES[find.asin]}
+          alt={find.title}
+          width={1000}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain p-4"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
       <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
         {find.title}
       </h3>
@@ -413,6 +445,7 @@ function FindCard({ find }: { find: ResetFind }) {
           <polyline points="12 5 19 12 12 19" />
         </svg>
       </a>
+      </div>
     </div>
   );
 }
@@ -422,12 +455,12 @@ function BlogPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
             </p>
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
               {BLOG_H1}
             </h1>
             <p className="mt-5 text-xs font-medium uppercase tracking-wide text-taupe">
@@ -446,13 +479,13 @@ function BlogPost() {
                 height={667}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                className="mt-8 h-[250px] w-full rounded-2xl object-cover"
               />
             </picture>
             {INTRO_PARAGRAPHS.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="mt-7 text-lg leading-relaxed text-warm-gray"
+                className="mt-7 max-w-3xl text-lg leading-relaxed text-warm-gray"
               >
                 {paragraph}
               </p>
@@ -480,11 +513,11 @@ function BlogPost() {
                 {section.heading}
               </h2>
               {section.intro && (
-                <p className="mt-5 text-lg leading-relaxed text-warm-gray">
+                <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
                   {section.intro}
                 </p>
               )}
-              <div className="mt-6 space-y-8">
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {section.finds.map((find) => (
                   <FindCard key={find.asin} find={find} />
                 ))}
@@ -496,7 +529,7 @@ function BlogPost() {
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               One more thing, and this one is mine
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-warm-gray">
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
               I would be leaving something out if I did not put this on the
               list. <strong className="font-semibold text-warm-dark">The Divorce Binder</strong>{" "}
               is my own book, and it sits here because the paperwork deserves a
@@ -508,6 +541,17 @@ function BlogPost() {
               dates that matter. If this is your year for that, I hope it makes
               the paperwork feel smaller than it felt for me.
             </p>
+            <div className="mt-6 aspect-square w-40 shrink-0 overflow-hidden rounded-xl bg-soft-white">
+              <img
+                src={RESET_IMAGES[DIVORCE_BINDER_ASIN]}
+                alt={DIVORCE_BINDER_LABEL}
+                width={1000}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-contain p-3"
+              />
+            </div>
             <p className="mt-4">
               <a
                 href={DIVORCE_BINDER_URL}
@@ -533,7 +577,7 @@ function BlogPost() {
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               Save this for January
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-warm-gray">
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
               {CLOSING_PARAGRAPH}
             </p>
             <div className="mt-8">
@@ -548,7 +592,7 @@ function BlogPost() {
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               The four January lists
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-warm-gray">
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
               The one list above is the whole system. For January I broke it
               into four, one for each part of the month, and each of those has a
               page of its own with the pieces I actually use, checked and priced

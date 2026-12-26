@@ -345,12 +345,12 @@ function VisionBoardPage() {
         />
         <Breadcrumbs items={breadcrumbItems} />
         <div className="bg-cream py-8 sm:py-12">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <header>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 {copy.eyebrow}
               </p>
-              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
                 {PAGE_TITLE}
               </h1>
               {/* Her own art, wired as delivered: 1600x900, WebP first with a
@@ -364,7 +364,7 @@ function VisionBoardPage() {
                   height={HERO_HEIGHT}
                   loading="eager"
                   decoding="async"
-                  className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
+                  className="mt-8 h-[250px] w-full rounded-2xl object-cover"
                 />
               </picture>
               {copy.intro.map((paragraph) => (

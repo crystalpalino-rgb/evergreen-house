@@ -394,7 +394,7 @@ function SmallBathroomOrganizationPage() {
                 height={HERO_HEIGHT}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
+                className="mt-8 h-[250px] w-full rounded-2xl object-cover"
               />
             </picture>
             <p className="mt-7 text-lg leading-relaxed text-warm-gray">

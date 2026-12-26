@@ -552,7 +552,7 @@ function SmallBathroomPost() {
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
             </p>
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
               {BLOG_TITLE}
             </h1>
             <p className="mt-5 text-xs font-medium uppercase tracking-wide text-taupe">

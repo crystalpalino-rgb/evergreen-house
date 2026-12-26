@@ -127,7 +127,7 @@ function CollectionPage() {
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
         All Collections
       </a>
-      <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-6xl">{label}</h1>
+      <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">{label}</h1>
       {description && <p className="mt-4 max-w-2xl text-lg text-warm-gray">{description}</p>}
       {unavailable ? (
         <p className="mt-2 text-sm text-taupe">Our product library is temporarily unavailable. Please try this page again in a moment.</p>
@@ -166,17 +166,17 @@ function CollectionPage() {
               className="absolute inset-0"
               style={{ backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.72) 45%, rgba(255,255,255,0.32) 74%, rgba(255,255,255,0) 100%)" }}
             />
-            <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">{heroBody}</div>
+            <div className="relative mx-auto flex min-h-[250px] max-w-[1600px] items-center px-4 sm:px-6">{heroBody}</div>
           </section>
         ) : (
           <section className="border-b border-beige/20 bg-cream/40">
-            <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">{heroBody}</div>
+            <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8">{heroBody}</div>
           </section>
         )}
 
         {/* Product grid */}
         <section className="py-8 sm:py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             {unavailable ? (
               <ContentUnavailable message="Our product library could not be reached just now, so this collection is not loading. Nothing has been lost - please try this page again in a moment." />
             ) : products.length > 0 ? (
@@ -230,7 +230,7 @@ function CollectionPage() {
         {/* More Collections */}
         {relatedCollections.length > 0 && (
           <section aria-labelledby="more-collections-heading" className="border-t border-beige/20 py-8 sm:py-12">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
               <h2
                 id="more-collections-heading"
                 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl"

@@ -280,7 +280,7 @@ function EditPage() {
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-antique-gold">
               {edit.kicker || "Shop the Edit"}
             </p>
-            <h1 className="mt-2.5 max-w-[26rem] font-serif text-[1.75rem] font-semibold leading-[1.1] text-soft-white sm:mt-3 sm:text-4xl lg:text-5xl">
+            <h1 className="mt-2.5 max-w-[26rem] font-serif text-[1.75rem] font-semibold leading-[1.1] text-soft-white sm:mt-3 sm:text-4xl lg:text-[42px]">
               {edit.title}
             </h1>
             <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-soft-white/85 sm:text-base">

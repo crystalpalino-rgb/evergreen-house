@@ -201,7 +201,7 @@ export function Hero({
           full screen of artwork: 58vh, with a 360px floor (short viewports) and a
           520px ceiling (very tall ones). From sm up the band goes back to its
           content driven height, unchanged. */}
-      <div className="relative mx-auto flex h-[58vh] max-h-[520px] min-h-[360px] w-full max-w-7xl flex-col justify-start px-4 pb-8 pt-8 sm:h-auto sm:max-h-none sm:min-h-[600px] sm:px-6 sm:pb-12 sm:pt-16 lg:min-h-[680px] lg:px-8 lg:pt-24">
+      <div className="relative mx-auto flex min-h-[250px] w-full max-w-7xl flex-col justify-center px-4 pb-6 pt-6 sm:min-h-[280px] sm:px-6 sm:pb-8 sm:pt-8 lg:min-h-[300px] lg:px-8 lg:pb-10 lg:pt-10">
         {/* The headline block lives in the left third and stays top anchored:
             the upper two thirds are the calm zone of all three crops. */}
         <div className="w-full max-w-[24rem] sm:max-w-[25rem] lg:max-w-[28rem]">
@@ -215,21 +215,21 @@ export function Hero({
           </p>
 
           <h1
-            className={`mt-3 font-serif text-[2.1rem] font-semibold leading-[1.08] sm:mt-5 sm:text-5xl lg:text-[3.4rem] ${headlineClass}`}
+            className={`mt-2 font-serif text-[2rem] font-semibold leading-[1.08] sm:mt-3 sm:text-[2.5rem] lg:text-[42px] ${headlineClass}`}
           >
             {copy.headline}
           </h1>
 
           <p
-            className={`mt-3 text-base leading-relaxed sm:mt-5 sm:text-lg ${subClass}`}
+            className={`mt-2 text-base leading-relaxed sm:mt-3 sm:text-lg ${subClass}`}
           >
             {copy.sub}
           </p>
 
-          <div className="mt-5 sm:mt-7">
+          <div className="mt-4 sm:mt-5">
             <a
               href={copy.ctaHref}
-              className={`inline-block w-full rounded-full px-8 py-3.5 text-center text-sm font-semibold uppercase tracking-[0.12em] text-soft-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-midnight sm:w-auto ${ctaClass}`}
+              className={`inline-block w-full rounded-full px-8 py-3 text-center text-sm font-semibold uppercase tracking-[0.12em] text-soft-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-midnight sm:w-auto ${ctaClass}`}
             >
               {copy.ctaLabel}
             </a>

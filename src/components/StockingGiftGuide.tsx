@@ -482,7 +482,7 @@ function SectionBlock({
               height={667}
               loading={first ? "eager" : "lazy"}
               decoding="async"
-              className="aspect-[3/1] w-full rounded-2xl object-cover"
+              className="h-[250px] w-full rounded-2xl object-cover"
             />
           </picture>
           {section.imageCaption ? (
@@ -636,7 +636,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   const wide = guide.wideColumn === true;
   const editorial = !wide && !guide.heroJpg;
   const columnClass = wide
-    ? "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+    ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
     : editorial
       ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
       : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
@@ -716,7 +716,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             </p>
             <h1
               className={`mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl ${
-                editorial ? "lg:text-[42px]" : "lg:text-5xl"
+                editorial ? "lg:text-[42px]" : "lg:text-[42px]"
               }`}
             >
               {copy.h1}
@@ -733,16 +733,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                   height={guide.heroIntrinsicSize?.height ?? heroHeight}
                   loading="eager"
                   decoding="async"
-                  className={
-                    customHero
-                      ? `${wide ? "mt-6" : "mt-8"} w-full rounded-2xl object-cover`
-                      : `${wide ? "mt-6" : "mt-8"} aspect-[3/1] w-full rounded-2xl object-cover`
-                  }
-                  style={
-                    customHero
-                      ? { aspectRatio: `${heroWidth} / ${heroHeight}` }
-                      : undefined
-                  }
+                  className={`${wide ? "mt-6" : "mt-8"} h-[250px] w-full rounded-2xl object-cover`}
                 />
               </picture>
             ) : null}
