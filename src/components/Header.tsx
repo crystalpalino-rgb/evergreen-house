@@ -133,9 +133,10 @@ const SHOP_EDITS_COLUMNS: ShopEditsGroup[][] = [
 
 /* Apparel is its own top level item (owner, 2026-12-26) and its dropdown
    carries the owner's list: All Apparel first, then every bucket in the order
-   the /apparel page renders its sections. The bucket ids come from
-   ~/lib/apparel, which is also what the /apparel page renders its sections
-   from, so the menu can never drift from the anchors that exist on the page.
+   the /apparel page's category chips (audit C8, 2026-12-26: the chips now
+   narrow one grid through ?category=<bucket id>, the room-page model). The
+   bucket ids come from ~/lib/apparel, which is also what the /apparel page
+   reads its chips from, so the menu can never drift from the page.
    Shoes & Boots is in the menu since 2026-12-25: 16 pairs of footwear arrived
    with the apparel batches 9 and 10, which is the condition owner ruling 102
    set for it. The "More Apparel" fallback is not in the menu. */
@@ -143,7 +144,7 @@ const APPAREL_LINKS: ShopSubItem[] = [
   { label: "All Apparel", href: "/apparel" },
   ...MENU_APPAREL_BUCKETS.map((bucket) => ({
     label: bucket.label,
-    href: `/apparel#${bucket.id}`,
+    href: `/apparel?category=${bucket.id}`,
   })),
 ];
 
