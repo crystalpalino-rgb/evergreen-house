@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { ChecklistSignup } from "~/components/ChecklistSignup";
+import { JournalChips } from "~/components/JournalChips";
 import { JournalFindCard } from "~/components/JournalFindCard";
 import { generateStaticMetadata } from "~/lib/seo";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
@@ -224,6 +225,13 @@ const CARD_GROUPS: CardGroup[] = [
 /** Every card on the post, in the post's order, for the one disclosure. */
 const ALL_CARDS = CARD_GROUPS.flatMap((group) => group.cards);
 
+/** The anchor id for a group heading, e.g. "Organized Home" -> "organized-home". */
+const groupAnchor = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -290,7 +298,15 @@ export const Route = createFileRoute(
 
 /** One piece: the manifest's facts, its listing photo, its card line and its
     own product page, in the shared Journal product card. */
-function FindCard({ card, index }: { card: PostCard; index: number }) {
+function FindCard({
+  card,
+  index,
+  wide = false,
+}: {
+  card: PostCard;
+  index: number;
+  wide?: boolean;
+}) {
   return (
     <JournalFindCard
       asin={card.asin}
@@ -305,6 +321,7 @@ function FindCard({ card, index }: { card: PostCard; index: number }) {
       imageUrl={card.image_url}
       imageAlt={card.image_alt}
       linkLabel="View this piece"
+      wide={wide}
     />
   );
 }
@@ -320,7 +337,7 @@ function JanuaryResetPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -350,7 +367,7 @@ function JanuaryResetPost() {
             {post.intro.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="mt-7 max-w-3xl text-lg leading-relaxed text-warm-gray"
+                className="mt-7 text-lg leading-relaxed text-warm-gray"
               >
                 {paragraph}
               </p>
@@ -365,13 +382,13 @@ function JanuaryResetPost() {
               {section.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph.slice(0, 40)}
-                  className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray"
+                  className="mt-5 text-lg leading-relaxed text-warm-gray"
                 >
                   {paragraph}
                 </p>
               ))}
               {section.note && (
-                <p className="mt-5 max-w-3xl border-l-2 border-beige pl-4 text-base leading-relaxed text-taupe">
+                <p className="mt-5 border-l-2 border-beige pl-4 text-base leading-relaxed text-taupe">
                   {section.note}
                 </p>
               )}
@@ -385,13 +402,13 @@ function JanuaryResetPost() {
             {closing.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray"
+                className="mt-5 text-lg leading-relaxed text-warm-gray"
               >
                 {withNamedLinks(paragraph)}
               </p>
             ))}
             {closing.note && (
-              <p className="mt-5 max-w-3xl border-l-2 border-beige pl-4 text-base leading-relaxed text-taupe">
+              <p className="mt-5 border-l-2 border-beige pl-4 text-base leading-relaxed text-taupe">
                 {closing.note}
               </p>
             )}
@@ -413,17 +430,36 @@ function JanuaryResetPost() {
             />
           </div>
 
+          {/* Chip row over the four lists, the room pages' chip (owner,
+              2026-12-25): each chip jumps to its list's heading and carries
+              that list's own card count. */}
+          <div className="mt-10">
+            <JournalChips
+              ariaLabel="January Reset list sections"
+              chips={CARD_GROUPS.map((group) => ({
+                label: group.heading,
+                href: `#${groupAnchor(group.heading)}`,
+                count: group.cards.length,
+              }))}
+            />
+          </div>
+
           {CARD_GROUPS.map((group, groupIndex) => (
-            <section key={group.heading} className="mt-12">
+            <section
+              key={group.heading}
+              id={groupAnchor(group.heading)}
+              className="mt-12 scroll-mt-24"
+            >
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {group.heading}
               </h2>
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 {group.cards.map((card, i) => (
                   <FindCard
                     key={card.asin}
                     card={card}
                     index={CARD_GROUPS.slice(0, groupIndex).reduce((n, g) => n + g.cards.length, 0) + i + 1}
+                    wide={group.cards.length % 2 === 1 && i === group.cards.length - 1}
                   />
                 ))}
               </div>

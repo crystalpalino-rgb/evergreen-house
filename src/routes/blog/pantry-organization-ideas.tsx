@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { EmailSignup } from "~/components/EmailSignup";
+import { JournalChips } from "~/components/JournalChips";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import { trackAffiliateClick } from "~/lib/analytics";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
@@ -317,13 +318,28 @@ function RatingStars({ rating }: { rating: number }) {
   );
 }
 
-function FindCard({ find }: { find: ManifestItem }) {
+function FindCard({
+  find,
+  wide = false,
+}: {
+  find: ManifestItem;
+  /** The odd card in the grid: it takes the full row, photo beside the text. */
+  wide?: boolean;
+}) {
   return (
     <div
       id={`find-${find.asin}`}
-      className="flex h-full flex-col rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+        wide ? "sm:col-span-2 sm:flex-row" : ""
+      }`}
     >
-      <div className="mb-4 aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-soft-white">
+      <div
+        className={`shrink-0 bg-soft-white ${
+          wide
+            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
+            : "aspect-square w-full"
+        }`}
+      >
         {find.image_url ? (
           <img
             src={find.image_url}
@@ -342,63 +358,65 @@ function FindCard({ find }: { find: ManifestItem }) {
           </div>
         )}
       </div>
-      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
-        {find.title}
-      </h3>
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {find.star_rating !== null && (
-          <>
-            <RatingStars rating={find.star_rating} />
-            <span className="text-sm text-warm-gray">
-              {find.review_count === null
-                ? "Review count not shown on the listing"
-                : `${find.review_count.toLocaleString("en-US")} ratings`}
-            </span>
-          </>
-        )}
-        <span className="text-sm font-semibold text-terracotta">
-          {find.price}
-        </span>
-      </div>
-      <p className="mt-1 text-xs text-taupe">
-        {`Verified ${verifiedDayLabel(find.verified)}`}
-      </p>
-      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
-        {FIND_NOTES[find.asin]}
-      </p>
-      <a
-        href={find.url}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
-        onClick={() =>
-          trackAffiliateClick({
-            productId: find.asin,
-            name: find.title,
-            price: find.price_usd,
-            context: `blog:${BLOG_SLUG}`,
-            destinationUrl: find.url,
-            eventId: `amz-click-${BLOG_SLUG}-${find.asin}`,
-          })
-        }
-      >
-        Shop on Amazon
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width={13}
-          height={13}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
+          {find.title}
+        </h3>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {find.star_rating !== null && (
+            <>
+              <RatingStars rating={find.star_rating} />
+              <span className="text-sm text-warm-gray">
+                {find.review_count === null
+                  ? "Review count not shown on the listing"
+                  : `${find.review_count.toLocaleString("en-US")} ratings`}
+              </span>
+            </>
+          )}
+          <span className="text-sm font-semibold text-terracotta">
+            {find.price}
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-taupe">
+          {`Verified ${verifiedDayLabel(find.verified)}`}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
+          {FIND_NOTES[find.asin]}
+        </p>
+        <a
+          href={find.url}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
+          onClick={() =>
+            trackAffiliateClick({
+              productId: find.asin,
+              name: find.title,
+              price: find.price_usd,
+              context: `blog:${BLOG_SLUG}`,
+              destinationUrl: find.url,
+              eventId: `amz-click-${BLOG_SLUG}-${find.asin}`,
+            })
+          }
         >
-          <line x1="5" y1="12" x2="19" y2="12" />
-          <polyline points="12 5 19 12 12 19" />
-        </svg>
-      </a>
+          Shop on Amazon
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={13}
+            height={13}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }
@@ -424,7 +442,7 @@ function PantryOrganizationPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -513,10 +531,27 @@ function PantryOrganizationPost() {
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               The {COUNT_WORD}, in the order I would buy them
             </h2>
-            <div className="mt-6 space-y-8">
-              {FINDS.map((find) => (
-                <FindCard key={find.asin} find={find} />
-              ))}
+            <div id="the-finds" className="mt-6 scroll-mt-24">
+              <JournalChips
+                ariaLabel="Pantry post sections"
+                chips={[
+                  {
+                    label: "Shop All",
+                    href: "#the-finds",
+                    count: FINDS.length,
+                    current: true,
+                  },
+                ]}
+              />
+              <div className="grid gap-6 sm:grid-cols-2">
+                {FINDS.map((find, i) => (
+                  <FindCard
+                    key={find.asin}
+                    find={find}
+                    wide={FINDS.length % 2 === 1 && i === FINDS.length - 1}
+                  />
+                ))}
+              </div>
             </div>
           </section>
 

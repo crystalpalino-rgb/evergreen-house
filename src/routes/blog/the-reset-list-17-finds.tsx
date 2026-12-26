@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { EmailSignup } from "~/components/EmailSignup";
+import { JournalChips } from "~/components/JournalChips";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import { trackAffiliateClick } from "~/lib/analytics";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
@@ -273,6 +274,13 @@ const CONTAIN_THE_CHAOS: ResetSection = {
 
 const SECTIONS = [PLAN_IT, FEED_YOURSELVES, CONTAIN_THE_CHAOS];
 
+/** The anchor id for a section heading, e.g. "Plan it" -> "plan-it". */
+const sectionAnchor = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 /**
  * Her own book. Linked separately from the finds because it carries no rating
  * claim: no review count was readable on the live listing, so the card shows
@@ -373,16 +381,33 @@ function RatingStars({ rating }: { rating: number }) {
   );
 }
 
-function FindCard({ find, index }: { find: ResetFind; index?: number }) {
+function FindCard({
+  find,
+  index,
+  wide = false,
+}: {
+  find: ResetFind;
+  index?: number;
+  /** The odd card in a section: it takes the full row, photo beside the text. */
+  wide?: boolean;
+}) {
   const amazonUrl = `https://www.amazon.com/dp/${find.asin}?tag=crystalcost09-20`;
   const priceLabel = formatPrice(find.price);
 
   return (
     <div
       id={`find-${find.asin}`}
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10"
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+        wide ? "sm:col-span-2 sm:flex-row" : ""
+      }`}
     >
-      <div className="aspect-square w-full shrink-0 bg-soft-white">
+      <div
+        className={`shrink-0 bg-soft-white ${
+          wide
+            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
+            : "aspect-square w-full"
+        }`}
+      >
         <img
           src={RESET_IMAGES[find.asin]}
           alt={find.title}
@@ -460,7 +485,7 @@ function BlogPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -490,7 +515,7 @@ function BlogPost() {
             {INTRO_PARAGRAPHS.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="mt-7 max-w-3xl text-lg leading-relaxed text-warm-gray"
+                className="mt-7 text-lg leading-relaxed text-warm-gray"
               >
                 {paragraph}
               </p>
@@ -509,25 +534,44 @@ function BlogPost() {
 
           {/* The board the Kitchen Reset pin promises, ahead of the sections. */}
           <div className="mt-10">
-            <FindCard find={LEAD_FIND} index={1} />
+            <FindCard find={LEAD_FIND} index={1} wide />
+          </div>
+
+          {/* Chip row over the sections, the room pages' chip (owner, 2026-12-25),
+              each chip a jump to its section and carrying that section's own
+              card count. */}
+          <div className="mt-12">
+            <JournalChips
+              ariaLabel="Reset List sections"
+              chips={SECTIONS.map((section) => ({
+                label: section.heading,
+                href: `#${sectionAnchor(section.heading)}`,
+                count: section.finds.length,
+              }))}
+            />
           </div>
 
           {SECTIONS.map((section, sectionIndex) => (
-            <section key={section.heading} className="mt-12">
+            <section
+              key={section.heading}
+              id={sectionAnchor(section.heading)}
+              className="mt-12 scroll-mt-24"
+            >
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {section.heading}
               </h2>
               {section.intro && (
-                <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
+                <p className="mt-5 text-lg leading-relaxed text-warm-gray">
                   {section.intro}
                 </p>
               )}
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 {section.finds.map((find, i) => (
                   <FindCard
                     key={find.asin}
                     find={find}
                     index={2 + SECTIONS.slice(0, sectionIndex).reduce((n, s) => n + s.finds.length, 0) + i}
+                    wide={section.finds.length % 2 === 1 && i === section.finds.length - 1}
                   />
                 ))}
               </div>
@@ -538,7 +582,7 @@ function BlogPost() {
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               One more thing, and this one is mine
             </h2>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
+            <p className="mt-5 text-lg leading-relaxed text-warm-gray">
               I would be leaving something out if I did not put this on the
               list. <strong className="font-semibold text-warm-dark">The Divorce Binder</strong>{" "}
               is my own book, and it sits here because the paperwork deserves a
@@ -586,7 +630,7 @@ function BlogPost() {
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               Save this for January
             </h2>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
+            <p className="mt-5 text-lg leading-relaxed text-warm-gray">
               {CLOSING_PARAGRAPH}
             </p>
             <div className="mt-8">
@@ -601,7 +645,7 @@ function BlogPost() {
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               The four January lists
             </h2>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-warm-gray">
+            <p className="mt-5 text-lg leading-relaxed text-warm-gray">
               The one list above is the whole system. For January I broke it
               into four, one for each part of the month, and each of those has a
               page of its own with the pieces I actually use, checked and priced
