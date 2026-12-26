@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { RETIRED_PAGE_REDIRECTS } from "~/lib/legacy-redirects";
 
 /**
@@ -16,9 +16,14 @@ import { RETIRED_PAGE_REDIRECTS } from "~/lib/legacy-redirects";
  */
 export const Route = createFileRoute("/journal")({
   beforeLoad: ({ location }) => {
+    /* Only the bare /journal redirects here. Child paths such as
+       /journal/pantry-organization-ideas (audit D2) have their own route file
+       with their own redirect, so this parent must not send them to /blog. */
+    if (location.pathname.replace(/\/+$/, "") !== "/journal") return;
     throw redirect({
       href: RETIRED_PAGE_REDIRECTS["/journal"] + location.searchStr,
       statusCode: 301,
     });
   },
+  component: () => <Outlet />,
 });

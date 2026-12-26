@@ -177,7 +177,7 @@ export const Route = createFileRoute("/collections")({
     );
     if (editPageMatched) return {};
     const seo = generateStaticMetadata(
-      "Collections",
+      "All Edits",
       "Browse all Evergreen House collections - thoughtfully curated finds for every room and season.",
       "/collections"
     );
@@ -344,7 +344,7 @@ function CollectionsPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Collections" },
+            { label: "All Edits" },
           ]}
         />
         {/* Header. This page has no hero photo, so it gets the compact text
@@ -357,7 +357,7 @@ function CollectionsPage() {
         <section className="border-b border-beige/20 bg-cream/40">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
             <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
-              Collections
+              All Edits
             </h1>
             <p className="mt-4 max-w-5xl text-lg leading-relaxed text-warm-gray">
               Thoughtfully curated collections for every room and season.

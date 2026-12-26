@@ -180,7 +180,7 @@ function BlogPostPage() {
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Blog", href: "/blog" },
+    { label: "Journal", href: "/blog" },
     { label: post?.title || "Post" },
   ];
 
@@ -195,7 +195,7 @@ function BlogPostPage() {
               className="inline-flex items-center gap-1.5 text-sm font-medium text-taupe transition-colors hover:text-terracotta"
             >
               <BackArrow />
-              Back to Blog
+              Back to Journal
             </Link>
             {!post ? (
               <div className="mt-12 rounded-2xl border border-beige/30 bg-white px-8 py-10 text-center shadow-sm">

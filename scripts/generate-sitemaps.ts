@@ -5,7 +5,7 @@
  * Run: bun run scripts/generate-sitemaps.ts
  */
 import { neon } from "@neondatabase/serverless";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 // The published "Shop the Edit" collections come from the `edits` table, the
 // same place the pages read them from (collection admin, phase 1), so a new
@@ -256,11 +256,27 @@ async function main() {
 
   console.log(`Found ${editRows.length} published edits`);
 
+  console.log("Fetching approved Journal posts...");
+  const dbPostRows = await db`
+    SELECT id, updated_at
+    FROM marketing_tasks
+    WHERE channel = 'blog' AND status = 'approved'
+    ORDER BY id
+  ` as unknown as { id: number; updated_at: string }[];
+  console.log(`Found ${dbPostRows.length} approved database Journal posts`);
+
   // Unique rooms from products, minus any room that is not approved as public
   // (src/lib/room-visibility.ts). A room page that 404s must not be in a sitemap.
   // UNLISTED_ROOMS (spring, summer; owner call 2026-12-26) stay live at their
   // own URLs but come out of this sitemap with every other listing.
-  const rooms = publicRoomSlugs(productRows.map((p) => p.room)).filter(isRoomListed);
+  /* Owner call 2026-12-26 (audit D3): the four season rooms come out of
+     sitemap-rooms.xml. Spring and summer are already UNLISTED_ROOMS; fall and
+     holiday stay live pages with their content untouched (fall is Phase 6, the
+     owner's call) and are kept out of this sitemap only. */
+  const SITEMAP_EXCLUDED_ROOMS = new Set(["fall", "holiday", "spring", "summer"]);
+  const rooms = publicRoomSlugs(productRows.map((p) => p.room))
+    .filter(isRoomListed)
+    .filter((room) => !SITEMAP_EXCLUDED_ROOMS.has(room));
 
   // ── 1. Sitemap Index ──
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
@@ -278,7 +294,7 @@ async function main() {
     <lastmod>${dateStr}</lastmod>
   </sitemap>
   <sitemap>
-    <loc>${SITE_URL}/sitemap-collections.xml</loc>
+    <loc>${SITE_URL}/sitemap-posts.xml</loc>
     <lastmod>${dateStr}</lastmod>
   </sitemap>
   <sitemap>
@@ -428,172 +444,8 @@ async function main() {
       priority: "0.8",
       changefreq: "weekly",
     },
-    {
-      /* The Teen Rooms companion post (owner decision 127, 2026-12-16): a real
-         page in this build, so it belongs here with the other Journal posts. */
-      loc: "/blog/teen-rooms-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      /* The Laundry Room companion post (Crystal's ruling 2026-12-19): a real
-         page in this build, so it belongs here with the other Journal posts. */
-      loc: "/blog/laundry-room-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      /* The Kids Room Makeovers companion post (Crystal's ruling 2026-12-19:
-         headline 1): a real page in this build, so it belongs here with the
-         other Journal posts. */
-      loc: "/blog/kids-room-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      /* The Small Bathroom companion post (Crystal's pick 2026-12-20:
-         headline 1): a real page in this build, so it belongs here with the
-         other Journal posts. */
-      loc: "/blog/small-bathroom-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/the-january-reset-room-by-room-checklist",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/the-dining-room-we-actually-eat-in",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/a-january-reset-for-the-house-and-the-budget",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      /* The Bill Calendar post (Crystal's, goes live Monday, December 28,
-         2026): a real page in this build, so it belongs here with the other
-         Journal posts. */
-      loc: "/blog/the-bill-calendar-budgeting-paycheck-first",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      /* The Home Office post (owner decision 188, 2026-12-26): Monday,
-         January 4, 2027. A real page in this build, so it belongs here with
-         the other Journal posts. */
-      loc: "/blog/home-office-organization-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/the-reset-list-17-finds",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/closet-organization-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/valentine-decor-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/self-care-gifts-for-her",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/galentines-day-gifts",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/pantry-organization-ideas",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/new-years-eve-at-home",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/secret-santa-gifts-under-25",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/cheap-things-that-make-your-home-look-expensive",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/cozy-fall-decor-finds",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/cozy-neutral-holiday-decor-finds",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/how-to-make-your-bed-look-expensive",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/divorce-organization-paperwork-system",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/meal-planning-tight-grocery-budget",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/90-minute-life-admin-reset",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/20-minute-home-reset-adhd-moms",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/sunday-reset-meal-plan-tidy",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/cut-grocery-bill-200",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/cheap-high-protein-meals",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/20-minute-adhd-home-reset",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
-    {
-      loc: "/blog/cleaning-systems-adhd-brains",
-      priority: "0.7",
-      changefreq: "monthly",
-    },
+    /* Journal posts are written to sitemap-posts.xml below, read from the
+       route directory and the database so a new post can never be missing. */
   ];
   // Shop the Edit landing pages: /collections/<edit-slug>, one per published
   // edit row, in curated order.
@@ -639,6 +491,40 @@ ${listedPages.map((p) => `  <url>
 
   writeFileSync(join(publicDir, "sitemap-pages.xml"), pagesSitemap);
   console.log("Wrote sitemap-pages.xml");
+
+  // ── 2b. Journal Posts Sitemap ──
+  // Audit D1 (owner, 2026-12-26): five live posts were missing from the
+  // sitemaps and the numeric database posts (/blog/28 and so on) were missing
+  // too. Every hand-authored post is a route file in src/routes/blog, read from
+  // the directory here so a new post lands in the sitemap with it, and every
+  // approved database post the /blog index links at /blog/<id> is added from
+  // the table.
+  const blogRouteDir = join(import.meta.dir, "..", "src", "routes", "blog");
+  const blogRouteSlugs = readdirSync(blogRouteDir)
+    .filter((f) => f.endsWith(".tsx") && f !== "index.tsx" && f !== "$postId.tsx")
+    .map((f) => f.slice(0, -4))
+    .sort();
+  const postPages = [
+    ...blogRouteSlugs.map((slug) => ({ loc: `/blog/${slug}`, lastmod: dateStr })),
+    ...dbPostRows.map((row) => ({
+      loc: `/blog/${row.id}`,
+      lastmod: formatDate(row.updated_at),
+    })),
+  ];
+  const postsSitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${postPages.map((p) => `  <url>
+    <loc>${SITE_URL}${p.loc}</loc>
+    <lastmod>${p.lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>`).join("\n")}
+</urlset>`;
+
+  writeFileSync(join(publicDir, "sitemap-posts.xml"), postsSitemap);
+  console.log(
+    `Wrote sitemap-posts.xml (${postPages.length} Journal posts: ${blogRouteSlugs.length} route posts, ${dbPostRows.length} database posts)`,
+  );
 
   // ── 3. Products Sitemap ──
   const productsXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -701,8 +587,13 @@ ${liveCollectionRows.map((c) => {
   }).join("\n")}
 </urlset>`;
 
-  writeFileSync(join(publicDir, "sitemap-collections.xml"), collectionsXml);
-  console.log("Wrote sitemap-collections.xml");
+  /* Audit D1 (owner, 2026-12-26): sitemap-collections.xml was empty because
+     every /collection/<slug> page is either a 301 to /room/<slug> or one of the
+     four noindex season pages, so there is no indexable collection page to
+     list. An empty sitemap is not advertised in the index: the stale file is
+     removed and the edits live in sitemap-pages.xml (/collections/<edit>). */
+  rmSync(join(publicDir, "sitemap-collections.xml"), { force: true });
+  console.log("sitemap-collections.xml: 0 indexable pages, file removed and out of the index");
 
   // ── 6. Image Sitemap ──
   const withImages = productRows.filter((p) => p.image_url);

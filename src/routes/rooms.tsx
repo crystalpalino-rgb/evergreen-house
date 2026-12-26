@@ -13,6 +13,27 @@ import { CANONICAL_ROOMS } from "~/lib/rooms-list";
    are unchanged and both pages stay live. */
 const roomCards = CANONICAL_ROOMS;
 
+/* Organization and Pantry hold current stock (10 and 13 product cards read
+   live on 2026-12-26) and are linked from this page only (owner call, audit D3,
+   2026-12-26). They stay out of CANONICAL_ROOMS so the menus, the homepage
+   Explore by Room grid and the footer keep their eleven tiles. */
+const extraRoomCards = [
+  {
+    label: "Organization",
+    href: "/room/organization",
+    description:
+      "Baskets, bins and labels that give every drawer, shelf and closet a place",
+    image: "/images/organization.jpg",
+  },
+  {
+    label: "Pantry",
+    href: "/room/pantry",
+    description:
+      "The right containers, the right placement, the right system for how you actually live",
+    image: "/images/kitchen.jpg",
+  },
+];
+
 export const Route = createFileRoute("/rooms")({
   head: () => {
     const seo = generateStaticMetadata(
@@ -92,7 +113,7 @@ function RoomsPage() {
         <section className="py-8 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="lone-sm2 lone-lg3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {publicRoomCards.map((room) => (
+              {[...publicRoomCards, ...extraRoomCards].map((room) => (
                 <a
                   key={room.href}
                   href={room.href}
