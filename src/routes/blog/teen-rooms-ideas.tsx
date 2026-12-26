@@ -4,10 +4,14 @@ import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { ChecklistSignup } from "~/components/ChecklistSignup";
 import { EmailSignup } from "~/components/EmailSignup";
+import { JournalFindCard } from "~/components/JournalFindCard";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
 import { TEEN_ROOMS_POST_TITLE } from "~/lib/companion-posts";
+import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import postData from "~/data/teen-rooms-posts/teen-rooms-ideas.json";
+import teenRoomsManifest from "~/data/teen-rooms/list-manifest.json";
+import teenRoomsCardCopy from "~/data/teen-rooms/card-copy.json";
 
 /**
  * Blog post: "The First Room They Get to Have an Opinion About", the companion
@@ -67,6 +71,81 @@ if (post.title !== TEEN_ROOMS_POST_TITLE) {
   throw new Error(
     `Teen Rooms post: the copy's title "${post.title}" no longer matches the label the teen rooms page links (${TEEN_ROOMS_POST_TITLE})`,
   );
+}
+
+/* ---------------------------------------------------------------------------
+   The two shopping grids (owner said yes 2026-12-26; draft
+   /home/team/shared/content/teen-rooms-post-products-draft-2026-12-26.md).
+   Five pieces per room, in the post's own "in the order I would buy it"
+   order. Every figure and every card line comes from the same manifest and
+   card-copy files the /teen-rooms page renders, and every link is the piece's
+   own /product/<slug> page built the same way that page builds it, so a card
+   here cannot disagree with the page it points at.
+   ------------------------------------------------------------------------- */
+
+type TeenManifestItem = {
+  asin: string;
+  title: string;
+  star_rating: number | null;
+  review_count: number | null;
+  price: string;
+  verified: string;
+  image_url?: string | null;
+  image_alt?: string | null;
+};
+
+const TEEN_MANIFEST_ITEMS = (teenRoomsManifest as unknown as { items: TeenManifestItem[] }).items;
+const TEEN_CARD_COPY = (teenRoomsCardCopy as unknown as { cards: Record<string, string> }).cards;
+
+type GridCard = TeenManifestItem & { note: string; href: string };
+type ShopGrid = { heading: string; cards: GridCard[] };
+
+function buildShopGrid(heading: string, asins: string[]): ShopGrid {
+  const cards = asins.map((asin) => {
+    const item = TEEN_MANIFEST_ITEMS.find((entry) => entry.asin === asin);
+    if (!item) {
+      throw new Error(`Teen Rooms post: ASIN ${asin} is not in the teen rooms manifest`);
+    }
+    const note = TEEN_CARD_COPY[asin];
+    if (!note) {
+      throw new Error(`Teen Rooms post: no card line for ASIN ${asin}`);
+    }
+    const href = listProductPath(LIST_PAGE.teenRooms, asin);
+    if (!href) {
+      throw new Error(`Teen Rooms post: ASIN ${asin} has no product page on /teen-rooms`);
+    }
+    return { ...item, note, href };
+  });
+  return { heading, cards };
+}
+
+/** One grid per room, in the order post.rooms walks the two rooms. */
+const SHOP_GRIDS: ShopGrid[] = [
+  buildShopGrid("Shop the Teen Boys Room", [
+    "B0DQGWJVP3", // JOLLYVOGUE Twin Comforter Set in a Bag, Light Grey, 5 Piece
+    "B015SJ7RYY", // NICETOWN Grey Blackout Curtain Panels, 52 x 84, Set of 2
+    "B06XCF7QFR", // LOCHAS Fluffy Grey Area Rug, 4 x 5.3
+    "B078W61H9P", // LEPOWER Black Metal Gooseneck Desk Lamp
+    "B073V1SPHP", // Amazon Basics Collapsible Fabric Storage Bins, Black, 6 Pack
+  ]),
+  buildShopGrid("Shop the Teen Girls Room", [
+    "B07QTF1WPF", // Sweet Home Collection Twin Comforter Set with Sheets, Pale Pink, 5 Piece
+    "B0F334L6PM", // MIULEE Pink Blackout Curtain Panels, 40 x 63, Set of 2
+    "B0FXV3SJLY", // Ehayx Pink Fluffy Area Rug, 4 x 6
+    "B0GCZS923S", // GRANNY SAYS Pink Cube Storage Bins with Window, 11 Inch, 6 Pack
+    "B0F9FFTJW3", // ZBOCAI Lighted Vanity Mirror, 13 x 11 Inch
+  ]),
+];
+
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** "December 16, 2026" from the manifest's "YYYY-MM-DD" verified date. */
+function verifiedDayLabel(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
 }
 
 const breadcrumbItems = [
@@ -172,6 +251,36 @@ function FindCard({
           <polyline points="12 5 19 12 12 19" />
         </svg>
       </a>
+    </div>
+  );
+}
+
+/** One room's five-piece shopping grid, in the shared Journal card shape. */
+function ShopGridBlock({ grid }: { grid: ShopGrid }) {
+  return (
+    <div className="mt-10">
+      <h3 className="font-serif text-xl font-semibold text-warm-dark sm:text-2xl">
+        {grid.heading}
+      </h3>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        {grid.cards.map((card, index) => (
+          <JournalFindCard
+            key={card.asin}
+            asin={card.asin}
+            title={card.title}
+            index={index + 1}
+            rating={card.star_rating}
+            reviews={card.review_count}
+            price={card.price}
+            verifiedLabel={verifiedDayLabel(card.verified)}
+            note={card.note}
+            href={card.href}
+            imageUrl={card.image_url}
+            imageAlt={card.image_alt}
+            linkLabel="View this piece"
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -284,6 +393,7 @@ function TeenRoomsPost() {
                   />
                 ))}
               </div>
+              {SHOP_GRIDS[roomIndex] && <ShopGridBlock grid={SHOP_GRIDS[roomIndex]} />}
             </section>
           ))}
 
