@@ -417,10 +417,10 @@ function RoomPage() {
           Our product library is temporarily unavailable. Please try this page again in a moment.
         </p>
       ) : (
-        <p className="mt-1.5 text-xs text-warm-gray sm:mt-2 sm:text-sm">{products.length} {products.length === 1 ? "product" : "products"} curated for your {roomName.toLowerCase()}</p>
+        <p className="mt-2 text-xs text-warm-gray sm:mt-2.5 sm:text-sm">{`${products.length} ${products.length === 1 ? "product" : "products"} curated for your ${roomName.toLowerCase()}`}</p>
       )}
       {heroIntro && (
-        <p className="mt-1.5 max-w-3xl text-xs leading-[1.5] text-warm-gray sm:mt-2 sm:text-[13px]">
+        <p className="mt-2 max-w-3xl text-xs leading-[1.5] text-warm-gray sm:mt-3 sm:text-[13px]">
           {heroIntro}
         </p>
       )}
@@ -468,7 +468,7 @@ function RoomPage() {
              explicit height so the photograph crops to it (object-cover
              object-center, the art file is untouched) instead of the panel
              setting the height, and the panel sits centred inside it. */
-          <section className="relative flex h-[310px] items-center overflow-hidden sm:h-[250px]">
+          <section className="relative flex min-h-[310px] items-center overflow-hidden py-4 sm:min-h-[250px] sm:py-4">
             <picture>
               {roomPhotoWebpSrc ? (
                 <source srcSet={roomPhotoWebpSrc} type="image/webp" />

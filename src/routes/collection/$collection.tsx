@@ -166,7 +166,7 @@ function CollectionPage() {
               className="absolute inset-0"
               style={{ backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.72) 45%, rgba(255,255,255,0.32) 74%, rgba(255,255,255,0) 100%)" }}
             />
-            <div className="relative mx-auto flex min-h-[250px] max-w-[1600px] items-center px-4 sm:px-6">{heroBody}</div>
+            <div className="relative mx-auto flex min-h-[250px] max-w-[1600px] flex-col items-start justify-center px-4 py-6 sm:px-6">{heroBody}</div>
           </section>
         ) : (
           <section className="border-b border-beige/20 bg-cream/40">

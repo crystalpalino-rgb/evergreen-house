@@ -70,7 +70,13 @@ export function HolidaySets({
   giftingList?: StorefrontList | null;
 }) {
   const { sets, more } = resolveHolidayPage(products);
-  const anchors = sets.filter((set) => set.products.length > 0);
+  /* Sections under three items are hidden and their products join More
+     Christmas Finds, the same rule the room pages use (owner audit C7). */
+  const anchors = sets.filter((set) => set.products.length >= 3);
+  const folded = sets
+    .filter((set) => set.products.length > 0 && set.products.length < 3)
+    .flatMap((set) => set.products);
+  const moreAll = [...more, ...folded];
 
   return (
     <div>
@@ -109,13 +115,13 @@ export function HolidaySets({
         </section>
       )}
 
-      {more.length > 0 && (
+      {moreAll.length > 0 && (
         <section id="more-christmas-finds" aria-labelledby="holiday-more-heading" className="mt-12 scroll-mt-24 border-t border-beige/20 pt-10">
           <h2 id="holiday-more-heading" className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
             More Christmas Finds
           </h2>
           <div className="mt-6">
-            <SetGrid listId={`${listPrefix}-more`} listName="More Christmas Finds" products={more} />
+            <SetGrid listId={`${listPrefix}-more`} listName="More Christmas Finds" products={moreAll} />
           </div>
         </section>
       )}

@@ -401,6 +401,47 @@ const OFFICE: RoomBucketScheme = {
   },
 };
 
+
+const FALL: RoomBucketScheme = {
+  buckets: [
+    {
+      id: "wreaths-garland",
+      label: "Wreaths & Garland",
+      intro: "Wreaths and lit garlands for the door and the mantel.",
+      match: /wreath|garland/i,
+    },
+    {
+      id: "pumpkins-accents",
+      label: "Pumpkins & Accents",
+      intro: "Pumpkins, acorns, pheasants and stems for the shelf and the table.",
+      match: /pumpkin|acorn|pheasant|pine cone|\bmum\b|mum stems|dried flower|babys breath|cattail|cocotte/i,
+    },
+    {
+      id: "throws-pillows",
+      label: "Throws & Pillows",
+      intro: "Faux fur, plaid chenille and tartan wool to soften a chair.",
+      match: /throw|pillow/i,
+    },
+    {
+      id: "table-serveware",
+      label: "Table & Serveware",
+      intro: "Runners, boards, platters, glasses and napkins for the fall table.",
+      match: /runner|charcuterie|board|platter|bread basket|salad server|napkin|cake stand|drink dispenser|glasses|coaster|placemat/i,
+    },
+    {
+      id: "candlelight",
+      label: "Candlelight",
+      intro: "Tealight and hurricane holders for candles after dark.",
+      match: /candle|tealight|hurricane/i,
+    },
+  ],
+  fallback: {
+    id: "more-fall",
+    label: "More Fall",
+    intro: "The rest of the season: mats and a few stems.",
+  },
+};
+
 /** The rooms that carry category sections, keyed by /room/<slug>. */
 export const ROOM_BUCKETS: Record<string, RoomBucketScheme> = {
   "living-room": LIVING_ROOM,
@@ -410,6 +451,7 @@ export const ROOM_BUCKETS: Record<string, RoomBucketScheme> = {
   entryway: ENTRYWAY,
   bathroom: BATHROOM,
   office: OFFICE,
+  fall: FALL,
 };
 
 /** The bucket scheme for a room, or null when the room stays a flat grid. */
