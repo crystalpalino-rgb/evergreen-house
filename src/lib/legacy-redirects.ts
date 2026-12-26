@@ -131,21 +131,24 @@ export const MERGED_COLLECTION_REDIRECTS: Record<string, string> = {
 };
 
 /**
- * Two old addresses that never had a redirect, so both answered 404 while old
- * links and pins still pointed at them (site audit package 3, 2026-12-26):
- * /journal is the Journal index, which lives at /blog, and /christmas-holiday is
- * the Christmas hub, which lives at /collection/holiday.
+ * Old addresses that never had a redirect, so they answered 404 while old links
+ * and pins still pointed at them (site audit package 3, 2026-12-26): /journal is
+ * the Journal index, which lives at /blog, and /christmas-holiday is the
+ * Christmas hub, which lives at /collection/holiday. /room/baby (owner call,
+ * 2026-12-26) was never a public room page; it sends a shopper to the Kids Room
+ * Makeovers post at /blog/kids-room-ideas.
  *
- * Read by the two route files (src/routes/journal.tsx and
- * src/routes/christmas-holiday.tsx) beforeLoad, which covers the vite dev server
- * and any request that reaches the app, and by LEGACY_REDIRECTS in serve.ts. The
- * same two redirects sit in the "redirects" block of vercel.json and of
+ * Read by the route files (src/routes/journal.tsx, src/routes/christmas-holiday.tsx
+ * and src/routes/room/baby.tsx) beforeLoad, which covers the vite dev server and
+ * any request that reaches the app, and by LEGACY_REDIRECTS in serve.ts. The
+ * same redirects sit in the "redirects" block of vercel.json and of
  * .vercel/output/config.json (build-vercel.sh), so production answers them at
  * the edge with a 301 and the query string intact.
  */
 export const RETIRED_PAGE_REDIRECTS: Record<string, string> = {
   "/journal": "/blog",
   "/christmas-holiday": "/collection/holiday",
+  "/room/baby": "/blog/kids-room-ideas",
 };
 
 /**

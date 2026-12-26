@@ -340,6 +340,11 @@ cat > .vercel/output/config.json <<'JSON'
       "source": "/christmas-holiday",
       "destination": "/collection/holiday",
       "statusCode": 301
+    },
+    {
+      "source": "/room/baby",
+      "destination": "/blog/kids-room-ideas",
+      "statusCode": 301
     }
   ],
   "routes": [

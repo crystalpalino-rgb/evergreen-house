@@ -1,5 +1,5 @@
 /**
- * Category buckets for the five big room pages (owner decision, 2026-12-25).
+ * Category buckets for the big room pages (owner decision, 2026-12-25).
  *
  * Crystal asked for the room pages to read like /apparel: named, anchored
  * sections with a jump bar at the top of the grid, every card visible in its
@@ -16,8 +16,10 @@
  * still gets a home and nothing drops off the page. A catch-all with no cards
  * simply does not render.
  *
- * Only the five rooms named below get sections. The smaller rooms (bathroom,
- * laundry, office, patio) stay flat until they thicken up.
+ * The rooms named below get sections. Bathroom and office joined on 2026-12-26
+ * (Crystal approved all nine borderline placements in
+ * /home/team/shared/curation/bathroom-office-chips-proposal-2026-12-26.md). The
+ * smaller rooms (laundry, patio) stay flat until they thicken up.
  */
 
 export interface RoomBucket {
@@ -301,13 +303,113 @@ const ENTRYWAY: RoomBucketScheme = {
   },
 };
 
-/** The five rooms that carry category sections, keyed by /room/<slug>. */
+const BATHROOM: RoomBucketScheme = {
+  buckets: [
+    {
+      id: "mirrors-lighting",
+      label: "Mirrors & Lighting",
+      intro: "Bathroom mirrors and vanity lights for the room.",
+      match: /mirror|vanity light|light fixture|lamp|sconce|pendant/i,
+    },
+    {
+      id: "bath-shower",
+      label: "Bath & Shower",
+      intro: "Towel warmers, the shower head, caddy, bath tray and mat.",
+      match: /towel warmer|towel|shower|bath mat|bath tray|bathtub|tub tray/i,
+    },
+    {
+      id: "dispensers-soap",
+      label: "Dispensers & Soap",
+      intro: "Shampoo, mouthwash and hand soap dispensers for the counter.",
+      match: /dispenser/i,
+    },
+    {
+      id: "body-care",
+      label: "Body Care",
+      intro: "Body wash, body oil and eye patches for the routine.",
+      match: /body wash|body oil|eye patch|gift set|lotion/i,
+    },
+    {
+      id: "vanity-counter",
+      label: "Vanity & Counter",
+      intro: "Trays, jars, the accessory set and makeup storage for the vanity.",
+      match: /tray|accessory set|apothecary|tissue box|makeup|brush holder|vanity|jar/i,
+    },
+    {
+      id: "storage-organization",
+      label: "Storage & Organization",
+      intro: "Toilet paper storage, cabinets, the trash can and the holder stand.",
+      match: /toilet paper|storage|cabinet|basket|trash|holder stand|shelf/i,
+    },
+  ],
+  fallback: {
+    id: "more-bathroom",
+    label: "More Bathroom",
+    intro: "The rest of the bathroom.",
+  },
+};
+
+const OFFICE: RoomBucketScheme = {
+  buckets: [
+    {
+      id: "lighting-tech",
+      label: "Lighting & Tech",
+      intro: "Desk lamp, picture light, keyboards, label maker and the screen.",
+      match: /lamp|picture light|touch ?screen|skylight|label maker|cord holder|phone stand|keyboard|mouse pad|wrist rest|laptop sleeve/i,
+    },
+    {
+      id: "paper-sticky-notes",
+      label: "Paper & Sticky Notes",
+      intro: "Sticky notes, tabs, stickers, file folders and legal pads.",
+      match: /sticky|planner tabs|sticker|file folder|legal pad|notepad refill/i,
+    },
+    {
+      id: "planners-notebooks",
+      label: "Planners & Notebooks",
+      intro: "Planners, journals, notebooks and the padfolio.",
+      match: /planner|journal|notebook|notepad|padfolio|meeting/i,
+    },
+    {
+      id: "writing-tools",
+      label: "Writing Tools",
+      intro: "Pens, highlighters and the calculator.",
+      match: /gel pens|ballpoint|highlighter|calculator/i,
+    },
+    {
+      id: "desk-organization",
+      label: "Desk Organization",
+      intro: "Desk organizers, the paper tray, clips and the bulletin board.",
+      match: /organizer|paper clip|binder clip|paper tray|drawer|hanging file|bulletin board|desk accessories/i,
+    },
+    {
+      id: "desks-furniture",
+      label: "Desks & Furniture",
+      intro: "The standing desk, desk pads, valet tray and bookshelf.",
+      match: /standing desk|desk pad|valet tray|bookshelf/i,
+    },
+    {
+      id: "books-calm",
+      label: "Books & Calm",
+      intro: "Two coloring books and a deck of affirmations.",
+      match: /coloring book|affirmation/i,
+    },
+  ],
+  fallback: {
+    id: "more-office",
+    label: "More Office",
+    intro: "The rest of the office.",
+  },
+};
+
+/** The rooms that carry category sections, keyed by /room/<slug>. */
 export const ROOM_BUCKETS: Record<string, RoomBucketScheme> = {
   "living-room": LIVING_ROOM,
   kitchen: KITCHEN,
   "dining-room": DINING_ROOM,
   bedroom: BEDROOM,
   entryway: ENTRYWAY,
+  bathroom: BATHROOM,
+  office: OFFICE,
 };
 
 /** The bucket scheme for a room, or null when the room stays a flat grid. */
