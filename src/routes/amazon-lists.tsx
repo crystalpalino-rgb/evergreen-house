@@ -41,6 +41,22 @@ import {
 
 const PAGE_PATH = "/amazon-lists";
 
+/* The six Christmas list cards this page leaves off for the season (owner call
+   2026-12-26): Secret Santa & Stocking Stuffers Under $19, Stocking Stuffers
+   for Men, Secret Santa Gifts, Stocking Stuffers for Teen Boys, Stocking
+   Stuffers for Teen Girls and Heritage Nativity and Mantel Gifts. Page-only:
+   this list lives here and nowhere else, so the lists stay live at their own
+   pages and the storefront links are untouched. They return to this page next
+   fall: delete a key from this list and its card is back. */
+const PAGE_HIDDEN_LIST_KEYS: readonly string[] = [
+  "under19",
+  "stocking-men",
+  "secret-santa",
+  "stocking-teen-boys",
+  "stocking-teen-girls",
+  "heritage-nativity",
+];
+
 export const Route = createFileRoute("/amazon-lists")({
   head: () => {
     const seo = generateStaticMetadata(
@@ -54,7 +70,9 @@ export const Route = createFileRoute("/amazon-lists")({
 });
 
 function AmazonListsPage() {
-  const lists = ALL_STOREFRONT_LISTS.filter(isListReady);
+  const lists = ALL_STOREFRONT_LISTS.filter(isListReady).filter(
+    (list) => !PAGE_HIDDEN_LIST_KEYS.includes(list.key),
+  );
 
   return (
     <>
