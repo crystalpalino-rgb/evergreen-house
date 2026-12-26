@@ -10,6 +10,7 @@ import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { HolidaySets } from "~/components/HolidaySets";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import { hideUnbuyableHolidayProducts } from "~/lib/holiday";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { getProductsByRoom } from "~/lib/intelligence";
 import { getRoomSecondStorefrontList } from "~/lib/storefront-lists";
 import {
@@ -564,12 +565,9 @@ function RoomPage() {
                         the narrowed category after a chip. Cards keep the room's
                         own order (pin rank, then quality score). */}
                     <AnalyticsList id={gridListId} name={gridListName} items={visibleProducts}>
-                      <div className="flex flex-wrap justify-center gap-4 pt-4 sm:pt-6">
+                      <div className={`${ROOM_GRID} pt-4 sm:pt-6`}>
                         {visibleProducts.map((product) => (
-                          <div
-                            key={product.id}
-                            className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
-                          >
+                          <div key={product.id} className={ROOM_GRID_CELL}>
                             <ProductCard product={product} />
                           </div>
                         ))}
@@ -583,12 +581,9 @@ function RoomPage() {
                         with one or two cards sits centred instead of leaving a
                         blank band on the right (owner, 2026-12-24). A full row
                         is unchanged. */}
-                    <div className="flex flex-wrap justify-center gap-4">
+                    <div className={ROOM_GRID}>
                       {products.map((product) => (
-                        <div
-                          key={product.id}
-                          className="w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)] xl:w-[calc(25%_-_0.75rem)]"
-                        >
+                        <div key={product.id} className={ROOM_GRID_CELL}>
                           <ProductCard product={product} />
                         </div>
                       ))}

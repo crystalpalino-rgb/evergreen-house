@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
@@ -268,13 +269,16 @@ function FindCard({
 function ShopGridBlock({ grid }: { grid: ShopGrid }) {
   return (
     <div id={gridAnchor(grid.heading)} className="mt-10 scroll-mt-24">
+      <div className="mx-auto max-w-5xl">
       <h3 className="font-serif text-xl font-semibold text-warm-dark sm:text-2xl">
         {grid.heading}
       </h3>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      </div>
+
+      <div className={ROOM_GRID}>
         {grid.cards.map((card, index) => (
-          <JournalFindCard
-            key={card.asin}
+          <div key={card.asin} className={ROOM_GRID_CELL}>
+            <JournalFindCard
             asin={card.asin}
             title={card.title}
             index={index + 1}
@@ -287,8 +291,8 @@ function ShopGridBlock({ grid }: { grid: ShopGrid }) {
             imageUrl={card.image_url}
             imageAlt={card.image_alt}
             linkLabel="View this piece"
-            wide={grid.cards.length % 2 === 1 && index === grid.cards.length - 1}
-          />
+            />
+          </div>
         ))}
       </div>
     </div>
@@ -335,7 +339,11 @@ function TeenRoomsPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* The article reads in its 5xl column; every product grid runs at the
+            room page width (1600px), so cards are the room card size and a
+            lone last card sits centred (owner, 2026-12-26). */}
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -401,8 +409,11 @@ function TeenRoomsPost() {
             />
           </div>
 
+          </div>
+
           {post.rooms.map((room, roomIndex) => (
             <section key={room.heading} className="mt-12">
+              <div className="mx-auto max-w-5xl">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {room.heading}
               </h2>
@@ -417,10 +428,13 @@ function TeenRoomsPost() {
                   />
                 ))}
               </div>
+              </div>
+
               {SHOP_GRIDS[roomIndex] && <ShopGridBlock grid={SHOP_GRIDS[roomIndex]} />}
             </section>
           ))}
 
+          <div className="mx-auto max-w-5xl">
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               {post.weekend.heading}
@@ -443,6 +457,7 @@ function TeenRoomsPost() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
           />
+          </div>
         </div>
       </article>
       <EmailSignup />

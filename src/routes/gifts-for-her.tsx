@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 
@@ -266,8 +267,8 @@ function GiftsForHerPage() {
       <main>
       <Breadcrumbs items={breadcrumbItems} />
       <div className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <header>
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+          <header className="mx-auto max-w-5xl">
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               {copy.eyebrow}
             </p>
@@ -303,15 +304,19 @@ function GiftsForHerPage() {
 
           {/* The gift edit: nine pieces while the three Christmas cards are held. */}
           <section className="mt-12 border-t border-beige/30 pt-10">
-            <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-              {copy.grid_heading}
-            </h2>
-            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
-              {copy.grid_line}
-            </p>
-            <div className="lone-md2 lone-lg3xl4 lone-xl4 mt-8 grid gap-6 [--lone-gap:1.5rem] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mx-auto max-w-5xl">
+              <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                {copy.grid_heading}
+              </h2>
+              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
+                {copy.grid_line}
+              </p>
+            </div>
+            <div className={`mt-8 ${ROOM_GRID}`}>
               {GRID.map((item) => (
-                <GiftCard key={item.asin} item={item} />
+                <div key={item.asin} className={ROOM_GRID_CELL}>
+                  <GiftCard item={item} />
+                </div>
               ))}
             </div>
           </section>
@@ -320,14 +325,18 @@ function GiftsForHerPage() {
               the 4.3 star bar, printing its honest 4.2. */}
           {SECONDARY ? (
             <section className="mt-14 border-t border-beige/30 pt-10">
-              <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-                {copy.secondary_heading}
-              </h2>
-              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
-                {copy.secondary_line}
-              </p>
-              <div className="lone-md2 lone-lg3xl4 lone-xl4 mt-8 grid gap-6 [--lone-gap:1.5rem] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                <GiftCard item={SECONDARY} />
+              <div className="mx-auto max-w-5xl">
+                <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                  {copy.secondary_heading}
+                </h2>
+                <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
+                  {copy.secondary_line}
+                </p>
+              </div>
+              <div className={`mt-8 ${ROOM_GRID}`}>
+                <div className={ROOM_GRID_CELL}>
+                  <GiftCard item={SECONDARY} />
+                </div>
               </div>
             </section>
           ) : null}
@@ -336,7 +345,7 @@ function GiftsForHerPage() {
               isListReady() so no guessed link can ever ship: today the card is
               not rendered at all. */}
           {isListReady(GIFT_BASKETS_FOR_HER_LIST) ? (
-            <section className="mt-12 border-t border-beige/30 pt-8">
+            <section className="mx-auto max-w-5xl mt-12 border-t border-beige/30 pt-8">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 The whole list in one place
               </h2>
@@ -353,11 +362,11 @@ function GiftsForHerPage() {
           ) : null}
 
           {/* The page's single Amazon Associates disclosure, at the bottom. */}
-          <div className="mt-12 border-t border-beige/30 pt-6">
+          <div className="mx-auto max-w-5xl mt-12 border-t border-beige/30 pt-6">
             <AmazonDisclosure variant="inline" checked={data.verified} />
           </div>
 
-          <p className="mt-4 text-xs italic leading-relaxed text-taupe">
+          <p className="mx-auto max-w-5xl mt-4 text-xs italic leading-relaxed text-taupe">
             {`Prices and ratings above were read on Amazon on ${data.verified_label} and can change.`}
           </p>
 

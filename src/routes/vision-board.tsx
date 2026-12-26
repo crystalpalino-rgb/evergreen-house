@@ -6,6 +6,7 @@ import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { EmailSignup } from "~/components/EmailSignup";
 import { JournalChips } from "~/components/JournalChips";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import { SITE_URL, getFAQSchema } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
@@ -236,14 +237,7 @@ function RatingStars({ rating }: { rating: number }) {
   );
 }
 
-function VisionBoardCard({
-  item,
-  wide = false,
-}: {
-  item: ManifestItem & { line: string };
-  /** The odd card in the grid: it takes the full row, photo beside the text. */
-  wide?: boolean;
-}) {
+function VisionBoardCard({ item }: { item: ManifestItem & { line: string } }) {
   /* Every card links to its own piece's page on this site (owner decision 97),
      so a vision board pin can be product-tagged and the shopper lands on our
      page. The path is read from the same record the card prints, so a card can
@@ -252,21 +246,13 @@ function VisionBoardCard({
   return (
     <div
       id={`find-${item.asin}`}
-      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
-        wide ? "sm:col-span-2 sm:flex-row" : ""
-      }`}
+      className="flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10"
     >
       {/* The product photo, same treatment as every other list page: square
           frame on soft white, the listing image contained inside it, lazily
           loaded. The photo is not a second outbound link: the one affiliate
           anchor is on the product page. */}
-      <div
-        className={`shrink-0 bg-soft-white ${
-          wide
-            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
-            : "aspect-square w-full"
-        }`}
-      >
+      <div className="aspect-square w-full shrink-0 bg-soft-white">
         {item.image_url ? (
           <img
             src={item.image_url}
@@ -357,7 +343,11 @@ function VisionBoardPage() {
         />
         <Breadcrumbs items={breadcrumbItems} />
         <div className="bg-cream py-8 sm:py-12">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          {/* The article reads in its 5xl column; the product grid runs at the
+              room page width (1600px), so every card is the room card size
+              and a lone last card sits centred (owner, 2026-12-26). */}
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-5xl">
             <header>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 {copy.eyebrow}
@@ -412,18 +402,21 @@ function VisionBoardPage() {
                     },
                   ]}
                 />
-                <div className="grid gap-6 sm:grid-cols-2">
-                  {CARDS.map((item, i) => (
-                    <VisionBoardCard
-                      key={item.asin}
-                      item={item}
-                      wide={CARDS.length % 2 === 1 && i === CARDS.length - 1}
-                    />
-                  ))}
-                </div>
               </div>
             </section>
+            </div>
 
+            {/* The room-page product grid: four across at the room card size,
+                a lone last card centred (owner, 2026-12-26). */}
+            <div className={ROOM_GRID}>
+              {CARDS.map((item) => (
+                <div key={item.asin} className={ROOM_GRID_CELL}>
+                  <VisionBoardCard item={item} />
+                </div>
+              ))}
+            </div>
+
+            <div className="mx-auto max-w-5xl">
             {/* The two questions, with the FAQPage schema above. */}
             <section
               aria-labelledby="faq-heading"
@@ -465,6 +458,7 @@ function VisionBoardPage() {
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
             />
+          </div>
           </div>
         </div>
         <EmailSignup

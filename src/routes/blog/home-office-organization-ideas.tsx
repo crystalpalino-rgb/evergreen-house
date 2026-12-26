@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
@@ -379,7 +380,11 @@ function HomeOfficePost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* The article reads in its 5xl column; every product grid runs at the
+            room page width (1600px), so cards are the room card size and a
+            lone last card sits centred (owner, 2026-12-26). */}
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -460,13 +465,15 @@ function HomeOfficePost() {
             </section>
           ))}
 
+          </div>
+
           {/* The draft's card grid: one grid of ten, directly after item 10 and
               before "What I would do first", in the numbered order 1 to 10. */}
           <section className="mt-12" aria-label="The ten pieces">
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className={ROOM_GRID}>
               {ITEMS.map((item, i) => (
-                <JournalFindCard
-                  key={item.asin}
+                <div key={item.asin} className={ROOM_GRID_CELL}>
+                  <JournalFindCard
                   asin={item.asin}
                   title={item.title}
                   index={i + 1}
@@ -478,11 +485,13 @@ function HomeOfficePost() {
                   href={item.product_path}
                   imageUrl={item.image_url}
                   linkLabel="View this piece"
-                />
+                  />
+                </div>
               ))}
             </div>
           </section>
 
+          <div className="mx-auto max-w-5xl">
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               {FIRST_HEADING}
@@ -541,6 +550,7 @@ function HomeOfficePost() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
           />
+          </div>
         </div>
       </article>
       <EmailSignup />
