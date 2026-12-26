@@ -463,6 +463,7 @@ function SectionBlock({
   copy,
   guide,
   first,
+  postGrid = false,
 }: {
   section: GuideSection;
   items: ManifestItem[];
@@ -470,6 +471,8 @@ function SectionBlock({
   guide: StockingGuide;
   /** The first section sits under the disclosure; later ones get a rule above. */
   first: boolean;
+  /** Audit C1: the small bathroom post grid template, two across, odd last wide. */
+  postGrid?: boolean;
 }) {
   const totalCents = items.reduce(
     (sum, item) => sum + Math.round(item.price_usd * 100),
@@ -523,8 +526,14 @@ function SectionBlock({
         </p>
       ) : null}
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {items.map((item) => (
+      <div
+        className={
+          postGrid
+            ? "mt-8 grid gap-6 sm:grid-cols-2"
+            : "mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        }
+      >
+        {items.map((item, i) => (
           <GiftCard
             key={item.asin}
             item={item}
@@ -532,6 +541,9 @@ function SectionBlock({
             cardNote={copy.card_notes?.[item.asin]}
             headingLevel={3}
             guide={guide}
+            wide={
+              postGrid && items.length % 2 === 1 && i === items.length - 1
+            }
           />
         ))}
       </div>
@@ -793,16 +805,39 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
           ) : null}
 
           {sections ? (
-            sections.map(({ section, items }, index) => (
-              <SectionBlock
-                key={section.id}
-                section={section}
-                items={items}
-                copy={copy}
-                guide={guide}
-                first={index === 0}
-              />
-            ))
+            <>
+              {postGrid ? (
+                <div id="the-finds" className={`${blockClass} scroll-mt-24`}>
+                  <JournalChips
+                    ariaLabel={`${copy.h1.split(":")[0]} sections`}
+                    chips={[
+                      {
+                        label: "Shop All",
+                        href: "#the-finds",
+                        count: cards.length,
+                        current: true,
+                      },
+                      ...sections.map(({ section, items }) => ({
+                        label: section.heading,
+                        href: `#${section.id}`,
+                        count: items.length,
+                      })),
+                    ]}
+                  />
+                </div>
+              ) : null}
+              {sections.map(({ section, items }, index) => (
+                <SectionBlock
+                  key={section.id}
+                  section={section}
+                  items={items}
+                  copy={copy}
+                  guide={guide}
+                  first={index === 0}
+                  postGrid={postGrid}
+                />
+              ))}
+            </>
           ) : (
             <section className={blockClass}>
               {postGrid ? (
