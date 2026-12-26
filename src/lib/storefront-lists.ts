@@ -80,7 +80,7 @@ export const SECRET_SANTA_LIST: StorefrontList = {
 export const NEW_YEARS_EVE_LIST: StorefrontList = {
   key: "new-years-eve",
   name: "New Year's Eve at Home: Black and Gold Party Finds for a Grown-Up Countdown",
-  line: "Twelve black and gold pieces for a grown-up countdown at home, with the year where you can see it.",
+  line: "27 black and gold pieces for a grown-up countdown at home, with the year where you can see it.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/26YM6D7RDM1CD?tag=crystalpalino-20",
   pageHref: "/new-years-eve",
 };
@@ -113,7 +113,7 @@ export const TEEN_GIRLS_STOCKING_LIST: StorefrontList = {
 export const NEW_YEAR_ORGANIZED_HOME_LIST: StorefrontList = {
   key: "new-year-organized-home",
   name: "New Year, Organized Home: Home Organization Finds for a Fresh Start",
-  line: "Thirteen pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.",
+  line: "Fourteen pieces for the January reset: containers, labels and drawers that make the shelves finally make sense.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1C0RC9SUR9SST?ref_=aipsflist&tag=crystalpalino-20&originMarketplaceId=ATVPDKIKX0DER",
   pageHref: "/new-year-organized-home",
 };
@@ -154,7 +154,7 @@ export const WELLNESS_AT_HOME_LIST: StorefrontList = {
 export const CLOSET_ORGANIZATION_LIST: StorefrontList = {
   key: "closet-organization",
   name: "Closet Organization Ideas",
-  line: "Eight closet organizers chosen to keep a closet visible and easy to put back, all read and dated on December 5, 2026.",
+  line: "Twelve closet organizers chosen to keep a closet visible and easy to put back, all read and dated on December 12, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/4VIW04EDDKTP?tag=crystalpalino-20",
   pageHref: "/closet-organization",
 };
@@ -163,7 +163,7 @@ export const CLOSET_ORGANIZATION_LIST: StorefrontList = {
 export const PANTRY_ORGANIZATION_LIST: StorefrontList = {
   key: "pantry-organization",
   name: "Pantry Organization Ideas",
-  line: "Seven pantry organizers chosen to make a shelf legible, read and dated December 5, 2026.",
+  line: "Nineteen pantry organizers chosen to make a shelf legible, read and dated December 24, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/56861249GMTD?tag=crystalpalino-20",
   pageHref: "/pantry-organization",
 };
@@ -177,7 +177,7 @@ export const PANTRY_ORGANIZATION_LIST: StorefrontList = {
 export const VALENTINE_DECOR_LIST: StorefrontList = {
   key: "valentine-decor",
   name: "Valentine Decor for a Romantic Home",
-  line: "Eight Valentine decor pieces for a warm blush room, every rating and price read and dated on November 23, 2026.",
+  line: "Eleven Valentine decor pieces for a warm blush room, every rating and price read and dated on December 17, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/LDOGE44G9WL4?tag=crystalpalino-20",
   pageHref: "/valentine-decor",
 };
@@ -186,7 +186,7 @@ export const VALENTINE_DECOR_LIST: StorefrontList = {
 export const SELF_CARE_GIFTS_LIST: StorefrontList = {
   key: "self-care-gifts",
   name: "Self-Care Gifts for Her (Under $30)",
-  line: "Eight self-care gifts chosen for the evening they belong to, every rating and price read and dated on November 23, 2026.",
+  line: "Eleven self-care gifts chosen for the evening they belong to, every rating and price read and dated on December 24, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/3Q4TGQ17XFL5Y?tag=crystalpalino-20",
   pageHref: "/self-care-gifts",
 };
@@ -195,7 +195,7 @@ export const SELF_CARE_GIFTS_LIST: StorefrontList = {
 export const GALENTINES_DAY_GIFTS_LIST: StorefrontList = {
   key: "galentines-day-gifts",
   name: "Galentine's Day Gifts for Your Favorite Women",
-  line: "Nine Galentine's Day gifts for a table of friends, every rating and price read and dated on November 23, 2026.",
+  line: "Twelve Galentine's Day gifts for a table of friends, every rating and price read and dated on December 17, 2026.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/1PYCU02KUM65N?tag=crystalpalino-20",
   pageHref: "/galentines-day-gifts",
 };
@@ -224,12 +224,12 @@ export const HERITAGE_NATIVITY_LIST: StorefrontList = {
 
 /**
  * The shopping home behind the Kitchen Organization edit (owner, 2026-12-05).
- * Ten finds. The owner built the list herself and gave this link byte for byte.
+ * Fourteen finds. The owner built the list herself and gave this link byte for byte.
  */
 export const KITCHEN_ORGANIZATION_LIST: StorefrontList = {
   key: "kitchen-organization",
   name: "Kitchen Organization Finds That Actually Work",
-  line: "Ten pieces that earn their drawer space, chosen for a kitchen that has to work on a weekday.",
+  line: "Fourteen pieces that earn their drawer space, chosen for a kitchen that has to work on a weekday.",
   href: "https://www.amazon.com/shop/evergreenhouseco/list/2R57LZ7S4VZD6?tag=crystalpalino-20",
 };
 

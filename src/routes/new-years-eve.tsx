@@ -107,7 +107,7 @@ const guide: StockingGuide = {
   productHref: (item) => listProductPath(LIST_PAGE.newYearsEve, item.asin),
   related: {
     heading: "The notes behind this page",
-    body: "The companion post walks eleven of these pieces in the order I would set them out, with what came off the list and why. The vision board is where the year goes next.",
+    body: "The companion post walks eleven of the twenty seven pieces on this page in the order I would set them out, with what came off the list and why. The vision board is where the year goes next.",
     links: [
       {
         label:

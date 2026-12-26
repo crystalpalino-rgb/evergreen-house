@@ -122,7 +122,7 @@ const guide: StockingGuide = {
       {
         label: "Self-Care Gifts for Her",
         href: "/self-care-gifts",
-        line: "Eight pieces for the evening after the day, read and dated the same day.",
+        line: "Eleven pieces for the evening after the day, read and dated the same day.",
       },
       {
         label: "Galentine's Day Gifts",

@@ -1,6 +1,7 @@
 import { SCHEDULED_POSTS } from "~/lib/blog-schedule";
 import { siteDate } from "~/lib/homepage-season";
 import teenRoomsPostData from "~/data/teen-rooms-posts/teen-rooms-ideas.json";
+import laundryRoomManifest from "~/data/laundry-room/list-manifest.json";
 
 export interface JournalPost {
   title: string;
@@ -40,6 +41,61 @@ const teenRoomsPost = teenRoomsPostData as unknown as {
   heroJpg: string;
 };
 
+/**
+ * The Laundry Room post's card, read off the same manifest /laundry-room and
+ * the post render, gated the same way: the count, the total and the read dates
+ * are derived here so the card can never disagree with the page it points at.
+ */
+const laundryRoomPost = (() => {
+  type LaundryItem = {
+    star_rating: number | null;
+    price_usd: number;
+    buy_box: boolean;
+    verified: string;
+    appears_on_page: boolean;
+  };
+  const cards = (
+    laundryRoomManifest as unknown as { items: LaundryItem[] }
+  ).items.filter(
+    (item) =>
+      item.appears_on_page &&
+      item.buy_box &&
+      (item.star_rating === null || item.star_rating >= 4.3),
+  );
+  const words = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+    "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+  ];
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  const count = cards.length;
+  const countLabel = words[count]
+    ? words[count].charAt(0).toUpperCase() + words[count].slice(1)
+    : String(count);
+  const dates = [...new Set(cards.map((item) => item.verified))].sort();
+  const monthDay = (iso: string) => {
+    const [, month, day] = iso.split("-").map(Number);
+    return `${months[month - 1]} ${day}`;
+  };
+  const groups = dates.map((iso) => ({
+    iso,
+    n: cards.filter((item) => item.verified === iso).length,
+  }));
+  const lastYear = (dates[dates.length - 1] ?? "").split("-")[0];
+  const breakdown = `${groups
+    .map((group) => `${words[group.n] ?? group.n} on ${monthDay(group.iso)}`)
+    .join(", ")
+    .replace(/, ([^,]*)$/, " and $1")}, ${lastYear}`;
+  const total = cards.reduce((sum, item) => sum + item.price_usd, 0);
+  return {
+    title: `${countLabel} Pieces That Take the Laundry Off the Floor`,
+    description: `${countLabel} pieces, $${total.toFixed(2)} together, every figure read live on Amazon: ${breakdown}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`,
+  };
+})();
+
 /** Newest first, staged posts included; `liveJournalPosts` gates those. */
 export const JOURNAL_POSTS: JournalPost[] = [
   ...STAGED_POSTS,
@@ -70,12 +126,11 @@ export const JOURNAL_POSTS: JournalPost[] = [
     topics: ["bedroom", "kids"],
   },
   {
-    /* The Laundry Room companion post (Crystal's ruling 2026-12-19): ten
-       pieces on /laundry-room, nine read on December 18, 2026 and the wool
-       dryer balls on December 19, 2026. */
-    title: "Eleven Pieces That Take the Laundry Off the Floor",
-    description:
-      "Eleven pieces, $529.53 together, every figure read live on Amazon: eight on December 18, the wool dryer balls on December 19 and the pods and dryer sheet holder on December 24, 2026. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.",
+    /* The Laundry Room companion post (Crystal's ruling 2026-12-19): the card
+       is read off the same manifest the post and /laundry-room render, so the
+       count, the total and the read dates cannot drift from the page. */
+    title: laundryRoomPost.title,
+    description: laundryRoomPost.description,
     href: "/blog/laundry-room-ideas",
     date: "December 19, 2026",
     image: "/images/laundry-room-hero-2026-12.jpg",
@@ -156,9 +211,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     topics: ["closet", "organization"],
   },
   {
-    title: "Pantry Organization Ideas: Eleven Finds That Make a Shelf Legible",
+    title: "Pantry Organization Ideas: Nineteen Finds That Make a Shelf Legible",
     description:
-      "Eleven pieces from my own pantry list, read on their live listings in December 2026. Once you can see everything you own, another organizer is just another thing to move.",
+      "Nineteen pieces from my own pantry list, read on their live listings in December 2026. Once you can see everything you own, another organizer is just another thing to move.",
     href: "/blog/pantry-organization-ideas",
     date: "November 23, 2026",
     image: "/images/blog-pantry-organization-v3.jpg",

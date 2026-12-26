@@ -109,7 +109,7 @@ const guide: StockingGuide = {
       {
         label: "Valentine Decor",
         href: "/valentine-decor",
-        line: "Ten decor pieces for a warm blush room, read and dated the same day.",
+        line: "Eleven decor pieces for a warm blush room, read and dated the same day.",
       },
       {
         label: "Galentine's Day Gifts",

@@ -40,10 +40,10 @@ const POSTS: JournalPost[] = [
   },
   {
     category: "Gifting",
-    title: "Self-Care Gifts for Her: Eight Pieces for an Evening Bath",
+    title: "Self-Care Gifts for Her: Eleven Pieces for an Evening Bath",
     href: "/blog/self-care-gifts-for-her",
     excerpt:
-      "Eight self-care gifts from my own list, read on their live listings on November 23, 2026. The test was not whether they look like a present. It was whether they are still in use in April.",
+      "Eleven self-care gifts from my own list, read on their live listings on November 23, 2026. The test was not whether they look like a present. It was whether they are still in use in April.",
     image: "/images/blog-self-care-gifts-v3.jpg",
     imageAlt:
       "A pale oak bathroom shelf holding a speckled stoneware vase of eucalyptus, a lit candle in a glass, a glass jar of pink bath salts with a wooden scoop and a stack of cream waffle towels, with a white bath and a window of greenery behind.",
@@ -73,10 +73,10 @@ const POSTS: JournalPost[] = [
   },
   {
     category: "Organization",
-    title: "Pantry Organization Ideas: Eleven Finds That Make a Shelf Legible",
+    title: "Pantry Organization Ideas: Nineteen Finds That Make a Shelf Legible",
     href: "/blog/pantry-organization-ideas",
     excerpt:
-      "Eleven pieces from my own pantry list, read on their live listings in November and December 2026. It is a short list on purpose: once you can see everything you own, the next organizer is just another thing to move.",
+      "Nineteen pieces from my own pantry list, read on their live listings in November and December 2026. It is a short list on purpose: once you can see everything you own, the next organizer is just another thing to move.",
     image: "/images/blog-pantry-organization-v3.jpg",
     imageAlt:
       "Pale oak pantry shelves lined with glass jars of pasta, rice, oats, beans and flour under wooden lids, a woven basket of oranges, a potted herb, stacked white bowls and woven baskets below, with a plant trailing down the left.",
