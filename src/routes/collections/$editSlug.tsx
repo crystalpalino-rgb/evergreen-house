@@ -11,6 +11,7 @@ import { AnalyticsList } from "~/components/AnalyticsList";
 import { PinterestViewContent } from "~/components/PinterestViewContent";
 import { DeepSections } from "~/components/DeepSections";
 import { EditProductCard } from "~/components/EditProductCard";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { EditCard } from "~/components/EditCard";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
 import {
@@ -276,7 +277,7 @@ function EditPage() {
             </picture>
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/50 to-midnight/15" />
-          <div className="relative mx-auto flex min-h-[264px] max-w-7xl flex-col justify-center px-4 py-6 sm:min-h-[340px] sm:px-6 sm:py-10 lg:min-h-[420px] lg:px-8">
+          <div className="relative mx-auto flex min-h-[264px] max-w-[1600px] flex-col justify-center px-4 py-6 sm:min-h-[340px] sm:px-6 sm:py-10 lg:min-h-[420px] lg:px-8">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-antique-gold">
               {edit.kicker || "Shop the Edit"}
             </p>
@@ -302,7 +303,7 @@ function EditPage() {
             page's existing disclosure in the hero covers it. */}
         {storefrontList && (
           <section className="bg-soft-white pt-5 sm:pt-8">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
               <StorefrontListCard list={storefrontList} level={2} />
             </div>
           </section>
@@ -310,7 +311,7 @@ function EditPage() {
 
         {/* Products, in manifest order, immediately below the header. */}
         <section className="bg-soft-white pb-10 pt-5 sm:pb-14 sm:pt-8">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="font-serif text-xl text-warm-dark sm:text-2xl">
                 In this edit
@@ -326,18 +327,17 @@ function EditPage() {
                 context="shop_the_edit"
                 items={analyticsItems}
               >
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+                <div className={`mt-4 sm:mt-6 ${ROOM_GRID}`}>
                   {products.map((product, i) => (
                     /* The first row is in the first viewport on a phone (the
                        band is 264px tall), so it loads eagerly instead of
-                       waiting on the lazy observer. The grid is 2 columns on a
-                       phone, 3 on a tablet and 4 on desktop, so four covers
-                       the first row at every breakpoint. */
-                    <EditProductCard
-                      key={product.id}
-                      product={product}
-                      eager={i < 4}
-                    />
+                       waiting on the lazy observer. The room grid is 1 column
+                       on a phone, 2 on a small tablet, 3 on a tablet and 4 on
+                       desktop, so four covers the first row at every
+                       breakpoint. */
+                    <div key={product.id} className={ROOM_GRID_CELL}>
+                      <EditProductCard product={product} eager={i < 4} />
+                    </div>
                   ))}
                 </div>
               </AnalyticsList>
@@ -361,7 +361,7 @@ function EditPage() {
             still opens on its own list card and this one never replaces it. */}
         {secondList && (
           <section className="border-t border-beige/20 bg-soft-white pb-10 sm:pb-14">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
               <div className="pt-10 sm:pt-12">
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-taupe">
                   A second list
@@ -397,7 +397,7 @@ function EditPage() {
         {/* Related edits: the other three, small. */}
         {related.length > 0 && (
           <section className="border-t border-beige/20 bg-cream-dark py-8 sm:py-10">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
               <h2 className="font-serif text-xl text-warm-dark sm:text-2xl">
                 Related edits
               </h2>

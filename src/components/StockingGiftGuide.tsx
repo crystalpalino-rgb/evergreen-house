@@ -145,17 +145,15 @@ export type StockingGuide = {
   /** The page's own path, for the canonical and the schema. */
   pagePath: string;
   /**
-   * A wider content column with tighter section spacing (owner, 2026-12-24).
-   * The editorial January pages (pantry, closet) read at max-w-7xl so the
-   * page does not leave 350 to 500px of blank on each side; every page that
-   * does not pass it keeps the max-w-5xl column it shipped with.
+   * Tighter section spacing (owner, 2026-12-24). Every guide page reads at the
+   * room page width (1600px) and its product grid uses ROOM_GRID /
+   * ROOM_GRID_CELL (owner, 2026-12-26); this flag only trims the gaps.
    */
   wideColumn?: boolean;
   /**
-   * The small bathroom post grid template (audit C1): the max-w-5xl column,
-   * two-across product cards with the odd last card wide, and a JournalChips
-   * chip row over the one grid. Only /pantry-organization passes it; every
-   * page that does not keeps the template it shipped with.
+   * The small bathroom post grid template (audit C1): a JournalChips chip row
+   * over the one grid, with the prose kept in the 5xl column and the grid at
+   * the room page width (1600px).
    */
   postGrid?: boolean;
   /** Small caps line above the h1. Defaults to "Gift Guide". */
@@ -464,7 +462,6 @@ function SectionBlock({
   copy,
   guide,
   first,
-  postGrid = false,
 }: {
   section: GuideSection;
   items: ManifestItem[];
@@ -472,8 +469,6 @@ function SectionBlock({
   guide: StockingGuide;
   /** The first section sits under the disclosure; later ones get a rule above. */
   first: boolean;
-  /** Audit C1: the small bathroom post grid template, two across, odd last wide. */
-  postGrid?: boolean;
 }) {
   const totalCents = items.reduce(
     (sum, item) => sum + Math.round(item.price_usd * 100),
@@ -527,34 +522,19 @@ function SectionBlock({
         </p>
       ) : null}
 
-      {postGrid ? (
-        <div className={`mt-8 ${ROOM_GRID}`}>
-          {items.map((item) => (
-            <div key={item.asin} className={ROOM_GRID_CELL}>
-              <GiftCard
-                item={item}
-                note={copy.cards[item.asin]}
-                cardNote={copy.card_notes?.[item.asin]}
-                headingLevel={3}
-                guide={guide}
-              />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {items.map((item) => (
+      <div className={`mt-8 ${ROOM_GRID}`}>
+        {items.map((item) => (
+          <div key={item.asin} className={ROOM_GRID_CELL}>
             <GiftCard
-              key={item.asin}
               item={item}
               note={copy.cards[item.asin]}
               cardNote={copy.card_notes?.[item.asin]}
               headingLevel={3}
               guide={guide}
             />
-          ))}
-        </div>
-      )}
+          </div>
+        ))}
+      </div>
 
       <div className="mt-8 rounded-2xl border border-beige/30 bg-white/70 p-5 sm:p-6">
         <p className="font-serif text-xl font-semibold text-warm-dark">
@@ -665,24 +645,20 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
       ? cards.map((item) => item.verified)
       : undefined;
 
+  /* Owner, 2026-12-26: every product grid on the site matches the room page
+     card size and column count, so every guide page reads at the room page
+     width (1600px) and its grid uses ROOM_GRID / ROOM_GRID_CELL. */
   /* Owner, 2026-12-24: the editorial January pages pass wideColumn, which
-     widens the column to the room pages' max-w-7xl and trims the gaps between
-     sections. Every other page keeps exactly the column it shipped with.
+     trims the gaps between sections.
      Owner, 2026-12-25: the editorial-header pages (no photo band, no wideColumn:
-     /teen-rooms and /kids-room-makeovers) get the wider 1600px cap the room
-     page carries, a capped h1 and an intro trimmed to its first three
-     sentences, with the rest printed below the grid. */
-  /* Audit C1: the small bathroom post grid template. A page that passes
-     postGrid reads at max-w-5xl, whatever wideColumn would have given it. */
+     /teen-rooms and /kids-room-makeovers) get a capped h1 and an intro trimmed
+     to its first three sentences, with the rest printed below the grid. */
+  /* Audit C1: the small bathroom post grid template keeps its prose in the
+     5xl column. */
   const postGrid = guide.postGrid === true;
   const wide = guide.wideColumn === true && !postGrid;
   const editorial = !wide && !postGrid && !guide.heroJpg;
-  const columnClass =
-    wide || editorial || postGrid
-      ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
-      : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
-  /* A postGrid page reads at the room page width so its grid renders at the
-     room card size; its prose stays in the 5xl column (owner, 2026-12-26). */
+  const columnClass = "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8";
   const proseClass = postGrid ? "mx-auto max-w-5xl" : "";
   /* The editorial-header split: the first three sentences stay under the
      heading, the remaining sentences print below the cards and before the
@@ -844,7 +820,6 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                   copy={copy}
                   guide={guide}
                   first={index === 0}
-                  postGrid={postGrid}
                 />
               ))}
             </>
@@ -863,30 +838,19 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                       },
                     ]}
                   />
-                  <div className={ROOM_GRID}>
-                    {cards.map((item) => (
-                      <div key={item.asin} className={ROOM_GRID_CELL}>
-                        <GiftCard
-                        item={item}
-                        note={copy.cards[item.asin]}
-                        guide={guide}
-                        />
-                      </div>
-                    ))}
-                  </div>
                 </div>
-              ) : (
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {cards.map((item) => (
+              ) : null}
+              <div className={ROOM_GRID}>
+                {cards.map((item) => (
+                  <div key={item.asin} className={ROOM_GRID_CELL}>
                     <GiftCard
-                      key={item.asin}
                       item={item}
                       note={copy.cards[item.asin]}
                       guide={guide}
                     />
-                  ))}
-                </div>
-              )}
+                  </div>
+                ))}
+              </div>
             </section>
           )}
 
