@@ -390,7 +390,7 @@ function FindCard({ find }: { find: ResetFind }) {
           height={1000}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain p-3"
         />
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -549,7 +549,7 @@ function BlogPost() {
                 height={1000}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain p-3"
               />
             </div>
             <p className="mt-4">
