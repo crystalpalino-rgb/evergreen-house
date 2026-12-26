@@ -32,25 +32,26 @@ import cardCopy from "~/data/teen-rooms/card-copy.json";
  * One page, two anchored sections, #teen-boys-room and #teen-girls-room, each
  * opening on its own room photograph, holding its own cards and closing on that
  * room's own storefront list. Both rooms are for ages 13 to 18. The boys room
- * ships at seven pieces and the girls room at thirty three: the original eight
- * plus twenty five from Crystal's own teen picks, read live on 2026-12-25 and
+ * ships at eight pieces and the girls room at thirty eight: the original eight
+ * plus thirty from Crystal's own teen picks, read live on 2026-12-25 and
  * loaded on her call that day. The girls room past twelve is her call, and
  * nothing is padded.
  *
  * Every product fact comes from src/data/teen-rooms/list-manifest.json, the
- * merchandiser's live reads of the two lists on her storefront (2026-12-16)
- * and of Crystal's own teen picks (2026-12-25). The 97 Decor sneaker print set (B0BDRYVFDQ) went out of stock with
- * no buy box and no readable price that day, so its card is parked in the
- * manifest and off the page until it restocks (owner decision, 2026-12-16), which
- * is why the boys room ships at seven. The ropoda mini hoop (B0FL173PN5) and the
- * VIFULIN neon heart (B09G2XL3JQ) came off by her decision on 2026-12-09 and are
- * not in the manifest, so none of the three can print. The clean title and the
- * editorial line on each card come from card-copy.json, keyed by ASIN, in her
- * approved words.
+ * merchandiser's live reads of the two lists on her storefront (the 16 original
+ * pieces re-read 2026-12-26) and of Crystal's own teen picks (2026-12-25). The
+ * 97 Decor sneaker print set (B0BDRYVFDQ) went out of stock on 2026-12-16 and
+ * was parked off the page until it restocked; it is back in stock with a live
+ * buy box on 2026-12-26 (owner decision, 2026-12-16: parked only until it
+ * restocks), so its card returns and the boys room ships at eight. The ropoda
+ * mini hoop (B0FL173PN5) and the VIFULIN neon heart (B09G2XL3JQ) came off by
+ * her decision on 2026-12-09 and are not in the manifest, so neither can print.
+ * The clean title and the editorial line on each card come from card-copy.json,
+ * keyed by ASIN, in her approved words.
  *
  * Neither room total is typed anywhere: each section sums its own cards at
- * render time, which is $149.86 for the boys room and $1192.27 for the girls
- * room on the 2026-12-16 and 2026-12-25 reads. Her own figures of $188.61 and
+ * render time, which is $161.85 for the boys room and $1390.32 for the girls
+ * room on the 2026-12-25 and 2026-12-26 reads. Her own figures of $188.61 and
  * $184.33 are not used.
  *
  * The two heroes are her Muse's scenes, placed as supplied and cropped only to
@@ -69,9 +70,9 @@ const SHARE_IMAGE = "/images/teen-rooms-boys-room.jpg";
 /**
  * The page's verified stamp, derived from its own cards the way /new-years-eve
  * derives its own: the newest read date the cards carry, and the months they
- * were checked in. Twenty five girls room pieces read live on 2026-12-25 sit
- * beside the 2026-12-16 reads, so the label names December 2026 and moves with
- * the cards instead of being typed here.
+ * were checked in. Thirty girls room pieces read live on 2026-12-25 sit beside
+ * the 2026-12-26 re-reads, so the label names December 2026 and moves with the
+ * cards instead of being typed here.
  */
 const manifest = listManifest as unknown as StockingManifest;
 const cardDates = manifest.items
