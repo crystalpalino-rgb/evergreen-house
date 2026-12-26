@@ -6,7 +6,7 @@ import { RETIRED_PAGE_REDIRECTS } from "~/lib/legacy-redirects";
  *
  * There has never been a public baby room page, and /room/baby answered 404
  * (owner call, 2026-12-26). A permanent redirect sends an old link or pin to
- * the Kids Room Makeovers post at /blog/kids-room-ideas.
+ * the Kids Room Makeovers room page at /kids-room-makeovers.
  *
  * Production answers this before the app is ever reached: the same redirect is
  * in the "redirects" block of vercel.json and of .vercel/output/config.json

@@ -136,7 +136,7 @@ export const MERGED_COLLECTION_REDIRECTS: Record<string, string> = {
  * the Journal index, which lives at /blog, and /christmas-holiday is the
  * Christmas hub, which lives at /collection/holiday. /room/baby (owner call,
  * 2026-12-26) was never a public room page; it sends a shopper to the Kids Room
- * Makeovers post at /blog/kids-room-ideas.
+ * Makeovers room page at /kids-room-makeovers.
  *
  * Read by the route files (src/routes/journal.tsx, src/routes/christmas-holiday.tsx
  * and src/routes/room/baby.tsx) beforeLoad, which covers the vite dev server and
@@ -148,7 +148,7 @@ export const MERGED_COLLECTION_REDIRECTS: Record<string, string> = {
 export const RETIRED_PAGE_REDIRECTS: Record<string, string> = {
   "/journal": "/blog",
   "/christmas-holiday": "/collection/holiday",
-  "/room/baby": "/blog/kids-room-ideas",
+  "/room/baby": "/kids-room-makeovers",
 };
 
 /**

@@ -343,7 +343,7 @@ cat > .vercel/output/config.json <<'JSON'
     },
     {
       "source": "/room/baby",
-      "destination": "/blog/kids-room-ideas",
+      "destination": "/kids-room-makeovers",
       "statusCode": 301
     }
   ],
