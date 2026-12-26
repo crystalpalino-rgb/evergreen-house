@@ -46,7 +46,19 @@ function getPinDescription(product: Product): string {
   return `${productName}, a beautiful find for your ${room}. Shop the look!`;
 }
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  label,
+}: {
+  product: Product;
+  /**
+   * Optional label override for the small line above the title. /apparel passes
+   * the piece's apparel category (Shoes & Boots, Jackets & Outerwear, ...)
+   * because every apparel row sits in the loungewear holding room, so the room
+   * label would print LOUNGEWEAR on every card (audit C8, 2026-12-26).
+   */
+  label?: string | null;
+}) {
   // Compatibility: data arrives in snake_case (DB direct) or camelCase (serialized)
   const p = product as any;
   // Grid this card was rendered in (set by AnalyticsList); null outside a grid.
@@ -62,7 +74,7 @@ export function ProductCard({ product }: { product: Product }) {
   // Use existing image_alt from DB if available, otherwise generate a descriptive alt
   const imageAlt = p.image_alt || `${name} - Evergreen House`;
 
-  const roomLabel = cardRoomLabel(p.room || "");
+  const roomLabel = label ?? cardRoomLabel(p.room || "");
   // Clean human title when the row has one (Room Card Standard), listing name otherwise.
   const title = cardTitle(p.display_title || p.displayTitle || null, name);
   // One line, always. The stored card_hook wins; otherwise it is derived from the
