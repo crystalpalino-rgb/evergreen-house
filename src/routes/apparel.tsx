@@ -312,7 +312,7 @@ function ApparelPage() {
             <p className="mt-2 text-warm-gray">
               The rooms these pieces belong to, and the seasonal edits they pair with.
             </p>
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="lone-sm2 lone-lg4 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { label: "Bedroom", href: "/room/bedroom" },
                 { label: "Living Room", href: "/room/living-room" },

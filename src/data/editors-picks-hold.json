@@ -1,0 +1,11 @@
+{
+  "note": "Cards held off /editors-picks for the season (owner call 2026-12-26). A held product stays active in the catalog and on every other page it belongs to (its room page, its product page, search); only the /editors-picks grid skips it. Reversible: delete a row from held and its card is back on the next render.",
+  "held": [
+    {
+      "id": 227,
+      "name": "Grenebo 9-Piece Garden Tool Set with Handbag, Green",
+      "reason": "Spring-tagged garden tools. Off /editors-picks until spring.",
+      "held_on": "2026-12-26"
+    }
+  ]
+}

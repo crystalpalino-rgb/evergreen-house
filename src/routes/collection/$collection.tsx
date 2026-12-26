@@ -187,7 +187,7 @@ function CollectionPage() {
                   <HolidaySets products={products} listPrefix="collection-holiday" />
                 ) : (
                   <AnalyticsList id={`collection-${Route.useLoaderData().collection}`} name={label} items={products}>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{products.map((product) => (<ProductCard key={product.id} product={product} />))}</div>
+                    <div className="lone-sm2 lone-lg3xl4 lone-xl4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{products.map((product) => (<ProductCard key={product.id} product={product} />))}</div>
                   </AnalyticsList>
                 )}
                 {/* One disclosure for the whole page (Room Card Standard). */}
@@ -240,7 +240,7 @@ function CollectionPage() {
               <p className="mt-2 text-warm-gray">
                 If you love this collection, you'll find more inspiration in these curated edits.
               </p>
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="lone-sm2 lone-lg3 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCollections.map((col) => (
                   <a
                     key={col.slug}

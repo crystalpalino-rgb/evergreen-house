@@ -305,7 +305,7 @@ function StockingStuffersPage() {
           </div>
 
           <section className="mt-10">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="lone-md2 lone-lg3xl4 lone-xl4 grid gap-6 [--lone-gap:1.5rem] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {CARDS.map((item) => (
                 <GiftCard key={item.asin} item={item} />
               ))}

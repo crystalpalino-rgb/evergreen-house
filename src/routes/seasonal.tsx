@@ -163,7 +163,7 @@ function SeasonalPage() {
         <div className="bg-cream py-8 sm:py-12">
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <section>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="lone-sm2 lone-lg3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {DESTINATIONS.map((destination) => (
                   <a
                     key={destination.href}

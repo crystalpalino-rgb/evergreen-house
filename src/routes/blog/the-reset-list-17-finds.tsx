@@ -579,6 +579,11 @@ function BlogPost() {
           ))}
 
           <section className="mt-12">
+            {/* The 17th card, so the run reads 01 to 17 (owner call 2026-12-26):
+                the same number treatment the sixteen finds above carry. */}
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-taupe">
+              {String(17).padStart(2, "0")}
+            </p>
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               One more thing, and this one is mine
             </h2>

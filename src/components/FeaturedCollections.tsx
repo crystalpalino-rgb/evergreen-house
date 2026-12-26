@@ -29,7 +29,7 @@ export function FeaturedCollections({
         <p className="mt-3 text-center text-warm-gray">
           Curated collections for every space in your home
         </p>
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="lone-sm2 lone-lg3 mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {roomCards.map((room) => (
             <a
               key={room.name}

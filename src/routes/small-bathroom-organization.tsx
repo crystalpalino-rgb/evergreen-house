@@ -410,7 +410,7 @@ function SmallBathroomOrganizationPage() {
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
               {fill(copy.grid_line)}
             </p>
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="lone-md2 lone-lg3xl4 lone-xl4 mt-8 grid gap-6 [--lone-gap:1.5rem] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {CARDS.map((item) => (
                 <OrganizerCard key={item.asin} item={item} />
               ))}

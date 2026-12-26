@@ -298,31 +298,45 @@ export async function getPublishedCollections(): Promise<SnapshotCollection[]> {
     .filter((value): value is SnapshotCollection => value !== null);
 }
 
-/* The Christmas edits come off the Related edits strip for the season (owner
-   call 2026-12-26): Heritage Christmas, Cozy Christmas Bedroom and Holiday
-   Hosting, the three the owner named, plus Luxe Christmas Tree and Vintage
-   Christmas, the other two Christmas edits in the rotation, so no Christmas
-   edit leads the strip in their place. Strip-only: their pages stay published
-   at their own URLs with no redirect, nothing is deleted, and they return to
-   this rotation next fall: delete a slug from this list and the edit is back
-   in the strip. */
+/* Edits held out of the Related edits strip for the season (owner calls
+   2026-12-26). The five Christmas edits: Heritage Christmas, Cozy Christmas
+   Bedroom and Holiday Hosting, the three the owner named, plus Luxe Christmas
+   Tree and Vintage Christmas, so no Christmas edit leads the strip in their
+   place. The three published Thanksgiving edits (Table, Moody, Hosting) came
+   off the strip in the same pass: the strip shows the January edits instead.
+   Strip-only: their pages stay published at their own URLs with no redirect,
+   nothing is deleted, and they return to this rotation next season: delete a
+   slug from this list and the edit is back in the strip. */
 const RELATED_HIDDEN_EDIT_SLUGS: readonly string[] = [
   "heritage-christmas-edit",
   "cozy-christmas-bedroom-edit",
   "holiday-hosting-edit",
   "luxe-christmas-tree-edit",
   "vintage-christmas-edit",
+  "thanksgiving-table-edit",
+  "moody-thanksgiving-edit",
+  "thanksgiving-hosting-edit",
+];
+
+/* The January edits the strip leads with (owner call 2026-12-26), in the order
+   the homepage Shop the Edits row runs them. An edit on this list shows the
+   other three; every other edit page shows the first three. */
+const RELATED_LEAD_EDIT_SLUGS: readonly string[] = [
+  "entryway-edit",
+  "kitchen-organization-edit",
+  "cozy-bedroom-edit",
+  "spring-garden-edit",
 ];
 
 /**
  * The "Related edits" strip for one edit, in order.
  *
- * An edit that names its own related list wins: the Thanksgiving edits lead with
- * the holiday hosting edit and with each other, which a positional fallback
- * could never express (they sit last, so the fallback would always hand them the
- * Christmas edits). Everything else keeps the old behavior: the first three
- * published edits that are not this one. The Christmas edits in
- * RELATED_HIDDEN_EDIT_SLUGS are left out of the strip either way.
+ * An edit that names its own related list wins, when any of the edits it names
+ * is still in the rotation. Everything else leads with the January edits
+ * (RELATED_LEAD_EDIT_SLUGS) and then the rest of the published edits in curated
+ * order. The edits in RELATED_HIDDEN_EDIT_SLUGS are left out of the strip
+ * either way, so a Thanksgiving edit's named list is all hidden and its page
+ * falls through to the January edits too.
  *
  * `edits` is the published summary list the caller already loaded
  * (getEditSummaries), so the strip costs no extra query.
@@ -333,15 +347,22 @@ export function getRelatedEdits(
   limit = 3,
 ): EditSummary[] {
   const self = edits.find((e) => e.slug === slug);
+  const usable = (e: EditSummary) =>
+    e.slug !== slug && !RELATED_HIDDEN_EDIT_SLUGS.includes(e.slug);
   const named = (self?.related ?? [])
-    .filter((other) => other !== slug)
     .map((other) => edits.find((e) => e.slug === other))
     .filter((e): e is EditSummary => e !== undefined)
-    .filter((e) => !RELATED_HIDDEN_EDIT_SLUGS.includes(e.slug));
-  const list = named.length > 0 ? named : edits.filter((e) => e.slug !== slug);
-  return list
-    .filter((e) => !RELATED_HIDDEN_EDIT_SLUGS.includes(e.slug))
-    .slice(0, limit);
+    .filter(usable);
+  const lead = RELATED_LEAD_EDIT_SLUGS.map((s) =>
+    edits.find((e) => e.slug === s),
+  )
+    .filter((e): e is EditSummary => e !== undefined)
+    .filter(usable);
+  const rest = edits
+    .filter(usable)
+    .filter((e) => !RELATED_LEAD_EDIT_SLUGS.includes(e.slug));
+  const list = named.length > 0 ? named : [...lead, ...rest];
+  return list.slice(0, limit);
 }
 
 /** Artist-credited hero/card art: webp first, jpg fallback. */

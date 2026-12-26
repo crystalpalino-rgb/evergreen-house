@@ -33,7 +33,7 @@ export function ShopTheEdits({ edits }: { edits: EditCardData[] }) {
             All collections
           </a>
         </div>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        <div className="lone-sm2 lone-lg4 mt-6 grid grid-cols-1 gap-4 [--lone-gap:1.5rem] sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {edits.map((edit, i) => (
             <EditCard key={edit.slug} edit={edit} eager={i === 0} />
           ))}

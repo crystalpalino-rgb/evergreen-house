@@ -129,3 +129,48 @@ body::before {
 a[href]:not(.no-glow):hover {
   transition: all 0.3s ease;
 }
+
+/* ── Lone final card in a card grid (owner call 2026-12-26) ──
+   A card grid whose last row holds one card on its own centres that card
+   instead of leaving it stranded at the left edge. Add the class that matches
+   the grid's own Tailwind column recipe, and set --lone-gap where the gap is
+   not 1rem. Full rows and two-card last rows are untouched: only a lone last
+   card moves, and only at the breakpoints where it is lone. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .lone-sm2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - var(--lone-gap, 1rem) / 2);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lone-md2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - var(--lone-gap, 1rem) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .lone-lg3 > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .lone-lg3xl4 > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .lone-lg4 > :last-child:nth-child(4n + 1) {
+    grid-column: 2 / span 2;
+    justify-self: center;
+    width: calc(50% - var(--lone-gap, 1rem) / 2);
+  }
+}
+@media (min-width: 1280px) {
+  .lone-xl4 > :last-child:nth-child(4n + 1) {
+    grid-column: 2 / span 2;
+    justify-self: center;
+    width: calc(50% - var(--lone-gap, 1rem) / 2);
+  }
+}
