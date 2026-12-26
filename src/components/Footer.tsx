@@ -52,6 +52,9 @@ export function Footer() {
             <ul className="mt-3 space-y-2">
               {[
                 { label: "Collections", href: "/collections" },
+                /* Apparel is a top level item in the header since 2026-12-26;
+                   the Explore column is where the footer carries it. */
+                { label: "Apparel", href: "/apparel" },
                 /* The one page that collects every Amazon storefront list
                    (owner decision 127, 2026-12-16). Footer only: the top nav
                    stays as ratified (owner decision 115). */

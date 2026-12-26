@@ -8,16 +8,23 @@ interface ShopSubItem {
   href: string;
 }
 
+interface ShopEditsGroup {
+  heading: string;
+  links: ShopSubItem[];
+}
+
 /* Top level nav. The three shop paths come first, then the Journal and About
    (owner rulings 2026-12-09): the Journal is one of our three shopping paths
    and was only reachable from the footer and the homepage, and About moves out
-   of the SHOP THE EDITS dropdown into the nav proper. January Reset appears
-   once, here, and not again inside the SHOP THE EDITS dropdown (owner call
-   2026-12-25: it took the HOLIDAY slot when the Christmas surfaces came off
-   the homepage; /collection/holiday stays live and listed on /collections). */
+   of the SHOP THE EDITS dropdown into the nav proper. January Reset took the
+   HOLIDAY slot when the Christmas surfaces came off the homepage (owner call
+   2026-12-25; /collection/holiday stays live and listed on /collections).
+   Apparel is its own top level item since 2026-12-26, after BY ROOM and before
+   JOURNAL, with its buckets in its own dropdown. */
 const NAV_ITEMS = [
   { label: "SHOP THE EDITS", href: "/collections" },
   { label: "BY ROOM", href: "/rooms" },
+  { label: "APPAREL", href: "/apparel" },
   /* Ratified order (owner decision 115): JOURNAL comes before the seasonal
      link. Both the desktop bar and the mobile drawer read this one list, so
      they cannot drift. */
@@ -34,21 +41,125 @@ const NAV_LINK_CLASS =
    about how many rooms there are or what they are called. */
 const ROOM_ITEMS: ShopSubItem[] = ROOM_MENU_ITEMS;
 
-/* The SHOP THE EDITS dropdown carries no By Season group (owner call
-   2026-12-25): January Reset is the top level link, so it is not repeated
-   here, the same rule Holiday followed. Spring and Summer are hidden until
-   their season (owner ruling 2026-12-09); their pages stay live and keep their
-   URLs, and they come back to this list when the season turns. By Lifestyle is
-   retired (owner decision 2026-12-10): the four /lifestyle pages stay live and
-   keep their URLs, but they are noindex and no longer linked from the nav or
-   the footer. Apparel is the only group left in the dropdown. */
+/* The SHOP THE EDITS dropdown lists the real edits and collections (owner,
+   2026-12-26): until then it carried the apparel buckets, which was a mislabel
+   because a shopper clicking Shop the Edits expects the edits. It now holds the
+   ten live edits in the order /collections lists them (All Edits first), the
+   seasonal collections listed on /collections, the January Reset hub and its
+   list pages the way /seasonal presents them, and the live gift edits. Every
+   href here returned 200 on the live site on 2026-12-26. Spring and Summer
+   collections stay hidden until their season (owner ruling 2026-12-09); By
+   Lifestyle stays retired (owner decision 2026-12-10). Labels are the site's
+   own card titles. */
+const EDITS_GROUP: ShopEditsGroup = {
+  heading: "Edits",
+  links: [
+    { label: "All Edits", href: "/collections" },
+    { label: "The Entryway Edit", href: "/collections/entryway-edit" },
+    {
+      label: "The Kitchen Organization Edit",
+      href: "/collections/kitchen-organization-edit",
+    },
+    { label: "The Cozy Bedroom Edit", href: "/collections/cozy-bedroom-edit" },
+    {
+      label: "The Timeless Bedroom Edit",
+      href: "/collections/timeless-bedroom-edit",
+    },
+    {
+      label: "The Spring Garden Edit",
+      href: "/collections/spring-garden-edit",
+    },
+    {
+      label: "The Heritage Christmas Edit",
+      href: "/collections/heritage-christmas-edit",
+    },
+    {
+      label: "The Cozy Christmas Bedroom Edit",
+      href: "/collections/cozy-christmas-bedroom-edit",
+    },
+    {
+      label: "The Holiday Hosting Edit",
+      href: "/collections/holiday-hosting-edit",
+    },
+    {
+      label: "The Luxe Christmas Tree Edit",
+      href: "/collections/luxe-christmas-tree-edit",
+    },
+    {
+      label: "The Vintage Christmas Edit",
+      href: "/collections/vintage-christmas-edit",
+    },
+  ],
+};
 
-/* Apparel keeps its /apparel groups as links, folded into the SHOP THE EDITS
-   dropdown and the mobile drawer. The bucket ids come from ~/lib/apparel, which
-   is also what the /apparel page renders its sections from, so the menu can
-   never drift from the anchors that exist on the page. Shoes & Boots is back
-   in the menu since 2026-12-25: 16 pairs of footwear arrived with the apparel
-   batches 9 and 10, which is the condition owner ruling 102 set for it. */
+const COLLECTIONS_GROUP: ShopEditsGroup = {
+  heading: "Collections",
+  links: [
+    { label: "Christmas & Holiday", href: "/collection/holiday" },
+    { label: "Autumn Warmth", href: "/collection/fall" },
+    { label: "Spring Refresh", href: "/collection/spring" },
+  ],
+};
+
+const JANUARY_RESET_GROUP: ShopEditsGroup = {
+  heading: "January Reset",
+  links: [
+    { label: "January Reset", href: "/seasonal" },
+    {
+      label: "The Reset List: 17 Finds for a Home That Runs Itself",
+      href: "/blog/the-reset-list-17-finds",
+    },
+    {
+      label: "New Year, Organized Home",
+      href: "/new-year-organized-home",
+    },
+    { label: "Meal Prep Kitchen Reset", href: "/meal-prep-kitchen-reset" },
+    { label: "Small Space Home Fitness", href: "/small-space-home-fitness" },
+    { label: "Wellness at Home", href: "/wellness-at-home" },
+    { label: "New Year's Eve at Home", href: "/new-years-eve" },
+    { label: "The 2027 Vision Board", href: "/vision-board" },
+  ],
+};
+
+const GIFTS_GROUP: ShopEditsGroup = {
+  heading: "Gifts",
+  links: [
+    { label: "Gifts for Her", href: "/gifts-for-her" },
+    { label: "Galentine's Day Gifts", href: "/galentines-day-gifts" },
+    { label: "Valentine Decor", href: "/valentine-decor" },
+    { label: "Self-Care Gifts for Her", href: "/self-care-gifts" },
+    { label: "Secret Santa Gifts", href: "/secret-santa" },
+    { label: "Stocking Stuffers", href: "/stocking-stuffers" },
+    { label: "Stocking Stuffers for Men", href: "/stocking-men" },
+    { label: "Stocking Stuffers for Teen Boys", href: "/stocking-teen-boys" },
+    { label: "Stocking Stuffers for Teen Girls", href: "/stocking-teen-girls" },
+  ],
+};
+
+/* The mobile drawer lists the groups in this order. The desktop panel lays them
+   out in three columns so the panel stays short: Edits | Collections and Gifts
+   | January Reset. Both read the same group objects, so they cannot drift. */
+const SHOP_EDITS_GROUPS: ShopEditsGroup[] = [
+  EDITS_GROUP,
+  COLLECTIONS_GROUP,
+  JANUARY_RESET_GROUP,
+  GIFTS_GROUP,
+];
+
+const SHOP_EDITS_COLUMNS: ShopEditsGroup[][] = [
+  [EDITS_GROUP],
+  [COLLECTIONS_GROUP, GIFTS_GROUP],
+  [JANUARY_RESET_GROUP],
+];
+
+/* Apparel is its own top level item (owner, 2026-12-26) and its dropdown
+   carries the owner's list: All Apparel first, then every bucket in the order
+   the /apparel page renders its sections. The bucket ids come from
+   ~/lib/apparel, which is also what the /apparel page renders its sections
+   from, so the menu can never drift from the anchors that exist on the page.
+   Shoes & Boots is in the menu since 2026-12-25: 16 pairs of footwear arrived
+   with the apparel batches 9 and 10, which is the condition owner ruling 102
+   set for it. The "More Apparel" fallback is not in the menu. */
 const APPAREL_LINKS: ShopSubItem[] = [
   { label: "All Apparel", href: "/apparel" },
   ...MENU_APPAREL_BUCKETS.map((bucket) => ({
@@ -57,7 +168,7 @@ const APPAREL_LINKS: ShopSubItem[] = [
   })),
 ];
 
-const DROPDOWN_KEYS = ["SHOP THE EDITS", "BY ROOM"] as const;
+const DROPDOWN_KEYS = ["SHOP THE EDITS", "BY ROOM", "APPAREL"] as const;
 
 export function Header() {
   const navigate = useNavigate();
@@ -101,8 +212,13 @@ export function Header() {
           Evergreen House
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        {/* Desktop Nav. The gap is tighter at lg (1024px) so the six top level
+            items fit beside the logo and the search button without wrapping
+            (owner, 2026-12-26), and opens back up at xl. */}
+        <nav
+          className="hidden items-center gap-4 lg:flex xl:gap-7"
+          aria-label="Main"
+        >
           {NAV_ITEMS.map((item) => {
             const hasDropdown = (DROPDOWN_KEYS as readonly string[]).includes(
               item.label,
@@ -113,7 +229,7 @@ export function Header() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className={linkClass(item.href)}
+                  className={`${linkClass(item.href)} whitespace-nowrap`}
                 >
                   {item.label}
                 </a>
@@ -121,15 +237,18 @@ export function Header() {
             }
 
             const isShop = item.label === "SHOP THE EDITS";
+            const isApparel = item.label === "APPAREL";
 
             return (
-              /* Both dropdown items link to their own index page and open the
-                 full menu on hover or keyboard focus. The panel is in the DOM
-                 even when closed, so every destination stays crawlable. */
+              /* All three dropdown items link to their own index page and open
+                 the full menu on hover or keyboard focus. The panel is in the
+                 DOM even when closed, so every destination stays crawlable. The
+                 SHOP THE EDITS panel opens from the item's left edge so the wide
+                 panel never runs off the left of the viewport at lg. */
               <div key={item.href} className="group relative">
                 <a
                   href={item.href}
-                  className={`${linkClass(item.href)} flex items-center gap-1.5`}
+                  className={`${linkClass(item.href)} flex items-center gap-1.5 whitespace-nowrap`}
                   aria-haspopup="true"
                 >
                   {item.label}
@@ -150,23 +269,56 @@ export function Header() {
                   </svg>
                 </a>
 
-                <div className="absolute left-1/2 top-full hidden -translate-x-1/2 pt-3 group-hover:block group-focus-within:block">
+                <div
+                  className={`absolute top-full hidden pt-3 group-hover:block group-focus-within:block ${
+                    isShop ? "left-0" : "left-1/2 -translate-x-1/2"
+                  }`}
+                >
                   {isShop ? (
-                    <div className="w-[42rem] max-w-[calc(100vw_-_3rem)] rounded-xl border border-midnight/10 bg-soft-white p-6 shadow-lg shadow-midnight/10">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-burgundy">
-                          Apparel
-                        </span>
-                        {APPAREL_LINKS.map((it) => (
-                          <a
-                            key={it.label}
-                            href={it.href}
-                            className="rounded-full border border-midnight/15 px-3 py-1 text-xs font-medium text-midnight/80 transition-colors hover:border-burgundy hover:text-burgundy"
-                          >
-                            {it.label}
-                          </a>
+                    <div className="w-[44rem] max-w-[calc(100vw_-_3rem)] rounded-xl border border-midnight/10 bg-soft-white p-6 shadow-lg shadow-midnight/10 xl:w-[52rem]">
+                      <div className="grid grid-cols-[13rem_13rem_minmax(0,1fr)] gap-x-6 xl:grid-cols-[15rem_15rem_minmax(0,1fr)]">
+                        {SHOP_EDITS_COLUMNS.map((column, index) => (
+                          <div key={index} className="space-y-5">
+                            {column.map((group) => (
+                              <div key={group.heading}>
+                                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-burgundy">
+                                  {group.heading}
+                                </h4>
+                                <ul className="space-y-0.5">
+                                  {group.links.map((it) => (
+                                    <li key={it.href}>
+                                      <a
+                                        href={it.href}
+                                        className="block py-1 text-sm font-medium text-midnight/80 transition-colors hover:text-burgundy"
+                                      >
+                                        {it.label}
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
                         ))}
                       </div>
+                    </div>
+                  ) : isApparel ? (
+                    <div className="w-[20rem] max-w-[calc(100vw_-_3rem)] rounded-xl border border-midnight/10 bg-soft-white p-6 shadow-lg shadow-midnight/10">
+                      <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-burgundy">
+                        Apparel
+                      </h4>
+                      <ul className="grid grid-cols-1 gap-y-1">
+                        {APPAREL_LINKS.map((it) => (
+                          <li key={it.href}>
+                            <a
+                              href={it.href}
+                              className="block py-1 text-sm font-medium text-midnight/80 transition-colors hover:text-burgundy"
+                            >
+                              {it.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   ) : (
                     <div className="w-[24rem] max-w-[calc(100vw_-_3rem)] rounded-xl border border-midnight/10 bg-soft-white p-6 shadow-lg shadow-midnight/10">
@@ -313,7 +465,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu: the three top level items, then every destination the
+      {/* Mobile menu: every top level item, then the accordion groups the
           dropdowns carry on desktop, then the footer-only pages. */}
       {mobileOpen && (
         <nav
@@ -334,6 +486,53 @@ export function Header() {
               {item.label}
             </a>
           ))}
+
+          {/* Shop the Edits accordion: the same groups and links the desktop
+              panel carries, in the same order. */}
+          <div className="border-t border-midnight/10 pt-1">
+            <button
+              onClick={() => toggleCategory("Shop the Edits")}
+              className="flex w-full items-center justify-between py-2 text-sm font-medium text-midnight transition-colors hover:text-burgundy"
+              aria-expanded={expandedCategories["Shop the Edits"] || false}
+            >
+              <span>Shop the Edits</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`transition-transform duration-200 ${expandedCategories["Shop the Edits"] ? "rotate-180" : ""}`}
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            {expandedCategories["Shop the Edits"] && (
+              <div className="ml-4 space-y-3 pb-2">
+                {SHOP_EDITS_GROUPS.map((group) => (
+                  <div key={group.heading}>
+                    <p className="pb-0.5 pt-1 text-xs font-semibold uppercase tracking-wider text-burgundy">
+                      {group.heading}
+                    </p>
+                    {group.links.map((it) => (
+                      <a
+                        key={it.href}
+                        href={it.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block py-1.5 text-sm text-midnight/80 transition-colors hover:text-burgundy"
+                      >
+                        {it.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Rooms accordion */}
           <div className="border-t border-midnight/10 pt-1">
@@ -374,7 +573,7 @@ export function Header() {
             )}
           </div>
 
-          {/* Apparel accordion */}
+          {/* Apparel accordion: the same eight links as the APPAREL dropdown. */}
           <div className="border-t border-midnight/10 pt-1">
             <button
               onClick={() => toggleCategory("Apparel")}
@@ -401,7 +600,7 @@ export function Header() {
               <div className="ml-4 space-y-0.5 pb-1">
                 {APPAREL_LINKS.map((it) => (
                   <a
-                    key={it.label}
+                    key={it.href}
                     href={it.href}
                     onClick={() => setMobileOpen(false)}
                     className="block py-1.5 text-sm text-midnight/80 transition-colors hover:text-burgundy"
