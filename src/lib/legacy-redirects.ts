@@ -131,6 +131,24 @@ export const MERGED_COLLECTION_REDIRECTS: Record<string, string> = {
 };
 
 /**
+ * Two old addresses that never had a redirect, so both answered 404 while old
+ * links and pins still pointed at them (site audit package 3, 2026-12-26):
+ * /journal is the Journal index, which lives at /blog, and /christmas-holiday is
+ * the Christmas hub, which lives at /collection/holiday.
+ *
+ * Read by the two route files (src/routes/journal.tsx and
+ * src/routes/christmas-holiday.tsx) beforeLoad, which covers the vite dev server
+ * and any request that reaches the app, and by LEGACY_REDIRECTS in serve.ts. The
+ * same two redirects sit in the "redirects" block of vercel.json and of
+ * .vercel/output/config.json (build-vercel.sh), so production answers them at
+ * the edge with a 301 and the query string intact.
+ */
+export const RETIRED_PAGE_REDIRECTS: Record<string, string> = {
+  "/journal": "/blog",
+  "/christmas-holiday": "/collection/holiday",
+};
+
+/**
  * One route per room (shop audit item 5, 2026-11-15).
  *
  * Every room used to answer on two URLs, /room/<slug> and /collection/<slug>,
