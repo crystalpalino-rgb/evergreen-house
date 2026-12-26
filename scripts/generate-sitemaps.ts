@@ -482,6 +482,14 @@ async function main() {
       changefreq: "monthly",
     },
     {
+      /* The Home Office post (owner decision 188, 2026-12-26): Monday,
+         January 4, 2027. A real page in this build, so it belongs here with
+         the other Journal posts. */
+      loc: "/blog/home-office-organization-ideas",
+      priority: "0.7",
+      changefreq: "monthly",
+    },
+    {
       loc: "/blog/the-reset-list-17-finds",
       priority: "0.7",
       changefreq: "monthly",

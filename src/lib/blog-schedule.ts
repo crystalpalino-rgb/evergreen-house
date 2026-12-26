@@ -64,6 +64,16 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     topics: ["entryway"],
   },
   {
+    publishDate: "2027-01-04",
+    title: "Home Office Organization Ideas: A Desk That Starts the Week Calm",
+    description:
+      "Home office organization ideas for the first Monday of 2027: ten pieces for the desk, $188.87 together, every price read live December 2026.",
+    href: "/blog/home-office-organization-ideas",
+    dateLabel: "January 4, 2027",
+    image: "/images/home-office.jpg",
+    topics: ["office", "organization"],
+  },
+  {
     publishDate: "2026-12-29",
     title: "The Dining Room We Actually Eat In",
     description:
