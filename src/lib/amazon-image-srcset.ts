@@ -19,7 +19,10 @@ export function amazonImageSrcSet(url: string): {
     url.includes("images-amazon.com") ||
     url.includes("ssl-images-amazon.com")
   ) {
-    const base = url.replace(/\._[A-Z]+[_0-9]+_\./, ".");
+    // Strip any Amazon size modifier, including multi-segment ones such as
+    // ._AC_UF894,1000_QL80_. which the old single-segment pattern missed and
+    // left a double modifier in the srcset URLs.
+    const base = url.replace(/\._[^/]+_\.(jpe?g|png|webp)$/i, ".$1");
     const widths = [320, 480, 640, 800, 1080];
     const srcSet = widths
       .map((w) => {
