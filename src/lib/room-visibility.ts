@@ -77,10 +77,29 @@ export const HIDDEN_ROOMS: readonly string[] = [
 
 const HIDDEN_ROOM_SET = new Set<string>(HIDDEN_ROOMS);
 
+/* Rooms whose pages stay live but which are listed nowhere for now (owner call
+   2026-12-26, audit item A6). /room/spring still presents Easter stock as the
+   current season and /room/summer holds the summer rows, and nothing links to
+   either. They come out of sitemap-rooms.xml and every room listing, and the
+   pages themselves stay reachable at their own URLs (isRoomPublic is
+   untouched), so no URL changes and no product row is touched. They return next
+   season: delete a line below and the room is listed again. */
+export const UNLISTED_ROOMS: readonly string[] = ["spring", "summer"];
+
+const UNLISTED_ROOM_SET = new Set<string>(UNLISTED_ROOMS);
+
 /** True when /room/<slug> is an approved, publicly reachable room page. */
 export function isRoomPublic(slug: string | null | undefined): boolean {
   if (!slug) return false;
   return !HIDDEN_ROOM_SET.has(slug);
+}
+
+/** True when /room/<slug> may be linked and listed (sitemap, /rooms, related
+    rooms, product-page room links). The page still answers at its own URL when
+    this is false; it is only kept out of the listings. */
+export function isRoomListed(slug: string | null | undefined): boolean {
+  if (!slug) return false;
+  return isRoomPublic(slug) && !UNLISTED_ROOM_SET.has(slug);
 }
 
 /** De-duplicated, sorted room slugs from a product list, public rooms only. */

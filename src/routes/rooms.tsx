@@ -3,7 +3,7 @@ import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { generateStaticMetadata } from "~/lib/seo";
-import { isRoomPublic } from "~/lib/room-visibility";
+import { isRoomListed } from "~/lib/room-visibility";
 import { CANONICAL_ROOMS } from "~/lib/rooms-list";
 
 /* The room tiles come from the one canonical room list in ~/lib/rooms-list
@@ -26,13 +26,14 @@ export const Route = createFileRoute("/rooms")({
 });
 
 function RoomsPage() {
-  // Only rooms the owner has approved are listed. The filter reads the single
-  // public room list in src/lib/room-visibility.ts, so a hidden room can never be
-  // surfaced here even if a card is added to the canonical list.
+  // Only rooms the owner has approved and listed are shown. The filter reads the
+  // single room list in src/lib/room-visibility.ts, so a hidden or unlisted room
+  // (spring, summer: live pages, listed nowhere) can never be surfaced here even
+  // if a card is added to the canonical list.
   // A room with no /room/<slug> page of its own (Kids Room Makeovers, Teen
   // Rooms, Apparel) is a real page in its own right, so it is never filtered.
   const publicRoomCards = roomCards.filter(
-    (room) => room.slug === undefined || isRoomPublic(room.slug)
+    (room) => room.slug === undefined || isRoomListed(room.slug)
   );
   return (
     <>

@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import * as fs from "fs";
-import { isRoomPublic } from "../src/lib/room-visibility";
+import { isRoomListed } from "../src/lib/room-visibility";
 
 const DATABASE_URL = process.env.DATABASE_URL;
 if (!DATABASE_URL) {
@@ -33,12 +33,13 @@ for (const page of staticPages) {
   </url>`);
 }
 
-// Room pages. Only rooms approved as public go in the sitemap, same list the
-// site routes read (src/lib/room-visibility.ts).
+// Room pages. Only rooms approved as public and listed go in the sitemap, same
+// list the site routes read (src/lib/room-visibility.ts). UNLISTED_ROOMS
+// (spring, summer; owner call 2026-12-26) stay live but come out of it.
 const rooms = await sql`SELECT DISTINCT room FROM products ORDER BY room`;
 for (const row of rooms) {
   const room = row.room as string;
-  if (!isRoomPublic(room)) continue;
+  if (!isRoomListed(room)) continue;
   urls.push(`  <url>
     <loc>${BASE_URL}/room/${room}</loc>
     <changefreq>weekly</changefreq>

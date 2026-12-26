@@ -15,7 +15,7 @@ import { join } from "node:path";
 import pinsManifest from "../src/data/pins/manifest.json";
 // The public room list is shared with the site routes, so a hidden room can
 // never be listed here even though its products are active in the database.
-import { publicRoomSlugs } from "../src/lib/room-visibility";
+import { isRoomListed, publicRoomSlugs } from "../src/lib/room-visibility";
 // Every product page a list page serves (/valentine-decor, /closet-organization
 // and the lists that follow them) comes from the one LIST_PAGES source the
 // routes themselves read (src/lib/list-products.ts), so a new list lands in the
@@ -258,7 +258,9 @@ async function main() {
 
   // Unique rooms from products, minus any room that is not approved as public
   // (src/lib/room-visibility.ts). A room page that 404s must not be in a sitemap.
-  const rooms = publicRoomSlugs(productRows.map((p) => p.room));
+  // UNLISTED_ROOMS (spring, summer; owner call 2026-12-26) stay live at their
+  // own URLs but come out of this sitemap with every other listing.
+  const rooms = publicRoomSlugs(productRows.map((p) => p.room)).filter(isRoomListed);
 
   // ── 1. Sitemap Index ──
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>

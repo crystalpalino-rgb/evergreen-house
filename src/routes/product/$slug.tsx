@@ -12,7 +12,7 @@ import { AnalyticsList } from "~/components/AnalyticsList";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { getRelatedProducts } from "~/lib/related";
-import { isRoomPublic } from "~/lib/room-visibility";
+import { isRoomListed } from "~/lib/room-visibility";
 import { generateProductMetadata } from "~/lib/seo";
 import {
   getProductSchema,
@@ -266,8 +266,9 @@ function ProductPage() {
       : [
           { label: "Rooms", href: "/rooms" },
           // The room crumb only carries a link when the room is approved as public
-          // (src/lib/room-visibility.ts). A hidden room still names the piece's space.
-          ...(isRoomPublic(p.room)
+          // and listed (src/lib/room-visibility.ts). A hidden or unlisted room
+          // (spring, summer) still names the piece's space.
+          ...(isRoomListed(p.room)
             ? [{ label: roomLabel, href: `/room/${p.room}` }]
             : []),
         ]),
@@ -428,7 +429,7 @@ function ProductPage() {
                 {/* Room tag. No style tags: By Style is retired (owner decision
                     37, 2026-11-14), so a product never links into a style page. */}
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {p.room && isRoomPublic(p.room) && (
+                  {p.room && isRoomListed(p.room) && (
                     <a
                       href={`/room/${p.room}`}
                       className="inline-block rounded-full bg-cream px-3 py-1 text-xs font-medium text-warm-dark transition-colors hover:bg-cream-dark"
@@ -520,9 +521,10 @@ function ProductPage() {
           </section>
         )}
 
-        {/* Browse by Room. Only for a room the owner has approved as public
-            (src/lib/room-visibility.ts): a hidden room has no page to send to. */}
-        {isRoomPublic(p.room) && (
+        {/* Browse by Room. Only for a room the owner has approved as public and
+            listed (src/lib/room-visibility.ts): a hidden room has no page to send
+            to, and an unlisted room (spring, summer) is linked from nowhere. */}
+        {isRoomListed(p.room) && (
         <section aria-labelledby="browse-room-heading" className="border-t border-beige/20 bg-cream/30 py-8 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2

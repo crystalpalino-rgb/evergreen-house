@@ -91,8 +91,21 @@ const copy = pageCopy as unknown as PageCopy;
 
 const byAsin = new Map(data.items.map((item) => [item.asin, item]));
 
-/** The twelve cards, in the manifest's own order. */
+/* The three Christmas pieces this page leaves off for the season (owner call
+   2026-12-26): the Pine Tartan throw (B07TZL35QZ), A Christmas Carol Deluxe
+   Gift Edition (1441339701) and the Lenox Holiday dinner plates (B00E8HTRZ0).
+   Page-only: the manifest and its copy stay as they are, the three rows stay in
+   the catalog and on the holiday collection, and they return to this page next
+   fall: delete an ASIN from this list and its card is back. */
+const PAGE_HIDDEN_ASINS: readonly string[] = [
+  "B07TZL35QZ",
+  "1441339701",
+  "B00E8HTRZ0",
+];
+
+/** The grid cards, in the manifest's own order. */
 const GRID = data.grid_asins
+  .filter((asin) => !PAGE_HIDDEN_ASINS.includes(asin))
   .map((asin) => byAsin.get(asin))
   .filter((item): item is CardItem => Boolean(item));
 
@@ -288,7 +301,7 @@ function GiftsForHerPage() {
             ))}
           </header>
 
-          {/* The gift edit: twelve pieces, in the manifest's order. */}
+          {/* The gift edit: nine pieces while the three Christmas cards are held. */}
           <section className="mt-12 border-t border-beige/30 pt-10">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               {copy.grid_heading}
