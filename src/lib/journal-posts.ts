@@ -311,14 +311,28 @@ export const JOURNAL_POSTS: JournalPost[] = [
   },
 ];
 
+/* The two Christmas posts come off the Journal index and the More from the
+   Journal strip for the season (owner call 2026-12-26): Secret Santa Gifts and
+   Cozy Neutral Holiday Decor. Listing-only: this list lives here and nowhere
+   else, so the posts stay published at their own URLs with no redirect and
+   nothing is deleted. They return to the rotation next fall: delete an href
+   from this list and the post is back on both surfaces. */
+const LISTING_HIDDEN_POST_HREFS: readonly string[] = [
+  "/blog/secret-santa-gifts-under-25",
+  "/blog/cozy-neutral-holiday-decor-finds",
+];
+
 /**
  * The posts that are published right now, newest first. A staged post joins on
- * its own day, with no deploy.
+ * its own day, with no deploy. The two posts in LISTING_HIDDEN_POST_HREFS are
+ * left off the index and the related strip.
  */
 export function liveJournalPosts(): JournalPost[] {
   const today = siteDate();
   const live = JOURNAL_POSTS.filter(
-    (post) => !post.publishDate || post.publishDate <= today,
+    (post) =>
+      (!post.publishDate || post.publishDate <= today) &&
+      !LISTING_HIDDEN_POST_HREFS.includes(post.href),
   );
   // Staged posts sort ahead of the hand-dated ones by their publish date.
   return [...live].sort((a, b) => {

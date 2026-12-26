@@ -298,6 +298,22 @@ export async function getPublishedCollections(): Promise<SnapshotCollection[]> {
     .filter((value): value is SnapshotCollection => value !== null);
 }
 
+/* The Christmas edits come off the Related edits strip for the season (owner
+   call 2026-12-26): Heritage Christmas, Cozy Christmas Bedroom and Holiday
+   Hosting, the three the owner named, plus Luxe Christmas Tree and Vintage
+   Christmas, the other two Christmas edits in the rotation, so no Christmas
+   edit leads the strip in their place. Strip-only: their pages stay published
+   at their own URLs with no redirect, nothing is deleted, and they return to
+   this rotation next fall: delete a slug from this list and the edit is back
+   in the strip. */
+const RELATED_HIDDEN_EDIT_SLUGS: readonly string[] = [
+  "heritage-christmas-edit",
+  "cozy-christmas-bedroom-edit",
+  "holiday-hosting-edit",
+  "luxe-christmas-tree-edit",
+  "vintage-christmas-edit",
+];
+
 /**
  * The "Related edits" strip for one edit, in order.
  *
@@ -305,7 +321,8 @@ export async function getPublishedCollections(): Promise<SnapshotCollection[]> {
  * the holiday hosting edit and with each other, which a positional fallback
  * could never express (they sit last, so the fallback would always hand them the
  * Christmas edits). Everything else keeps the old behavior: the first three
- * published edits that are not this one.
+ * published edits that are not this one. The Christmas edits in
+ * RELATED_HIDDEN_EDIT_SLUGS are left out of the strip either way.
  *
  * `edits` is the published summary list the caller already loaded
  * (getEditSummaries), so the strip costs no extra query.
@@ -319,9 +336,12 @@ export function getRelatedEdits(
   const named = (self?.related ?? [])
     .filter((other) => other !== slug)
     .map((other) => edits.find((e) => e.slug === other))
-    .filter((e): e is EditSummary => e !== undefined);
+    .filter((e): e is EditSummary => e !== undefined)
+    .filter((e) => !RELATED_HIDDEN_EDIT_SLUGS.includes(e.slug));
   const list = named.length > 0 ? named : edits.filter((e) => e.slug !== slug);
-  return list.slice(0, limit);
+  return list
+    .filter((e) => !RELATED_HIDDEN_EDIT_SLUGS.includes(e.slug))
+    .slice(0, limit);
 }
 
 /** Artist-credited hero/card art: webp first, jpg fallback. */
