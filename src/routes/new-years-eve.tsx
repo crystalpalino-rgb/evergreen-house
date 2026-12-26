@@ -28,8 +28,9 @@ import cardCopy from "~/data/new-years-eve/card-copy.json";
  * card-copy.json, keyed by ASIN. The three long-form sections below the grid
  * are keyed by "/new-years-eve" in src/data/deep-sections.json.
  *
- * The year gate is this page's own: the two pieces that read 2027 are the foil
- * balloons and the backdrop. The arch keeps its one line year note on its card
+ * The year gate is this page's own: the three pieces that read 2027 are the gold
+ * foil balloons, the backdrop and the silver foil digits. The arch keeps its one
+ * line year note on its card
  * (owner decision, 2026-11-23): the listing still reads 2026 on one bullet and
  * the arch itself carries no year.
  */
