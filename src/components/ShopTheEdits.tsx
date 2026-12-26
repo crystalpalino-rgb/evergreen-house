@@ -15,8 +15,8 @@ import { EditCard } from "./EditCard";
  */
 export function ShopTheEdits({ edits }: { edits: EditCardData[] }) {
   return (
-    <section className="bg-soft-white py-8 sm:py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-soft-white py-4 sm:py-6">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
             <h2 className="font-serif text-3xl font-semibold text-warm-dark sm:text-4xl">

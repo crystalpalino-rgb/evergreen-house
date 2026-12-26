@@ -3,7 +3,7 @@ import { ROOM_MENU_ITEMS } from "~/lib/rooms-list";
 export function Footer() {
   return (
     <footer className="border-t border-soft-white/10 bg-midnight text-soft-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">

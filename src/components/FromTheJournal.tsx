@@ -86,8 +86,8 @@ const POSTS: JournalPost[] = [
 
 export function FromTheJournal() {
   return (
-    <section className="bg-beige/15 py-8 sm:py-12" id="journal">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-beige/15 py-4 sm:py-6" id="journal">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <h2 className="font-serif text-3xl font-semibold text-warm-dark sm:text-4xl">
             From the Journal
