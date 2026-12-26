@@ -4,6 +4,7 @@ import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { ChecklistSignup } from "~/components/ChecklistSignup";
 import { EmailSignup } from "~/components/EmailSignup";
+import { JournalChips } from "~/components/JournalChips";
 import { JournalFindCard } from "~/components/JournalFindCard";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
@@ -137,6 +138,14 @@ const SHOP_GRIDS: ShopGrid[] = [
   ]),
 ];
 
+
+/** The anchor id for a grid heading, e.g. "Shop the Teen Boys Room" -> "shop-the-teen-boys-room". */
+const gridAnchor = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -258,7 +267,7 @@ function FindCard({
 /** One room's five-piece shopping grid, in the shared Journal card shape. */
 function ShopGridBlock({ grid }: { grid: ShopGrid }) {
   return (
-    <div className="mt-10">
+    <div id={gridAnchor(grid.heading)} className="mt-10 scroll-mt-24">
       <h3 className="font-serif text-xl font-semibold text-warm-dark sm:text-2xl">
         {grid.heading}
       </h3>
@@ -278,6 +287,7 @@ function ShopGridBlock({ grid }: { grid: ShopGrid }) {
             imageUrl={card.image_url}
             imageAlt={card.image_alt}
             linkLabel="View this piece"
+            wide={grid.cards.length % 2 === 1 && index === grid.cards.length - 1}
           />
         ))}
       </div>
@@ -325,7 +335,7 @@ function TeenRoomsPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -349,7 +359,7 @@ function TeenRoomsPost() {
                 height={500}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                className="mt-8 h-[250px] w-full rounded-2xl object-cover"
               />
             </picture>
             <p className="mt-7 text-lg leading-relaxed text-warm-gray">{post.dek}</p>
@@ -375,6 +385,20 @@ function TeenRoomsPost() {
               thing on the page. The cards carry no second one. */}
           <div className="mt-10 border-t border-beige/30 pt-5">
             <AmazonDisclosure variant="inline" checked={VERIFIED_DATE} />
+          </div>
+
+          {/* Chip row over the two room grids, the room pages' chip (owner,
+              2026-12-25): each chip jumps to its grid's heading and carries
+              that grid's own card count. */}
+          <div className="mt-12">
+            <JournalChips
+              ariaLabel="Teen Rooms post sections"
+              chips={SHOP_GRIDS.map((grid) => ({
+                label: grid.heading,
+                href: `#${gridAnchor(grid.heading)}`,
+                count: grid.cards.length,
+              }))}
+            />
           </div>
 
           {post.rooms.map((room, roomIndex) => (

@@ -4,6 +4,7 @@ import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { ChecklistSignup } from "~/components/ChecklistSignup";
 import { EmailSignup } from "~/components/EmailSignup";
+import { JournalChips } from "~/components/JournalChips";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
@@ -250,6 +251,13 @@ const FIND_NOTES: Record<string, string> = {
     "The cheapest piece on the page and the largest review sample by an enormous margin, and the one thing here that costs less than lunch. Six bags keep bras, delicates and socks out of the agitator, which is the difference between a bra that lasts two years and one that lasts four months, and they stop the hunt for a missing sock at the end of the cycle because the socks went in together and come out together. Six is the right number, because there is always one in the wash, one in the drawer and one that has gone missing. This is not an exciting recommendation. It is the one I would be most annoyed to run out of.",
 };
 
+/** The anchor id for a section heading, e.g. "A surface to fold on" -> "a-surface-to-fold-on". */
+const sectionAnchor = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 /** The sections the draft walks, each with its pieces in the draft's order. */
 const PIECE_SECTIONS: {
   heading: string;
@@ -379,15 +387,32 @@ function Prose({ lines }: { lines: string[] }) {
 }
 
 /** One piece: the manifest's facts, the draft's note, and its own product page. */
-function FindCard({ find, index }: { find: ManifestItem; index: number }) {
+function FindCard({
+  find,
+  index,
+  wide = false,
+}: {
+  find: ManifestItem;
+  index: number;
+  /** The odd card in a section: it takes the full row, photo beside the text. */
+  wide?: boolean;
+}) {
   const productHref = listProductPath(LIST_PAGE.laundryRoom, find.asin);
   const note = FIND_NOTES[find.asin] ?? "";
   return (
     <div
       id={`find-${find.asin}`}
-      className="flex h-full flex-col rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+        wide ? "sm:col-span-2 sm:flex-row" : ""
+      }`}
     >
-      <div className="mb-4 aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-soft-white">
+      <div
+        className={`shrink-0 bg-soft-white ${
+          wide
+            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
+            : "aspect-square w-full"
+        }`}
+      >
         {find.image_url ? (
           <img
             src={find.image_url}
@@ -406,51 +431,53 @@ function FindCard({ find, index }: { find: ManifestItem; index: number }) {
           </div>
         )}
       </div>
-      <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
-        {`${index}. ${find.title}`}
-      </h3>
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {find.star_rating !== null && (
-          <>
-            <RatingStars rating={find.star_rating} />
-            <span className="text-sm text-warm-gray">
-              {find.review_count === null
-                ? "Review count not shown on the listing"
-                : `${find.review_count.toLocaleString("en-US")} ratings`}
-            </span>
-          </>
-        )}
-        <span className="text-sm font-semibold text-terracotta">
-          {find.price}
-        </span>
-      </div>
-      <p className="mt-1 text-xs text-taupe">
-        {`Verified ${verifiedDayLabel(find.verified)}`}
-      </p>
-      <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
-        {note}
-      </p>
-      <a
-        href={productHref ?? LIST_PAGE.laundryRoom}
-        className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
-      >
-        View this piece
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width={13}
-          height={13}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
+          {`${index}. ${find.title}`}
+        </h3>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {find.star_rating !== null && (
+            <>
+              <RatingStars rating={find.star_rating} />
+              <span className="text-sm text-warm-gray">
+                {find.review_count === null
+                  ? "Review count not shown on the listing"
+                  : `${find.review_count.toLocaleString("en-US")} ratings`}
+              </span>
+            </>
+          )}
+          <span className="text-sm font-semibold text-terracotta">
+            {find.price}
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-taupe">
+          {`Verified ${verifiedDayLabel(find.verified)}`}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-warm-gray sm:text-base line-clamp-3">
+          {note}
+        </p>
+        <a
+          href={productHref ?? LIST_PAGE.laundryRoom}
+          className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-sage-dark"
         >
-          <line x1="5" y1="12" x2="19" y2="12" />
-          <polyline points="12 5 19 12 12 19" />
-        </svg>
-      </a>
+          View this piece
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={13}
+            height={13}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }
@@ -463,7 +490,7 @@ function LaundryRoomPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -487,7 +514,7 @@ function LaundryRoomPost() {
                 height={HERO_HEIGHT}
                 loading="eager"
                 decoding="async"
-                className="mt-8 w-full rounded-2xl object-cover"
+                className="mt-8 h-[250px] w-full rounded-2xl object-cover"
               />
             </picture>
             <p className="mt-7 text-lg leading-relaxed text-warm-gray">
@@ -525,18 +552,43 @@ function LaundryRoomPost() {
             />
           </div>
 
+          {/* Chip row over the five sections, the room pages' chip (owner,
+              2026-12-25): each chip jumps to its section's heading and carries
+              that section's own card count. */}
+          <div className="mt-10">
+            <JournalChips
+              ariaLabel="Laundry Room post sections"
+              chips={PIECE_SECTIONS.map((section) => ({
+                label: section.heading,
+                href: `#${sectionAnchor(section.heading)}`,
+                count: section.asins.length,
+              }))}
+            />
+          </div>
+
           {PIECE_SECTIONS.map((section) => (
-            <section key={section.heading} className="mt-12">
+            <section
+              key={section.heading}
+              id={sectionAnchor(section.heading)}
+              className="mt-12 scroll-mt-24"
+            >
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {section.heading}
               </h2>
               {section.intro ? <Prose lines={[section.intro]} /> : null}
-              <div className="mt-6 space-y-8">
-                {section.asins.map((asin) => {
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {section.asins.map((asin, i) => {
                   const find = BY_ASIN.get(asin);
                   if (!find) return null;
                   const index = CARDS.findIndex((card) => card.asin === asin) + 1;
-                  return <FindCard key={asin} find={find} index={index} />;
+                  return (
+                    <FindCard
+                      key={asin}
+                      find={find}
+                      index={index}
+                      wide={section.asins.length % 2 === 1 && i === section.asins.length - 1}
+                    />
+                  );
                 })}
               </div>
             </section>
