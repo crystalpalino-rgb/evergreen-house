@@ -65,6 +65,8 @@ export type JournalFindCardProps = {
   priceNumber?: number;
   /** Event id for the affiliate_click push, e.g. "amz-click-<slug>-<asin>". */
   eventId?: string;
+  /** The odd card in a section: it takes the full row, photo beside the text. */
+  wide?: boolean;
 };
 
 export function JournalFindCard({
@@ -84,14 +86,23 @@ export function JournalFindCard({
   affiliateContext,
   priceNumber,
   eventId,
+  wide = false,
 }: JournalFindCardProps) {
   const heading = index === undefined ? title : `${index}. ${title}`;
   return (
     <div
       id={`find-${asin}`}
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10"
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+        wide ? "sm:col-span-2 sm:flex-row" : ""
+      }`}
     >
-      <div className="aspect-square w-full shrink-0 bg-soft-white">
+      <div
+        className={`shrink-0 bg-soft-white ${
+          wide
+            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
+            : "aspect-square w-full"
+        }`}
+      >
         {imageUrl ? (
           <img
             src={imageUrl}
