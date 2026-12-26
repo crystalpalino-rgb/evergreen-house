@@ -41,15 +41,19 @@ function About() {
               backgroundSize: "60px 60px",
             }}
           />
-          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
+          {/* Audit C2: the band came down from py-16 (and 24px steps between
+              the three lines) to the slim py-6 sm:py-8 band the editorial
+              pages use, so the header no longer opens with a tall empty cream
+              panel. */}
+          <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
             <div className="mx-auto max-w-3xl text-center">
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 Our Story
               </p>
-              <h1 className="mt-6 font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
+              <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
                 About Evergreen House
               </h1>
-              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-warm-gray sm:text-xl">
+              <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-warm-gray sm:text-xl">
                 We believe every home should feel like you.
               </p>
             </div>
@@ -59,9 +63,16 @@ function About() {
         {/* ── Founder Story ── */}
         <section className="bg-cream py-8 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-5">
+            {/* Audit C2: the photo used to sit in a 2/5 column pushed to the
+                right (so the far left of the page was empty) and the prose got
+                the remaining 3/5. Now the left column is exactly the width of
+                the portrait, flush with the page edge, and the prose takes
+                everything else (about 860px at desktop, up from about 710px).
+                The photo top-aligns with the first paragraph instead of
+                floating in the middle of a tall column. */}
+            <div className="grid items-start gap-10 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-14">
               {/* Founder photo  left column on desktop */}
-              <div className="flex justify-center lg:col-span-2 lg:justify-end">
+              <div className="flex justify-center lg:justify-start">
                 <div className="relative">
                   <div className="h-56 w-56 overflow-hidden rounded-full ring-2 ring-beige/30 sm:h-72 sm:w-72 lg:h-80 lg:w-80">
                     <img
@@ -74,7 +85,7 @@ function About() {
               </div>
 
               {/* Story text  right column on desktop */}
-              <div className="lg:col-span-3">
+              <div className="min-w-0">
                 <div className="prose-custom space-y-6 text-warm-dark">
                   <p className="text-lg leading-relaxed text-warm-gray">
                     I've spent more than a decade helping millions of people discover products they'll love. Throughout my career in ecommerce and merchandising, I've worked behind the scenes with some of the world's largest online retailers, building collections, launching brands, and learning what turns a product into something people genuinely recommend.
