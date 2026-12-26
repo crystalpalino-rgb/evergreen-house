@@ -306,6 +306,16 @@
       "source": "/valentines-day-decor",
       "destination": "/valentine-decor",
       "statusCode": 301
+    },
+    {
+      "source": "/journal",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmas-holiday",
+      "destination": "/collection/holiday",
+      "statusCode": 301
     }
   ],
   "headers": [

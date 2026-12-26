@@ -330,6 +330,16 @@ cat > .vercel/output/config.json <<'JSON'
       "source": "/product/bell-door-decor-bells-christmas-bells",
       "destination": "/product/deco-79-gold-cow-bell-4-bells-on-jute-hanging-rope",
       "statusCode": 301
+    },
+    {
+      "source": "/journal",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/christmas-holiday",
+      "destination": "/collection/holiday",
+      "statusCode": 301
     }
   ],
   "routes": [

@@ -12,7 +12,7 @@
 import handler from "./dist/server/server.js";
 import { maskTemplateRouteIds } from "./src/lib/ssr-html-mask.ts";
 import { isAuthenticatedCookieHeader } from "./src/lib/admin-auth.ts";
-import { LEGACY_COLLECTION_REDIRECTS, MERGED_COLLECTION_REDIRECTS, RETIRED_EDIT_REDIRECTS, RETIRED_PRODUCT_REDIRECTS, RETIRED_STYLE_REDIRECTS, ROOM_ROUTE_REDIRECTS } from "./src/lib/legacy-redirects.ts";
+import { LEGACY_COLLECTION_REDIRECTS, MERGED_COLLECTION_REDIRECTS, RETIRED_EDIT_REDIRECTS, RETIRED_PAGE_REDIRECTS, RETIRED_PRODUCT_REDIRECTS, RETIRED_STYLE_REDIRECTS, ROOM_ROUTE_REDIRECTS } from "./src/lib/legacy-redirects.ts";
 
 // Pinned, NOT read from the environment. The published preview URL
 // (<label>.<PUBLIC_SITE_DOMAIN>) is reverse-proxied to 0.0.0.0:3000 inside the
@@ -58,6 +58,9 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   // live row, so the old /product/<slug> URL lands on the live card instead of
   // answering 404 (read from the database 2026-12-01).
   ...RETIRED_PRODUCT_REDIRECTS,
+  // Two old site addresses with no redirect: /journal and /christmas-holiday
+  // (site audit package 3, 2026-12-26).
+  ...RETIRED_PAGE_REDIRECTS,
 };
 
 // ── Content-Security-Policy ──
