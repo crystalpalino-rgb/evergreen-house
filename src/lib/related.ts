@@ -14,7 +14,7 @@
 
 import { sql } from "~/db";
 import { CANONICAL_ROOMS } from "~/lib/rooms-list";
-import { isRoomPublic } from "~/lib/room-visibility";
+import { isRoomListed } from "~/lib/room-visibility";
 
 /** A related product with its relationship type */
 export interface RelatedProduct {
@@ -243,7 +243,7 @@ export function getRelatedRooms(
   const result: { slug: string; label: string; image?: string }[] = [];
 
   for (const r of related) {
-    if (!seen.has(r) && isRoomPublic(r)) {
+    if (!seen.has(r) && isRoomListed(r)) {
       seen.add(r);
       result.push({ slug: r, label: ROOM_LABELS[r] || r, image: roomPhoto(r) });
     }
@@ -253,7 +253,7 @@ export function getRelatedRooms(
   if (result.length === 0) {
     const defaults = ["living-room", "bedroom", "kitchen"];
     for (const d of defaults) {
-      if (d !== room && !seen.has(d) && isRoomPublic(d)) {
+      if (d !== room && !seen.has(d) && isRoomListed(d)) {
         seen.add(d);
         result.push({ slug: d, label: ROOM_LABELS[d] || d, image: roomPhoto(d) });
       }
