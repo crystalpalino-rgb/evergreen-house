@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
@@ -442,7 +443,11 @@ function PantryOrganizationPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* The article reads in its 5xl column; every product grid runs at the
+            room page width (1600px), so cards are the room card size and a
+            lone last card sits centred (owner, 2026-12-26). */}
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -527,11 +532,16 @@ function PantryOrganizationPost() {
             <Prose lines={CHECKS_PARAGRAPHS} />
           </section>
 
+          </div>
+
           <section className="mt-12">
+            <div className="mx-auto max-w-5xl">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               The {COUNT_WORD}, in the order I would buy them
             </h2>
+            </div>
             <div id="the-finds" className="mt-6 scroll-mt-24">
+              <div className="mx-auto max-w-5xl">
               <JournalChips
                 ariaLabel="Pantry post sections"
                 chips={[
@@ -543,18 +553,20 @@ function PantryOrganizationPost() {
                   },
                 ]}
               />
-              <div className="grid gap-6 sm:grid-cols-2">
-                {FINDS.map((find, i) => (
-                  <FindCard
-                    key={find.asin}
+              </div>
+              <div className={ROOM_GRID}>
+                {FINDS.map((find) => (
+                  <div key={find.asin} className={ROOM_GRID_CELL}>
+                    <FindCard
                     find={find}
-                    wide={FINDS.length % 2 === 1 && i === FINDS.length - 1}
-                  />
+                    />
+                  </div>
                 ))}
               </div>
             </div>
           </section>
 
+          <div className="mx-auto max-w-5xl">
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               How to start without buying all {COUNT_WORD}
@@ -590,6 +602,7 @@ function PantryOrganizationPost() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
           />
+          </div>
         </div>
       </article>
       <EmailSignup />

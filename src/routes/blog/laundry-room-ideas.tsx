@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
@@ -490,7 +491,11 @@ function LaundryRoomPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* The article reads in its 5xl column; every product grid runs at the
+            room page width (1600px), so cards are the room card size and a
+            lone last card sits centred (owner, 2026-12-26). */}
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -566,34 +571,40 @@ function LaundryRoomPost() {
             />
           </div>
 
+          </div>
+
           {PIECE_SECTIONS.map((section) => (
             <section
               key={section.heading}
               id={sectionAnchor(section.heading)}
               className="mt-12 scroll-mt-24"
             >
+          <div className="mx-auto max-w-5xl">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {section.heading}
               </h2>
               {section.intro ? <Prose lines={[section.intro]} /> : null}
-              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+</div>
+
+              <div className={ROOM_GRID}>
                 {section.asins.map((asin, i) => {
                   const find = BY_ASIN.get(asin);
                   if (!find) return null;
                   const index = CARDS.findIndex((card) => card.asin === asin) + 1;
                   return (
-                    <FindCard
-                      key={asin}
+                    <div key={asin} className={ROOM_GRID_CELL}>
+                      <FindCard
                       find={find}
                       index={index}
-                      wide={section.asins.length % 2 === 1 && i === section.asins.length - 1}
-                    />
+                      />
+                    </div>
                   );
                 })}
               </div>
             </section>
           ))}
 
+          <div className="mx-auto max-w-5xl">
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               {FIRST_HEADING}
@@ -624,6 +635,7 @@ function LaundryRoomPost() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
           />
+          </div>
         </div>
       </article>
       <EmailSignup />

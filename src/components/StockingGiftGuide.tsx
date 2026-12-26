@@ -1,4 +1,5 @@
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { DeepSections } from "~/components/DeepSections";
 import { JournalChips } from "~/components/JournalChips";
@@ -526,27 +527,34 @@ function SectionBlock({
         </p>
       ) : null}
 
-      <div
-        className={
-          postGrid
-            ? "mt-8 grid gap-6 sm:grid-cols-2"
-            : "mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        }
-      >
-        {items.map((item, i) => (
-          <GiftCard
-            key={item.asin}
-            item={item}
-            note={copy.cards[item.asin]}
-            cardNote={copy.card_notes?.[item.asin]}
-            headingLevel={3}
-            guide={guide}
-            wide={
-              postGrid && items.length % 2 === 1 && i === items.length - 1
-            }
-          />
-        ))}
-      </div>
+      {postGrid ? (
+        <div className={`mt-8 ${ROOM_GRID}`}>
+          {items.map((item) => (
+            <div key={item.asin} className={ROOM_GRID_CELL}>
+              <GiftCard
+                item={item}
+                note={copy.cards[item.asin]}
+                cardNote={copy.card_notes?.[item.asin]}
+                headingLevel={3}
+                guide={guide}
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {items.map((item) => (
+            <GiftCard
+              key={item.asin}
+              item={item}
+              note={copy.cards[item.asin]}
+              cardNote={copy.card_notes?.[item.asin]}
+              headingLevel={3}
+              guide={guide}
+            />
+          ))}
+        </div>
+      )}
 
       <div className="mt-8 rounded-2xl border border-beige/30 bg-white/70 p-5 sm:p-6">
         <p className="font-serif text-xl font-semibold text-warm-dark">
@@ -669,11 +677,13 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
   const postGrid = guide.postGrid === true;
   const wide = guide.wideColumn === true && !postGrid;
   const editorial = !wide && !postGrid && !guide.heroJpg;
-  const columnClass = wide
-    ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
-    : editorial
+  const columnClass =
+    wide || editorial || postGrid
       ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
       : "mx-auto max-w-5xl px-4 sm:px-6 lg:px-8";
+  /* A postGrid page reads at the room page width so its grid renders at the
+     room card size; its prose stays in the 5xl column (owner, 2026-12-26). */
+  const proseClass = postGrid ? "mx-auto max-w-5xl" : "";
   /* The editorial-header split: the first three sentences stay under the
      heading, the remaining sentences print below the cards and before the
      disclosure and related block. An intro of three sentences or fewer stays
@@ -744,7 +754,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
       <Breadcrumbs items={breadcrumbItems} />
       <div className={`bg-cream ${wide ? "py-6 sm:py-8" : "py-8 sm:py-12"}`}>
         <div className={columnClass}>
-          <header>
+          <header className={postGrid ? "mx-auto max-w-5xl" : undefined}>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               {guide.eyebrow ?? "Gift Guide"}
             </p>
@@ -782,7 +792,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
               month for a card read in another. A single grid does the same the
               day one of its cards is read in a later pass; a grid whose cards
               were all read on one day keeps the page's own full date. */}
-          <div className="mt-6 border-t border-beige/30 pt-5">
+          <div className={`mt-6 border-t border-beige/30 pt-5 ${proseClass}`}>
             {guide.disclosurePlacement === "footer" ? null : (
               <AmazonDisclosure
                 variant="inline"
@@ -794,7 +804,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
 
           {/* The list card comes first: one name, one line, one link out. */}
           {guide.list ? (
-            <section className={blockClass}>
+            <section className={`${blockClass} ${proseClass}`}>
               <StorefrontListCard
                 list={guide.list}
                 level={2}
@@ -807,7 +817,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
           {sections ? (
             <>
               {postGrid ? (
-                <div id="the-finds" className={`${blockClass} scroll-mt-24`}>
+                <div id="the-finds" className={`${blockClass} scroll-mt-24 ${proseClass}`}>
                   <JournalChips
                     ariaLabel={`${copy.h1.split(":")[0]} sections`}
                     chips={[
@@ -853,15 +863,15 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
                       },
                     ]}
                   />
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    {cards.map((item, i) => (
-                      <GiftCard
-                        key={item.asin}
+                  <div className={ROOM_GRID}>
+                    {cards.map((item) => (
+                      <div key={item.asin} className={ROOM_GRID_CELL}>
+                        <GiftCard
                         item={item}
                         note={copy.cards[item.asin]}
                         guide={guide}
-                        wide={cards.length % 2 === 1 && i === cards.length - 1}
-                      />
+                        />
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -883,7 +893,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
           {/* The rest of the editorial-header intro, after the cards and
               before the disclosure and related block (owner, 2026-12-25). */}
           {introBelow ? (
-            <section className={`${gapClass} ${ruleClass}`}>
+            <section className={`${gapClass} ${ruleClass} ${proseClass}`}>
               <p className="text-base leading-relaxed text-warm-gray sm:text-lg">
                 {introBelow}
               </p>
@@ -934,7 +944,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
           {/* The page's one disclosure, when the page puts it at the foot
               instead of in the header. Same component, same date logic. */}
           {guide.disclosurePlacement === "footer" ? (
-            <div className={`${gapClass} border-t border-beige/30 pt-6`}>
+            <div className={`${gapClass} border-t border-beige/30 pt-6 ${proseClass}`}>
               <AmazonDisclosure
                 variant="inline"
                 checked={guide.verifiedDate}
@@ -943,7 +953,7 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             </div>
           ) : null}
 
-          <p className={`${gapClass} border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe`}>
+          <p className={`${gapClass} border-t border-beige/30 pt-6 text-xs italic leading-relaxed text-taupe ${proseClass}`}>
             {`Prices and ratings above were read on Amazon on ${readOn} and can change.`}
           </p>
           {guide.related ? (

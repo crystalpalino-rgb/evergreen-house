@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
@@ -337,7 +338,11 @@ function JanuaryResetPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* The article reads in its 5xl column; every product grid runs at the
+            room page width (1600px), so cards are the room card size and a
+            lone last card sits centred (owner, 2026-12-26). */}
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
@@ -444,32 +449,39 @@ function JanuaryResetPost() {
             />
           </div>
 
+          </div>
+
           {CARD_GROUPS.map((group, groupIndex) => (
             <section
               key={group.heading}
               id={groupAnchor(group.heading)}
               className="mt-12 scroll-mt-24"
             >
+          <div className="mx-auto max-w-5xl">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {group.heading}
               </h2>
-              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+</div>
+
+              <div className={ROOM_GRID}>
                 {group.cards.map((card, i) => (
-                  <FindCard
-                    key={card.asin}
+                  <div key={card.asin} className={ROOM_GRID_CELL}>
+                    <FindCard
                     card={card}
                     index={CARD_GROUPS.slice(0, groupIndex).reduce((n, g) => n + g.cards.length, 0) + i + 1}
-                    wide={group.cards.length % 2 === 1 && i === group.cards.length - 1}
-                  />
+                    />
+                  </div>
                 ))}
               </div>
             </section>
           ))}
 
+          <div className="mx-auto max-w-5xl">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
           />
+          </div>
         </div>
       </article>
     </main>
