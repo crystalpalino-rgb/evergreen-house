@@ -316,8 +316,8 @@ function ApparelPage() {
               {[
                 { label: "Bedroom", href: "/room/bedroom" },
                 { label: "Living Room", href: "/room/living-room" },
-                { label: "Fall", href: "/collection/fall" },
-                { label: "Collections", href: "/collections" },
+                { label: "Autumn Warmth", href: "/collection/fall" },
+                { label: "All Edits", href: "/collections" },
               ].map((link) => (
                 <a
                   key={link.href}

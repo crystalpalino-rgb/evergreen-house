@@ -149,6 +149,15 @@ export const RETIRED_PAGE_REDIRECTS: Record<string, string> = {
   "/journal": "/blog",
   "/christmas-holiday": "/collection/holiday",
   "/room/baby": "/kids-room-makeovers",
+  /* Audit D2 (owner, 2026-12-26): five old addresses that answered 404 while
+     links and pins still pointed at them. Each lands on the live page it
+     describes. */
+  "/journal/pantry-organization-ideas": "/blog/pantry-organization-ideas",
+  "/blog/teen-room-ideas": "/blog/teen-rooms-ideas",
+  "/blog/the-reset-list-17-finds-for-a-home-that-runs-itself":
+    "/blog/the-reset-list-17-finds",
+  "/january-reset": "/seasonal",
+  "/reset-list": "/blog/the-reset-list-17-finds",
 };
 
 /**

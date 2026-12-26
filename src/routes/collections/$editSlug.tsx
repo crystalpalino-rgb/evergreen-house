@@ -232,7 +232,7 @@ function EditPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Collections", href: "/collections" },
+            { label: "All Edits", href: "/collections" },
             { label: edit.title },
           ]}
         />

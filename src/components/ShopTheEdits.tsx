@@ -30,7 +30,7 @@ export function ShopTheEdits({ edits }: { edits: EditCardData[] }) {
             href="/collections"
             className="text-xs font-semibold uppercase tracking-[0.16em] text-burgundy transition-colors hover:text-burgundy-deep"
           >
-            All collections
+            All Edits
           </a>
         </div>
         <div className="lone-sm2 lone-lg4 mt-6 grid grid-cols-1 gap-4 [--lone-gap:1.5rem] sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">

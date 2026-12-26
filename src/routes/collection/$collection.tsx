@@ -111,7 +111,7 @@ export const Route = createFileRoute("/collection/$collection")({
 
 function CollectionPage() {
   const { products, label, description, imageUrl, collectionType, relatedCollections, unavailable } = Route.useLoaderData();
-  const breadcrumbItems = [{ label: "Home", href: "/" }, { label: "Collections", href: "/collections" }, { label }];
+  const breadcrumbItems = [{ label: "Home", href: "/" }, { label: "All Edits", href: "/collections" }, { label }];
   const collectionUrl = `${SITE_URL}/collection/${Route.useLoaderData().collection}`;
   const collectionSchema = getCollectionPageSchema({ name: label, display_name: label, description }, collectionUrl);
   /* No default set: a collection with no true copy of its own shows no FAQ
@@ -125,7 +125,7 @@ function CollectionPage() {
     <>
       <a href="/collections" className="inline-flex items-center gap-1.5 text-sm text-taupe transition-colors hover:text-terracotta mb-6">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
-        All Collections
+        All Edits
       </a>
       <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">{label}</h1>
       {description && <p className="mt-4 max-w-2xl text-lg text-warm-gray">{description}</p>}
@@ -196,7 +196,7 @@ function CollectionPage() {
                 </div>
               </>
             ) : (
-              <div className="py-10 text-center"><p className="text-lg text-warm-gray">No products found for this collection yet.</p><a href="/collections" className="mt-4 inline-block text-sm font-medium text-terracotta transition-colors hover:text-terracotta-dark">Browse all collections →</a></div>
+              <div className="py-10 text-center"><p className="text-lg text-warm-gray">No products found for this collection yet.</p><a href="/collections" className="mt-4 inline-block text-sm font-medium text-terracotta transition-colors hover:text-terracotta-dark">Browse all edits →</a></div>
             )}
           </div>
         </section>

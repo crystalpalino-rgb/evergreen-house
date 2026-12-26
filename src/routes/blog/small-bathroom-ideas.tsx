@@ -352,7 +352,7 @@ const CLOSING = `Prices and ratings above were read on Amazon on ${VERIFIED_LABE
 
 const breadcrumbItems = [
   { label: "Home", href: "/" },
-  { label: "Blog", href: "/blog" },
+  { label: "Journal", href: "/blog" },
   { label: BLOG_TITLE },
 ];
 

@@ -10,7 +10,7 @@ import { getAdminSession } from "~/lib/admin-fns";
 export const Route = createFileRoute("/blog/")({
   head: () => {
     const seo = generateStaticMetadata(
-      "Blog",
+      "Journal",
       "Curated home inspiration, styling guides, and editor finds from Evergreen House.",
       "/blog",
     );
@@ -218,7 +218,7 @@ function BlogIndex() {
     <>
       <main>
         <Breadcrumbs
-          items={[{ label: "Home", href: "/" }, { label: "Blog" }]}
+          items={[{ label: "Home", href: "/" }, { label: "Journal" }]}
         />
         {/* Hero */}
         <section className="relative overflow-hidden">
@@ -237,7 +237,7 @@ function BlogIndex() {
                 Curated Inspiration
               </p>
               <h1 className="mt-6 font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
-                The Journal
+                Journal
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-warm-gray sm:text-xl">
                 Curated home inspiration, styling guides, and editor finds.

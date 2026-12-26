@@ -214,7 +214,7 @@ export function JournalArticle({
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Blog", href: "/blog" },
+    { label: "Journal", href: "/blog" },
     { label: config.title },
   ];
 

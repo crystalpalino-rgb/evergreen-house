@@ -345,6 +345,31 @@ cat > .vercel/output/config.json <<'JSON'
       "source": "/room/baby",
       "destination": "/kids-room-makeovers",
       "statusCode": 301
+    },
+    {
+      "source": "/journal/pantry-organization-ideas",
+      "destination": "/blog/pantry-organization-ideas",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/teen-room-ideas",
+      "destination": "/blog/teen-rooms-ideas",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-reset-list-17-finds-for-a-home-that-runs-itself",
+      "destination": "/blog/the-reset-list-17-finds",
+      "statusCode": 301
+    },
+    {
+      "source": "/january-reset",
+      "destination": "/seasonal",
+      "statusCode": 301
+    },
+    {
+      "source": "/reset-list",
+      "destination": "/blog/the-reset-list-17-finds",
+      "statusCode": 301
     }
   ],
   "routes": [

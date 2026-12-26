@@ -98,7 +98,7 @@ const DESTINATIONS: {
 export const Route = createFileRoute("/seasonal")({
   head: () => {
     const seo = generateStaticMetadata(
-      "The January Reset: Seven Lists, One Home",
+      "January Reset: Seven Lists, One Home",
       "Seven January reset pages: the shelves, the kitchen, the corner where you move, the evening you rest, the room to sort, the night the year turns and the 2027 vision board.",
       PAGE_PATH,
       {
@@ -125,13 +125,13 @@ function SeasonalPage() {
           }}
         />
         <Breadcrumbs
-          items={[{ label: "Home", href: "/" }, { label: "The January Reset" }]}
+          items={[{ label: "Home", href: "/" }, { label: "January Reset" }]}
         />
         <div className="bg-cream py-8 sm:py-12">
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <header>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
-                The January Reset
+                January Reset
               </p>
               <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
                 Seven Lists, One Home

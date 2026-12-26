@@ -232,7 +232,7 @@ const CLOSING = `Prices and ratings above were read on Amazon on ${READ_DATE_LAB
 
 const breadcrumbItems = [
   { label: "Home", href: "/" },
-  { label: "Blog", href: "/blog" },
+  { label: "Journal", href: "/blog" },
   { label: H1 },
 ];
 

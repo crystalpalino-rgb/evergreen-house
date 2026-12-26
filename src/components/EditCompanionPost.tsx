@@ -232,7 +232,7 @@ export function EditCompanionPost({ post }: { post: EditPost }) {
   const path = `/blog/${post.slug}`;
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Blog", href: "/blog" },
+    { label: "Journal", href: "/blog" },
     { label: post.title },
   ];
 
