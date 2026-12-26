@@ -277,7 +277,7 @@ function LaundryCard({ item }: { item: ManifestItem & { copy: CopyItem } }) {
             height={1000}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain p-3"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
