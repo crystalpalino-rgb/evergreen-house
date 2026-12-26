@@ -4,6 +4,7 @@ import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { generateStaticMetadata } from "~/lib/seo";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
 import { trackAffiliateClick } from "~/lib/analytics";
+import { getBlogCardNumbers, type BlogCardNumbers } from "~/lib/blog-card-numbers";
 
 /**
  * Blog post: "13 Cozy Fall Decor Finds (No Orange Plastic)"
@@ -273,6 +274,15 @@ const articleSchema = {
   },
 };
 
+/** The card slug, resolved against the products table at render time. */
+function cardSlug(product: BlogProduct): string {
+  return product.productUrl.replace(/^\/product\//, "");
+}
+
+const CARD_SLUGS = SECTIONS.flatMap((section) =>
+  section.products.map(cardSlug),
+);
+
 export const Route = createFileRoute("/blog/cozy-fall-decor-finds")({
   head: () => {
     const seo = generateStaticMetadata(
@@ -291,6 +301,14 @@ export const Route = createFileRoute("/blog/cozy-fall-decor-finds")({
       }
     );
     return { meta: seo.meta, links: seo.links };
+  },
+  loader: async () => {
+    try {
+      return { cardNumbers: await getBlogCardNumbers(CARD_SLUGS) };
+    } catch (error) {
+      console.error("Blog card numbers loader error:", error);
+      return { cardNumbers: {} as Record<string, BlogCardNumbers> };
+    }
   },
   component: BlogPost,
 });
@@ -341,11 +359,16 @@ function RatingStars({ rating }: { rating: number }) {
 function ProductEntry({
   product,
   index,
+  numbers,
 }: {
   product: BlogProduct;
   index: number;
+  numbers?: BlogCardNumbers;
 }) {
-  const priceLabel = formatPrice(product.price);
+  const rating = numbers?.rating ?? product.rating;
+  const price = numbers?.price ?? product.price;
+  const verifiedOn = numbers?.priceCheckedAt ?? product.verifiedOn;
+  const priceLabel = formatPrice(price);
   const pinDescription = `${product.name}, a beautiful find for your home at just ${priceLabel}. Shop the look!`;
 
   return (
@@ -379,10 +402,10 @@ function ProductEntry({
             </a>
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <RatingStars rating={product.rating} />
-            {product.verifiedOn ? (
+            <RatingStars rating={rating} />
+            {verifiedOn ? (
               <span className="text-xs text-taupe">
-                Verified {formatVerified(product.verifiedOn)}
+                Verified {formatVerified(verifiedOn)}
               </span>
             ) : null}
             <span className="text-sm font-semibold text-terracotta">
@@ -401,7 +424,7 @@ function ProductEntry({
               trackAffiliateClick({
                 productId: product.id,
                 name: product.name,
-                price: product.price,
+                price,
                 context: `blog:${BLOG_SLUG}`,
                 destinationUrl: product.amazonUrl,
                 eventId: `amz-click-${BLOG_SLUG}-${product.id}`,
@@ -432,6 +455,7 @@ function ProductEntry({
 }
 
 function BlogPost() {
+  const { cardNumbers } = Route.useLoaderData();
   let counter = 0;
 
   return (
@@ -486,6 +510,7 @@ function BlogPost() {
                       key={product.id}
                       product={product}
                       index={counter}
+                      numbers={cardNumbers[cardSlug(product)]}
                     />
                   );
                 })}
