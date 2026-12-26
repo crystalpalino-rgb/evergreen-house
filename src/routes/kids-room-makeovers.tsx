@@ -115,6 +115,9 @@ const copy: StockingCardCopy = {
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
+  /* Audit C1 batch 4: the small bathroom post grid template (max-w-5xl
+     column, two-across product cards with the odd last card wide, chip row). */
+  postGrid: true,
   eyebrow: "Two Rooms, One Budget",
   breadcrumbParent: null,
   verifiedDate: "2026-12-07",
