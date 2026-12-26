@@ -211,6 +211,9 @@ function repeatsEarlier(sentence: string, earlier: string[]): boolean {
   return false;
 }
 
+/** A category section needs at least this many products to show, and its chip with it. */
+const MIN_SECTION_PRODUCTS = 3;
+
 export const Route = createFileRoute("/room/$room")({
   /* Shop All is the landing view (owner decision 176, 2026-12-25): no param
      opens the room's full set in one grid. A category chip narrows that grid
@@ -345,9 +348,12 @@ function RoomPage() {
           if (!grouped.has(id)) grouped.set(id, []);
           grouped.get(id)!.push(product);
         }
+        /* A category section with fewer than three products is hidden and its
+           chip drops with it, so the chips always match the sections (audit
+           package 2, item 6). The products themselves stay in Shop All. */
         return [...bucketScheme.buckets, bucketScheme.fallback]
           .map((bucket) => ({ bucket, items: grouped.get(bucket.id) || [] }))
-          .filter((section) => section.items.length > 0);
+          .filter((section) => section.items.length >= MIN_SECTION_PRODUCTS);
       })()
     : null;
   /* The active category, when a chip has narrowed the grid. An unknown bucket

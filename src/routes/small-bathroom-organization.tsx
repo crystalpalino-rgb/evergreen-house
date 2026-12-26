@@ -296,7 +296,7 @@ function OrganizerCard({
             height={1000}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-contain p-3"
+            className="h-full w-full object-cover"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">

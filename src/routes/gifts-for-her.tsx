@@ -180,7 +180,7 @@ function GiftCard({ item }: { item: CardItem }) {
           height={1000}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-contain p-3"
+          className="h-full w-full object-cover"
         />
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
