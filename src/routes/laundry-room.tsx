@@ -5,6 +5,7 @@ import { Header } from "~/components/Header";
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { EmailSignup } from "~/components/EmailSignup";
+import { JournalChips } from "~/components/JournalChips";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
 import { SITE_URL } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
@@ -253,7 +254,14 @@ function RatingStars({ rating }: { rating: number }) {
   );
 }
 
-function LaundryCard({ item }: { item: ManifestItem & { copy: CopyItem } }) {
+function LaundryCard({
+  item,
+  wide = false,
+}: {
+  item: ManifestItem & { copy: CopyItem };
+  /** The odd card in the grid: it takes the full row, photo beside the text. */
+  wide?: boolean;
+}) {
   /* Every card links to its own piece's page on this site, so a laundry room pin
      can be product-tagged and the shopper lands on our page. The path is read
      from the same manifest record the card prints, so a card can never point at
@@ -262,13 +270,21 @@ function LaundryCard({ item }: { item: ManifestItem & { copy: CopyItem } }) {
   return (
     <div
       id={`find-${item.asin}`}
-      className="mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+        wide ? "sm:col-span-2 sm:flex-row" : ""
+      }`}
     >
       {/* The product photo, same treatment as every other list page: square
           frame on soft white, the listing image contained inside it, lazily
           loaded. The photo is not a second outbound link: the one affiliate
           anchor is on the product page. */}
-      <div className="aspect-square w-full shrink-0 bg-soft-white">
+      <div
+        className={`shrink-0 bg-soft-white ${
+          wide
+            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
+            : "aspect-square w-full"
+        }`}
+      >
         {item.image_url ? (
           <img
             src={item.image_url}
@@ -352,7 +368,7 @@ function LaundryRoomPage() {
       <main>
         <Breadcrumbs items={breadcrumbItems} />
         <div className="bg-cream py-6 sm:py-8">
-          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <header>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 {copy.eyebrow}
@@ -389,10 +405,10 @@ function LaundryRoomPage() {
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {copy.grid_heading}
               </h2>
-              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
+              <p className="mt-3 text-lg leading-relaxed text-warm-gray">
                 {`${PIECE_COUNT} pieces, ${PIECE_TOTAL_LABEL} together, every figure read live on Amazon on ${VERIFIED_LABEL}.`}
               </p>
-              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-warm-gray">
+              <p className="mt-3 text-lg leading-relaxed text-warm-gray">
                 {copy.grid_line}
               </p>
               {/* The shortfall, stated plainly, only while the page ships short
@@ -400,14 +416,31 @@ function LaundryRoomPage() {
                   is stated plainly). The line lives in page-copy.json, so
                   restoring the parked piece removes it with the same revert. */}
               {copy.shortfall_line ? (
-                <p className="mt-3 max-w-2xl text-base leading-relaxed text-taupe">
+                <p className="mt-3 text-base leading-relaxed text-taupe">
                   {copy.shortfall_line}
                 </p>
               ) : null}
-              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {CARDS.map((item) => (
-                  <LaundryCard key={item.asin} item={item} />
-                ))}
+              <div id="the-finds" className="mt-6 scroll-mt-24">
+                <JournalChips
+                  ariaLabel="The Laundry Room sections"
+                  chips={[
+                    {
+                      label: "Shop All",
+                      href: "#the-finds",
+                      count: PIECE_COUNT,
+                      current: true,
+                    },
+                  ]}
+                />
+                <div className="grid gap-6 sm:grid-cols-2">
+                  {CARDS.map((item, i) => (
+                    <LaundryCard
+                      key={item.asin}
+                      item={item}
+                      wide={CARDS.length % 2 === 1 && i === CARDS.length - 1}
+                    />
+                  ))}
+                </div>
               </div>
             </section>
 

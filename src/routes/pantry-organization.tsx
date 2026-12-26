@@ -99,9 +99,10 @@ const verifiedDateLabel =
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
-  /* Owner, 2026-12-24: the editorial January pages read at the room pages'
-     max-w-7xl, with the gaps between sections trimmed. */
-  wideColumn: true,
+  /* Audit C1 batch 3: the small bathroom post grid template (max-w-5xl
+     column, two-across product cards, chip row). /closet-organization keeps
+     its wideColumn layout. */
+  postGrid: true,
   eyebrow: "The January Reset",
   breadcrumbParent: {
     label: "The Reset List",

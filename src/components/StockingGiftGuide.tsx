@@ -1,6 +1,7 @@
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { DeepSections } from "~/components/DeepSections";
+import { JournalChips } from "~/components/JournalChips";
 import { EmailSignup } from "~/components/EmailSignup";
 import { PrintableDownload } from "~/components/PrintableDownload";
 import { StorefrontListCard } from "~/components/StorefrontListCard";
@@ -149,6 +150,13 @@ export type StockingGuide = {
    * does not pass it keeps the max-w-5xl column it shipped with.
    */
   wideColumn?: boolean;
+  /**
+   * The small bathroom post grid template (audit C1): the max-w-5xl column,
+   * two-across product cards with the odd last card wide, and a JournalChips
+   * chip row over the one grid. Only /pantry-organization passes it; every
+   * page that does not keeps the template it shipped with.
+   */
+  postGrid?: boolean;
   /** Small caps line above the h1. Defaults to "Gift Guide". */
   eyebrow?: string;
   /** The crumb above this page. Defaults to the Stocking Stuffers hub; pass null for none. */
@@ -309,6 +317,7 @@ function GiftCard({
   cardNote,
   headingLevel = 2,
   guide,
+  wide = false,
 }: {
   item: ManifestItem;
   note: string | undefined;
@@ -317,6 +326,8 @@ function GiftCard({
   /** 2 in a single grid under the h1, 3 inside an anchored section. */
   headingLevel?: 2 | 3;
   guide: StockingGuide;
+  /** The odd card in the grid: it takes the full row, photo beside the text. */
+  wide?: boolean;
 }) {
   const CardTitle = headingLevel === 2 ? "h2" : "h3";
   /**
@@ -330,14 +341,22 @@ function GiftCard({
   return (
     <div
       id={`gift-${item.asin}`}
-      className="mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 lg:max-w-[320px]"
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
+        wide ? "sm:col-span-2 sm:flex-row" : "mx-auto w-full lg:max-w-[320px]"
+      }`}
     >
       {/* The product photo, same treatment as the edit cards
           (src/components/EditProductCard.tsx): square frame on soft white, the
           listing image contained inside it, sized for the layout and lazily
           loaded. The photo is not a second outbound link: "Shop on Amazon"
           stays the card's only affiliate anchor. */}
-      <div className="aspect-square w-full shrink-0 bg-soft-white">
+      <div
+        className={`shrink-0 bg-soft-white ${
+          wide
+            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
+            : "aspect-square w-full"
+        }`}
+      >
         {item.image_url ? (
           <img
             src={item.image_url}
@@ -633,8 +652,11 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
      /teen-rooms and /kids-room-makeovers) get the wider 1600px cap the room
      page carries, a capped h1 and an intro trimmed to its first three
      sentences, with the rest printed below the grid. */
-  const wide = guide.wideColumn === true;
-  const editorial = !wide && !guide.heroJpg;
+  /* Audit C1: the small bathroom post grid template. A page that passes
+     postGrid reads at max-w-5xl, whatever wideColumn would have given it. */
+  const postGrid = guide.postGrid === true;
+  const wide = guide.wideColumn === true && !postGrid;
+  const editorial = !wide && !postGrid && !guide.heroJpg;
   const columnClass = wide
     ? "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8"
     : editorial
@@ -783,16 +805,43 @@ export function StockingGiftGuide({ guide }: { guide: StockingGuide }) {
             ))
           ) : (
             <section className={blockClass}>
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {cards.map((item) => (
-                  <GiftCard
-                    key={item.asin}
-                    item={item}
-                    note={copy.cards[item.asin]}
-                    guide={guide}
+              {postGrid ? (
+                <div id="the-finds" className="scroll-mt-24">
+                  <JournalChips
+                    ariaLabel={`${copy.h1.split(":")[0]} sections`}
+                    chips={[
+                      {
+                        label: "Shop All",
+                        href: "#the-finds",
+                        count: cards.length,
+                        current: true,
+                      },
+                    ]}
                   />
-                ))}
-              </div>
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    {cards.map((item, i) => (
+                      <GiftCard
+                        key={item.asin}
+                        item={item}
+                        note={copy.cards[item.asin]}
+                        guide={guide}
+                        wide={cards.length % 2 === 1 && i === cards.length - 1}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {cards.map((item) => (
+                    <GiftCard
+                      key={item.asin}
+                      item={item}
+                      note={copy.cards[item.asin]}
+                      guide={guide}
+                    />
+                  ))}
+                </div>
+              )}
             </section>
           )}
 
