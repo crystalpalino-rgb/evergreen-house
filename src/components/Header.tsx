@@ -50,7 +50,10 @@ const ROOM_ITEMS: ShopSubItem[] = ROOM_MENU_ITEMS;
    href here returned 200 on the live site on 2026-12-26. Spring and Summer
    collections stay hidden until their season (owner ruling 2026-12-09); By
    Lifestyle stays retired (owner decision 2026-12-10). Labels are the site's
-   own card titles. */
+   own card titles. The five Christmas edits, the Christmas & Holiday
+   collection link, Secret Santa Gifts and the four Stocking Stuffers lists
+   came off this menu (owner call 2026-12-26); those pages stay live and are
+   still listed on /collections. */
 const EDITS_GROUP: ShopEditsGroup = {
   heading: "Edits",
   links: [
@@ -69,33 +72,12 @@ const EDITS_GROUP: ShopEditsGroup = {
       label: "The Spring Garden Edit",
       href: "/collections/spring-garden-edit",
     },
-    {
-      label: "The Heritage Christmas Edit",
-      href: "/collections/heritage-christmas-edit",
-    },
-    {
-      label: "The Cozy Christmas Bedroom Edit",
-      href: "/collections/cozy-christmas-bedroom-edit",
-    },
-    {
-      label: "The Holiday Hosting Edit",
-      href: "/collections/holiday-hosting-edit",
-    },
-    {
-      label: "The Luxe Christmas Tree Edit",
-      href: "/collections/luxe-christmas-tree-edit",
-    },
-    {
-      label: "The Vintage Christmas Edit",
-      href: "/collections/vintage-christmas-edit",
-    },
   ],
 };
 
 const COLLECTIONS_GROUP: ShopEditsGroup = {
   heading: "Collections",
   links: [
-    { label: "Christmas & Holiday", href: "/collection/holiday" },
     { label: "Autumn Warmth", href: "/collection/fall" },
     { label: "Spring Refresh", href: "/collection/spring" },
   ],
@@ -128,11 +110,6 @@ const GIFTS_GROUP: ShopEditsGroup = {
     { label: "Galentine's Day Gifts", href: "/galentines-day-gifts" },
     { label: "Valentine Decor", href: "/valentine-decor" },
     { label: "Self-Care Gifts for Her", href: "/self-care-gifts" },
-    { label: "Secret Santa Gifts", href: "/secret-santa" },
-    { label: "Stocking Stuffers", href: "/stocking-stuffers" },
-    { label: "Stocking Stuffers for Men", href: "/stocking-men" },
-    { label: "Stocking Stuffers for Teen Boys", href: "/stocking-teen-boys" },
-    { label: "Stocking Stuffers for Teen Girls", href: "/stocking-teen-girls" },
   ],
 };
 
