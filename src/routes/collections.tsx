@@ -348,33 +348,18 @@ function CollectionsPage() {
           ]}
         />
         {/* Header. This page has no hero photo, so it gets the compact text
-            band rather than a tall empty cream panel. */}
+            band rather than a tall empty cream panel. Audit C3: the band's
+            "Back to Home" link came off (the breadcrumb right above already
+            carries Home, and the link left a gap under it), and the intro now
+            sits on the standard max-w-5xl column instead of the old max-w-2xl
+            strip. The band keeps the max-w-7xl edge so the heading lines up
+            with the grids below. */}
         <section className="border-b border-beige/20 bg-cream/40">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-            <a
-              href="/"
-              className="inline-flex items-center gap-1.5 text-sm text-taupe transition-colors hover:text-terracotta mb-6"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="19" y1="12" x2="5" y2="12" />
-                <polyline points="12 19 5 12 12 5" />
-              </svg>
-              Back to Home
-            </a>
             <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
               Collections
             </h1>
-            <p className="mt-4 text-lg text-warm-gray max-w-2xl">
+            <p className="mt-4 max-w-5xl text-lg leading-relaxed text-warm-gray">
               Thoughtfully curated collections for every room and season.
               Each piece is editor-approved - chosen for quality, longevity, and
               the way it makes a space feel.
