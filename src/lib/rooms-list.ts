@@ -70,7 +70,7 @@ export const CANONICAL_ROOMS: readonly RoomEntry[] = [
     label: "Teen Rooms",
     href: "/teen-rooms",
     description:
-      "Two rooms, two points of view: eight pieces for a teen boy's room and eight for a teen girl's",
+      "Two rooms, two points of view: eight pieces for a teen boy's room and thirty eight for a teen girl's",
     image: "/images/room-card-teen-rooms-2026-12-25.jpg",
   },
   {

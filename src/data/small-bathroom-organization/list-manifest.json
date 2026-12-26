@@ -4,8 +4,8 @@
   "list_url_tag": "crystalpalino-20",
   "list_status": "live on her storefront, eight items read in the list's own order on 2026-12-05",
   "list_item_count": 8,
-  "page_item_count": 12,
-  "page_total_usd": 284.88,
+  "page_item_count": 11,
+  "page_total_usd": 268.89,
   "verified": "2026-12-24",
   "source": "live Amazon product pages and the live list page, plain urllib, desktop user agent, no browser, read on 2026-12-05; 1 further piece added on 2026-12-23 from curation/wiring-batch-2026-12-23 (Veken Adhesive Shower Caddy, 6-Piece Set, Silver), read live that day; 2 further pieces added on 2026-12-24 from curation/wiring-batch-2026-12-24b (EUDELE Adhesive Shower Caddy, 5 Pack, Black; KES 24-Inch Self Adhesive Towel Bar, Brushed), read live that day; 1 further piece added on 2026-12-24 from curation/wiring-batch-2026-12-24d (mDesign Modern Square Bathroom Vanity Countertop Organizer), read live that day",
   "affiliate_tag_on_product_links": "crystalcost09-20",
@@ -20,14 +20,14 @@
   },
   "summary": {
     "verified": 13,
-    "meets_star_and_buy_box_gates": 12,
-    "usable_on_page": 12,
+    "meets_star_and_buy_box_gates": 11,
+    "usable_on_page": 11,
     "no_rating_on_listing": 0,
     "below_4_3_stars": 1,
     "no_buy_box": 0,
     "under_100_reviews": 0,
     "flagged": 2,
-    "shortfall_note": "the page ships at 12. One piece on her list fails the star bar and stays off."
+    "shortfall_note": "the page ships at 11. One piece on her list fails the star bar and stays off, and the mDesign countertop organizer was held off the page on 2026-12-26 (owner call, audit B9) so the page reads Eleven Pieces and $268.89."
   },
   "drops": [
     {
@@ -362,7 +362,8 @@
       "room_fit": "bathroom, countertop, no drilling",
       "gate_status": "pass",
       "flags": [],
-      "appears_on_page": true,
+      "appears_on_page": false,
+      "owner_note": "Held off the page on 2026-12-26 (owner call, audit B9): the row stays in the manifest, and the page ships at Eleven Pieces and $268.89.",
       "image_url": "https://m.media-amazon.com/images/I/51ozpnjL3eL._AC_UF894,1000_QL80_.jpg",
       "image_alt": "mDesign Modern Square Bathroom Vanity Countertop Organizer, from our Small Bathroom Organization list at Evergreen House"
     }

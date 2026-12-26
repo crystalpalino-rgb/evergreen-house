@@ -98,8 +98,8 @@ const DESTINATIONS: {
 export const Route = createFileRoute("/seasonal")({
   head: () => {
     const seo = generateStaticMetadata(
-      "The January Reset: Four Lists, One Home",
-      "Four January reset lists: the shelves, the kitchen, the corner where you move, the evening you rest, plus the room to sort, the night the year turns and the 2027 vision board.",
+      "The January Reset: Seven Lists, One Home",
+      "Seven January reset pages: the shelves, the kitchen, the corner where you move, the evening you rest, the room to sort, the night the year turns and the 2027 vision board.",
       PAGE_PATH,
       {
         image: HERO_JPG,
@@ -134,7 +134,7 @@ function SeasonalPage() {
                 The January Reset
               </p>
               <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
-                Four Lists, One Home
+                Seven Lists, One Home
               </h1>
               <picture>
                 <source srcSet={HERO_WEBP} type="image/webp" />
