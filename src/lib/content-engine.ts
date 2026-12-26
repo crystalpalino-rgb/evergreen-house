@@ -138,8 +138,15 @@ export function generateSEODescription(product: Product): string {
   return desc.slice(0, 160);
 }
 
+/** Seasonal rooms are collections, not rooms: alt text must never say "styled in a holiday". */
+const SEASONAL_ROOMS = new Set(["holiday", "thanksgiving", "christmas", "fall", "spring", "summer"]);
+
 /** Generate image alt text */
 export function generateImageAlt(product: Product): string {
+  // A seasonal room describes a campaign, not the product (owner audit Phase 7, 2026-12-26).
+  if (SEASONAL_ROOMS.has(product.room)) {
+    return product.display_title || product.name;
+  }
   const room = readableRoom(product.room);
   const style = primaryStyle(product);
   const pt = fmtType(product.product_type);

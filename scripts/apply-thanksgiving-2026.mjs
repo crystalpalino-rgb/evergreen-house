@@ -428,7 +428,8 @@ function buildInsert(entries) {
       note || null,
       slugPlan.get(item.asin),
       displayTitle,
-      `${displayTitle} from the Thanksgiving 2026 collection at Evergreen House`,
+      // alt text describes the product, never a campaign (owner audit Phase 7, 2026-12-26)
+      displayTitle,
       displayTitle,
       hook,
       9,
