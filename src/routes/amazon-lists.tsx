@@ -69,7 +69,7 @@ function AmazonListsPage() {
 
         <section className="border-b border-beige/30 bg-cream-dark/40">
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-            <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl">
+            <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-[42px]">
               My Amazon Lists
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-warm-gray">

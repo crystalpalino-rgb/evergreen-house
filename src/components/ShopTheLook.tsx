@@ -44,7 +44,7 @@ export function ShopTheLook({
   return (
     <section className="bg-soft-white">
       <div className="relative isolate">
-        <div className="relative h-[420px] w-full sm:h-[435px]">
+        <div className="relative h-[180px] w-full sm:h-[200px]">
           <picture>
             <source
               media="(max-width: 639px)"
@@ -76,12 +76,12 @@ export function ShopTheLook({
         </div>
         {/* Copy: in the quiet left band over the art from sm up, below the art on
             phones. */}
-        <div className="mx-auto flex max-w-7xl flex-col justify-center px-4 py-7 sm:absolute sm:inset-0 sm:px-6 sm:py-10 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col justify-center px-4 py-6 sm:absolute sm:inset-0 sm:px-6 sm:py-6 lg:px-8">
           <div className="max-w-[34rem]">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-burgundy">
               {eyebrow}
             </p>
-            <h2 className="mt-2.5 max-w-[26rem] font-serif text-3xl font-semibold leading-[1.1] text-midnight sm:mt-3 sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 max-w-[26rem] font-serif text-2xl font-semibold leading-[1.1] text-midnight sm:mt-2 sm:text-3xl">
               {title}
             </h2>
             <p className="mt-3 max-w-[32rem] text-sm leading-relaxed text-midnight/80 sm:text-base">

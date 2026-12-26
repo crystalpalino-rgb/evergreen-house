@@ -118,12 +118,12 @@ function SeasonalPage() {
           items={[{ label: "Home", href: "/" }, { label: "The January Reset" }]}
         />
         <div className="bg-cream py-8 sm:py-12">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <header>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 The January Reset
               </p>
-              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
                 Four Lists, One Home
               </h1>
               <picture>
@@ -135,7 +135,7 @@ function SeasonalPage() {
                   height={533}
                   loading="eager"
                   decoding="async"
-                  className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                  className="mt-8 h-[250px] w-full rounded-2xl object-cover"
                 />
               </picture>
               <p className="mt-7 text-lg leading-relaxed text-warm-gray">
@@ -151,7 +151,7 @@ function SeasonalPage() {
         <ChecklistSignup />
 
         <div className="bg-cream py-8 sm:py-12">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <section>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {DESTINATIONS.map((destination) => (
@@ -200,7 +200,7 @@ function SeasonalPage() {
         </section>
 
         <section className="border-y border-beige/20 bg-cream-dark/60 py-8 sm:py-10">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
               {seasonalEditorial.what_to_look_for.heading}
             </h2>

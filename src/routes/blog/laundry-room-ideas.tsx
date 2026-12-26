@@ -387,6 +387,25 @@ function FindCard({ find, index }: { find: ManifestItem; index: number }) {
       id={`find-${find.asin}`}
       className="flex h-full flex-col rounded-2xl border border-beige/20 bg-white p-5 shadow-sm ring-1 ring-beige/10 sm:p-6"
     >
+      <div className="mb-4 aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-soft-white">
+        {find.image_url ? (
+          <img
+            src={find.image_url}
+            alt={find.title}
+            width={1000}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain p-3"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center">
+            <span aria-hidden="true" className="font-serif text-4xl italic text-warm-gray">
+              {find.title.charAt(0)}
+            </span>
+          </div>
+        )}
+      </div>
       <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
         {`${index}. ${find.title}`}
       </h3>
@@ -444,12 +463,12 @@ function LaundryRoomPost() {
     <main>
       <Breadcrumbs items={breadcrumbItems} />
       <article className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               The Journal
             </p>
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
               {BLOG_TITLE}
             </h1>
             <p className="mt-5 text-xs font-medium uppercase tracking-wide text-taupe">

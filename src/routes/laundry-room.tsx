@@ -352,12 +352,12 @@ function LaundryRoomPage() {
       <main>
         <Breadcrumbs items={breadcrumbItems} />
         <div className="bg-cream py-6 sm:py-8">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <header>
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 {copy.eyebrow}
               </p>
-              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-5xl">
+              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
                 {copy.page_title}
               </h1>
               {/* Her photograph, as delivered: 1672x941, WebP first with a JPEG
@@ -371,7 +371,7 @@ function LaundryRoomPage() {
                   height={HERO_HEIGHT}
                   loading="eager"
                   decoding="async"
-                  className="mt-6 w-full rounded-2xl object-cover"
+                  className="mt-6 h-[250px] w-full rounded-2xl object-cover"
                 />
               </picture>
               {copy.intro.map((paragraph) => (

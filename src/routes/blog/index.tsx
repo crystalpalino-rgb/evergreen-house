@@ -231,12 +231,12 @@ function BlogIndex() {
             }}
           />
           <div className="absolute inset-0 bg-white/50" />
-          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
+          <div className="relative mx-auto flex min-h-[250px] max-w-[1600px] items-center px-4 sm:px-6">
             <div className="mx-auto max-w-3xl text-center">
               <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
                 Curated Inspiration
               </p>
-              <h1 className="mt-6 font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
                 The Journal
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-warm-gray sm:text-xl">
@@ -248,7 +248,7 @@ function BlogIndex() {
         {/* Posts. Everything is here for a crawler; the first screen renders
             and Show more reveals the rest in place. */}
         <section className="bg-cream py-8 sm:py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             {cards.length === 0 ? (
               <div className="rounded-2xl border border-beige/30 bg-white px-8 py-10 text-center shadow-sm">
                 <p className="text-lg text-warm-gray">No posts yet.</p>
