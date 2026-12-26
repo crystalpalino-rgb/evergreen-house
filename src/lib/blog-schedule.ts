@@ -44,6 +44,26 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     topics: ["january-reset", "organization"],
   },
   {
+    publishDate: "2026-12-30",
+    title: "The Bedroom Reset: A Calmer Room Before the New Year",
+    description:
+      "A bedroom reset before the new year: ten pieces read live on December 26, 2026, $430.60 together, from $9.99 to $116.99, all rated 4.4 or better.",
+    href: "/blog/bedroom-reset",
+    dateLabel: "December 30, 2026",
+    image: "/images/bedroom-hero-2026-12.jpg",
+    topics: ["bedroom"],
+  },
+  {
+    publishDate: "2027-01-01",
+    title: "Reset the Entryway in 30 Minutes: Hooks, Trays, and a Place for Everything",
+    description:
+      "A 30 minute entryway reset for the new year: ten pieces read live on December 26, 2026, $506.90 together, from $9.99 to $155.00, all rated 4.4 or better.",
+    href: "/blog/entryway-reset",
+    dateLabel: "January 1, 2027",
+    image: "/images/edit-entryway-edit-hero-hallway.jpg",
+    topics: ["entryway"],
+  },
+  {
     publishDate: "2026-12-29",
     title: "The Dining Room We Actually Eat In",
     description:
