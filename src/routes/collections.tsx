@@ -45,6 +45,22 @@ const ESSENTIALS_SLUGS: readonly string[] = ["home-essentials"];
    published and reachable at their own URLs either way. */
 const MIN_SEASON_PRODUCTS = 8;
 
+/* The six Christmas cards this index leaves off for the season (owner call
+   2026-12-26): the five Christmas edits and the Christmas & Holiday tile in By
+   Season, the same six the SHOP THE EDITS menu dropped in PR #329. Index-only:
+   this list lives here and nowhere else, so the pages stay published at their
+   own URLs with no redirect, their cards stay on the homepage and in the
+   related strip, and nothing is deleted. They return to this index next fall:
+   delete a slug from these two lists and its card is back. */
+const INDEX_HIDDEN_EDIT_SLUGS: readonly string[] = [
+  "heritage-christmas-edit",
+  "cozy-christmas-bedroom-edit",
+  "holiday-hosting-edit",
+  "luxe-christmas-tree-edit",
+  "vintage-christmas-edit",
+];
+const INDEX_HIDDEN_SEASON_SLUGS: readonly string[] = ["holiday"];
+
 type CollectionWithCount = Collection & { productCount: number };
 
 export const Route = createFileRoute("/collections")({
@@ -58,7 +74,9 @@ export const Route = createFileRoute("/collections")({
          here and only here. The edit page stays published and returns 200, and
          the homepage row and the related strip keep it: this is a listing-level
          hide, never a retire. */
-      edits = hideListedEdits(await getEditSummaries());
+      edits = hideListedEdits(await getEditSummaries()).filter(
+        (edit) => !INDEX_HIDDEN_EDIT_SLUGS.includes(edit.slug)
+      );
     } catch (err) {
       console.error("Edits loader error:", err);
     }
@@ -80,7 +98,10 @@ export const Route = createFileRoute("/collections")({
       const retired = new Set(RETIRED_COLLECTION_SLUGS);
       const live = withCounts.filter(
         (c) =>
-          c.type !== "style" && c.productCount > 0 && !retired.has(c.slug)
+          c.type !== "style" &&
+          c.productCount > 0 &&
+          !retired.has(c.slug) &&
+          !INDEX_HIDDEN_SEASON_SLUGS.includes(c.slug)
       );
 
       // Group for the page

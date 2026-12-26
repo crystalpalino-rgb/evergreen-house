@@ -18,7 +18,8 @@ interface ShopEditsGroup {
    and was only reachable from the footer and the homepage, and About moves out
    of the SHOP THE EDITS dropdown into the nav proper. January Reset took the
    HOLIDAY slot when the Christmas surfaces came off the homepage (owner call
-   2026-12-25; /collection/holiday stays live and listed on /collections).
+   2026-12-25; /collection/holiday stays live, and came off the /collections
+   index on 2026-12-26, back next fall).
    Apparel is its own top level item since 2026-12-26, after BY ROOM and before
    JOURNAL, with its buckets in its own dropdown. */
 const NAV_ITEMS = [
@@ -52,8 +53,9 @@ const ROOM_ITEMS: ShopSubItem[] = ROOM_MENU_ITEMS;
    Lifestyle stays retired (owner decision 2026-12-10). Labels are the site's
    own card titles. The five Christmas edits, the Christmas & Holiday
    collection link, Secret Santa Gifts and the four Stocking Stuffers lists
-   came off this menu (owner call 2026-12-26); those pages stay live and are
-   still listed on /collections. */
+   came off this menu (owner call 2026-12-26); those pages stay live. The five
+   Christmas edits and the Christmas & Holiday tile also came off the
+   /collections index the same day, and come back there next fall. */
 const EDITS_GROUP: ShopEditsGroup = {
   heading: "Edits",
   links: [
