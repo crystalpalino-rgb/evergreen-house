@@ -373,7 +373,7 @@ function RatingStars({ rating }: { rating: number }) {
   );
 }
 
-function FindCard({ find }: { find: ResetFind }) {
+function FindCard({ find, index }: { find: ResetFind; index?: number }) {
   const amazonUrl = `https://www.amazon.com/dp/${find.asin}?tag=crystalcost09-20`;
   const priceLabel = formatPrice(find.price);
 
@@ -394,6 +394,11 @@ function FindCard({ find }: { find: ResetFind }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
+      {index != null && (
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-taupe">
+          {String(index).padStart(2, "0")}
+        </p>
+      )}
       <h3 className="font-serif text-lg font-semibold leading-snug text-warm-dark line-clamp-2">
         {find.title}
       </h3>
@@ -504,10 +509,10 @@ function BlogPost() {
 
           {/* The board the Kitchen Reset pin promises, ahead of the sections. */}
           <div className="mt-10">
-            <FindCard find={LEAD_FIND} />
+            <FindCard find={LEAD_FIND} index={1} />
           </div>
 
-          {SECTIONS.map((section) => (
+          {SECTIONS.map((section, sectionIndex) => (
             <section key={section.heading} className="mt-12">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {section.heading}
@@ -518,8 +523,12 @@ function BlogPost() {
                 </p>
               )}
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {section.finds.map((find) => (
-                  <FindCard key={find.asin} find={find} />
+                {section.finds.map((find, i) => (
+                  <FindCard
+                    key={find.asin}
+                    find={find}
+                    index={2 + SECTIONS.slice(0, sectionIndex).reduce((n, s) => n + s.finds.length, 0) + i}
+                  />
                 ))}
               </div>
             </section>

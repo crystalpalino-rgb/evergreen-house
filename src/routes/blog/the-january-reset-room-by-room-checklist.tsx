@@ -413,14 +413,18 @@ function JanuaryResetPost() {
             />
           </div>
 
-          {CARD_GROUPS.map((group) => (
+          {CARD_GROUPS.map((group, groupIndex) => (
             <section key={group.heading} className="mt-12">
               <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
                 {group.heading}
               </h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {group.cards.map((card, i) => (
-                  <FindCard key={card.asin} card={card} index={i + 1} />
+                  <FindCard
+                    key={card.asin}
+                    card={card}
+                    index={CARD_GROUPS.slice(0, groupIndex).reduce((n, g) => n + g.cards.length, 0) + i + 1}
+                  />
                 ))}
               </div>
             </section>
