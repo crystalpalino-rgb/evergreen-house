@@ -156,7 +156,7 @@ function Home() {
             with no strip set renders none. */}
         {season.announcement && (
           <div className="w-full border-b border-soft-white/10 bg-midnight">
-            <p className="mx-auto max-w-7xl px-4 py-2.5 text-center text-xs leading-relaxed text-soft-white/80 sm:px-6 sm:text-sm">
+            <p className="mx-auto max-w-[1600px] px-4 py-2.5 text-center text-xs leading-relaxed text-soft-white/80 sm:px-6 sm:text-sm lg:px-8">
               {season.announcement.text}{" "}
               <a
                 href={season.announcement.href}
@@ -182,14 +182,16 @@ function Home() {
         />
         {/* One Amazon Associates disclosure for the whole page, under the last
             product grid (owner Room Card Standard). The cards carry none. */}
-        <div className="bg-soft-white pb-8">
-          <AmazonDisclosure
-            dates={(
-              [...shopTheLook, ...currentEdit] as Array<{
-                price_checked_at?: string | Date | null;
-              }>
-            ).map((p) => p.price_checked_at)}
-          />
+        <div className="bg-soft-white pb-4 sm:pb-6">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+            <AmazonDisclosure
+              dates={(
+                [...shopTheLook, ...currentEdit] as Array<{
+                  price_checked_at?: string | Date | null;
+                }>
+              ).map((p) => p.price_checked_at)}
+            />
+          </div>
         </div>
         <BrowseByRoom />
         <FromTheJournal />

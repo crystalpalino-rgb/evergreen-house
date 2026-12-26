@@ -201,7 +201,7 @@ export function Hero({
           full screen of artwork: 58vh, with a 360px floor (short viewports) and a
           520px ceiling (very tall ones). From sm up the band goes back to its
           content driven height, unchanged. */}
-      <div className="relative mx-auto flex min-h-[250px] w-full max-w-7xl flex-col justify-center px-4 pb-6 pt-6 sm:min-h-[280px] sm:px-6 sm:pb-8 sm:pt-8 lg:min-h-[300px] lg:px-8 lg:pb-10 lg:pt-10">
+      <div className="relative mx-auto flex min-h-[250px] w-full max-w-[1600px] flex-col justify-center px-4 pb-6 pt-6 sm:min-h-[280px] sm:px-6 sm:pb-8 sm:pt-8 lg:min-h-[300px] lg:px-8 lg:pb-10 lg:pt-10">
         {/* The headline block lives in the left third and stays top anchored:
             the upper two thirds are the calm zone of all three crops. */}
         <div className="w-full max-w-[24rem] sm:max-w-[25rem] lg:max-w-[28rem]">

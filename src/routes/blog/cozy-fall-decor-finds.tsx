@@ -361,7 +361,7 @@ function ProductEntry({
           <img
             src={product.imageUrl}
             alt={`${product.name} - Evergreen House`}
-            className="aspect-square w-full rounded-xl object-contain p-2"
+            className="aspect-square w-full rounded-xl object-cover"
             loading="lazy"
             decoding="async"
             data-pin-description={pinDescription}

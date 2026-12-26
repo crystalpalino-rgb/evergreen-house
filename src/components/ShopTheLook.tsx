@@ -76,7 +76,7 @@ export function ShopTheLook({
         </div>
         {/* Copy: in the quiet left band over the art from sm up, below the art on
             phones. */}
-        <div className="mx-auto flex max-w-7xl flex-col justify-center px-4 py-6 sm:absolute sm:inset-0 sm:px-6 sm:py-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1600px] flex-col justify-center px-4 py-6 sm:absolute sm:inset-0 sm:px-6 sm:py-6 lg:px-8">
           <div className="max-w-[34rem]">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-burgundy">
               {eyebrow}
@@ -92,8 +92,8 @@ export function ShopTheLook({
       </div>
 
       {/* The six pieces in that hallway, in curated order. */}
-      <div className="bg-soft-white pb-12 pt-8 sm:pb-16 sm:pt-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="bg-soft-white py-4 sm:py-6">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <div className="flex items-baseline gap-3">
               <h3 className="font-serif text-xl text-warm-dark sm:text-2xl">
@@ -133,9 +133,10 @@ export function ShopTheLook({
             context={section.key}
             items={analyticsItems}
           >
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5">
+            {/* Six pieces fill one row at xl; below that they step 2, 3, 3. */}
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5 xl:grid-cols-6">
               {products.map((product) => (
-                <EditProductCard key={product.id} product={product} />
+                <EditProductCard key={product.id} product={product} fill />
               ))}
             </div>
           </AnalyticsList>

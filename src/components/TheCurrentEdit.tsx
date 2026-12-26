@@ -45,8 +45,8 @@ export function TheCurrentEdit({
   const analyticsItems = products.map((p) => ({ id: p.id, name: p.title }));
 
   return (
-    <section className="border-t border-beige/25 bg-soft-white py-10 sm:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="border-t border-beige/25 bg-soft-white py-4 sm:py-6">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-[46rem]">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-burgundy">
             {eyebrow}
@@ -64,9 +64,10 @@ export function TheCurrentEdit({
           context={section.key}
           items={analyticsItems}
         >
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-5">
+          {/* Five pieces fill one row at xl; below that they step 2, 3, 3. */}
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-5 xl:grid-cols-5">
             {products.map((product) => (
-              <EditProductCard key={product.id} product={product} />
+              <EditProductCard key={product.id} product={product} fill />
             ))}
           </div>
         </AnalyticsList>

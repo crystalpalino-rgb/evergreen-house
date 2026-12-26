@@ -58,9 +58,17 @@ export function EditProductCard({
   product,
   eager = false,
   number,
+  fill = false,
 }: {
   product: EditProduct;
   eager?: boolean;
+  /**
+   * Fill the grid cell instead of centring at the 320px desktop cap. The
+   * homepage grids pass this so the last card in a row ends exactly at the
+   * content column's right edge (owner 2026-12-26); every other surface keeps
+   * the capped, centred card byte for byte.
+   */
+  fill?: boolean;
   /**
    * The number printed on the Pinterest pin this card answers (project P3).
    * When set, the card shows the tan numbered chip above the title and carries
@@ -116,7 +124,9 @@ export function EditProductCard({
   return (
     <article
       id={number ? `item-${number}` : undefined}
-      className={`group mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/25 bg-white shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:border-antique-gold/50 hover:shadow-md lg:max-w-[320px]${
+      className={`group ${
+        fill ? "" : "mx-auto lg:max-w-[320px] "
+      }flex h-full w-full flex-col overflow-hidden rounded-2xl border border-beige/25 bg-white shadow-sm ring-1 ring-beige/10 transition-all duration-300 hover:border-antique-gold/50 hover:shadow-md${
         number ? " scroll-mt-24" : ""
       }`}
     >
@@ -131,7 +141,7 @@ export function EditProductCard({
             height={1000}
             loading={eager ? "eager" : "lazy"}
             decoding="async"
-            className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             data-pin-description={pinDescription}
             data-pin-url={product.hasRealUrl ? product.amazonUrl : undefined}
           />

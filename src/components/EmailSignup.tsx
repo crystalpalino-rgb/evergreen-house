@@ -70,8 +70,9 @@ export function EmailSignup({
   }
 
   return (
-    <section id="signup" className="bg-beige/15 py-8 sm:py-10">
-      <div className="mx-auto max-w-xl px-4 text-center sm:px-6">
+    <section id="signup" className="bg-beige/15 py-4 sm:py-6">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-xl text-center">
         {status === "success" ? (
           <div className="rounded-2xl bg-white p-10 shadow-sm">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage/20">
@@ -168,6 +169,7 @@ export function EmailSignup({
             )}
           </>
         )}
+        </div>
       </div>
     </section>
   );

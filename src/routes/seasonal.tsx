@@ -43,6 +43,9 @@ const DESTINATIONS: {
   label: string;
   href: string;
   line: string;
+  /** The destination page's own hero art, so the card carries its page's photo.
+   *  One path per card: swap a file here and the layout stays as it is. */
+  image: string;
   /** The day this destination was opened and answered 200, when it is not the
    *  December 1 check the rest of the group carries. */
   checked?: string;
@@ -50,36 +53,43 @@ const DESTINATIONS: {
   {
     label: "New Year, Organized Home",
     href: "/new-year-organized-home",
+    image: "/images/organized-home-hero-2026-12-23.jpg",
     line: "The January page to start with: containers, labels and drawers that make the shelves finally make sense.",
   },
   {
     label: "Meal Prep Kitchen Reset",
     href: "/meal-prep-kitchen-reset",
+    image: "/images/january-meal-prep-kitchen-reset-hero.jpg",
     line: "Glass from oven to fridge, a peeler that makes carrots quick, and the tools that make a weeknight easier.",
   },
   {
     label: "Small Space Home Fitness",
     href: "/small-space-home-fitness",
+    image: "/images/january-small-space-home-fitness-hero.jpg",
     line: "Gear that stores away, for the room that has to be a living room again by six in the evening.",
   },
   {
     label: "Wellness at Home",
     href: "/wellness-at-home",
+    image: "/images/january-wellness-at-home-hero.jpg",
     line: "Light that comes up slowly, weight on the body at night, and the quiet pieces the month actually asks for.",
   },
   {
     label: "Organization",
     href: "/room/organization",
+    image: "/images/organization.jpg",
     line: "The room that holds everything else: baskets, bins and hooks, sorted by the part of the house they tame.",
   },
   {
     label: "New Year's Eve at Home",
     href: "/new-years-eve",
+    image: "/images/new-years-eve-hero.jpg",
     line: "Black and gold, one night only: a grown-up countdown at home, with the year where you can see it.",
   },
   {
     label: "The 2027 Vision Board",
     href: "/vision-board",
+    image: "/images/vision-board-hero-band.jpg",
     line: "Clip art books, cork tiles, tape, glue and a printer: the seventeen pieces that get the board made.",
     checked: "December 25, 2026",
   },
@@ -158,17 +168,28 @@ function SeasonalPage() {
                   <a
                     key={destination.href}
                     href={destination.href}
-                    className="group flex flex-col rounded-2xl border border-beige/40 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-beige/40 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                   >
-                    <h2 className="font-serif text-xl font-semibold leading-snug text-warm-dark">
-                      {destination.label}
-                    </h2>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-warm-gray">
-                      {destination.line}
-                    </p>
-                    <p className="mt-5 text-xs uppercase tracking-[0.18em] text-taupe">
-                      {`Checked live ${destination.checked ?? CHECKED_LABEL}`}
-                    </p>
+                    <img
+                      src={destination.image}
+                      alt={destination.label}
+                      width={800}
+                      height={450}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                    <div className="flex flex-1 flex-col p-6">
+                      <h2 className="font-serif text-xl font-semibold leading-snug text-warm-dark">
+                        {destination.label}
+                      </h2>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-warm-gray">
+                        {destination.line}
+                      </p>
+                      <p className="mt-5 text-xs uppercase tracking-[0.18em] text-taupe">
+                        {`Checked live ${destination.checked ?? CHECKED_LABEL}`}
+                      </p>
+                    </div>
                   </a>
                 ))}
               </div>

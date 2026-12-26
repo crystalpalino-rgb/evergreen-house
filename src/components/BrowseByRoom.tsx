@@ -26,12 +26,12 @@ const ROOM_IMAGE_SIZE: Record<string, { width: number; height: number }> = {
 
 export function BrowseByRoom() {
   return (
-    <section className="bg-cream-dark py-8 sm:py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-cream-dark py-4 sm:py-6">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
           Explore by Room
         </h2>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {rooms.map((room) => {
             const size = room.image ? ROOM_IMAGE_SIZE[room.image] : undefined;
             return (

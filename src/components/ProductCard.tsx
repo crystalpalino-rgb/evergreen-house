@@ -113,7 +113,7 @@ export function ProductCard({ product }: { product: Product }) {
       srcSet={srcSet}
       sizes={sizes}
       alt={imageAlt}
-      className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.04]"
+      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
       loading="lazy"
       decoding="async"
       data-pin-description={pinDescription}
