@@ -55,7 +55,8 @@ const ROOM_ITEMS: ShopSubItem[] = ROOM_MENU_ITEMS;
    collection link, Secret Santa Gifts and the four Stocking Stuffers lists
    came off this menu (owner call 2026-12-26); those pages stay live. The five
    Christmas edits and the Christmas & Holiday tile also came off the
-   /collections index the same day, and come back there next fall. */
+   /collections index the same day, and come back there next fall. Autumn
+   Warmth came off this menu in the same day's Phase 6 autumn pull, page live. */
 const EDITS_GROUP: ShopEditsGroup = {
   heading: "Edits",
   links: [
@@ -79,8 +80,12 @@ const EDITS_GROUP: ShopEditsGroup = {
 
 const COLLECTIONS_GROUP: ShopEditsGroup = {
   heading: "Collections",
+  /* Autumn Warmth (/collection/fall) came off this menu for the season (owner
+     call 2026-12-26, Phase 6): autumn comes off the menus, indexes, related
+     strips and the sitemap display the way Christmas did. Menu-only: the page
+     stays live at its own URL with no redirect, nothing is deleted, and it
+     returns next fall: put the line back and the link is in the menu again. */
   links: [
-    { label: "Autumn Warmth", href: "/collection/fall" },
     { label: "Spring Refresh", href: "/collection/spring" },
   ],
 };

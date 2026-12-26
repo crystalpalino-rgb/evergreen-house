@@ -59,7 +59,13 @@ const INDEX_HIDDEN_EDIT_SLUGS: readonly string[] = [
   "luxe-christmas-tree-edit",
   "vintage-christmas-edit",
 ];
-const INDEX_HIDDEN_SEASON_SLUGS: readonly string[] = ["holiday"];
+/* Autumn Warmth (/collection/fall) joins the holiday tile off this index for
+   the season (owner call 2026-12-26, Phase 6): autumn comes off the menus,
+   indexes, related strips and the sitemap display the way Christmas did.
+   Index-only: the page stays published at its own URL with no redirect and
+   nothing is deleted, and it returns to this index next fall: delete the slug
+   from this list and its tile is back. */
+const INDEX_HIDDEN_SEASON_SLUGS: readonly string[] = ["holiday", "fall"];
 
 type CollectionWithCount = Collection & { productCount: number };
 

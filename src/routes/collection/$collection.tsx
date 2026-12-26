@@ -23,6 +23,13 @@ import type { Product, Collection } from "~/lib/types";
 import { getCollectionFAQs } from "~/lib/collection-faqs";
 import { isNoindexCollection } from "~/lib/noindex-pages";
 
+/* Collections left out of the related collections strip for the season (owner
+   call 2026-12-26, Phase 6): Autumn Warmth, the /collection/fall page. Strip-
+   only: the page stays live at its own URL with no redirect, nothing is
+   deleted, and it returns to this strip next fall: delete a slug from this
+   list and its card is back. */
+const RELATED_HIDDEN_COLLECTION_SLUGS: readonly string[] = ["fall"];
+
 export const Route = createFileRoute("/collection/$collection")({
   // Retired collection URLs first, before any lookup: By Style is gone and
   // Outdoor Living is folded into Patio & Outdoor (owner decision 37,
@@ -63,9 +70,19 @@ export const Route = createFileRoute("/collection/$collection")({
       const imageUrl = collection?.image_url || null;
       const collectionType = collection?.type || "room";
 
-      // Get 3 related collections (different slugs, same type preferred)
+      // Get 3 related collections (different slugs, same type preferred).
+      // Autumn Warmth (/collection/fall) is left out of this strip for the
+      // season (owner call 2026-12-26, Phase 6): autumn comes off the menus,
+      // indexes, related strips and the sitemap display the way Christmas did.
+      // Strip-only: the page stays live at its own URL with no redirect, and it
+      // returns to this strip next fall: delete the slug from the list below.
       const relatedCollections = allCollections
-        .filter((c) => c.slug !== slug && c.is_active)
+        .filter(
+          (c) =>
+            c.slug !== slug &&
+            c.is_active &&
+            !RELATED_HIDDEN_COLLECTION_SLUGS.includes(c.slug),
+        )
         .sort((a, b) => {
           // Prefer same type
           if (a.type === collectionType && b.type !== collectionType) return -1;
