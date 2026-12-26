@@ -17,7 +17,7 @@ export function RelatedPosts({ pathname }: { pathname: string }) {
         <h2 className="border-t border-beige/30 pt-8 font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
           More from the Journal
         </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="lone-sm2 lone-lg3 mt-6 grid gap-6 [--lone-gap:1.5rem] sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, index) => (
             <a
               key={post.href}

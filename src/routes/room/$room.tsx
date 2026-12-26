@@ -669,7 +669,7 @@ function RoomPage() {
               <p className="mt-2 text-warm-gray">
                 {roomName} in full, and the story behind it.
               </p>
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="lone-sm2 mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {onwardEdits.map((link) => (
                   <a
                     key={link.href}
@@ -776,7 +776,7 @@ function RoomPage() {
                   of real room cards rather than an empty beige plate. A room
                   with no photo on that list falls back to the room photo map
                   above. */}
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="lone-sm2 lone-lg3 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedRooms.map((related) => {
                   const photo = related.image ?? roomPhotos[related.slug] ?? null;
                   return (

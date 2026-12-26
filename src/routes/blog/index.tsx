@@ -258,7 +258,7 @@ function BlogIndex() {
               </div>
             ) : (
               <>
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="lone-sm2 lone-lg3 grid gap-6 [--lone-gap:1.5rem] sm:grid-cols-2 lg:grid-cols-3">
                   {firstScreen.map((card) => renderCard(card, false))}
                   {/* The Journal capture sits after the first screen of posts. */}
                   <div className="sm:col-span-2 lg:col-span-3">

@@ -496,7 +496,7 @@ function ProductPage() {
                   : `Pieces that pair beautifully with this ${roomLabel.toLowerCase()} find - chosen by our editors for the same timeless aesthetic.`}
               </p>
               <AnalyticsList id="related-products" name="You Might Also Love" items={related.slice(0, 4)}>
-                <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="lone-sm2 lone-lg3xl4 lone-xl4 mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {related.slice(0, 4).map((item) => (
                     <ProductCard
                       key={item.id}

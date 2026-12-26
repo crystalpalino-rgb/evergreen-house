@@ -11,6 +11,7 @@ import { dedupeProductsByListing } from "~/lib/product-dedupe";
 import { orderForLead } from "~/lib/lead-order";
 import { hideUnbuyableHolidayProducts } from "~/lib/holiday";
 import roomCrossList from "~/data/room-cross-list.json";
+import editorsPicksHold from "~/data/editors-picks-hold.json";
 import type { Product, Collection, CollectionRule, FilterOptions, FilterOption } from "~/lib/types";
 
 // ── Filter types ──
@@ -185,6 +186,22 @@ export async function getTrendingProducts(
 const SEASONAL_PICK_ROOMS = new Set(["seasonal", "seasonal-finds"]);
 
 /**
+ * Products held off /editors-picks for the season, by product id
+ * (src/data/editors-picks-hold.json; owner call 2026-12-26: the Spring-tagged
+ * Grenebo garden tools card comes off the page until spring). Page-only: the
+ * row stays active and stays on every other page it belongs to. Delete a row
+ * from the file and the card is back.
+ */
+const EDITORS_PICKS_HELD_IDS = new Set(
+  (editorsPicksHold as { held: { id: number }[] }).held.map((row) => String(row.id)),
+);
+
+/** True when a product is held off /editors-picks (page-only hold). */
+export function isHeldOffEditorsPicks(id: unknown): boolean {
+  return EDITORS_PICKS_HELD_IDS.has(String(id));
+}
+
+/**
  * Editor picks for the Crystal's Edit page.
  *
  * editor_pick is a hand-curated flag and is deliberately sparse, so a plain
@@ -199,7 +216,9 @@ export async function getEditorsPicks(
   const db = sql();
   const picks =
     await db`SELECT * FROM products WHERE editor_pick = true AND is_active = true ORDER BY quality_score DESC NULLS LAST, rating DESC NULLS LAST LIMIT ${limit}`;
-  const products = picks as unknown as Product[];
+  const products = (picks as unknown as Product[]).filter(
+    (row) => !isHeldOffEditorsPicks(row.id),
+  );
   if (products.length >= limit) return products;
   const seenIds = new Set(products.map((row) => String(row.id)));
   const seenSlugs = new Set(products.map((row) => canonicalProductSlug(row)));
@@ -208,6 +227,7 @@ export async function getEditorsPicks(
   for (const row of fill as unknown as Product[]) {
     if (products.length >= limit) break;
     if (SEASONAL_PICK_ROOMS.has(row.room)) continue;
+    if (isHeldOffEditorsPicks(row.id)) continue;
     if (seenIds.has(String(row.id))) continue;
     // Two catalog rows can share one product URL (same name, no seo_slug).
     // Only one card per canonical URL, so no pick repeats on the page.

@@ -24,7 +24,7 @@ import type { Product } from "~/lib/types";
  * component renders the sets and nothing else.
  */
 
-const GRID = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+const GRID = "lone-sm2 lone-lg3xl4 lone-xl4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
 function SetGrid({ listId, listName, products }: { listId: string; listName: string; products: Product[] }) {
   return (

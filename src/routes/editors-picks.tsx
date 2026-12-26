@@ -4,7 +4,7 @@ import { Footer } from "~/components/Footer";
 import { ProductCard } from "~/components/ProductCard";
 import { AnalyticsList } from "~/components/AnalyticsList";
 import { AmazonDisclosure } from "~/components/AmazonDisclosure";
-import { getEditorsPicks, getAllProducts } from "~/lib/intelligence";
+import { getEditorsPicks, getAllProducts, isHeldOffEditorsPicks } from "~/lib/intelligence";
 import type { Product } from "~/lib/types";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { generateStaticMetadata } from "~/lib/seo";
@@ -26,14 +26,16 @@ export const Route = createFileRoute("/editors-picks")({
       let products: Product[] = editorPicks;
       if (products.length === 0) {
         const nonSeasonal = allProducts.filter(
-          (p) => !SEASONAL_ROOMS.has(p.room)
+          (p) => !SEASONAL_ROOMS.has(p.room) && !isHeldOffEditorsPicks(p.id)
         );
         nonSeasonal.sort((a, b) => (b.rating || 0) - (a.rating || 0));
         products = nonSeasonal.slice(0, 20);
       }
 
+      // The count behind "Showing the top N of M": held cards are off this page,
+      // so they are not counted here either.
       const nonSeasonalCount = allProducts.filter(
-        (p) => !SEASONAL_ROOMS.has(p.room)
+        (p) => !SEASONAL_ROOMS.has(p.room) && !isHeldOffEditorsPicks(p.id)
       ).length;
 
       return { products, totalCount: nonSeasonalCount };
@@ -118,7 +120,7 @@ function EditorsPicksPage() {
             {products.length > 0 ? (
               <>
                 <AnalyticsList id="editors-picks" name="Editor's Picks" items={products}>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="lone-sm2 lone-lg3xl4 lone-xl4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {products.map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
