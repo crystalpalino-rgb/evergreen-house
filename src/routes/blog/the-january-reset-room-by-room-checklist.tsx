@@ -340,7 +340,7 @@ function JanuaryResetPost() {
       <article className="bg-cream py-8 sm:py-12">
         {/* The article reads in its 5xl column; every product grid runs at the
             room page width (1600px), so cards are the room card size and a
-            lone last card sits centred (owner, 2026-12-26). */}
+            lone last card sits left-aligned (owner, 2026-12-27). */}
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
           <header>

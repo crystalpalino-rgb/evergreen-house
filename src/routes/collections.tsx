@@ -383,7 +383,7 @@ function CollectionsPage() {
               <h2 className="mb-6 font-serif text-2xl font-semibold text-warm-dark">
                 Shop the Edits
               </h2>
-              <div className="lone-sm2 lone-lg4 grid grid-cols-1 gap-4 [--lone-gap:1.5rem] sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
                 {edits.map((edit, i) => (
                   <EditCard
                     key={edit.slug}
@@ -402,7 +402,7 @@ function CollectionsPage() {
                 <h2 className="font-serif text-2xl font-semibold text-warm-dark mb-6">
                   By Room
                 </h2>
-                <div className="lone-sm2 lone-lg3 grid grid-cols-1 gap-6 [--lone-gap:1.5rem] sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {roomTiles.map((tile) => (
                     <RoomTile key={tile.href} tile={tile} />
                   ))}
@@ -418,7 +418,7 @@ function CollectionsPage() {
                 <h2 className="font-serif text-2xl font-semibold text-warm-dark mb-6">
                   By Season
                 </h2>
-                <div className="lone-sm2 lone-lg3 grid grid-cols-1 gap-6 [--lone-gap:1.5rem] sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {seasonCollections.map((col) => (
                     <CollectionCard
                       key={col.slug}
@@ -437,7 +437,7 @@ function CollectionsPage() {
                 <h2 className="font-serif text-2xl font-semibold text-warm-dark mb-6">
                   Home Essentials
                 </h2>
-                <div className="lone-sm2 lone-lg3 grid grid-cols-1 gap-6 [--lone-gap:1.5rem] sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {essentialsCollections.map((col) => (
                     <CollectionCard
                       key={col.slug}
@@ -455,7 +455,7 @@ function CollectionsPage() {
                 <h2 className="font-serif text-2xl font-semibold text-warm-dark mb-6">
                   More Collections
                 </h2>
-                <div className="lone-sm2 lone-lg3 grid grid-cols-1 gap-6 [--lone-gap:1.5rem] sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {otherCollections.map((col) => (
                     <CollectionCard key={col.slug} col={col} />
                   ))}

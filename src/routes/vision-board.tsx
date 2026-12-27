@@ -345,7 +345,7 @@ function VisionBoardPage() {
         <div className="bg-cream py-8 sm:py-12">
           {/* The article reads in its 5xl column; the product grid runs at the
               room page width (1600px), so every card is the room card size
-              and a lone last card sits centred (owner, 2026-12-26). */}
+              and a lone last card sits left-aligned (owner, 2026-12-27). */}
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-5xl">
             <header>
@@ -407,7 +407,7 @@ function VisionBoardPage() {
             </div>
 
             {/* The room-page product grid: four across at the room card size,
-                a lone last card centred (owner, 2026-12-26). */}
+                a lone last card left-aligned (owner, 2026-12-27). */}
             <div className={ROOM_GRID}>
               {CARDS.map((item) => (
                 <div key={item.asin} className={ROOM_GRID_CELL}>

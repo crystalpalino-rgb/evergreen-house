@@ -120,7 +120,7 @@ function EditorsPicksPage() {
             {products.length > 0 ? (
               <>
                 <AnalyticsList id="editors-picks" name="Editor's Picks" items={products}>
-                  <div className="lone-sm2 lone-lg3xl4 lone-xl4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {products.map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
