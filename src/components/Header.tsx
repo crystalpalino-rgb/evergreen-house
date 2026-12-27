@@ -21,10 +21,12 @@ interface ShopEditsGroup {
    2026-12-25; /collection/holiday stays live, and came off the /collections
    index on 2026-12-26, back next fall).
    Apparel is its own top level item since 2026-12-26, after BY ROOM and before
-   JOURNAL, with its buckets in its own dropdown. */
+   JOURNAL, with its buckets in its own dropdown.
+   BY ROOM comes before SHOP THE EDITS (owner punch list, 2026-12-26): rooms
+   first, then the edits. The rest of the order is unchanged. */
 const NAV_ITEMS = [
-  { label: "SHOP THE EDITS", href: "/collections" },
   { label: "BY ROOM", href: "/rooms" },
+  { label: "SHOP THE EDITS", href: "/collections" },
   { label: "APPAREL", href: "/apparel" },
   /* Ratified order (owner decision 115): JOURNAL comes before the seasonal
      link. Both the desktop bar and the mobile drawer read this one list, so
@@ -472,6 +474,45 @@ export function Header() {
             </a>
           ))}
 
+          {/* Rooms accordion */}
+          <div className="border-t border-midnight/10 pt-1">
+            <button
+              onClick={() => toggleCategory("By Room")}
+              className="flex w-full items-center justify-between py-2 text-sm font-medium text-midnight transition-colors hover:text-burgundy"
+              aria-expanded={expandedCategories["By Room"] || false}
+            >
+              <span>By Room</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`transition-transform duration-200 ${expandedCategories["By Room"] ? "rotate-180" : ""}`}
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            {expandedCategories["By Room"] && (
+              <div className="ml-4 space-y-0.5 pb-1">
+                {ROOM_ITEMS.map((it) => (
+                  <a
+                    key={it.label}
+                    href={it.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="block py-1.5 text-sm text-midnight/80 transition-colors hover:text-burgundy"
+                  >
+                    {it.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Shop the Edits accordion: the same groups and links the desktop
               panel carries, in the same order. */}
           <div className="border-t border-midnight/10 pt-1">
@@ -514,45 +555,6 @@ export function Header() {
                       </a>
                     ))}
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Rooms accordion */}
-          <div className="border-t border-midnight/10 pt-1">
-            <button
-              onClick={() => toggleCategory("By Room")}
-              className="flex w-full items-center justify-between py-2 text-sm font-medium text-midnight transition-colors hover:text-burgundy"
-              aria-expanded={expandedCategories["By Room"] || false}
-            >
-              <span>By Room</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`transition-transform duration-200 ${expandedCategories["By Room"] ? "rotate-180" : ""}`}
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-            {expandedCategories["By Room"] && (
-              <div className="ml-4 space-y-0.5 pb-1">
-                {ROOM_ITEMS.map((it) => (
-                  <a
-                    key={it.label}
-                    href={it.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block py-1.5 text-sm text-midnight/80 transition-colors hover:text-burgundy"
-                  >
-                    {it.label}
-                  </a>
                 ))}
               </div>
             )}

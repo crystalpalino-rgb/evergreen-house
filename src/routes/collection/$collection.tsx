@@ -30,6 +30,14 @@ import { isNoindexCollection } from "~/lib/noindex-pages";
    list and its card is back. */
 const RELATED_HIDDEN_COLLECTION_SLUGS: readonly string[] = ["fall"];
 
+/* Slugs kept out of one page's own More Collections strip, keyed by that
+   page's slug (owner punch list, 2026-12-26): the /collection/fall page's
+   strip drops Christmas & Holiday. Strip-only on that one page: the holiday
+   collection stays live and stays in every other page's strip. */
+const RELATED_HIDDEN_BY_PAGE: Record<string, readonly string[]> = {
+  fall: ["holiday"],
+};
+
 export const Route = createFileRoute("/collection/$collection")({
   // Retired collection URLs first, before any lookup: By Style is gone and
   // Outdoor Living is folded into Patio & Outdoor (owner decision 37,
@@ -81,7 +89,8 @@ export const Route = createFileRoute("/collection/$collection")({
           (c) =>
             c.slug !== slug &&
             c.is_active &&
-            !RELATED_HIDDEN_COLLECTION_SLUGS.includes(c.slug),
+            !RELATED_HIDDEN_COLLECTION_SLUGS.includes(c.slug) &&
+            !(RELATED_HIDDEN_BY_PAGE[slug] ?? []).includes(c.slug),
         )
         .sort((a, b) => {
           // Prefer same type
