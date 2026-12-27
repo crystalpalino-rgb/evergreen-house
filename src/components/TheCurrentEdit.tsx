@@ -43,6 +43,11 @@ export function TheCurrentEdit({
 }) {
   const { eyebrow, title, subcopy } = section;
   const analyticsItems = products.map((p) => ({ id: p.id, name: p.title }));
+  /* One card under the grid spans the whole row instead of sitting in the
+     first third with the rest of the row empty (owner, 2026-12-27). With
+     two or more, the grid keeps its columns and a partial last row
+     left-aligns. */
+  const loneUnderCard = storefrontLists.length + featurePages.length === 1;
 
   return (
     <section className="border-t border-beige/25 bg-soft-white py-4 sm:py-6">
@@ -72,14 +77,18 @@ export function TheCurrentEdit({
           </div>
         </AnalyticsList>
         {(storefrontLists.length > 0 || featurePages.length > 0) && (
-          <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <div
+            className={`mt-6 grid gap-3 sm:mt-8 sm:gap-5 ${
+              loneUnderCard ? "" : "sm:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
             {storefrontLists.map((list) => (
               <StorefrontListCard
                 key={list.key}
                 list={list}
                 level={3}
                 image={getListImage(list.key)}
-                stacked
+                stacked={!loneUnderCard}
                 className="h-full"
               />
             ))}
