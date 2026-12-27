@@ -1,5 +1,6 @@
 import { SCHEDULED_POSTS } from "~/lib/blog-schedule";
 import { siteDate } from "~/lib/homepage-season";
+import { LAUNDRY_POST_ASINS } from "~/lib/laundry-post-sections";
 import teenRoomsPostData from "~/data/teen-rooms-posts/teen-rooms-ideas.json";
 import laundryRoomManifest from "~/data/laundry-room/list-manifest.json";
 
@@ -43,11 +44,15 @@ const teenRoomsPost = teenRoomsPostData as unknown as {
 
 /**
  * The Laundry Room post's card, read off the same manifest /laundry-room and
- * the post render, gated the same way: the count, the total and the read dates
- * are derived here so the card can never disagree with the page it points at.
+ * the post render, gated the same way and limited to the same eleven pieces the
+ * post lists (LAUNDRY_POST_ASINS, the sections the post walks): the count, the
+ * total and the read dates are derived here so the card can never disagree with
+ * the post it points at. /laundry-room keeps its own 35 through the full
+ * manifest.
  */
 const laundryRoomPost = (() => {
   type LaundryItem = {
+    asin: string;
     star_rating: number | null;
     price_usd: number;
     buy_box: boolean;
@@ -58,6 +63,7 @@ const laundryRoomPost = (() => {
     laundryRoomManifest as unknown as { items: LaundryItem[] }
   ).items.filter(
     (item) =>
+      LAUNDRY_POST_ASINS.includes(item.asin) &&
       item.appears_on_page &&
       item.buy_box &&
       (item.star_rating === null || item.star_rating >= 4.3),
@@ -184,9 +190,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     topics: ["valentine", "holiday"],
   },
   {
-    title: "Self-Care Gifts for Her: Eight Pieces for an Evening Bath",
+    title: "Self-Care Gifts for Her: Eleven Pieces for an Evening Bath",
     description:
-      "Eight self-care gifts from my own list, read on their live listings on November 23, 2026. The test was not whether they look like a present. It was whether they are still in use in April.",
+      "Eleven self-care gifts from my own list, read on their live listings on November 23 and December 24, 2026. The test was not whether they look like a present. It was whether they are still in use in April.",
     href: "/blog/self-care-gifts-for-her",
     date: "November 29, 2026",
     image: "/images/blog-self-care-gifts-v3.jpg",

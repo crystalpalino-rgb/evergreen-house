@@ -11,7 +11,7 @@ import postData from "~/data/valentine-posts/self-care-gifts-for-her.json";
 import listManifest from "~/data/self-care-gifts/list-manifest.json";
 
 /**
- * Blog post: "Self-Care Gifts for Her: Eight Pieces for an Evening Bath",
+ * Blog post: "Self-Care Gifts for Her: Eleven Pieces for an Evening Bath",
  * the companion post to /self-care-gifts. The body is the approved draft in
  * /home/team/shared/curation/valentine-2026-11-27/self-care-gifts-post-draft.md,
  * parsed verbatim into src/data/valentine-posts/self-care-gifts-for-her.json.

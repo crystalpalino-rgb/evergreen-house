@@ -118,7 +118,7 @@ const guide: StockingGuide = {
       },
       {
         label:
-          "Self-Care Gifts for Her: Eight Pieces for an Evening Bath",
+          "Self-Care Gifts for Her: Eleven Pieces for an Evening Bath",
         href: "/blog/self-care-gifts-for-her",
         line: "The companion post: the test was not whether they look like a present.",
       },

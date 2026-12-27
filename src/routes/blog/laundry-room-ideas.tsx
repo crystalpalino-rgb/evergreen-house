@@ -9,10 +9,14 @@ import { JournalChips } from "~/components/JournalChips";
 import { SITE_NAME, SITE_URL } from "~/lib/schema";
 import { generateStaticMetadata } from "~/lib/seo";
 import { LIST_PAGE, listProductPath } from "~/lib/list-products";
+import {
+  LAUNDRY_POST_ASINS,
+  LAUNDRY_POST_SECTIONS,
+} from "~/lib/laundry-post-sections";
 import listManifest from "~/data/laundry-room/list-manifest.json";
 
 /**
- * Blog post: "Ten Pieces That Take the Laundry Off the Floor".
+ * Blog post: "Eleven Pieces That Take the Laundry Off the Floor".
  *
  * Companion post to the Laundry Room list page at /laundry-room, from the
  * revised draft in /home/team/shared/content/laundry-room-post-draft-2026-12-19.md
@@ -75,31 +79,19 @@ const FINDS = MANIFEST_ITEMS.filter(
     (item.star_rating === null || item.star_rating >= 4.3),
 );
 
-/** The order this post walks the pieces in. Any live card not named here is
-    appended, so the post always walks exactly the cards the page renders. */
-const POST_ORDER = [
-  "B0F1FZYZL1",
-  "B07NPW5RF5",
-  "B09P39MY9Y",
-  "B0C7PVQ2N2",
-  "B0D69RJL9P",
-  "B06Y3WVSFB",
-  "B01MEFCY88",
-  "B00383O2UU",
-  "B07CS733HB",
-  "B0DXT26K3L",
-  "B0188PM1VY",
-];
-
 const BY_ASIN = new Map(FINDS.map((item) => [item.asin, item]));
 
-/** The cards, in the post's order, every one read from the manifest. */
-const CARDS = [
-  ...POST_ORDER.map((asin) => BY_ASIN.get(asin)).filter(
-    (item): item is ManifestItem => Boolean(item),
-  ),
-  ...FINDS.filter((item) => !POST_ORDER.includes(item.asin)),
-];
+/** The sections the draft walks, each with its pieces in the draft's order.
+    Shared with the Journal index card so the card's count, total and read
+    dates come off the same eleven pieces the post renders. */
+const PIECE_SECTIONS = LAUNDRY_POST_SECTIONS;
+
+/** The cards the post renders: the eleven pieces the sections name, in the
+    post's order, every one read from the manifest and gated as the page gates
+    them. The post lists eleven, so every derived number reads eleven. */
+const CARDS = LAUNDRY_POST_ASINS.map((asin) => BY_ASIN.get(asin)).filter(
+  (item): item is ManifestItem => Boolean(item),
+);
 
 function priceOf(asin: string): number {
   return BY_ASIN.get(asin)?.price_usd ?? 0;
@@ -258,36 +250,6 @@ const sectionAnchor = (heading: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-
-/** The sections the draft walks, each with its pieces in the draft's order. */
-const PIECE_SECTIONS: {
-  heading: string;
-  intro?: string;
-  asins: string[];
-}[] = [
-  {
-    heading: "Where a full basket actually goes",
-    asins: ["B0F1FZYZL1", "B07NPW5RF5"],
-  },
-  {
-    heading: "The strip beside the dryer, and the wall above the machines",
-    intro:
-      "These two are the ones that use space you already have and are not using. A laundry room is usually short on floor and long on vertical space, and almost nobody puts anything up there.",
-    asins: ["B09P39MY9Y", "B0C7PVQ2N2"],
-  },
-  {
-    heading: "A surface to fold on",
-    asins: ["B0D69RJL9P"],
-  },
-  {
-    heading: "The iron, and the things that never get ironed",
-    asins: ["B06Y3WVSFB", "B01MEFCY88"],
-  },
-  {
-    heading: "Hand wash, delicates, the dryer load, and the missing sock",
-    asins: ["B00383O2UU", "B07CS733HB", "B0DXT26K3L", "B0188PM1VY"],
-  },
-];
 
 const FIRST_HEADING = "What I would do first";
 const FIRST_PARAGRAPHS = [
@@ -566,43 +528,42 @@ function LaundryRoomPost() {
               chips={PIECE_SECTIONS.map((section) => ({
                 label: section.heading,
                 href: `#${sectionAnchor(section.heading)}`,
-                count: section.asins.length,
+                count: CARDS.filter((card) => section.asins.includes(card.asin))
+                  .length,
               }))}
             />
           </div>
 
           </div>
 
-          {PIECE_SECTIONS.map((section) => (
-            <section
-              key={section.heading}
-              id={sectionAnchor(section.heading)}
-              className="mt-12 scroll-mt-24"
-            >
-          <div className="mx-auto max-w-5xl">
-              <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
-                {section.heading}
-              </h2>
-              {section.intro ? <Prose lines={[section.intro]} /> : null}
-</div>
+          {/* The five sections the draft walks, named over the one grid of all
+              eleven cards (owner punch list, 2026-12-26): the cards lay out in
+              one ROOM_GRID at the room page width, four across from 1280px,
+              the way the pantry post lays its list out. */}
+          <section className="mt-12">
+            <div className="mx-auto max-w-5xl">
+              {PIECE_SECTIONS.map((section) => (
+                <div
+                  key={section.heading}
+                  id={sectionAnchor(section.heading)}
+                  className="mt-6 scroll-mt-24 first:mt-0"
+                >
+                  <h2 className="font-serif text-xl font-semibold text-warm-dark sm:text-2xl">
+                    {section.heading}
+                  </h2>
+                  {section.intro ? <Prose lines={[section.intro]} /> : null}
+                </div>
+              ))}
+            </div>
 
-              <div className={ROOM_GRID}>
-                {section.asins.map((asin, i) => {
-                  const find = BY_ASIN.get(asin);
-                  if (!find) return null;
-                  const index = CARDS.findIndex((card) => card.asin === asin) + 1;
-                  return (
-                    <div key={asin} className={ROOM_GRID_CELL}>
-                      <FindCard
-                      find={find}
-                      index={index}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
+            <div className={`${ROOM_GRID} mt-8`}>
+              {CARDS.map((find, i) => (
+                <div key={find.asin} className={ROOM_GRID_CELL}>
+                  <FindCard find={find} index={i + 1} />
+                </div>
+              ))}
+            </div>
+          </section>
 
           <div className="mx-auto max-w-5xl">
           <section className="mt-12">
