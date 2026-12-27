@@ -172,9 +172,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     topics: ["kitchen", "organization"],
   },
   {
-    title: "Cozy Bedroom Ideas: Ten Pieces for a Bed You Want to Fall Into",
+    title: "Cozy Bedroom Ideas: 29 Pieces for a Bed You Want to Fall Into",
     description:
-      "Ten pieces from my own cozy bedroom edit, read on their live listings in November 2026. The test was not whether the bed photographs well. It was whether it still feels like the calmest room in the house on a Wednesday night in February.",
+      "29 pieces in my own cozy bedroom edit, the ten I would buy first read here on their live listings in November 2026. The test was not whether the bed photographs well. It was whether it still feels like the calmest room in the house on a Wednesday night in February.",
     href: "/blog/cozy-bedroom-ideas",
     date: "December 1, 2026",
     image: "/images/edit-cozy-bedroom-hero-linen-morning.jpg",

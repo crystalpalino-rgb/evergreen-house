@@ -8,7 +8,7 @@ import {
 import postData from "~/data/edit-posts/cozy-bedroom-ideas.json";
 
 /**
- * Blog post: "Cozy Bedroom Ideas: Ten Pieces for a Bed You Want to Fall Into",
+ * Blog post: "Cozy Bedroom Ideas: 29 Pieces for a Bed You Want to Fall Into",
  * the owner's companion post to the live Cozy Bedroom edit.
  *
  * The body is her draft in /home/team/shared/uploads/cozy-bedroom-companion-post-DRAFT.md,
