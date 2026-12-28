@@ -21,8 +21,7 @@ if [ -f .env ]; then
   set -a; source .env; set +a
 fi
 bun run scripts/generate-sitemaps.ts || echo "⚠ sitemap generation skipped (DB may not be available)"
-echo "[2/5] generate Google Merchant Center feed"
-bun run scripts/generate-merchant-feed.ts || echo "⚠ merchant feed generation skipped (DB may not be available)"
+echo "[2/5] merchant feed is served from the database at request time (no static file)"
 echo "[3/5] vite build (light - safe under the sandbox memory cap)"
 # The workspace starts as sources only (deps live with the image's pre-built
 # placeholder copy); no-op once node_modules is current.
@@ -40,11 +39,17 @@ bun build vercel-entry.ts --target node \
   --outfile .vercel/output/functions/render.func/index.mjs
 
 cat > .vercel/output/functions/render.func/.vc-config.json <<'JSON'
-{ "runtime": "nodejs22.x", "handler": "index.mjs", "launcherType": "Nodejs", "supportsResponseStreaming": true }
+{ "runtime": "nodejs22.x", "handler": "index.mjs", "launcherType": "Nodejs", "supportsResponseStreaming": true, "maxDuration": 60 }
 JSON
 cat > .vercel/output/config.json <<'JSON'
 {
   "version": 3,
+  "crons": [
+    {
+      "path": "/api/cron/refresh-prices",
+      "schedule": "0 9 * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/styles",
@@ -440,7 +445,7 @@ cat > .vercel/output/config.json <<'JSON'
     {
       "source": "/google-merchant-feed.xml",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300" }
       ]
     },
     {
