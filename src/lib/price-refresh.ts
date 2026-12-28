@@ -11,8 +11,10 @@
  * The extraction rules are the merchandiser's (skill
  * amazon-price-rating-extraction): prefer the priceToPay accessibility label,
  * fall back to the price block, read stock from the buy box and never from the
- * whole document, never take a unit price or another seller's offer. A page
- * that did not yield a real product page leaves the row untouched.
+ * whole document, never take a unit price or another seller's offer. On a
+ * Subscribe and Save listing the one-time purchase price is the price to
+ * publish, never the discounted Subscribe and Save price (row 480, 2026-12-28).
+ * A page that did not yield a real product page leaves the row untouched.
  *
  * Server only. Used by scripts/refresh-prices.mjs and the cron route.
  */
@@ -148,14 +150,32 @@ export function parseAmazonHtml(html: string): LiveRead {
   // Price. Trap 1: the priceToPay label is the pack price; data-a-color="base"
   // can be a per-unit price, so it is only the fallback. Trap 5: never take the
   // first "$" on the page (that can be another seller's offer).
+  //
+  // Trap 6 (row 480, 2026-12-28): a Subscribe and Save listing puts the
+  // discounted S&S price label first ("$21.60 with 10 percent savings") and the
+  // one-time purchase price label later on the page. The published price is the
+  // one-time purchase price, so when the page offers a One-time purchase option
+  // the label scan skips any label that reads "with N percent savings". If no
+  // one-time label is found on such a page, the read fails rather than falling
+  // back to the discounted price.
+  // Both markers must be on the page: a Subscribe and Save listing has the
+  // "One-time purchase" option label AND the S&S buy-box row (snsAccordionRow*,
+  // sns-tiered-price, sns-base-price). A deal listing can carry a
+  // "One-time purchase: $19.99" line in a price popover with no S&S option
+  // (row 533, 2026-12-28) and must keep reading its own deal price.
+  const oneTimePurchase =
+    /One-time purchase/i.test(html) && /snsAccordionRow|sns-tiered-price|sns-base-price/i.test(html);
   let price: number | null = null;
-  const payIdx = html.indexOf("apex-pricetopay-accessibility-label");
-  if (payIdx >= 0) {
+  const PAY_LABEL = "apex-pricetopay-accessibility-label";
+  for (let payIdx = html.indexOf(PAY_LABEL); payIdx >= 0; payIdx = html.indexOf(PAY_LABEL, payIdx + PAY_LABEL.length)) {
     const window = html.slice(payIdx, payIdx + 600);
-    const pm = /\$([\d,]+\.\d{2})/.exec(window);
-    if (pm) price = num(pm[1]);
+    const pm = /\$([\d,]+\.\d{2})([^<]*)/.exec(window);
+    if (!pm) continue;
+    if (oneTimePurchase && /savings/i.test(pm[2])) continue;
+    price = num(pm[1]);
+    break;
   }
-  if (price === null) {
+  if (price === null && !oneTimePurchase) {
     const baseIdx = html.indexOf('data-a-color="base"');
     if (baseIdx >= 0) {
       const window = html.slice(baseIdx, baseIdx + 900);
@@ -167,7 +187,7 @@ export function parseAmazonHtml(html: string): LiveRead {
       }
     }
   }
-  if (price === null) {
+  if (price === null && !oneTimePurchase) {
     const coreIdx = html.indexOf("corePriceDisplay_desktop_feature_div");
     const coreIdx2 = coreIdx >= 0 ? coreIdx : html.indexOf("corePrice_feature_div");
     if (coreIdx2 >= 0) {
