@@ -1,0 +1,36 @@
+{
+  "reason": "The evening price-outlier calls of 2026-12-28: rows 480 and 518 take the live read; row 480 image and display_title updated",
+  "brief": "/home/team/shared/content/price-outliers-apply-evening-2026-12-28-brief.md",
+  "source": "/home/team/shared/curation/price-outliers-2026-12-28.md",
+  "applied_at": "2026-12-28T19:25:06.498Z",
+  "rows": [
+    {
+      "id": 480,
+      "asin": "B0F19YY96Z",
+      "name": "Summer Fridays Jet Lag Hydrating Eye Patches",
+      "price": "50.00",
+      "rating": "4.6",
+      "review_count": 908,
+      "availability": "in_stock",
+      "price_checked_at": "2026-12-10",
+      "is_active": true,
+      "image_url": "https://m.media-amazon.com/images/I/71oiAL5NikL._AC_SL1500_.jpg",
+      "display_title": null,
+      "amazon_url": "https://www.amazon.com/dp/B0F19YY96Z?tag=crystalcost09-20"
+    },
+    {
+      "id": 518,
+      "asin": "B0C53ZPTX2",
+      "name": "Reed and Barton Silverplate Serving Tray, 16 Inch",
+      "price": "130.00",
+      "rating": "4.6",
+      "review_count": 157,
+      "availability": "in_stock",
+      "price_checked_at": "2026-12-10",
+      "is_active": true,
+      "image_url": "https://m.media-amazon.com/images/I/71jJ1pOOY2L._AC_SL1500_.jpg",
+      "display_title": "Reed & Barton Silverplate Serving Tray, 16 In",
+      "amazon_url": "https://www.amazon.com/dp/B0C53ZPTX2?tag=crystalcost09-20"
+    }
+  ]
+}
