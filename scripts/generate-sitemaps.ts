@@ -327,6 +327,7 @@ async function main() {
     { loc: "/terms", priority: "0.4", changefreq: "monthly" },
     { loc: "/affiliate-disclosure", priority: "0.4", changefreq: "monthly" },
     { loc: "/privacy", priority: "0.4", changefreq: "monthly" },
+    { loc: "/shipping-returns", priority: "0.4", changefreq: "monthly" },
     { loc: "/blog", priority: "0.8", changefreq: "weekly" },
     {
       loc: "/stocking-stuffers",
