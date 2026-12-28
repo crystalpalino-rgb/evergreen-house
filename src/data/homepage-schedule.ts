@@ -247,6 +247,11 @@ export const HOMEPAGE_SCHEDULE: HomepageChange[] = [
         line: "Two rooms, one budget, thirteen finds, and both rooms land under $275. Every piece was checked live in December 2026.",
         href: "/kids-room-makeovers",
         ctaLabel: "See the room makeovers",
+        image: {
+          src: "/images/kids-room-makeovers-home-card.jpg",
+          webp: "/images/kids-room-makeovers-home-card.webp",
+          alt: "A boy's bedroom in blue gingham bedding with a teddy bear on the bed, a bright window with blue curtains and a low wooden bookshelf with toy bins",
+        },
       },
     ],
   },
