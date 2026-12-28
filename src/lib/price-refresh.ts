@@ -113,6 +113,23 @@ export function parseAmazonHtml(html: string): LiveRead {
     return { ok: false, reason: `no productTitle (${bytes} bytes)`, bytes };
   }
 
+  // No featured offer: "See All Buying Options" only, no add to cart and no
+  // qualified buy box. Such a page has no product price at all; any price on it
+  // belongs to a recommendation carousel tile or another seller's offer. Treat
+  // it as unreadable before the price is parsed (row 110, 2026-12-28: the
+  // refresh read $9.99 off a carousel tile on a page with no buy box).
+  if (
+    /buybox-see-all-buying-choices|See All Buying Options/i.test(html) &&
+    !/id="add-to-cart-button"|name="submit\.add-to-cart"|id="qualifiedBuybox"|id="outOfStock"/.test(html)
+  ) {
+    return {
+      ok: false,
+      reason: `no buy box (See All Buying Options only, ${bytes} bytes)`,
+      availability: "no_buy_box",
+      bytes,
+    };
+  }
+
   // Rating: acrPopover title, then the icon alt text. Absent = no rating published.
   let rating: number | null = null;
   const rm =
@@ -182,6 +199,11 @@ export function parseAmazonHtml(html: string): LiveRead {
 
   if (availability === null) {
     return { ok: false, reason: `no buy box state read (${bytes} bytes)`, bytes, price, rating, reviewCount };
+  }
+  if (availability === "no_buy_box") {
+    // No featured offer means no product price: never return a number read off
+    // this page (see the See All Buying Options guard above).
+    return { ok: false, reason: `no buy box (${bytes} bytes)`, availability, bytes, rating, reviewCount };
   }
   if (price === null && availability === "in_stock") {
     return { ok: false, reason: `no price in the price block (${bytes} bytes)`, bytes, rating, reviewCount };
