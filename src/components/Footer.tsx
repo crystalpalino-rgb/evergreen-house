@@ -65,6 +65,10 @@ export function Footer() {
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Terms", href: "/terms" },
                 { label: "Affiliate Disclosure", href: "/affiliate-disclosure" },
+                {
+                  label: "Purchases, Shipping and Returns",
+                  href: "/shipping-returns",
+                },
               ].map((link) => (
                 <li key={link.label}>
                   <a

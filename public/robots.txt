@@ -4,4 +4,10 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /marketing
 
+User-agent: Pinterestbot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /marketing
+
 Sitemap: https://evergreenhouse.co/sitemap.xml

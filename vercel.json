@@ -346,6 +346,36 @@
       "source": "/reset-list",
       "destination": "/blog/the-reset-list-17-finds",
       "statusCode": 301
+    },
+    {
+      "source": "/products.csv",
+      "destination": "/google-merchant-feed.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/google-merchant-feed.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/merchant-feed.xml",
+      "destination": "/google-merchant-feed.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/pinterest-feed.xml",
+      "destination": "/google-merchant-feed.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/pinterest-feed.csv",
+      "destination": "/google-merchant-feed.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/google-merchant-feed",
+      "destination": "/google-merchant-feed.xml",
+      "statusCode": 301
     }
   ],
   "headers": [
