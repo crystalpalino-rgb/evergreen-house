@@ -556,6 +556,15 @@ for (let attempt = 1; ; attempt++) {
           return handleAdsTxt();
         }
 
+        // Google Merchant Center / Pinterest catalog feed, built from the
+        // products table on each request so a price or stock re-read shows up
+        // without a deploy (owner item 4, 2026-12-28). Before static files: no
+        // file may ever shadow this route.
+        if (pathname === "/google-merchant-feed.xml") {
+          const { handleMerchantFeed } = await import("./src/lib/merchant-feed.ts");
+          return handleMerchantFeed();
+        }
+
         // Static files
         if (pathname !== "/") {
           const file = Bun.file(CLIENT_DIR + pathname);
@@ -594,6 +603,13 @@ for (let attempt = 1; ; attempt++) {
         if (pathname.startsWith("/api/marketing/")) {
           const apiResp = await handleMarketingApi(req);
           if (apiResp) return apiResp;
+        }
+
+        // Daily price re-read (Vercel Cron in production). Authenticated with
+        // CRON_SECRET inside the handler; fail closed when it is not set.
+        if (pathname === "/api/cron/refresh-prices") {
+          const { handleRefreshPrices } = await import("./src/lib/price-refresh.ts");
+          return handleRefreshPrices(req);
         }
 
         // Blog posts API - returns all published blog posts

@@ -36,6 +36,39 @@ function adsTxtDevRoute(): Plugin {
   };
 }
 
+/**
+ * /google-merchant-feed.xml in the dev server, mirroring serve.ts and
+ * vercel-entry.ts: the feed is built from the database on each request (owner
+ * item 4, 2026-12-28), so the working site shows the same XML the live route
+ * will. There is no static file in public/ to serve it.
+ */
+function merchantFeedDevRoute(): Plugin {
+  return {
+    name: "merchant-feed-dev-route",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = (req.url || "").split("?")[0];
+        if (path !== "/google-merchant-feed.xml") return next();
+        void (async () => {
+          try {
+            const mod = await server.ssrLoadModule("/src/lib/merchant-feed.ts");
+            const response: Response = await mod.handleMerchantFeed();
+            const body = await response.text();
+            res.statusCode = response.status;
+            response.headers.forEach((value, key) => res.setHeader(key, value));
+            res.end(body);
+          } catch {
+            res.statusCode = 503;
+            res.setHeader("Content-Type", "text/plain; charset=utf-8");
+            res.setHeader("Cache-Control", "no-store, max-age=0");
+            res.end("Feed temporarily unavailable");
+          }
+        })();
+      });
+    },
+  };
+}
+
 export default defineConfig({
   server: {
     port: 3000,
@@ -53,6 +86,7 @@ export default defineConfig({
     tanstackStart(),
     viteReact(),
     adsTxtDevRoute(),
+    merchantFeedDevRoute(),
   ],
   build: {
     rollupOptions: {

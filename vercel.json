@@ -1,6 +1,12 @@
 {
   "buildCommand": "bash build-vercel.sh",
   "framework": null,
+  "crons": [
+    {
+      "path": "/api/cron/refresh-prices",
+      "schedule": "0 9 * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/styles",
@@ -401,6 +407,12 @@
       "source": "/sitemap(.*)\\.xml",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/google-merchant-feed.xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300" }
       ]
     },
     {

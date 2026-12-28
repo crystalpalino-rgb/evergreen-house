@@ -46,6 +46,22 @@ async function handleApiRoutes(req: Request): Promise<Response | null> {
     return handleAdsTxt();
   }
 
+  // GET /google-merchant-feed.xml, built from the products table at request
+  // time (owner item 4, 2026-12-28). Same handler as serve.ts and the dev
+  // middleware in vite.config.ts.
+  if (pathname === "/google-merchant-feed.xml") {
+    const { handleMerchantFeed } = await import("./src/lib/merchant-feed");
+    return handleMerchantFeed();
+  }
+
+  // GET /api/cron/refresh-prices: the daily Vercel Cron (vercel.json "crons").
+  // Runs one batch of the price re-read; authenticated with CRON_SECRET, which
+  // Vercel sends as "Authorization: Bearer <CRON_SECRET>".
+  if (pathname === "/api/cron/refresh-prices") {
+    const { handleRefreshPrices } = await import("./src/lib/price-refresh");
+    return handleRefreshPrices(req);
+  }
+
   // GET /api/subscribers was removed on 2026-11-05: it answered unauthenticated
   // requests with the subscriber list. Subscriber reading goes through an
   // authenticated server function once the admin login lands. Do not re-add a
