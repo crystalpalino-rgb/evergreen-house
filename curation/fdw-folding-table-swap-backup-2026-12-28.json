@@ -1,0 +1,29 @@
+{
+  "reason": "FDW folding table swap (owner approved 2026-12-28): row 1199 moves to B0DQNHJH6V and goes live",
+  "brief": "/home/team/shared/content/fdw-folding-table-swap-2026-12-28-brief.md",
+  "source": "/home/team/shared/curation/cozy-bedroom-post-10-reread-2026-12-28.json (fdw_alt)",
+  "applied_at": "2026-12-28T23:03:55.243Z",
+  "rows": [
+    {
+      "id": 1199,
+      "name": "FDW 34 in Folding Table, White",
+      "full_name": "FDW 34 in Folding Table, White, Portable Plastic Table",
+      "display_title": "FDW 34 in Folding Table, White",
+      "seo_slug": "fdw-34-in-folding-table-white",
+      "room": "dining-room",
+      "collection": "dining-room",
+      "price": "52.99",
+      "rating": "4.2",
+      "review_count": 4730,
+      "availability": "in_stock",
+      "price_checked_at": "2026-12-27",
+      "is_active": false,
+      "image_url": "https://m.media-amazon.com/images/I/51nGA9vy1GL.jpg",
+      "image_width": 1500,
+      "image_height": 1500,
+      "amazon_url": "https://www.amazon.com/dp/B0DXTMQLQS?tag=crystalcost09-20",
+      "card_hook": "A 34 inch white folding table for the overflow seats, parked until the star count clears the bar.",
+      "editor_note": "A 34 inch white folding table for the overflow seats, parked until the star count clears the bar."
+    }
+  ]
+}
