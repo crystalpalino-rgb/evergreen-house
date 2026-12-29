@@ -69,10 +69,20 @@ export function Footer() {
                   label: "Purchases, Shipping and Returns",
                   href: "/shipping-returns",
                 },
+                /* Crystal's free Substack (owner ask 2026-12-29). External, so
+                   it opens in a new tab and leaves this site alone. */
+                {
+                  label: "Second Act newsletter",
+                  href: "https://secondactbycrystalcosta.substack.com",
+                  external: true,
+                },
               ].map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
+                    {...("external" in link && link.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     className="text-sm text-soft-white/70 transition-colors hover:text-antique-gold"
                   >
                     {link.label}
