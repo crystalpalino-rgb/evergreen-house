@@ -19,6 +19,7 @@
  * Server only. Used by scripts/refresh-prices.mjs and the cron route.
  */
 
+import { execFile } from "node:child_process";
 import { sql } from "../db";
 
 /** Rows per run. 934 active rows / 50 a day = a 19 day full cycle. */
@@ -239,11 +240,81 @@ export function parseAmazonHtml(html: string): LiveRead {
   };
 }
 
-async function fetchHtml(
-  url: string,
-  userAgent: string,
-  fetchImpl: typeof fetch,
-): Promise<{ html: string | null; error?: string }> {
+const CURL_TIMEOUT_MS = 25000;
+const CURL_MAX_BUFFER = 32 * 1024 * 1024;
+const CURL_STATUS_MARKER = "\n__CURL_HTTP_STATUS__";
+/** Pauses before re-trying a throttled read (503/429 or a throttle stub). */
+const RETRY_DELAYS_MS = [4000, 12000];
+/** Amazon serves a ~3.7 KB "continue shopping" stub when it throttles a read. */
+const STUB_MAX_BYTES = 50000;
+
+interface FetchResult {
+  html: string | null;
+  error?: string;
+  /** HTTP status when the server answered with a non-2xx page. */
+  status?: number;
+  /** True when curl itself could not run (binary missing), so fetch should be tried. */
+  curlUnavailable?: boolean;
+}
+
+/**
+ * Read a page with the system curl binary, same headers the fetch path used.
+ * bun's fetch gets HTTP 503 or a stub page from Amazon where curl gets the real
+ * page (2026-12-29), so curl is the primary reader.
+ */
+function curlFetchHtml(url: string, userAgent: string): Promise<FetchResult> {
+  return new Promise((resolve) => {
+    execFile(
+      "curl",
+      [
+        "-sS",
+        "-L",
+        "--compressed",
+        "--max-time",
+        String(Math.floor(CURL_TIMEOUT_MS / 1000)),
+        "-A",
+        userAgent,
+        "-H",
+        "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "-H",
+        "Accept-Language: en-US,en;q=0.9",
+        "-w",
+        `${CURL_STATUS_MARKER}%{http_code}`,
+        url,
+      ],
+      { maxBuffer: CURL_MAX_BUFFER, timeout: CURL_TIMEOUT_MS + 5000, encoding: "utf8" },
+      (err, stdout) => {
+        if (err) {
+          const code = (err as NodeJS.ErrnoException).code;
+          resolve({
+            html: null,
+            error: `curl: ${err.message}`,
+            curlUnavailable: code === "ENOENT",
+          });
+          return;
+        }
+        const marker = stdout.lastIndexOf(CURL_STATUS_MARKER);
+        if (marker < 0) {
+          resolve({ html: null, error: "curl: no status line in output" });
+          return;
+        }
+        const status = Number(stdout.slice(marker + CURL_STATUS_MARKER.length).trim());
+        const html = stdout.slice(0, marker);
+        if (!Number.isFinite(status)) {
+          resolve({ html: null, error: "curl: unreadable HTTP status" });
+          return;
+        }
+        if (status < 200 || status >= 300) {
+          resolve({ html: null, error: `HTTP ${status}`, status });
+          return;
+        }
+        resolve({ html });
+      },
+    );
+  });
+}
+
+async function fetchWithFetch(url: string, userAgent: string, fetchImpl: typeof fetch): Promise<FetchResult> {
   try {
     const res = await fetchImpl(url, {
       headers: {
@@ -254,7 +325,7 @@ async function fetchHtml(
       redirect: "follow",
       signal: AbortSignal.timeout(20000),
     });
-    if (!res.ok) return { html: null, error: `HTTP ${res.status}` };
+    if (!res.ok) return { html: null, error: `HTTP ${res.status}`, status: res.status };
     const html = await res.text();
     return { html };
   } catch (err) {
@@ -263,8 +334,31 @@ async function fetchHtml(
 }
 
 /**
+ * Fetch one page: curl first, fetch only where curl cannot run (no curl binary,
+ * or curl failed to connect at all). A non-2xx answer from curl is the answer.
+ */
+async function fetchHtml(url: string, userAgent: string, fetchImpl: typeof fetch): Promise<FetchResult> {
+  const viaCurl = await curlFetchHtml(url, userAgent);
+  if (!viaCurl.curlUnavailable && viaCurl.status !== undefined) return viaCurl;
+  if (viaCurl.html !== null) return viaCurl;
+  const viaFetch = await fetchWithFetch(url, userAgent, fetchImpl);
+  if (viaFetch.html !== null) return viaFetch;
+  return { html: null, error: `${viaCurl.error || "curl failed"}; fetch: ${viaFetch.error || "failed"}`, status: viaFetch.status ?? viaCurl.status };
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isThrottleStatus(status: number | undefined): boolean {
+  return status === 429 || status === 503 || status === 500;
+}
+
+/**
  * Read one listing live. Tries the desktop page, then the mobile page (which
- * also gets through when /dp/ returns a throttle stub), then /dp/?th=1.
+ * also gets through when /dp/ returns a throttle stub), then /dp/?th=1. A read
+ * that is refused (HTTP 503/429) or answered with a throttle stub is retried on
+ * the same URL after a pause before moving on to the next entry point.
  */
 export async function readListing(asin: string, fetchImpl: typeof fetch = fetch): Promise<LiveRead> {
   const attempts: Array<{ url: string; ua: string }> = [
@@ -274,15 +368,27 @@ export async function readListing(asin: string, fetchImpl: typeof fetch = fetch)
   ];
   let last: LiveRead = { ok: false, reason: "not attempted" };
   for (const a of attempts) {
-    const { html, error } = await fetchHtml(a.url, a.ua, fetchImpl);
-    if (!html) {
-      last = { ok: false, reason: error || "empty response" };
-      continue;
+    for (let retry = 0; ; retry++) {
+      const { html, error, status } = await fetchHtml(a.url, a.ua, fetchImpl);
+      let retryable = false;
+      if (!html) {
+        last = { ok: false, reason: error || "empty response" };
+        retryable = isThrottleStatus(status);
+      } else if (
+        html.length < STUB_MAX_BYTES &&
+        !/Enter the characters you see below|Robot Check|Type the characters/i.test(html)
+      ) {
+        last = { ok: false, reason: `throttle stub (${html.length} bytes)`, bytes: html.length };
+        retryable = true;
+      } else {
+        const read = parseAmazonHtml(html);
+        read.url = a.url;
+        if (read.ok) return read;
+        last = read;
+      }
+      if (!retryable || retry >= RETRY_DELAYS_MS.length) break;
+      await sleep(RETRY_DELAYS_MS[retry]);
     }
-    const read = parseAmazonHtml(html);
-    read.url = a.url;
-    if (read.ok) return read;
-    last = read;
   }
   return last;
 }
@@ -342,7 +448,9 @@ export interface RefreshOptions {
 export async function refreshPriceBatch(opts: RefreshOptions = {}): Promise<RefreshSummary> {
   const limit = Math.max(1, Math.min(opts.limit ?? DEFAULT_BATCH_SIZE, 200));
   const dryRun = Boolean(opts.dryRun);
-  const concurrency = opts.concurrency ?? 4;
+  // One read at a time: Amazon's CDN answers a burst of parallel reads with
+  // HTTP 503 / a throttle stub, so the batch is paced instead of pooled.
+  const concurrency = opts.concurrency ?? 1;
   const fetchImpl = opts.fetchImpl ?? fetch;
   const today = opts.today ?? new Date().toISOString().slice(0, 10);
   const log = opts.log ?? (() => {});
