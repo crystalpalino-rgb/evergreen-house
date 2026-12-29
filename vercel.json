@@ -376,6 +376,81 @@
       "source": "/google-merchant-feed",
       "destination": "/google-merchant-feed.xml",
       "statusCode": 301
+    },
+    {
+      "source": "/collection/$collection",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/collection/%24collection",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/$slug",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/%24slug",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/geelin-3-pcs-fall-decoration-terracotta-pumpkins-outdoor-3-size-orange",
+      "destination": "/room/fall",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/mimorou-6-sets-glass-apothecary-jars-with-lid-scoop-candy-jars-novel",
+      "destination": "/room/kitchen",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/smeg-2-slice-toaster",
+      "destination": "/product/smeg-2-slice-retro-toaster-champagne",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/mopio-blake-entertainment-center-tv-stand-black-oak-4-units-with-hutch",
+      "destination": "/room/living-room",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/xph-christmas-bell-kitchen-towels-set-of-2",
+      "destination": "/collection/holiday",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/tempus-16-artificial-fall-wooden-beads-wreath-with-leaves-chrysanthemums-mini-pumpkins-handcrafted-harvest-decor-for-fro",
+      "destination": "/room/fall",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bodyhealth-perfectamino-powder-bcaa-and-eaa-powder-for-pre-and-post-workout-amino-acid-energy-drink-for-men-and-women-to",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/astylish-women-2026-gingham-shirts-ruffle-tops-fall-clothes",
+      "destination": "/apparel",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/bedsure-100-washed-cotton-duvet-cover-fall",
+      "destination": "/room/bedroom",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/smeg-mini-50-s-retro-style",
+      "destination": "/product/smeg-mini-50s-retro-style",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/dw-llza-kitchen-cereal-containers-storage",
+      "destination": "/product/dwllza-kitchen-cereal-containers-storage",
+      "statusCode": 301
     }
   ],
   "headers": [

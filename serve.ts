@@ -61,6 +61,13 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   // Two old site addresses with no redirect: /journal and /christmas-holiday
   // (site audit package 3, 2026-12-26).
   ...RETIRED_PAGE_REDIRECTS,
+  // The two router template placeholder URLs Search Console crawled as phantom
+  // pages (404 cleanup, 2026-12-29). Both the raw "$" form and the "%24" form
+  // Vercel normalises it to land on the collections index.
+  "/collection/$collection": "/collections",
+  "/collection/%24collection": "/collections",
+  "/product/$slug": "/collections",
+  "/product/%24slug": "/collections",
 };
 
 // ── Content-Security-Policy ──

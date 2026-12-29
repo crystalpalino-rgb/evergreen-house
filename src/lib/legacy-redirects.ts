@@ -305,4 +305,41 @@ export const RETIRED_PRODUCT_REDIRECTS: Record<string, string> = {
     "/product/vivatrees-olive-trees-artificial-indoor-7ft-tall-faux-olive-tree-with-white-tall-planter",
   "/product/bell-door-decor-bells-christmas-bells":
     "/product/deco-79-gold-cow-bell-4-bells-on-jute-hanging-rope",
+  /* 2026-12-29, Search Console 404 cleanup: eleven dead product URLs read back
+     from the Not found (404) report (last updated 2026-12-24). Every row was
+     read from the live database on 2026-12-29 and is parked (is_active =
+     false). Nine land on a room or category page because there is no live
+     replacement, and two land on the active row of the same product under its
+     stored slug. Every target answered 200 live on 2026-12-29. */
+  // Row 412, fall terracotta pumpkins, 2.9 stars; no live replacement.
+  "/product/geelin-3-pcs-fall-decoration-terracotta-pumpkins-outdoor-3-size-orange":
+    "/room/fall",
+  // Row 381, glass apothecary jars, 3.9 stars; no live replacement.
+  "/product/mimorou-6-sets-glass-apothecary-jars-with-lid-scoop-candy-jars-novel":
+    "/room/kitchen",
+  // Row 174 parked; live replacement row 473, SMEG 2-Slice Retro Toaster, Champagne.
+  "/product/smeg-2-slice-toaster":
+    "/product/smeg-2-slice-retro-toaster-champagne",
+  // Row 498, Mopio Blake entertainment center, 4.1 stars; no live replacement.
+  "/product/mopio-blake-entertainment-center-tv-stand-black-oak-4-units-with-hutch":
+    "/room/living-room",
+  // Row 549, Christmas bell kitchen towels; the holiday page carries the season.
+  "/product/xph-christmas-bell-kitchen-towels-set-of-2":
+    "/collection/holiday",
+  // Row 341, Tempus fall bead wreath; no live replacement.
+  "/product/tempus-16-artificial-fall-wooden-beads-wreath-with-leaves-chrysanthemums-mini-pumpkins-handcrafted-harvest-decor-for-fro":
+    "/room/fall",
+  // Row 362, BodyHealth PerfectAmino; supplements parked off Bathroom and Pantry.
+  "/product/bodyhealth-perfectamino-powder-bcaa-and-eaa-powder-for-pre-and-post-workout-amino-acid-energy-drink-for-men-and-women-to":
+    "/collections",
+  // Row 391, Astylelish gingham ruffle top; the apparel page is the live target.
+  "/product/astylish-women-2026-gingham-shirts-ruffle-tops-fall-clothes":
+    "/apparel",
+  // Row 233, Bedsure washed cotton duvet cover, fall; no live same-ASIN twin.
+  "/product/bedsure-100-washed-cotton-duvet-cover-fall": "/room/bedroom",
+  // Row 173 is active under the stored slug smeg-mini-50s-retro-style.
+  "/product/smeg-mini-50-s-retro-style": "/product/smeg-mini-50s-retro-style",
+  // Row 47 is active under the stored slug dwllza-kitchen-cereal-containers-storage.
+  "/product/dw-llza-kitchen-cereal-containers-storage":
+    "/product/dwllza-kitchen-cereal-containers-storage",
 };
