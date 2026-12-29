@@ -31,6 +31,8 @@ export type EditPostPiece = {
   figuresAsDrafted: string;
   note: string;
   url: string;
+  /** Optional group heading the card sits under, in the order first seen. */
+  group?: string;
 };
 
 export type EditPostSection = {
@@ -41,7 +43,10 @@ export type EditPostSection = {
 export type EditPost = {
   slug: string;
   title: string;
+  /** Standfirst. Empty on a post whose draft opens straight into its first paragraph. */
   dek: string;
+  /** Meta description when there is no standfirst; falls back to the dek. */
+  metaDescription?: string;
   opening: string[];
   editPath: string;
   editLabel: string;
@@ -54,14 +59,21 @@ export type EditPost = {
   };
   verifiedDate: string;
   verifiedLabel: string;
+  /** The post's own byline date. Defaults to the three December companion posts' date. */
+  publishDate?: string;
+  publishDateLabel?: string;
   sections: EditPostSection[];
   findsHeading: string;
   pieces: EditPostPiece[];
+  /** Paragraphs after the cards inside the finds section (e.g. the link to the full page). */
+  findsOutro?: string[];
+  /** Sections that sit after the finds section and before the closing one. */
+  afterFinds?: EditPostSection[];
   footnote: string;
 };
 
-const DATE_PUBLISHED = "2026-12-01";
-const DATE_PUBLISHED_LABEL = "December 1, 2026";
+const DEFAULT_DATE_PUBLISHED = "2026-12-01";
+const DEFAULT_DATE_PUBLISHED_LABEL = "December 1, 2026";
 
 const linkClass =
   "text-terracotta underline decoration-beige/40 underline-offset-2 transition-colors hover:text-terracotta-dark";
@@ -103,13 +115,38 @@ function InlineText({ text }: { text: string }) {
 }
 
 function Prose({ lines }: { lines: string[] }) {
+  /* A run of draft lines that start with "- " renders as one list; every other
+     line is a paragraph, in the draft's own order. */
+  const blocks: Array<{ kind: "p"; text: string } | { kind: "ul"; items: string[] }> = [];
+  for (const line of lines) {
+    if (line.startsWith("- ")) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.kind === "ul") last.items.push(line.slice(2));
+      else blocks.push({ kind: "ul", items: [line.slice(2)] });
+    } else {
+      blocks.push({ kind: "p", text: line });
+    }
+  }
   return (
     <>
-      {lines.map((line) => (
-        <p key={line.slice(0, 60)} className="mt-5 text-lg leading-relaxed text-warm-gray">
-          <InlineText text={line} />
-        </p>
-      ))}
+      {blocks.map((block, i) =>
+        block.kind === "p" ? (
+          <p
+            key={i}
+            className="mt-5 text-lg leading-relaxed text-warm-gray"
+          >
+            <InlineText text={block.text} />
+          </p>
+        ) : (
+          <ul key={i} className="mt-5 list-disc space-y-2 pl-6 text-lg leading-relaxed text-warm-gray">
+            {block.items.map((item) => (
+              <li key={item.slice(0, 60)}>
+                <InlineText text={item} />
+              </li>
+            ))}
+          </ul>
+        ),
+      )}
     </>
   );
 }
@@ -215,20 +252,22 @@ function FindCard({
 export function editPostHead(post: EditPost) {
   return generateStaticMetadata(
     post.title,
-    post.dek,
+    post.dek || post.metaDescription || post.title,
     `/blog/${post.slug}`,
     {
       image: post.hero.jpg,
       imageWidth: post.hero.width,
       imageHeight: post.hero.height,
       ogType: "article",
-      publishedTime: DATE_PUBLISHED,
+      publishedTime: post.publishDate ?? DEFAULT_DATE_PUBLISHED,
       author: AUTHOR_NAME,
     },
   );
 }
 
 export function EditCompanionPost({ post }: { post: EditPost }) {
+  const DATE_PUBLISHED = post.publishDate ?? DEFAULT_DATE_PUBLISHED;
+  const DATE_PUBLISHED_LABEL = post.publishDateLabel ?? DEFAULT_DATE_PUBLISHED_LABEL;
   const path = `/blog/${post.slug}`;
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -241,7 +280,7 @@ export function EditCompanionPost({ post }: { post: EditPost }) {
     "@type": "Article",
     name: post.title,
     headline: post.title,
-    description: post.dek,
+    description: post.dek || post.metaDescription || post.title,
     datePublished: DATE_PUBLISHED,
     dateModified: DATE_PUBLISHED,
     inLanguage: "en-US",
@@ -252,8 +291,9 @@ export function EditCompanionPost({ post }: { post: EditPost }) {
   };
 
   /* The drafts walk: the edit itself, why this many, the checks, then the
-     pieces, then what to do first. The last section is the closing one and
-     sits after the cards. */
+     pieces, then any sections the draft puts after the pieces (afterFinds),
+     then what to do first. The last section is the closing one and sits after
+     the cards. */
   const closing = post.sections[post.sections.length - 1];
   const before = post.sections.slice(0, -1);
 
@@ -288,7 +328,9 @@ export function EditCompanionPost({ post }: { post: EditPost }) {
                 className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
               />
             </picture>
-            <p className="mt-7 text-lg leading-relaxed text-warm-gray">{post.dek}</p>
+            {post.dek ? (
+              <p className="mt-7 text-lg leading-relaxed text-warm-gray">{post.dek}</p>
+            ) : null}
             <Prose lines={post.opening} />
           </header>
 
@@ -312,16 +354,34 @@ export function EditCompanionPost({ post }: { post: EditPost }) {
               {post.findsHeading}
             </h2>
             <div className="mt-6 space-y-8">
-              {post.pieces.map((piece) => (
-                <FindCard
-                  key={piece.asin}
-                  piece={piece}
-                  slug={post.slug}
-                  verifiedLabel={post.verifiedLabel}
-                />
+              {post.pieces.map((piece, i) => (
+                <div key={piece.asin}>
+                  {piece.group && piece.group !== post.pieces[i - 1]?.group ? (
+                    <h3 className="mb-4 font-serif text-xl font-semibold text-warm-dark">
+                      {piece.group}
+                    </h3>
+                  ) : null}
+                  <FindCard
+                    piece={piece}
+                    slug={post.slug}
+                    verifiedLabel={post.verifiedLabel}
+                  />
+                </div>
               ))}
             </div>
+            {post.findsOutro?.length ? (
+              <Prose lines={post.findsOutro} />
+            ) : null}
           </section>
+
+          {post.afterFinds?.map((section) => (
+            <section key={section.heading} className="mt-12">
+              <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                {section.heading}
+              </h2>
+              <Prose lines={section.paragraphs} />
+            </section>
+          ))}
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
