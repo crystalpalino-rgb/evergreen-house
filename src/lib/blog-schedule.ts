@@ -103,6 +103,16 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     image: "/images/kitchen-hero-2026-12.jpg",
     topics: ["january-reset", "budget", "organization"],
   },
+  {
+    publishDate: "2027-01-13",
+    title: "The Pantry Reset: One Shelf at a Time",
+    description:
+      "My pantry has a shelf I call the apology shelf. It is where good intentions go to expire: the specialty flour from the one month I was going to bake, three open bags of the same pasta, a sauce I bought two of because the first one was hiding behind the cereal.",
+    href: "/blog/pantry-reset",
+    dateLabel: "January 13, 2027",
+    image: "/images/kitchen-hero-2026-12.jpg",
+    topics: ["pantry", "organization"],
+  },
 ];
 
 /**
