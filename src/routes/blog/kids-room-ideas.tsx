@@ -166,7 +166,6 @@ const TWEEN_CARDS = CARDS.filter((item) => item.room === "tween");
 const BOY_WORD = countWord(BOY_CARDS.length);
 const TWEEN_WORD = countWord(TWEEN_CARDS.length);
 
-const TOTAL_USD = sumUsd(CARDS.map((item) => item.asin));
 const BOY_TOTAL = sumUsd(BOY_CARDS.map((item) => item.asin));
 const TWEEN_TOTAL = sumUsd(TWEEN_CARDS.map((item) => item.asin));
 const BOY_GAP = gapUnder(BOY_TOTAL);
@@ -282,12 +281,12 @@ const TWEEN_ALT = TWEEN_SECTION.imageAlt;
 const BLOG_TITLE =
   "Two Kids Room Makeovers, Thirteen Pieces, Both Under $275";
 const BLOG_DESCRIPTION = `Two kids room makeovers read live in December 2026: ${COUNT_WORD} pieces, ${BOY_WORD} for a boy room at ${usd(BOY_TOTAL)} and ${TWEEN_WORD} for a tween girl room at ${usd(TWEEN_TOTAL)}, both under $${BUDGET}.`;
-const DEK = `Two kids room makeovers, ${COUNT_WORD} pieces, ${usd(TOTAL_USD)} together, and each room on its own under the $${BUDGET} promise. Every figure was read on its live listing: ${FIRST_DAY_WORD} on ${FIRST_LABEL} and the toy organizer on ${LAST_LABEL}. One room is teen industrial in black and ivory. The other is coquette in white, blush and champagne gold. Neither one is decorated for its own sake.`;
+const DEK = `Two kids room makeovers, ${COUNT_WORD} pieces, and each room on its own under the $${BUDGET} promise. Every figure was read on its live listing: ${FIRST_DAY_WORD} on ${FIRST_LABEL} and the toy organizer on ${LAST_LABEL}. One room is teen industrial in black and ivory. The other is coquette in white, blush and champagne gold. Neither one is decorated for its own sake.`;
 
 const OPENING = [
   "There is a stretch of years where a kid's bedroom stops being a room you finished and becomes a room they are working out. The tween years are the start of it: the vanity becomes the most important piece of furniture in the house, the bed has to survive a school morning, and the floor collects a week of somebody's life before a Saturday gets to it.",
   "So these are not two showrooms. They are two rooms for two different people, and the money goes to the pieces that carry the room: the bedding that washes, the rug that hides a week of it, the seat that swivels, the mirror that lights a face, the bins that give the clutter somewhere to live. Everything else is a small piece doing a specific job.",
-  `One thing to know before the numbers. The two rooms share one budget promise, not one cart. Each room lands under $${BUDGET} on its own, which is the promise the page makes and the promise this post keeps. The ${COUNT_WORD} pieces together come to ${usd(TOTAL_USD)}, which is what two rooms cost, not what one room costs.`,
+  `One thing to know before the numbers. The two rooms share one budget promise, not one cart. Each room lands under $${BUDGET} on its own, which is the promise the page makes and the promise this post keeps.`,
 ];
 
 const BUDGET_HEADING = "Two rooms, one budget, and what the budget does not cover";

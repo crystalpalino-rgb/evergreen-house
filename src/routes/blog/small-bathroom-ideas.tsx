@@ -145,8 +145,6 @@ const COUNT_WORD_CAP = cap(COUNT_WORD);
 const LAST_ORDINAL = ORDINALS[CARD_COUNT] ?? String(CARD_COUNT);
 const OTHER_COUNT_WORD = countWord(CARD_COUNT - 1);
 
-const TOTAL_USD = sumUsd(CARDS.map((item) => item.asin));
-
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -240,8 +238,6 @@ const OFF_LIST_COUNT = OFF_LIST.length;
 /** The purchase order the last section walks, summed off the cards. */
 const STORAGE_FIRST = sumUsd(["B0CYZW6NZJ", "B0C7H999YC"]);
 const DRAWERS_TOTAL = sumUsd(["B08KXKVT4K", "B00AN8CTX0"]);
-const TO_DRAWERS = (Math.round(STORAGE_FIRST * 100) +
-  Math.round(DRAWERS_TOTAL * 100)) / 100;
 const ADHESIVE_TOTAL = sumUsd([
   "B0CRZ513SX",
   "B0H1WR8NSM",
@@ -251,14 +247,14 @@ const ADHESIVE_TOTAL = sumUsd([
 ]);
 const LAST_TOTAL = sumUsd(["B0DQJGJXGL", "B07XGKZ2RC"]);
 
-const BLOG_TITLE = `${COUNT_WORD_CAP} Pieces, No Holes in the Wall, ${usd(TOTAL_USD)}`;
-const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} no-drill pieces for a small or rented bathroom, read live on ${VERIFIED_LABEL}: ${usd(TOTAL_USD)} together, from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}, all rated ${RATING_MIN.toFixed(1)} or better.`;
-const DEK = `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live on Amazon on ${VERIFIED_LABEL}. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.`;
+const BLOG_TITLE = `${COUNT_WORD_CAP} Pieces, No Holes in the Wall`;
+const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} no-drill pieces for a small or rented bathroom, read live on ${VERIFIED_LABEL}: from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}, all rated ${RATING_MIN.toFixed(1)} or better.`;
+const DEK = `${COUNT_WORD_CAP} pieces, every figure read live on Amazon on ${VERIFIED_LABEL}. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.`;
 
 const OPENING = [
   "A small bathroom is not really short of space. It is short of surfaces. There is one drawer under the vanity and it is full of the things that used to be on the counter. There is a cabinet under the sink with a pipe in the middle of it, and a strip of floor beside the toilet where nothing has a home. Everything else is a wall you are not allowed to drill into, because it is not your wall.",
   "So this page solves the problem where the space actually is. It stands a rack over the toilet on its own feet. It puts two sliding trays under the sink so the tall bottles stop being stacked sideways. It turns one vanity drawer into six compartments you can see into, and the cabinet into a set of bins in four sizes. It hangs the shower shelves, the towel bar and the hooks on adhesive instead of screws, so the whole bathroom goes back to how you found it the day you leave.",
-  `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)}, and not one hole in the wall.`,
+  `${COUNT_WORD_CAP} pieces, and not one hole in the wall.`,
 ];
 
 const CAVEAT_HEADING =
@@ -271,7 +267,7 @@ const CAVEAT_PARAGRAPHS = [
 
 const CHECKS_HEADING = "The checks behind every number";
 const CHECKS_PARAGRAPHS = [
-  `Every one of the ${COUNT_WORD} was read on its live listing on ${VERIFIED_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and the page ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)} and come to ${usd(TOTAL_USD)} together. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every card on the page carries the number that was on the listing that day with the date beside it.`,
+  `Every one of the ${COUNT_WORD} was read on its live listing on ${VERIFIED_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and the page ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every card on the page carries the number that was on the listing that day with the date beside it.`,
   "A few things are worth naming plainly rather than letting you find them.",
   `The page ships at ${COUNT_WORD}, not ${countWord(MANIFEST_ITEMS.length)}. Her saved list has ${countWord(MANIFEST.list_item_count)} items, and one of them, a set of dried eucalyptus stems, came back at ${DROPPED_ITEM?.star_rating ?? "a"} low rating from ${count(DROPPED_ITEM?.review_count ?? 0)} ratings. That is under the bar this site builds to, and it was decor rather than storage anyway, so it is not on the page. ${cap(countWord(OFF_LIST_COUNT))} of the ${COUNT_WORD} cards are not on her saved storefront list: ${listNames(OFF_LIST)}. The plunger and brush set was added to bring the page to its count the first time, and the other three joined the page on December 23 and 24, 2026, each read live on its listing the day it was added.`,
   `The thinnest sample on the page is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings. That is a small number next to the others, and I am keeping it in the room because at ${THINNEST.star_rating} stars it is the piece that gives the rolled towels a place beside the tub, and it is on her list. It is also, as the listing itself says, sold as a living room blanket basket. The piece is a 16 inch cotton rope basket with reinforced handles and the listing names towels among what it holds, so it reads as a towel basket in a bathroom. You should just know which number you are standing on.`,
@@ -342,13 +338,13 @@ const PIECE_SECTIONS: {
 const FIRST_HEADING = "What I would buy first";
 const FIRST_PARAGRAPHS = [
   `Do not buy ${COUNT_WORD} pieces at once. In a small bathroom, the order is storage first, then the small things.`,
-  `Start with the two pieces that give you storage you do not have today: the over-the-toilet rack and the under-sink trays, ${usd(priceOf("B0CYZW6NZJ"))} and ${usd(priceOf("B0C7H999YC"))}, ${usd(STORAGE_FIRST)} together. Those two are the difference between a bathroom with things on the floor and a bathroom with things in it. Then the two drawer organizers, ${usd(priceOf("B08KXKVT4K"))} and ${usd(priceOf("B00AN8CTX0"))}, ${usd(DRAWERS_TOTAL)} together, which brings you to ${usd(TO_DRAWERS)} and makes the vanity drawer readable.`,
+  `Start with the two pieces that give you storage you do not have today: the over-the-toilet rack and the under-sink trays, ${usd(priceOf("B0CYZW6NZJ"))} and ${usd(priceOf("B0C7H999YC"))}, ${usd(STORAGE_FIRST)} together. Those two are the difference between a bathroom with things on the floor and a bathroom with things in it. Then the two drawer organizers, ${usd(priceOf("B08KXKVT4K"))} and ${usd(priceOf("B00AN8CTX0"))}, ${usd(DRAWERS_TOTAL)} together. That makes the vanity drawer readable.`,
   `The adhesive pieces come next: the Moforoco set, the Veken set, the EUDELE five pack, the KES towel bar and the hooks, ${usd(ADHESIVE_TOTAL)} together, and they are the ones that clear the shower floor and the back of the door. Three shower caddies is one more than most small bathrooms need, so pick the one that suits your tile and skip the other two. The basket and the plunger and brush set are the last ${usd(LAST_TOTAL)}, and they are the pieces that make the room feel finished rather than merely organized, so buy them once the rest is in place.`,
   "And measure before you buy anything that spans something. The rack spans the toilet, the under-sink trays need the clearance under the pipe, the drawer inserts need the inside of the drawer, and the adhesive pieces need a smooth hard wall. I would rather you spent ten minutes with a tape measure than a Saturday returning a box.",
 ];
 
 const WHERE_HEADING = "Where it all lives";
-const WHERE_TAIL = `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, read on ${VERIFIED_LABEL}.`;
+const WHERE_TAIL = `${COUNT_WORD_CAP} pieces, read on ${VERIFIED_LABEL}.`;
 const CLOSING = `Prices and ratings above were read on Amazon on ${VERIFIED_LABEL} and can change. The pieces on the page will be re-read before the next season turns.`;
 
 const breadcrumbItems = [

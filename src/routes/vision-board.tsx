@@ -109,13 +109,8 @@ const CARDS = manifest.items
     return { ...item, line };
   });
 
-/** The card count and the total, summed from the cards, never typed. */
+/** The card count, summed from the cards, never typed. */
 const PIECE_COUNT = CARDS.length;
-const PIECE_TOTAL = CARDS.reduce((sum, item) => sum + item.price_usd, 0);
-const PIECE_TOTAL_LABEL = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-}).format(PIECE_TOTAL);
 
 /** The count in words, filled from the cards, never typed into the copy file. */
 const COUNT_WORDS = [
@@ -166,7 +161,6 @@ function fill(text: string): string {
     .replaceAll("{count_word}", COUNT_WORD)
     .replaceAll("{count_word_lower}", COUNT_WORD.toLowerCase())
     .replaceAll("{count}", String(PIECE_COUNT))
-    .replaceAll("{total}", PIECE_TOTAL_LABEL)
     .replaceAll("{verified}", VERIFIED_LABEL);
 }
 
@@ -385,7 +379,7 @@ function VisionBoardPage() {
                 {fill(copy.grid_heading)}
               </h2>
               <p className="mt-3 text-lg leading-relaxed text-warm-gray">
-                {`${PIECE_COUNT} pieces, ${PIECE_TOTAL_LABEL} together, every figure read live on Amazon on ${VERIFIED_LABEL}.`}
+                {`${PIECE_COUNT} pieces, every figure read live on Amazon on ${VERIFIED_LABEL}.`}
               </p>
               <p className="mt-3 text-lg leading-relaxed text-warm-gray">
                 {fill(copy.grid_line)}

@@ -80,7 +80,6 @@ const COUNT_WORDS = [
 const CARD_COUNT = ITEMS.length;
 const COUNT_WORD = COUNT_WORDS[CARD_COUNT] ?? String(CARD_COUNT);
 
-const TOTAL_USD = ITEMS.reduce((sum, item) => sum + item.price_usd, 0);
 const PRICE_MIN = Math.min(...ITEMS.map((item) => item.price_usd));
 const PRICE_MAX = Math.max(...ITEMS.map((item) => item.price_usd));
 const RATING_MIN = Math.min(...ITEMS.map((item) => item.star_rating));
@@ -163,11 +162,11 @@ const FIND_NOTES: Record<string, string> = {
     "The only rug on the bedroom page, and the last piece I would buy. A faded vintage floral in soft beige, low pile, non slip, washable, 8 by 10 feet. It grounds the room and gives you something soft underfoot beside the bed, which is a January thing more than a December thing. Measure the floor before you order, because 8 by 10 is a real rug and not a mat.",
 };
 
-const META_DESCRIPTION = `A bedroom reset before the new year: ${COUNT_WORD} pieces read live on ${READ_DATE_LABEL}, ${usd(TOTAL_USD)} together, from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}, all rated ${RATING_MIN} or better.`;
+const META_DESCRIPTION = `A bedroom reset before the new year: ${COUNT_WORD} pieces read live on ${READ_DATE_LABEL}, from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}, all rated ${RATING_MIN} or better.`;
 
 const OPENING = [
   "The bedroom is the room that decides how the week starts, and the last week of December is when it usually looks like the room nobody got to. It is also the room where a short reset goes furthest, because it is the one you come back to at the end of every day.",
-  `So before the new year I do the reset in the order that sticks: the bed, the layer that finishes it, the bedside, the light, the floor. ${COUNT_WORD.charAt(0).toUpperCase() + COUNT_WORD.slice(1)} pieces, ${usd(TOTAL_USD)} together, and every price and rating below was read on ${READ_DATE_LABEL}. No renovation, no new color scheme, and nothing Christmas that has to come back down on the 26th.`,
+  `So before the new year I do the reset in the order that sticks: the bed, the layer that finishes it, the bedside, the light, the floor. ${COUNT_WORD.charAt(0).toUpperCase() + COUNT_WORD.slice(1)} pieces, and every price and rating below was read on ${READ_DATE_LABEL}. No renovation, no new color scheme, and nothing Christmas that has to come back down on the 26th.`,
 ];
 
 const RESET_HEADING = "What a bedroom reset is, and what it is not";
@@ -178,7 +177,7 @@ const RESET_PARAGRAPHS = [
 
 const CHECKS_HEADING = "The checks behind every number";
 const CHECKS_PARAGRAPHS = [
-  `All ${COUNT_WORD} were read on their live listings on ${READ_DATE_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and this list ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)} and come to ${usd(TOTAL_USD)} together. The median price is ${usd(MEDIAN_USD)}. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every figure below is the number that was on the listing that day.`,
+  `All ${COUNT_WORD} were read on their live listings on ${READ_DATE_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and this list ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}. The median price is ${usd(MEDIAN_USD)}. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every figure below is the number that was on the listing that day.`,
   "Three things worth saying plainly rather than letting you find them.",
   `The thinnest review sample here is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings. That is a small number, and it is on the list because it is the only oversized queen cover on the bedroom page, and 98 by 98 inches is the whole reason a standard mattress starts looking properly dressed. Next thinnest is ${proseName(SECOND_THINNEST)} at ${count(SECOND_THINNEST.review_count)} ratings, which is the insert the lumbar cover needs. The lowest rating here is ${RATING_MIN}, and it sits on ${COUNT_WORDS[LOW_RATED.length] ?? LOW_RATED.length} pieces: ${LOW_RATED_LINE}. All ${COUNT_WORDS[LOW_RATED.length] ?? LOW_RATED.length} clear the 4.3 bar I build to.`,
   `The two biggest samples are ${proseName(BIGGEST)} at ${count(BIGGEST.review_count)} ratings and ${proseName(SECOND_BIGGEST)} at ${count(SECOND_BIGGEST.review_count)}. When a sheet and a duvet insert have been bought and rated six figures of times, the risk is not the product. It is whether it fits your mattress and your bed.`,
@@ -209,18 +208,15 @@ const BED_GROUP =
   priceOf("B00XK9CO16") + priceOf("B00S1TC442") + priceOf("B0D3LL9T12");
 const LAYER_GROUP = priceOf("B0FDQP5ZD7") + priceOf("B0D73Z5G2J");
 const LAYER_AND_THROW = LAYER_GROUP + priceOf("B0G1XHWXR1");
-const AFTER_BED_AND_LAYER = BED_GROUP + LAYER_AND_THROW;
 const BEDSIDE_GROUP =
   priceOf("B0GS5N19HF") + priceOf("B07TFJV9JJ") + priceOf("B097XL8XS9");
-const AFTER_BEDSIDE = AFTER_BED_AND_LAYER + BEDSIDE_GROUP;
-const AFTER_RUG = AFTER_BEDSIDE + priceOf("B0DSWC1HQM");
 
 const FIRST_HEADING = "What I would do first";
 const FIRST_PARAGRAPHS = [
   "Do not buy ten pieces. Buy in this order.",
   `The bed first: the fitted sheet, the insert and the cover, ${usd(priceOf("B00XK9CO16"))} plus ${usd(priceOf("B00S1TC442"))} plus ${usd(priceOf("B0D3LL9T12"))}, ${usd(BED_GROUP)} together. That is the whole bed for under $70 and it is the reset.`,
-  `Then the layer: the lumbar cover and its insert, ${usd(priceOf("B0FDQP5ZD7"))} and ${usd(priceOf("B0D73Z5G2J"))}, ${usd(LAYER_GROUP)} together, and the throw at ${usd(priceOf("B0G1XHWXR1"))}. That is ${usd(LAYER_AND_THROW)} more and brings you to ${usd(AFTER_BED_AND_LAYER)}.`,
-  `The bedside comes next: the nightstand set, the tray and the lamp, ${usd(priceOf("B0GS5N19HF"))}, ${usd(priceOf("B07TFJV9JJ"))} and ${usd(priceOf("B097XL8XS9"))}, ${usd(BEDSIDE_GROUP)} together, which brings the total to ${usd(AFTER_BEDSIDE)}. Then the rug at ${usd(priceOf("B0DSWC1HQM"))}, which is the ${usd(AFTER_RUG)}.`,
+  `Then the layer: the lumbar cover and its insert, ${usd(priceOf("B0FDQP5ZD7"))} and ${usd(priceOf("B0D73Z5G2J"))}, ${usd(LAYER_GROUP)} together, and the throw at ${usd(priceOf("B0G1XHWXR1"))}. That is ${usd(LAYER_AND_THROW)} more.`,
+  `The bedside comes next: the nightstand set, the tray and the lamp, ${usd(priceOf("B0GS5N19HF"))}, ${usd(priceOf("B07TFJV9JJ"))} and ${usd(priceOf("B097XL8XS9"))}, ${usd(BEDSIDE_GROUP)} together. Then the rug at ${usd(priceOf("B0DSWC1HQM"))}.`,
   "And measure before you order anything that spans something. The cover is 98 by 98 for a queen, the insert is 88 by 88 and goes inside a standard queen cover, the lumbar cover and insert are both 14 by 36 and sold separately, and the rug is 8 by 10. I would rather you spent ten minutes with a tape measure than a Saturday returning a box.",
 ];
 

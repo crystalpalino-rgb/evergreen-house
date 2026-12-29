@@ -112,7 +112,6 @@ const CARD_COUNT = CARDS.length;
 const COUNT_WORD = COUNT_WORDS[CARD_COUNT] ?? String(CARD_COUNT);
 const COUNT_WORD_CAP = cap(COUNT_WORD);
 
-const TOTAL_USD = CARDS.reduce((sum, item) => sum + item.price_usd, 0);
 const usd = (value: number) => `$${value.toFixed(2)}`;
 const count = (value: number) => value.toLocaleString("en-US");
 
@@ -193,8 +192,8 @@ const SMALL_THINGS_TOTAL =
   priceOf("B0188PM1VY") + priceOf("B01MEFCY88") + priceOf("B07CS733HB") + priceOf("B0DXT26K3L");
 
 const BLOG_TITLE = `${COUNT_WORD_CAP} Pieces That Take the Laundry Off the Floor`;
-const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} laundry room pieces read live: ${DATE_BREAKDOWN}, ${usd(TOTAL_USD)} together: two hampers, a slim cart, a drying rack, wool dryer balls, an oak folding surface, a shelf over the machines and a holder for the pods and dryer sheets.`;
-const DEK = `${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live on Amazon: ${DATE_BREAKDOWN}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`;
+const BLOG_DESCRIPTION = `${COUNT_WORD_CAP} laundry room pieces read live: ${DATE_BREAKDOWN}: two hampers, a slim cart, a drying rack, wool dryer balls, an oak folding surface, a shelf over the machines and a holder for the pods and dryer sheets.`;
+const DEK = `${COUNT_WORD_CAP} pieces, every figure read live on Amazon: ${DATE_BREAKDOWN}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`;
 
 const OPENING = [
   "The laundry room is the one room in the house nobody designs and everybody uses. It is also the one most often left to whatever fits: a basket on the floor, a bottle of detergent on the lid of the machine, an ironing board leaning against the wall because there is nowhere else for it to lean. None of that is a taste problem. It is a room with no system in it, and a room with no system in it will always end up with things on the floor.",
@@ -211,7 +210,7 @@ const BRIEF_PARAGRAPHS = [
 
 const CHECKS_HEADING = "The checks behind every number";
 const CHECKS_PARAGRAPHS = [
-  `The reads behind these cards: ${DATE_BREAKDOWN}. Star rating, review count, price and buy box, and all ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The page ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)} and come to ${usd(TOTAL_USD)} together. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every card on the page carries the number that was on the listing that day with the date beside it.`,
+  `The reads behind these cards: ${DATE_BREAKDOWN}. Star rating, review count, price and buy box, and all ${COUNT_WORD} came back at 4.3 stars or better with a live buy box. The page ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every card on the page carries the number that was on the listing that day with the date beside it.`,
   "A few things are worth naming plainly rather than letting you find them.",
   `The lowest rating on the page is ${RATING_MIN}, and it sits on ${proseName(LOWEST_RATED)} at ${usd(LOWEST_RATED.price_usd)} with ${count(LOWEST_RATED.review_count)} ratings. That is what ${count(LOWEST_RATED.review_count)} people agreeing looks like. It passes the bar I build to, and it is not a number I would dress up.`,
   `The thinnest sample is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings. That is a small number next to the others, and I am keeping it on the page because at ${THINNEST.star_rating} stars it earns its place. You should just know which number you are standing on.`,
@@ -584,7 +583,7 @@ function LaundryRoomPost() {
                 {GUIDE_LABEL}
               </a>
               .{" "}
-              {`${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, every figure read live: ${DATE_BREAKDOWN}.`}
+              {`${COUNT_WORD_CAP} pieces, every figure read live: ${DATE_BREAKDOWN}.`}
             </p>
           </section>
 

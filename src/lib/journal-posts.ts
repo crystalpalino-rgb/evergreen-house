@@ -95,10 +95,9 @@ const laundryRoomPost = (() => {
     .map((group) => `${words[group.n] ?? group.n} on ${monthDay(group.iso)}`)
     .join(", ")
     .replace(/, ([^,]*)$/, " and $1")}, ${lastYear}`;
-  const total = cards.reduce((sum, item) => sum + item.price_usd, 0);
   return {
     title: `${countLabel} Pieces That Take the Laundry Off the Floor`,
-    description: `${countLabel} pieces, $${total.toFixed(2)} together, every figure read live on Amazon: ${breakdown}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`,
+    description: `${countLabel} pieces, every figure read live on Amazon: ${breakdown}. This is not a pretty room pretending to be a pretty room. It is the room that has to work on the worst day of the week, and every piece here takes a job off the floor.`,
   };
 })();
 
@@ -109,9 +108,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
     /* The Small Bathroom companion post (Crystal's pick 2026-12-20: headline
        1). Eight pieces on /small-bathroom-organization, all read live on
        December 5, 2026. Gated to join the index on Monday, December 21, 2026. */
-    title: "Eleven Pieces, No Holes in the Wall, $268.89",
+    title: "Eleven Pieces, No Holes in the Wall",
     description:
-      "Eleven pieces, $268.89 together, every figure read live on Amazon on December 5, 23 and 24, 2026. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.",
+      "Eleven pieces, every figure read live on Amazon on December 5, 23 and 24, 2026. Nothing drilled, nothing screwed in, and nothing to undo when you move. A small bathroom asks for storage that does not take up floor you do not have, and a rented one asks for storage that leaves the walls as they were.",
     href: "/blog/small-bathroom-ideas",
     date: "December 21, 2026",
     image: "/images/small-bathroom-hero-2026-12.jpg",
@@ -125,7 +124,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
        2026. */
     title: "Two Kids Room Makeovers, Thirteen Pieces, Both Under $275",
     description:
-      "Two kids room makeovers, thirteen pieces, $456.28 together, and each room on its own under the $275 promise. Every figure was read on its live listing: twelve on December 7, 2026 and the toy organizer on December 16, 2026. One room is teen industrial in black and ivory. The other is coquette in white, blush and champagne gold. Neither one is decorated for its own sake.",
+      "Two kids room makeovers, thirteen pieces, and each room on its own under the $275 promise. Every figure was read on its live listing: twelve on December 7, 2026 and the toy organizer on December 16, 2026. One room is teen industrial in black and ivory. The other is coquette in white, blush and champagne gold. Neither one is decorated for its own sake.",
     href: "/blog/kids-room-ideas",
     date: "December 19, 2026",
     image: "/images/kids-room-makeovers-boy.jpg",
