@@ -4,6 +4,7 @@ import { Header } from "~/components/Header";
 
 import {
   StockingGiftGuide,
+  cardsFor,
   type StockingCardCopy,
   type StockingGuide,
   type StockingManifest,
@@ -41,7 +42,6 @@ const HERO_WEBP = "/images/galentines-day-gifts-hero-band.webp";
 const HERO_ALT =
   "An oak table in late afternoon light with a linen runner, three empty wine glasses, a stoneware bowl of blush roses and olive leaves, and a plate of cheese, figs and crackers, with window light falling across the wall behind.";
 
-const copy = cardCopy as unknown as StockingCardCopy;
 const manifest = listManifest as unknown as StockingManifest;
 
 /**
@@ -59,9 +59,42 @@ const verifiedDateLabel =
   cardVerifiedMonth(manifest.verified) ??
   "November and December 2026";
 
+/**
+ * The count the page states, read off the cards the grid renders (owner
+ * decision 113). The copy carries {Count} / {count} / {read_months} tokens, the
+ * same ones the Self-Care page uses, so the h1, meta and list card line follow
+ * the grid without anyone retyping a number.
+ */
+const CARD_COUNT = cardsFor(manifest).length;
+const COPY_TOKENS: Record<string, string> = {
+  count: countWord(CARD_COUNT),
+  Count: countWordCap(CARD_COUNT),
+  read_months: verifiedDateLabel,
+};
+
+/** Fills the copy's {Count} / {count} / {read_months} tokens from the cards. */
+function fill(text: string): string {
+  return text.replace(
+    /\{(count|Count|read_months)\}/g,
+    (token) => COPY_TOKENS[token.slice(1, -1)],
+  );
+}
+
+const rawCopy = cardCopy as unknown as StockingCardCopy;
+const copy: StockingCardCopy = {
+  ...rawCopy,
+  h1: fill(rawCopy.h1),
+  intro: fill(rawCopy.intro),
+  seo_title: fill(rawCopy.seo_title),
+  seo_description: fill(rawCopy.seo_description),
+  list_card_line: fill(rawCopy.list_card_line),
+};
+
 /** The Valentine Decor page's own card count, for the link that names it. */
 const VALENTINE_WORD = countWord(getListProducts(LIST_PAGE.valentine).length);
 const VALENTINE_WORD_CAP = countWordCap(getListProducts(LIST_PAGE.valentine).length);
+/** The Self-Care page's own card count, for the link that names it. */
+const SELF_CARE_WORD = countWord(getListProducts(LIST_PAGE.selfCare).length);
 
 const guide: StockingGuide = {
   pagePath: PAGE_PATH,
@@ -100,7 +133,7 @@ const guide: StockingGuide = {
       {
         label: "Self-Care Gifts for Her",
         href: "/self-care-gifts",
-        line: "Eight pieces for the evening after the day, read and dated the same day.",
+        line: `${SELF_CARE_WORD} pieces for the evening after the day, read and dated the same day.`,
       },
       {
         label:
