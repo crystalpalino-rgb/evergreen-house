@@ -12,7 +12,7 @@ import {
 import { cardVerifiedMonth, cardVerifiedMonths } from "~/lib/card-copy";
 import { countWord, countWordCap } from "~/lib/count-words";
 import { generateStaticMetadata } from "~/lib/seo";
-import { LIST_PAGE, listProductPath } from "~/lib/list-products";
+import { LIST_PAGE, getListProducts, listProductPath } from "~/lib/list-products";
 import { SELF_CARE_GIFTS_LIST, getListImage } from "~/lib/storefront-lists";
 import listManifest from "~/data/self-care-gifts/list-manifest.json";
 import cardCopy from "~/data/self-care-gifts/card-copy.json";
@@ -54,6 +54,8 @@ const verifiedDateLabel =
   cardVerifiedMonths(cardDates) ??
   cardVerifiedMonth(manifest.verified) ??
   "November and December 2026";
+/** The Galentine's page's own card count, for the link that names it. */
+const GALENTINES_WORD = countWord(getListProducts(LIST_PAGE.galentines).length);
 const COPY_TOKENS: Record<string, string> = {
   count: countWord(CARD_COUNT),
   Count: countWordCap(CARD_COUNT),
@@ -114,7 +116,7 @@ const guide: StockingGuide = {
       {
         label: "Galentine's Day Gifts",
         href: "/galentines-day-gifts",
-        line: "Twelve gifts for a table of friends, every rating and price dated.",
+        line: `${GALENTINES_WORD} gifts for a table of friends, every rating and price dated.`,
       },
       {
         label:

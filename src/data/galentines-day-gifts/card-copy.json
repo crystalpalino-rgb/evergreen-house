@@ -1,9 +1,9 @@
 {
-  "h1": "Galentine's Day Gifts: Twelve Pieces for a Table of Friends",
-  "intro": "Twelve pieces from my own Galentine's list, and the picture I keep in my head while I choose them is the photograph above: an oak table in late afternoon light, a linen runner, one stoneware bowl of blush roses, three wine glasses, a plate of cheese and figs, brass flatware. Nothing on that table is expensive and all of it is deliberate. That is the standard for this page, because a table of friends is not a wedding and it is not a party. It is a Tuesday evening that somebody bothered to set.",
-  "seo_title": "Galentine's Day Gifts: Twelve Ideas for a Table of Friends",
-  "seo_description": "Twelve Galentine's Day gifts read live in November and December 2026: hand cream, a journal, a necklace, a wine opener, a lip mask, a silk sleep mask. Ratings and prices dated.",
-  "list_card_line": "Twelve Galentine's Day gifts for a table of friends, every rating and price read and dated in November and December 2026.",
+  "h1": "Galentine's Day Gifts: {Count} Pieces for a Table of Friends",
+  "intro": "{Count} pieces from my own Galentine's list, and the picture I keep in my head while I choose them is the photograph above: an oak table in late afternoon light, a linen runner, one stoneware bowl of blush roses, three wine glasses, a plate of cheese and figs, brass flatware. Nothing on that table is expensive and all of it is deliberate. That is the standard for this page, because a table of friends is not a wedding and it is not a party. It is a Tuesday evening that somebody bothered to set.",
+  "seo_title": "Galentine's Day Gifts: {Count} Ideas for a Table of Friends",
+  "seo_description": "{count} Galentine's Day gifts read live in {read_months}: hand cream, a journal, a necklace, a wine opener, a book light, a travel shower kit, a sleep mask, a lip balm. Ratings and prices dated.",
+  "list_card_line": "{count} Galentine's Day gifts for a table of friends, every rating and price read and dated in {read_months}.",
   "cards": {
     "B0HFNRZ1Q8": "Three travel size hand creams, the smallest thing here that still feels like a real present.",
     "B0HNPKQLYZ": "My own coloring book, written for the perimenopause years, for the friend who says it out loud.",
@@ -16,6 +16,18 @@
     "B07XXPHQZK": "The berry lip mask a friend will actually finish, kept by the bed for the last quiet minute of the night.",
     "B0B2P4P2R4": "A gauzy dusty pink runner, ten feet of it, that softens a bare table in about a minute.",
     "B014E2D6BY": "Twenty four pairs of gold under eye patches, a gift that gets used the same week it is opened.",
-    "B00GSO1D9O": "A shaped silk mask that blocks the light without pressing on the eyes, and it is under ten dollars."
+    "B00GSO1D9O": "A shaped silk mask that blocks the light without pressing on the eyes, and it is under ten dollars.",
+    "B0F8QYM26F": "A 10,000mAh USB-C power bank small enough for a clutch, for the friend whose phone is at four percent.",
+    "B0C3BC4QG2": "Nineteen LEDs on a rechargeable clip, for the friend who finishes one more chapter after the table is cleared.",
+    "B0C4XZT93T": "A rechargeable reading light for books in bed, under ten dollars, and the one she will keep in her bag.",
+    "B0DNFLDVR2": "A rose gold retractable lint roller with ninety extra sheets, for the friend whose dog rides in the car.",
+    "B07FJMQR99": "Twelve cocktail and mocktail mixers in one variety pack, so the friend who is not drinking still gets a glass.",
+    "B0GJTXVN9Z": "A four pack of second generation Apple AirTags, so she stops turning the house over for her keys.",
+    "B0F8SN77DG": "A desert rose keychain that works with Find My, for the friend who never knows where her keys are.",
+    "B0CZMNGCSB": "The Sol de Janeiro Jet Set, a travel shower kit that looks like a gift on the table and packs in a weekend bag.",
+    "B0H3V1J9MD": "The Loop Eclipse sleep mask, the premium light blocking one, for the friend who never sleeps past six on a trip.",
+    "B0GYN8S7GN": "A travel ready hair and body set from medicube, small enough for a tote and the sort of gift a friend packs.",
+    "B0FKJ56KTZ": "A travel size Ceramidin face cream and a full size lip balm from Dr.Jart+, for the friend whose skin is dry by February.",
+    "B08D3FXF64": "The Tatcha Kissu lip mask, a nine gram jar she puts on before bed, for the friend who never buys herself the luxury."
   }
 }

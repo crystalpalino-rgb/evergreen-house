@@ -294,6 +294,21 @@ const LIST_PAGES: ListPageConfig[] = [
       B0FQP6G43F: [474, 1000],
       /* The pink under eye masks, wired 2026-12-25, measured off its own image file. */
       B01DZ7C502: [804, 1000],
+      /* Batch 4 self-care picks wired 2026-12-28, measured off the files the
+         manifest image_url points at. */
+      B0FQWS93RH: [350, 192],
+      B0CZMNGCSB: [500, 500],
+      B0H3V1J9MD: [350, 232],
+      B0F74RYKSJ: [350, 328],
+      B0HGHVKTKK: [282, 350],
+      B0GYN8S7GN: [350, 343],
+      B0FKJ56KTZ: [500, 500],
+      B0GY427BJK: [342, 350],
+      B0FXS52TGF: [350, 326],
+      B08BC88KG1: [220, 350],
+      B07KC5DWCC: [350, 274],
+      B0HM9GYPDZ: [345, 350],
+      B08D3FXF64: [500, 500],
     },
   },
   {
@@ -663,6 +678,20 @@ const LIST_PAGES: ListPageConfig[] = [
       "B0B2P4P2R4",
       "B014E2D6BY",
       "B00GSO1D9O",
+      /* Batch 4 Galentine's picks wired 2026-12-28: every card on the page
+         now has its own product page. */
+      "B0F8QYM26F",
+      "B0CZMNGCSB",
+      "B0C3BC4QG2",
+      "B0C4XZT93T",
+      "B0H3V1J9MD",
+      "B0DNFLDVR2",
+      "B07FJMQR99",
+      "B0GYN8S7GN",
+      "B0FKJ56KTZ",
+      "B0GJTXVN9Z",
+      "B0F8SN77DG",
+      "B08D3FXF64",
     ],
     imageSize: {
       B0HFNRZ1Q8: [1500, 1500],
@@ -677,6 +706,20 @@ const LIST_PAGES: ListPageConfig[] = [
       B0B2P4P2R4: [1200, 1200],
       B014E2D6BY: [1121, 1403],
       B00GSO1D9O: [1461, 613],
+      /* Batch 4 Galentine's picks wired 2026-12-28, measured off the files the
+         manifest image_url points at. */
+      B0F8QYM26F: [1269, 1433],
+      B0CZMNGCSB: [500, 500],
+      B0C3BC4QG2: [1500, 1500],
+      B0C4XZT93T: [1286, 1500],
+      B0H3V1J9MD: [350, 232],
+      B0DNFLDVR2: [1482, 1500],
+      B07FJMQR99: [350, 334],
+      B0GYN8S7GN: [350, 343],
+      B0FKJ56KTZ: [500, 500],
+      B0GJTXVN9Z: [350, 189],
+      B0F8SN77DG: [986, 1060],
+      B08D3FXF64: [500, 500],
     },
   },
   {
