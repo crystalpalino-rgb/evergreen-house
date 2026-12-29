@@ -786,17 +786,18 @@
     ]
   },
   "/self-care-gifts": {
-    "page_title": "Self-Care Gifts for Her: Eleven Pieces for an Evening Bath",
-    "verified_label": "November 23, 2026",
+    "page_title": "Self-Care Gifts for Her: Twenty Four Pieces for an Evening Bath",
+    "verified_label": "November and December 2026",
     "sections": [
       {
-        "id": "why-these-eight-pieces",
+        "id": "why-these-twenty-four-pieces",
         "heading": "Why these {{count}} pieces",
         "paragraphs": [
-          "This list is my own, and it is {{count}} pieces because {{count}} is the number that held up when I asked the only question that matters with a self-care gift: does this get used after the wrapping paper is gone? A gift that smells wonderful and sits on a shelf for a year is a nice gesture. A gift that ends up in the bathroom, at the bedside, on the tea tray, is a different thing entirely, and it is the only kind I want to recommend.",
-          "So the {{count}} are not {{count}} variations on a theme. There is one thing for the bath, three for the face, one candle for the room, and then six that have nothing to do with a bathroom at all: a blanket, a notebook, a tin of tea, a pair of pillowcases and two sets of satin pajamas. That spread is deliberate. A box of bath products is a gift for one evening. This list is a gift for the week.",
-          "Every piece was read on its live listing in {{checked_months}}: the star rating, the review count, the price and the buy box. All {{count}} came back at 4.3 stars or better with a live buy box, and in stock well before February. The review counts run from 3 to 323,845, and the prices run from $6.83 to $28.99. Nothing is rounded, and the number on each card is the number that was on the page that day.",
-          "And the look, plainly. Three of these are bright: the sheet mask sachets are retail colors, the bath bomb set is the brightest single item on any of my three Valentine lists, and the jade roller is blue stone with rose gold hardware, which is cool toned in a warm room. I am not going to pretend a rainbow bath bomb is editorial. What I will say is that the jar candle, the beige satin and the gray sherpa carry this page, and the bright three are the ones that get used up fastest and disappear."
+          "This list is my own, and it is {{count}} pieces because {{count}} is the number that held up when I asked the only question that matters with a self-care gift: does this get used after the wrapping paper is gone? A gift that smells wonderful and sits on a shelf for a year is a nice gesture. A gift that ends up in the bathroom, at the bedside, on the tea tray, is a different thing entirely, and it is the only kind I want to recommend. It started as eleven pieces and grew to {{count}} in December, when thirteen more went onto the list.",
+          "So the {{count}} are not variations on a theme. Five are for the bath, the shower and the room around them, including the jar candle that sets the ledge. Nine are for the face and the lips. Two are for the body and the hands, two are sleep masks, and six have nothing to do with a bathroom at all: a throw blanket, a notebook, a tin of tea, a pair of pillowcases and two sets of satin pajamas. That spread is deliberate. A box of bath products is a gift for one evening. This list is a gift for the week.",
+          "Every piece was read on its live listing in {{checked_months}}: the star rating, the review count, the price and the buy box. All {{count}} came back at 4.3 stars or better with a live buy box. Twenty three of the cards read In Stock the day they were checked; the iced latte eye patches read Not stated on page, and the card prints that rather than guessing. The review counts run from 3 to 323,845, and the prices run from $6.83 to $49.95. Nothing is rounded, and the number on each card is the number that was on the page that day. One pick from the December batch is not here: the Loop Quiet 2 ear plugs read 4.1 stars, under the 4.3 star floor this site holds, so they are parked rather than dropped.",
+          "And the look, plainly. Some of these are bright: the sheet mask sachets are retail colors, the bath bomb set is the brightest single item on any of my three Valentine lists, and the jade roller is blue stone with rose gold hardware, which is cool toned in a warm room. I am not going to pretend a rainbow bath bomb is editorial. What I will say is that the jar candle, the beige satin and the gray sherpa carry this page, and the bright pieces are the ones that get used up fastest and disappear.",
+          "Two of the {{count}} carry thin review bases and I am naming them rather than hiding them. The Dr.Jart+ Ceramidin set reads 4.6 from 55 ratings, under the hundred rating bar this site holds for a card, and the feather trim pajama set from ROAONOCOMO reads 5.0 from 3 ratings, which tells you almost nothing. Both pass the same bar every other piece on this site passes, and neither is described as a bestseller."
         ]
       },
       {
@@ -826,7 +827,7 @@
           },
           {
             "product": "Moleskine Classic Ruled Notebook, Large, Black",
-            "suits": "A black hardcover notebook, ruled, five by eight and a quarter, for the bedside table. It is the piece here with nothing to do with a bathroom, and it may be the one that helps most, because the last hour before sleep is where an unquiet day gets written down and put somewhere. It is also the most expensive thing on the list, and the one that lasts longest."
+            "suits": "A black hardcover notebook, ruled, five by eight and a quarter, for the bedside table. It is the piece here with nothing to do with a bathroom, and it may be the one that helps most, because the last hour before sleep is where an unquiet day gets written down and put somewhere. It is also the one that lasts longest."
           },
           {
             "product": "Hot Cinnamon Spice Black Tea, 30 Sachets in a Tin",
@@ -847,23 +848,87 @@
           {
             "product": "Bath Bomb Gift Set, 12 Fizzies",
             "suits": "Twelve fizzies, shea and cocoa butter, and the brightest thing on this page by a distance. It is here for the long bath at the end of a hard week, when a jar candle and a folded towel are not quite enough and something has to actually happen in the water. Twelve means she can be generous with them, which is the point of a set this size."
+          },
+          {
+            "product": "EPLAZA Silk Pajama Set, Feather Trim, Pink",
+            "suits": "A two piece satin set in pink with feather trim, the thing you change into when the bath is done. It reads 4.3 from 193 ratings, the lowest star rating on this page, and the card prints it exactly as it read. It is also the one piece here that gets worn rather than used up, which is why it stays in the drawer long after the bath bombs are gone."
+          },
+          {
+            "product": "ROAONOCOMO Feather Trim Pajama Set",
+            "suits": "Long sleeves, a button front and striped satin with feather trim, cut for the cold end of the year. The 5.0 on the card comes from 3 ratings, the thinnest base on this page, and the card prints it as it is rather than calling it a favorite. It is here because the cut is the argument: a pajama that covers the arms in January is worth more than a star average from three people."
+          },
+          {
+            "product": "grace & stella Under Eye Masks, Pink, 24 Pairs",
+            "suits": "Twenty four pairs of pink moisturizing under eye masks, the step after the face is washed and before the day starts. It is the pink version of the gold set on our Galentine's page, from the same brand, so buy one of the two and not both. 4.4 stars from 8,118 ratings."
+          },
+          {
+            "product": "Summer Fridays Gentle Reset Toner Pads, 30 Count",
+            "suits": "Thirty daily exfoliating toner pads from Summer Fridays, the quick step between the sink and the rest of the evening. It is the priciest thing here that gets used up, and the one to buy for the friend who already has a routine rather than the friend who wants one. 4.7 stars from 126 ratings."
+          },
+          {
+            "product": "Sol de Janeiro Jet Set Travel Shower Kit",
+            "suits": "A travel shower kit that makes a Tuesday shower feel like the good hotel one. It looks like a gift on the ledge, which is rare for something that gets used, and it packs in a weekend bag. It is also on the Galentine's list, so buy one and not two. 4.7 stars from 20,787 ratings."
+          },
+          {
+            "product": "Loop Eclipse Sleep Mask",
+            "suits": "A premium light blocking sleep mask, for the mornings you have decided not to get up early. It is the highest price on this page at $49.95, and the one for the friend who has already tried the cheap masks and knows the difference. 4.5 stars from 498 ratings. It is also on the Galentine's list, so buy one and not two."
+          },
+          {
+            "product": "LumiDew Steam Eye Mask, 16 Count",
+            "suits": "Sixteen unscented heated eye masks, the warm compress for the evening the screen has been on all day. There is no water and no plug, which is the whole argument for it on a weeknight. 4.5 stars from 1,056 ratings."
+          },
+          {
+            "product": "Summer Fridays Body Butter Balm, 60 ml",
+            "suits": "A 60 ml body butter balm that sinks in fast, the one for elbows and shins in the dry months. It is a body product rather than a bath product, which is why it stays on the nightstand instead of the ledge. 4.5 stars from 109 ratings."
+          },
+          {
+            "product": "medicube Fresh Glow Body Kit",
+            "suits": "A travel ready hair and body set from medicube, for the night you take your time in the bathroom. It is small enough to pack and good enough to give on its own, which is a narrow combination. 4.7 stars from 192 ratings. It is also on the Galentine's list, so buy one and not two."
+          },
+          {
+            "product": "Dr.Jart+ Ceramidin Moisture Treats Gift Set",
+            "suits": "A travel size Ceramidin face cream and a full size lip balm, the two pieces I reach for when the heat is on. It reads 4.6 from 55 ratings, under the hundred rating bar this site holds for a card, and the card says so rather than calling it a favorite. It is also on the Galentine's list, so buy one and not two."
+          },
+          {
+            "product": "BIODANCE Caviar PDRN Real Deep Mask, 4 Count",
+            "suits": "Four deep masks in a pack, the firming and radiance step for a Sunday night when you have nowhere to be. Four is a small enough pack to finish and a big enough one to make a habit. 4.6 stars from 1,247 ratings."
+          },
+          {
+            "product": "gemi Hand Sanitizer Serum, Elysium Vanilla Amber",
+            "suits": "A moisturizing hand sanitizer serum in Elysium vanilla amber, 1.35 ounces, and the first one I have kept on a nightstand rather than in a bag. It is the smallest thing on this page that is not a mask, and the one most likely to be finished. 4.5 stars from 369 ratings."
+          },
+          {
+            "product": "Body Restore Shower Steamers, Relief, 15 Pack",
+            "suits": "Fifteen shower steamers in the Relief scent, for the shower you take when the day has been too long. It is the one piece here for people who never take baths, which is most of us on a Tuesday. 4.4 stars from 23,417 ratings."
+          },
+          {
+            "product": "MZOO Luxury Sleep Mask",
+            "suits": "A patented light blocking sleep mask for under eighteen dollars, the plainest way to sleep in. It is the mask to buy for someone who has never worn one, because at $17.99 it is the low risk version of the idea. 4.6 stars from 102,267 ratings."
+          },
+          {
+            "product": "Lux Unfiltered Iced Latte Cooling Under Eye Patches",
+            "suits": "Iced latte cooling under eye patches, for the morning the coffee has not started working yet. It reads 4.8 from 1,125 ratings, one of the strongest reads on the page, and the card carries the stock note Not stated on page because the listing did not say, so the card says the same rather than guessing."
+          },
+          {
+            "product": "Tatcha Kissu Lip Mask",
+            "suits": "Tatcha Kissu, an overnight lip mask in a nine gram jar, the last step before the light goes off. It is the one piece here that costs nearly thirty dollars and still gets finished, which is the test I hold a lip product to. 4.6 stars from 4,269 ratings. It is also on the Galentine's list, so buy one and not two."
           }
         ]
       }
     ]
   },
   "/galentines-day-gifts": {
-    "page_title": "Galentine's Day Gifts: Twelve Pieces for a Table of Friends",
-    "verified_label": "November 23, 2026",
+    "page_title": "Galentine's Day Gifts: Twenty Four Pieces for a Table of Friends",
+    "verified_label": "November and December 2026",
     "sections": [
       {
-        "id": "why-these-twelve-pieces",
-        "heading": "Why these twelve pieces",
+        "id": "why-these-twenty-four-pieces",
+        "heading": "Why these twenty four pieces",
         "paragraphs": [
-          "This list is my own, and it is twelve pieces because twelve is what a table of friends actually needs when everyone brings one thing. Ten felt like a party with a missing chair, and eleven left one guest with nothing to take home. Twelve is the number I would set a table for.",
-          "The test for a Galentine's gift is different from the test for a decor piece. It has to need no explaining. If you have to say what it is for, it is the wrong gift. A hand cream needs no explaining. A journal needs none. A wine opener is understood the moment the bottle appears, which is why a gadget earns a place on this list and would never earn one on a decor page. And the gift should be something she would not buy for herself on an ordinary Tuesday, which is why there is a lip mask and a pendant here and no dish soap.",
-          "Every piece was read on its live listing: the star rating, the review count, the price and the buy box. The first nine were read on November 23, 2026, the next two on December 9, 2026, and the twelfth on December 12, 2026. All twelve came back at 4.3 stars or better with a live buy box, and in stock well before February. The review counts run from 1 to 98,641, and the prices run from $7.99 to $36.00. Nothing is rounded, and the number on each card is the number that was on the page that day.",
-          "Three of the twelve carry thin review bases and I am naming them rather than hiding them. The hand cream trio reads 4.8 from 37 ratings, the pendant necklace 4.7 from 75, and my own coloring book 5.0 from a single rating. All three pass the same bar every other piece on this site passes. None of them is described as a bestseller, and the coloring book is not leaning on its star at all: it is on this list because I wrote it, and the card says so."
+          "This list is my own, and it started as twelve pieces because twelve is what a table of friends actually needs when everyone brings one thing. Ten felt like a party with a missing chair, and eleven left one guest with nothing to take home. In December I went back to it and added twelve more, so it now stands at twenty four: the original twelve for the table itself, and twelve more for the things a friend hands over at the door or asks about the following week.",
+          "The test for a Galentine's gift is different from the test for a decor piece. It has to need no explaining. If you have to say what it is for, it is the wrong gift. A hand cream needs no explaining. A journal needs none. A wine opener is understood the moment the bottle appears, which is why a gadget earns a place on this list and would never earn one on a decor page. And the gift should be something she would not buy for herself on an ordinary Tuesday, which is why there is a lip mask and a pendant here and no dish soap. The twelve added in December went through the same test from the other end: two book lights, a sleep mask, a power bank, a lint roller, a cocktail mixer pack, a travel shower kit, a body kit, a Dr.Jart+ set, a Tatcha lip mask, a four pack of trackers and a keychain. They are the practical half of the list, and every one of them was held to the same bar.",
+          "Every piece was read on its live listing: the star rating, the review count, the price and the buy box. The first nine were read on November 23, 2026, the next two on December 9, 2026, the twelfth on December 12, 2026, and the berry lip mask was read again on December 17, 2026, so its card carries that day's numbers. The twelve pieces added in December were read on December 28, 2026. All twenty four came back at 4.3 stars or better with a live buy box, and in stock well before February. The review counts run from 1 to 98,641, and the prices run from $7.99 to $79.00. Nothing is rounded, and the number on each card is the number that was on the page that day. One pick from the December batch is not here: the Anker Nano magnetic power bank reads 4.2 stars, under the 4.3 star floor this site holds, so it is parked rather than dropped.",
+          "Four of the twenty four carry thin review bases and I am naming them rather than hiding them. The hand cream trio reads 4.8 from 37 ratings, the pendant necklace 4.7 from 75, my own coloring book 5.0 from a single rating, and the Dr.Jart+ Ceramidin set 4.6 from 55. All four pass the same bar every other piece on this site passes. None of them is described as a bestseller, and the coloring book is not leaning on its star at all: it is on this list because I wrote it, and the card says so."
         ]
       },
       {
@@ -872,7 +937,7 @@
         "paragraphs": [
           "Set the table the way the photograph does it, which is to say barely. One runner, linen or cotton, laid straight rather than bunched. One bowl of flowers in the middle, low enough that nobody has to lean around it, and one color rather than three. The plates you already own. Glasses for everyone, whether or not the wine is open yet. Brass or wood flatware if you have it, because warm metal does more for a table than a new cloth.",
           "Then the light, which is the part people skip. A Galentine's table in overhead light is a meeting. Move one lamp into the room, or put two candles at the end of the table, and the same plates read entirely differently. If you have a candle in a jar, it goes on the sideboard rather than the table, so the scent does not sit in the food.",
-          "For the gifts, put them at the places rather than in a basket by the door. One thing at each setting, unwrapped or in a plain paper bag, so the table looks set for the people rather than for a photograph of the presents. If you would rather give one gift to the table than twelve small ones, the bath bomb set splits neatly into twelve, and everyone can take one home.",
+          "For the gifts, put them at the places rather than in a basket by the door. One thing at each setting, unwrapped or in a plain paper bag, so the table looks set for the people rather than for a photograph of the presents. If you would rather give one gift to the table than one at every place, the bath bomb set splits neatly into twelve, and everyone can take one home.",
           "And then stop setting. The table is done when the glasses are out and the flowers are in water. The evening after that is the actual gift."
         ]
       },
@@ -880,7 +945,7 @@
         "id": "where-each-one-earns-its-keep",
         "heading": "Where each one earns its keep",
         "paragraphs": [
-          "Here is what each piece does on the night, in the order they appear on the page."
+          "Here is what each piece does, in the order they appear on the page."
         ],
         "pieces": [
           {
@@ -893,7 +958,7 @@
           },
           {
             "product": "Blank Hardcover Journal in Blush, 160 Pages",
-            "suits": "A blush hardcover journal, a hundred and sixty pages, five and a half by eight, with paper heavy enough that a fountain pen will not bleed through. Blush is the one color on this list that ties directly to the season without saying anything about hearts. It is also the least expensive thing here that looks considered, which is a useful combination in February."
+            "suits": "A blush hardcover journal, a hundred and sixty pages, five and a half by eight, with paper heavy enough that a fountain pen will not bleed through. Blush is the one color on this list that ties directly to the season without saying anything about hearts. It is also one of the least expensive things here that a friend will keep using, which is a useful combination in February."
           },
           {
             "product": "Sherpa Fleece Throw Blanket in Pink, 50 by 60 Inches",
@@ -905,7 +970,7 @@
           },
           {
             "product": "Cordless Electric Wine Bottle Opener",
-            "suits": "A cordless rechargeable wine opener, and the one piece here that is a tool rather than a treat. It is the least editorial object on this list, silver and black, and it belongs in a kitchen drawer rather than on a styled shelf. It is also the thing that gets used first when the second bottle appears, which is what a hosting gift is for."
+            "suits": "A cordless rechargeable wine opener, and the one piece here that is a tool rather than a treat. It is not an editorial object, silver and black, and it belongs in a kitchen drawer rather than on a styled shelf. It is also the thing that gets used first when the second bottle appears, which is what a hosting gift is for."
           },
           {
             "product": "Bath Bomb Gift Set, 12 Fizzies",
@@ -913,11 +978,11 @@
           },
           {
             "product": "Satin Scrunchies in Blush and Charcoal, Set of 2",
-            "suits": "Two satin scrunchies, blush and charcoal, at the lowest price on the list. The smallest thing on the table and the one most likely to be worn before the evening ends, because somebody always puts their hair up when the plates come out. Blush and charcoal also happen to be the two colors this whole page is built on."
+            "suits": "Two satin scrunchies, blush and charcoal, at $8.78, the second lowest price on the list. The smallest thing on the table and the one most likely to be worn before the evening ends, because somebody always puts their hair up when the plates come out. Blush and charcoal also happen to be the two colors this whole page is built on."
           },
           {
-            "product": "Lip Sleeping Mask with Berry Fruit Complex",
-            "suits": "A berry lip sleeping mask, and the piece for the friend who does her skincare while everyone else is still at the table. It is a small thing with a real following and a price that makes it an easy add on rather than a headline. It is also the only item here that is specifically a nighttime product, which makes it the right last gift of the evening."
+            "product": "LANEIGE Lip Sleeping Mask, Berry, 0.7 oz",
+            "suits": "A berry lip sleeping mask, and the piece for the friend who does her skincare while everyone else is still at the table. It is a small thing with a real following, 4.6 stars from 38,086 ratings, and a price that makes it an easy add on rather than a headline. It is also the one item here that is specifically a nighttime product, which makes it the right last gift of the evening."
           },
           {
             "product": "Socomi Cheesecloth Table Runner, Dusty Pink, 10 ft",
@@ -930,6 +995,54 @@
           {
             "product": "ALASKA BEAR Silk Sleep Mask with Shaped Pad",
             "suits": "A shaped silk mask that blocks the light without pressing on the eyelids, for the friend who cannot sleep in a bright room and mentions it every time. It is under ten dollars, which makes it the easy add on rather than a gift on its own."
+          },
+          {
+            "product": "TORRAS 45W Mini Portable Charger, 10000mAh",
+            "suits": "A 10,000mAh USB-C power bank, small enough to live in a clutch, for the friend whose phone is at four percent before the evening starts. It is the least decorative thing on this list and the one most likely to be borrowed and not given back. 4.6 stars from 112 ratings."
+          },
+          {
+            "product": "Sol de Janeiro Jet Set Travel Shower Kit",
+            "suits": "A travel shower kit in the Sol de Janeiro jet set, for the friend who plans her week around the hotel shower. It looks like a gift on the table, which matters on this page, and it packs in a weekend bag. It is also on the Self-Care list, so buy one and not two. 4.7 stars from 20,787 ratings."
+          },
+          {
+            "product": "Gritin 19 LED Rechargeable Book Light",
+            "suits": "A rechargeable clip light with nineteen LEDs, for the friend who finishes one more chapter after the table is cleared. At 4.8 stars from 44,642 ratings it is one of the most settled reads on this page, and at $13.99 it is the easiest yes here."
+          },
+          {
+            "product": "Rechargeable Reading Light for Books in Bed",
+            "suits": "The second book light on the page, and the cheaper of the two at $9.99, 4.4 stars from 8,508 ratings. Two book lights sounds like one too many until you think about where each one lives: one on a nightstand, one in a bag. If you only want to buy one, the Gritin has the stronger read and this one has the lower price."
+          },
+          {
+            "product": "Loop Eclipse Sleep Mask",
+            "suits": "A premium light blocking sleep mask, and at $49.95 the most expensive way to sleep on this page. It reads 4.5 from 498 ratings, a base big enough to trust and small enough that the card prints the number. It is also on the Self-Care list, so buy one and not two."
+          },
+          {
+            "product": "Flint Rose Gold Retractable Mini Lint Roller",
+            "suits": "A rose gold retractable lint roller with ninety extra sticky sheets, for the friend whose dog rides in the car. It is the one piece here that is a joke and a real present at the same time, which is the best kind for Galentine's. 4.6 stars from 845 ratings."
+          },
+          {
+            "product": "Craftmix Variety Pack Cocktail and Mocktail Mixers, 12 Pack",
+            "suits": "Twelve cocktail and mocktail mixers in one variety pack, so the friend who is not drinking still gets a glass. That is the reason it is on the list: a table of friends usually has one person with a mocktail in her hand, and this is the box that makes it easy. 4.6 stars from 1,772 ratings."
+          },
+          {
+            "product": "medicube Fresh Glow Body Kit",
+            "suits": "A travel ready hair and body set from medicube, small enough for a tote and the sort of gift a friend packs rather than displays. It is also on the Self-Care list, so buy one and not two. 4.7 stars from 192 ratings."
+          },
+          {
+            "product": "Dr.Jart+ Ceramidin Moisture Treats Gift Set",
+            "suits": "A travel size Ceramidin face cream and a full size lip balm from Dr.Jart+, for the friend whose skin is dry by February. It reads 4.6 from 55 ratings, under the hundred rating bar this site holds for a card, and the card says so rather than calling it a favorite. It is also on the Self-Care list, so buy one and not two."
+          },
+          {
+            "product": "Apple AirTag, 4 Pack",
+            "suits": "A four pack of second generation AirTags, so she stops turning the house over for her keys. It is the highest price on the list at $79.00, and the one that splits: four trackers in one pack is a gift for her and three more for the people she keeps lending them to. 4.6 stars from 15,559 ratings."
+          },
+          {
+            "product": "Satechi FindAll Keychain, Desert Rose",
+            "suits": "A desert rose keychain that works with Find My, for the friend who never knows where her keys are. It is the lowest star rating on the list at 4.3, which is still above the bar, and the card prints it as it read. 267 ratings."
+          },
+          {
+            "product": "Tatcha Kissu Lip Mask",
+            "suits": "The Tatcha Kissu lip mask, a nine gram jar she puts on before bed, for the friend who never buys herself the luxury. It is also on the Self-Care list, so buy one and not two. 4.6 stars from 4,269 ratings."
           }
         ]
       }
