@@ -185,8 +185,13 @@
       "group": "Turntables"
     }
   ],
-  "findsOutro": [
-    "The full set of pieces I would start with lives here: [https://evergreenhouse.co/pantry-organization](https://evergreenhouse.co/pantry-organization)."
+  "afterFinds": [
+    {
+      "heading": "The ten minute rule that keeps it done",
+      "paragraphs": [
+        "A reset fails in the grocery run, not in the organizing. Mine holds because of one small habit: before I shop, I look at the pantry for ten minutes with the list open. Backups get checked before they get rebought, which is how the three bags of pasta happened in the first place. When something runs out, it goes on the list the moment the empty container hits the counter, not at the store when I am trying to remember. Ten minutes, once a week, and the zones mostly police themselves."
+      ]
+    }
   ],
   "footnote": "Prices and ratings above were read on Amazon on December 29, 2026 and can change."
 }

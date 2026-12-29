@@ -67,6 +67,8 @@ export type EditPost = {
   pieces: EditPostPiece[];
   /** Paragraphs after the cards inside the finds section (e.g. the link to the full page). */
   findsOutro?: string[];
+  /** Sections that sit after the finds section and before the closing one. */
+  afterFinds?: EditPostSection[];
   footnote: string;
 };
 
@@ -289,8 +291,9 @@ export function EditCompanionPost({ post }: { post: EditPost }) {
   };
 
   /* The drafts walk: the edit itself, why this many, the checks, then the
-     pieces, then what to do first. The last section is the closing one and
-     sits after the cards. */
+     pieces, then any sections the draft puts after the pieces (afterFinds),
+     then what to do first. The last section is the closing one and sits after
+     the cards. */
   const closing = post.sections[post.sections.length - 1];
   const before = post.sections.slice(0, -1);
 
@@ -370,6 +373,15 @@ export function EditCompanionPost({ post }: { post: EditPost }) {
               <Prose lines={post.findsOutro} />
             ) : null}
           </section>
+
+          {post.afterFinds?.map((section) => (
+            <section key={section.heading} className="mt-12">
+              <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
+                {section.heading}
+              </h2>
+              <Prose lines={section.paragraphs} />
+            </section>
+          ))}
 
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-warm-dark sm:text-3xl">
