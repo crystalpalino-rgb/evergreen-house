@@ -47,7 +47,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     publishDate: "2026-12-30",
     title: "The Bedroom Reset: A Calmer Room Before the New Year",
     description:
-      "A bedroom reset before the new year: ten pieces read live on December 26, 2026, $430.60 together, from $9.99 to $116.99, all rated 4.4 or better.",
+      "A bedroom reset before the new year: ten pieces read live on December 26, 2026, from $9.99 to $116.99, all rated 4.4 or better.",
     href: "/blog/bedroom-reset",
     dateLabel: "December 30, 2026",
     image: "/images/bedroom-hero-2026-12.jpg",
@@ -57,7 +57,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     publishDate: "2027-01-01",
     title: "Reset the Entryway in 30 Minutes: Hooks, Trays, and a Place for Everything",
     description:
-      "A 30 minute entryway reset for the new year: ten pieces read live on December 26, 2026, $506.90 together, from $9.99 to $155.00, all rated 4.4 or better.",
+      "A 30 minute entryway reset for the new year: ten pieces read live on December 26, 2026, from $9.99 to $155.00, all rated 4.4 or better.",
     href: "/blog/entryway-reset",
     dateLabel: "January 1, 2027",
     image: "/images/edit-entryway-edit-hero-hallway.jpg",
@@ -67,7 +67,7 @@ export const SCHEDULED_POSTS: ScheduledPost[] = [
     publishDate: "2027-01-04",
     title: "Home Office Organization Ideas: A Desk That Starts the Week Calm",
     description:
-      "Home office organization ideas for the first Monday of 2027: ten pieces for the desk, $188.87 together, every price read live December 2026.",
+      "Home office organization ideas for the first Monday of 2027: ten pieces for the desk, every price read live December 2026.",
     href: "/blog/home-office-organization-ideas",
     dateLabel: "January 4, 2027",
     image: "/images/home-office.jpg",

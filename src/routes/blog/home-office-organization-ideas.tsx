@@ -42,7 +42,7 @@ const AUTHOR_NAME = "Crystal Costa";
 const TITLE = "Home Office Organization Ideas: A Desk That Starts Calm";
 const H1 = "Home Office Organization Ideas: A Desk That Starts the Week Calm";
 const META_DESCRIPTION =
-  "Home office organization ideas for the first Monday of 2027: ten pieces for the desk, $188.87 together, every price read live December 2026.";
+  "Home office organization ideas for the first Monday of 2027: ten pieces for the desk, every price read live December 2026.";
 
 const HERO_JPG = "/images/home-office.jpg";
 const HERO_WIDTH = 1254;
@@ -206,7 +206,7 @@ function verifiedDayLabel(iso: string): string {
 
 const OPENING = [
   "The first Monday back at work is January 4 this year, and the desk is where the new year lands first. By then the desk has had a month of being the place where everything got put down: the receipts, the tape, the cards that never got sent, three pens that may or may not still work.",
-  "A home office reset does not need a renovation or a new desk. It needs the surface cleared and the small things given a home, which is about an hour of work and $188.87 of stuff if you buy all ten. Every price and rating below was read on Amazon in December 2026 and is on the home office page today.",
+  "A home office reset does not need a renovation or a new desk. It needs the surface cleared and the small things given a home, which is about an hour of work if you buy all ten. Every price and rating below was read on Amazon in December 2026 and is on the home office page today.",
 ];
 
 const RESET_HEADING = "What a desk reset is, and what it is not";
@@ -217,7 +217,7 @@ const RESET_PARAGRAPHS = [
 
 const CHECKS_HEADING = "The checks behind every number";
 const CHECKS_PARAGRAPHS = [
-  "All ten were read on their live listings in December 2026: eight on December 25 and two on December 10. All ten came back at 4.5 stars or better with a live buy box, and the list ships at ten with nothing padded to get there. The pieces run from $7.99 to $29.99 and come to $188.87 together. The median price is $18.93. Ratings run from 4.5 to 4.8. Review counts run from 845 to 83,077. Nothing is rounded up, and every figure below is the number that was on the listing that day, which is the number the home office page shows today.",
+  "All ten were read on their live listings in December 2026: eight on December 25 and two on December 10. All ten came back at 4.5 stars or better with a live buy box, and the list ships at ten with nothing padded to get there. The pieces run from $7.99 to $29.99. The median price is $18.93. Ratings run from 4.5 to 4.8. Review counts run from 845 to 83,077. Nothing is rounded up, and every figure below is the number that was on the listing that day, which is the number the home office page shows today.",
   "Three things worth saying plainly.",
   "The thinnest sample here is the ZICOTO planner at 845 ratings, with the TSFPapier journal behind it at 896. Both are solid numbers for a planner and a notebook. Neither is a six figure sample like the phone stand.",
   "The lowest rating on the list is the LED desk lamp at 4.5 stars, from 8,623 ratings. It stays because it is the only desk lamp on the office page, and because a clamp lamp is the answer when the desk is small.",
@@ -300,8 +300,8 @@ const FIRST_HEADING = "What I would do first";
 const FIRST_PARAGRAPHS = [
   "Do not buy ten pieces. Buy in this order.",
   "The surface first: the desk pad and the phone stand, $22.48 and $11.99, $34.47 together. That is the hour's work, and the desk already looks different.",
-  "Then the drawer: the organizers and the cord holder, $29.99 and $22.49, $52.48 together, which brings you to $86.95.",
-  "Then the paper: the tray and the folders, $26.09 and $17.95, $44.04 together, $130.99 total. Then the week: the planner, the journal and the highlighters, $12.99, $16.99 and $7.99, $37.97 together, $168.96 total. And the lamp at $19.91, which is the $188.87.",
+  "Then the drawer: the organizers and the cord holder, $29.99 and $22.49, $52.48 together.",
+  "Then the paper: the tray and the folders, $26.09 and $17.95, $44.04 together. Then the week: the planner, the journal and the highlighters, $12.99, $16.99 and $7.99, $37.97 together. And the lamp at $19.91.",
   "Measure before you order the two things that have to fit: the desk pad is 36 by 17 inches, and the journal is B5, about 7.2 by 9.6. Ten minutes with a tape measure beats a Saturday returning a box.",
 ];
 

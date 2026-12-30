@@ -95,7 +95,6 @@ const CARD_COUNT = ITEMS.length;
 const COUNT_WORD = COUNT_WORDS[CARD_COUNT] ?? String(CARD_COUNT);
 const COUNT_WORD_CAP = COUNT_WORD.charAt(0).toUpperCase() + COUNT_WORD.slice(1);
 
-const TOTAL_USD = ITEMS.reduce((sum, item) => sum + item.price_usd, 0);
 const PRICE_MIN = Math.min(...ITEMS.map((item) => item.price_usd));
 const PRICE_MAX = Math.max(...ITEMS.map((item) => item.price_usd));
 const RATING_MIN = Math.min(...ITEMS.map((item) => item.star_rating));
@@ -180,11 +179,11 @@ const FIND_NOTES: Record<string, string> = {
     "A 37 inch round mirror in a black frame, generous enough to check a whole coat and not just a collar, and bright enough to bounce some light back down a hallway that has none. Hang it low enough to actually use, which is the mistake people make with a mirror this size. It is the most expensive piece on the list at $155.00, and the last thing you look at before you walk out.",
 };
 
-const META_DESCRIPTION = `A 30 minute entryway reset for the new year: ${COUNT_WORD} pieces read live on ${READ_DATE_LABEL}, ${usd(TOTAL_USD)} together, from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}, all rated ${RATING_MIN} or better.`;
+const META_DESCRIPTION = `A 30 minute entryway reset for the new year: ${COUNT_WORD} pieces read live on ${READ_DATE_LABEL}, from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}, all rated ${RATING_MIN} or better.`;
 
 const OPENING = [
   "Thirty minutes is what the entryway gets in the first week of January, and it has to be enough, because by the second week nobody is thinking about the hallway anymore. Thirty minutes is enough when each of the five things that happen at the door gets one place to land.",
-  `So this is not a makeover. It is the five jobs that happen at the door, put back where they belong, in the order that actually holds: the floor, the shoes, the coats, the keys and the mail, and one look in the mirror before you walk out. ${COUNT_WORD_CAP} pieces, ${usd(TOTAL_USD)} together, and ${UNDER_35_WORD} of the ten are under $35. Every price and rating below was read on Amazon on ${READ_DATE_LABEL}, and every one of these pieces is on the entryway page today.`,
+  `So this is not a makeover. It is the five jobs that happen at the door, put back where they belong, in the order that actually holds: the floor, the shoes, the coats, the keys and the mail, and one look in the mirror before you walk out. ${COUNT_WORD_CAP} pieces, and ${UNDER_35_WORD} of the ten are under $35. Every price and rating below was read on Amazon on ${READ_DATE_LABEL}, and every one of these pieces is on the entryway page today.`,
 ];
 
 const RESET_HEADING = "What a 30 minute reset is, and what it is not";
@@ -196,7 +195,7 @@ const RESET_PARAGRAPHS = [
 
 const CHECKS_HEADING = "The checks behind every number";
 const CHECKS_PARAGRAPHS = [
-  `All ${COUNT_WORD} were read on their live Amazon listings on ${READ_DATE_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and this list ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)} and come to ${usd(TOTAL_USD)} together. The median price is ${usd(MEDIAN_USD)}. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every figure below is the number that was on the listing that day.`,
+  `All ${COUNT_WORD} were read on their live Amazon listings on ${READ_DATE_LABEL}: star rating, review count, price and buy box. All ${COUNT_WORD} came back at 4.3 stars or better with a live buy box, and this list ships at ${COUNT_WORD} with nothing padded to get there. The pieces run from ${usd(PRICE_MIN)} to ${usd(PRICE_MAX)}. The median price is ${usd(MEDIAN_USD)}. Ratings run from ${RATING_MIN} to ${RATING_MAX}. Review counts run from ${count(REVIEW_MIN)} to ${count(REVIEW_MAX)}. Nothing is rounded up, and every figure below is the number that was on the listing that day.`,
   "Three things worth saying plainly rather than letting you find them.",
   `The thinnest review sample here is ${proseName(THINNEST)} at ${count(THINNEST.review_count)} ratings, and it is on the list because it is the only dedicated key bowl on the entryway page, it is $12.99, and 7.4 inches is exactly the size of the job. Next thinnest is ${proseName(SECOND_THINNEST)} at ${count(SECOND_THINNEST.review_count)} ratings, which is the piece that holds the wallet and the mail the bowl will not.`,
   `The lowest rating here is ${RATING_MIN}, and it sits on ${COUNT_WORDS[LOW_RATED.length] ?? LOW_RATED.length} pieces: ${LOW_RATED_LINE}. Both are on the list because they are the cheapest way to do the job they do, and both carry thousands of ratings behind them.`,
@@ -232,21 +231,16 @@ const PIECE_SECTIONS: { heading: string; intro?: string; asins: string[] }[] = [
 /** The group sums the order section states, read off the same cards. */
 const FLOOR_GROUP = priceOf("B0G3FC19DC") + priceOf("B08ZYC549T");
 const HOOKS_GROUP = priceOf("B083B9Z9V1") + priceOf("B01NAWARK3");
-const AFTER_HOOKS = FLOOR_GROUP + HOOKS_GROUP;
 const KEYS_GROUP =
   priceOf("B07NS5NSPV") + priceOf("B0CXXHRXYT") + priceOf("B0922F9F5Z");
-const AFTER_KEYS = AFTER_HOOKS + KEYS_GROUP;
-const AFTER_SHOE_RACK = AFTER_KEYS + priceOf("B0C3R76MWB");
-const AFTER_MIRROR = AFTER_SHOE_RACK + priceOf("B00EV5AT6A");
-const AFTER_CABINET = AFTER_MIRROR + priceOf("B0CBRBVL61");
 
 const FIRST_HEADING = "What I would do first";
 const FIRST_PARAGRAPHS = [
   "Do not buy ten pieces. Buy in this order.",
   `The floor first, because it is the cheapest and it is the one that keeps the rest of the house clean: the outside mat and the inside mat, ${usd(priceOf("B0G3FC19DC"))} and ${usd(priceOf("B08ZYC549T"))}, ${usd(FLOOR_GROUP)} together.`,
-  `Then the hooks: the WEBI rack and the BIRDROCK two-pack, ${usd(priceOf("B083B9Z9V1"))} and ${usd(priceOf("B01NAWARK3"))}, ${usd(HOOKS_GROUP)} together, which brings you to ${usd(AFTER_HOOKS)}. Count the coats before you buy. Five triple hooks is five coats if everyone behaves, and the two-pack is twelve hooks for the house where nobody does.`,
-  `Then the keys: the console, the bowl and the tray, ${usd(priceOf("B07NS5NSPV"))}, ${usd(priceOf("B0CXXHRXYT"))} and ${usd(priceOf("B0922F9F5Z"))}, ${usd(KEYS_GROUP)} together, and ${usd(AFTER_KEYS)} running. If you already have a table or a console by the door, skip the console and put that ${usd(priceOf("B07NS5NSPV"))} toward the shoe cabinet instead.`,
-  `Then the shoe rack at ${usd(priceOf("B0C3R76MWB"))}, which brings you to ${usd(AFTER_SHOE_RACK)}. The mirror at ${usd(priceOf("B00EV5AT6A"))} comes next, and only if the wall above the console is empty, which brings you to ${usd(AFTER_MIRROR)}. The shoe cabinet at ${usd(priceOf("B0CBRBVL61"))} is the last piece, for the house where three tiers of bamboo are not enough, and it is the ${usd(AFTER_CABINET)}.`,
+  `Then the hooks: the WEBI rack and the BIRDROCK two-pack, ${usd(priceOf("B083B9Z9V1"))} and ${usd(priceOf("B01NAWARK3"))}, ${usd(HOOKS_GROUP)} together. Count the coats before you buy. Five triple hooks is five coats if everyone behaves, and the two-pack is twelve hooks for the house where nobody does.`,
+  `Then the keys: the console, the bowl and the tray, ${usd(priceOf("B07NS5NSPV"))}, ${usd(priceOf("B0CXXHRXYT"))} and ${usd(priceOf("B0922F9F5Z"))}, ${usd(KEYS_GROUP)} together. If you already have a table or a console by the door, skip the console and put that ${usd(priceOf("B07NS5NSPV"))} toward the shoe cabinet instead.`,
+  `Then the shoe rack at ${usd(priceOf("B0C3R76MWB"))}. The mirror at ${usd(priceOf("B00EV5AT6A"))} comes next, and only if the wall above the console is empty. The shoe cabinet at ${usd(priceOf("B0CBRBVL61"))} is the last piece, for the house where three tiers of bamboo are not enough.`,
   "And measure before you order anything that has to fit. The outside mat is 29.5 by 17 inches and the inside mat is 32 by 20, so check the width of the landing and where the door swings. The console is 40 inches wide and the mirror is 37 inches across, so measure the wall and not just the space above the table. The shoe cabinet is 47.2 inches tall, which is taller than most people expect. I would rather you spent ten minutes with a tape measure than a Saturday returning a box.",
 ];
 

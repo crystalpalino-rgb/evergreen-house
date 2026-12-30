@@ -126,13 +126,8 @@ const CARDS = manifest.items
     return { ...item, copy: line };
   });
 
-/** The card count and the total, summed from the cards, never typed. */
+/** The card count, summed from the cards, never typed. */
 const PIECE_COUNT = CARDS.length;
-const PIECE_TOTAL = CARDS.reduce((sum, item) => sum + item.price_usd, 0);
-const PIECE_TOTAL_LABEL = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-}).format(PIECE_TOTAL);
 
 /** The count in words, filled from the cards, never typed into the copy file. */
 const COUNT_WORDS = [
@@ -163,7 +158,6 @@ function fill(text: string): string {
   return text
     .replaceAll("{count_word}", COUNT_WORD)
     .replaceAll("{count_word_lower}", COUNT_WORD.toLowerCase())
-    .replaceAll("{total}", PIECE_TOTAL_LABEL)
     .replaceAll("{verified}", VERIFIED_LABEL);
 }
 

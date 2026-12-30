@@ -129,13 +129,8 @@ const CARDS = manifest.items
     return { ...item, copy: line };
   });
 
-/** The card count and the total, summed from the cards, never typed. */
+/** The card count, summed from the cards, never typed. */
 const PIECE_COUNT = CARDS.length;
-const PIECE_TOTAL = CARDS.reduce((sum, item) => sum + item.price_usd, 0);
-const PIECE_TOTAL_LABEL = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-}).format(PIECE_TOTAL);
 
 /**
  * The count in words, for the two places the prose has to name it. It is filled
@@ -396,7 +391,7 @@ function LaundryRoomPage() {
                 {copy.grid_heading}
               </h2>
               <p className="mt-3 text-lg leading-relaxed text-warm-gray">
-                {`${PIECE_COUNT} pieces, ${PIECE_TOTAL_LABEL} together, every figure read live on Amazon on ${VERIFIED_LABEL}.`}
+                {`${PIECE_COUNT} pieces, every figure read live on Amazon on ${VERIFIED_LABEL}.`}
               </p>
               <p className="mt-3 text-lg leading-relaxed text-warm-gray">
                 {copy.grid_line}
