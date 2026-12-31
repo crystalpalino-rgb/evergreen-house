@@ -247,10 +247,13 @@ function EditPage() {
             dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
           />
         )}
-        {/* Compact editorial header. Mobile gets a 16:9 band; the desktop band is
-            taller, and the copy stays in the quiet left third of the art. */}
+        {/* Slim hero band, the same band the room pages carry (owner sizing
+            audit, 2026-12-30: the edit band matches /room/office). The band has
+            an explicit height so the photograph crops to it (object-cover, the
+            art file is untouched), and the copy stays in the quiet left third
+            of the art. */}
         <section
-          className="relative isolate overflow-hidden bg-midnight"
+          className="relative isolate flex min-h-[310px] items-center overflow-hidden bg-midnight py-4 sm:min-h-[250px] sm:py-4"
           style={
             heroLqip
               ? {
@@ -272,12 +275,12 @@ function EditPage() {
                 fetchpriority="high"
                 loading="eager"
                 decoding="sync"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-center"
               />
             </picture>
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/50 to-midnight/15" />
-          <div className="relative mx-auto flex min-h-[264px] max-w-[1600px] flex-col justify-center px-4 py-6 sm:min-h-[340px] sm:px-6 sm:py-10 lg:min-h-[420px] lg:px-8">
+          <div className="relative mx-auto flex w-full max-w-[1600px] flex-col justify-center px-4 sm:px-6 lg:px-8">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-antique-gold">
               {edit.kicker || "Shop the Edit"}
             </p>
@@ -330,7 +333,7 @@ function EditPage() {
                 <div className={`mt-4 sm:mt-6 ${ROOM_GRID}`}>
                   {products.map((product, i) => (
                     /* The first row is in the first viewport on a phone (the
-                       band is 264px tall), so it loads eagerly instead of
+                       band is 310px tall), so it loads eagerly instead of
                        waiting on the lazy observer. The room grid is 1 column
                        on a phone, 2 on a small tablet, 3 on a tablet and 4 on
                        desktop, so four covers the first row at every
