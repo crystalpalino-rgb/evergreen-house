@@ -480,6 +480,11 @@ cat > .vercel/output/config.json <<'JSON'
       "source": "/product/dw-llza-kitchen-cereal-containers-storage",
       "destination": "/product/dwllza-kitchen-cereal-containers-storage",
       "statusCode": 301
+    },
+    {
+      "source": "/sitemap-collections.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
     }
   ],
   "routes": [

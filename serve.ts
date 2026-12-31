@@ -68,6 +68,10 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   "/collection/%24collection": "/collections",
   "/product/$slug": "/collections",
   "/product/%24slug": "/collections",
+  // sitemap-collections.xml was dropped from the index (audit D1, 2026-12-26)
+  // and answered 404 while Search Console still had it submitted. The old
+  // address lands on the live sitemap index (Search Console follow-up, 2026-12-30).
+  "/sitemap-collections.xml": "/sitemap.xml",
 };
 
 // ── Content-Security-Policy ──
