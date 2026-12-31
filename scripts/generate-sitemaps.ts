@@ -28,6 +28,7 @@ import { getAllListProducts, getListProduct } from "../src/lib/list-products";
 import {
   CANONICAL_ROOM_SLUGS,
   RETIRED_COLLECTION_SLUGS,
+  RETIRED_PAGE_REDIRECTS,
 } from "../src/lib/legacy-redirects";
 // AdSense fix 8 (owner, 2026-12-21): the four season collection pages serve
 // noindex, follow, so they come out of this sitemap with the same list the
@@ -501,9 +502,14 @@ ${listedPages.map((p) => `  <url>
   // approved database post the /blog index links at /blog/<id> is added from
   // the table.
   const blogRouteDir = join(import.meta.dir, "..", "src", "routes", "blog");
+  // A blog route file that is a redirect stub (its /blog/<slug> is a key in
+  // RETIRED_PAGE_REDIRECTS) answers a permanent redirect to its canonical twin,
+  // so it must not be advertised in the sitemap (Search Console follow-up,
+  // 2026-12-30).
   const blogRouteSlugs = readdirSync(blogRouteDir)
     .filter((f) => f.endsWith(".tsx") && f !== "index.tsx" && f !== "$postId.tsx")
     .map((f) => f.slice(0, -4))
+    .filter((slug) => !(`/blog/${slug}` in RETIRED_PAGE_REDIRECTS))
     .sort();
   const postPages = [
     ...blogRouteSlugs.map((slug) => ({ loc: `/blog/${slug}`, lastmod: dateStr })),
