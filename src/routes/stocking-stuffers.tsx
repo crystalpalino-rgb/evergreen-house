@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 
@@ -274,7 +275,7 @@ function StockingStuffersPage() {
       <main>
       <Breadcrumbs items={breadcrumbItems} />
       <div className="bg-cream py-8 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <header>
             <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
               Gift Guide
@@ -291,7 +292,7 @@ function StockingStuffersPage() {
                 height={667}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[3/1] w-full rounded-2xl object-cover"
+                className="mt-8 h-[250px] w-full rounded-2xl object-cover"
               />
             </picture>
             <p className="mt-7 text-lg leading-relaxed text-warm-gray">
@@ -305,9 +306,11 @@ function StockingStuffersPage() {
           </div>
 
           <section className="mt-10">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className={ROOM_GRID}>
               {CARDS.map((item) => (
-                <GiftCard key={item.asin} item={item} />
+                <div key={item.asin} className={ROOM_GRID_CELL}>
+                  <GiftCard item={item} />
+                </div>
               ))}
             </div>
           </section>

@@ -7,9 +7,20 @@ import { AmazonDisclosure } from "~/components/AmazonDisclosure";
 import { getEditorsPicks, getAllProducts, isHeldOffEditorsPicks } from "~/lib/intelligence";
 import type { Product } from "~/lib/types";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { generateStaticMetadata } from "~/lib/seo";
 
 const SEASONAL_ROOMS = new Set(["seasonal", "seasonal-finds"]);
+
+/**
+ * The hero band art: the owner's own living-room photograph, already live as
+ * the site hero, wired as it stands at 1600x900, WebP first with a JPEG
+ * fallback, never re-cropped or re-encoded (owner sizing audit, 2026-12-30).
+ */
+const HERO_JPG = "/images/hero-reset-january-desktop.jpg";
+const HERO_WEBP = "/images/hero-reset-january-desktop.webp";
+const HERO_ALT =
+  "Bright living room with a linen sofa, green pillows, an oak shelf and winter light through tall windows.";
 
 export const Route = createFileRoute("/editors-picks")({
   loader: async () => {
@@ -65,64 +76,55 @@ function EditorsPicksPage() {
         <Breadcrumbs
           items={[{ label: "Home", href: "/" }, { label: "Crystal's Edit" }]}
         />
-        {/* ── Hero section ── */}
-        <section className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-cream-dark" />
-          <div
-            className="absolute inset-0 opacity-[0.04]"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 20% 30%, #3d322c 1px, transparent 1px), radial-gradient(circle at 80% 70%, #3d322c 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
-            <a
-              href="/"
-              className="inline-flex items-center gap-1.5 text-sm text-taupe transition-colors hover:text-terracotta mb-6"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="19" y1="12" x2="5" y2="12" />
-                <polyline points="12 19 5 12 12 5" />
-              </svg>
-              Back to Home
-            </a>
-            <h1 className="font-serif text-4xl font-bold leading-tight text-warm-dark sm:text-5xl lg:text-[42px]">
-              Crystal's Edit
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-warm-gray">
-              The pieces we keep coming back to - our editors' most-loved home
-              finds across every room. Each one earns its place through
-              thoughtful design, lasting quality, and that quiet feeling of
-              "just right."
-            </p>
-            <p className="mt-2 text-sm text-taupe">
-              {totalCount > 0
-                ? `Showing the top ${products.length} of ${totalCount} timeless products`
-                : "Loading our curated picks..."}
-            </p>
+        {/* ── Hero band ── The room-page hero band (owner sizing audit,
+            2026-12-30): a 250px band on the owner's own living-room
+            photograph, with the page title in the soft white scrim panel the
+            room pages carry. */}
+        <section className="relative flex min-h-[310px] items-center overflow-hidden py-4 sm:min-h-[250px] sm:py-4">
+          <picture>
+            <source srcSet={HERO_WEBP} type="image/webp" />
+            <img
+              src={HERO_JPG}
+              alt={HERO_ALT}
+              width={1600}
+              height={900}
+              fetchpriority="high"
+              loading="eager"
+              decoding="sync"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </picture>
+          <div className="relative mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
+            <div className="w-[60vw] max-w-[15rem] rounded-2xl bg-white/65 p-2.5 shadow-sm ring-1 ring-white/40 backdrop-blur-sm sm:w-[520px] sm:max-w-none sm:bg-white/80 sm:p-5 sm:ring-white/50">
+              <h1 className="font-serif text-2xl font-bold leading-tight text-warm-dark sm:text-3xl lg:text-4xl">
+                Crystal's Edit
+              </h1>
+              <p className="mt-2 text-xs leading-[1.5] text-warm-gray sm:mt-2.5 sm:text-[13px]">
+                The pieces we keep coming back to - our editors' most-loved home
+                finds across every room. Each one earns its place through
+                thoughtful design, lasting quality, and that quiet feeling of
+                "just right."
+              </p>
+              <p className="mt-2 text-xs text-taupe sm:text-sm">
+                {totalCount > 0
+                  ? `Showing the top ${products.length} of ${totalCount} timeless products`
+                  : "Loading our curated picks..."}
+              </p>
+            </div>
           </div>
         </section>
 
         {/* ── Product grid ── */}
         <section className="py-8 sm:py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
             {products.length > 0 ? (
               <>
                 <AnalyticsList id="editors-picks" name="Editor's Picks" items={products}>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className={ROOM_GRID}>
                     {products.map((product) => (
-                      <ProductCard key={product.id} product={product} />
+                      <div key={product.id} className={ROOM_GRID_CELL}>
+                        <ProductCard product={product} />
+                      </div>
                     ))}
                   </div>
                 </AnalyticsList>

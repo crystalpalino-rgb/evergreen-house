@@ -268,19 +268,20 @@ function GiftsForHerPage() {
       <Breadcrumbs items={breadcrumbItems} />
       <div className="bg-cream py-8 sm:py-12">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
-          <header className="mx-auto max-w-5xl">
-            <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
-              {copy.eyebrow}
-            </p>
-            <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
-              {copy.h1}
-            </h1>
+          <header>
+            <div className="mx-auto max-w-5xl">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.25em] text-taupe sm:text-sm">
+                {copy.eyebrow}
+              </p>
+              <h1 className="mt-5 font-serif text-3xl font-bold leading-tight text-warm-dark sm:text-4xl lg:text-[42px]">
+                {copy.h1}
+              </h1>
+            </div>
             <picture>
-              {/* One band shape across the five seasonal pages (owner,
-                  2026-12-16): the frame holds 16:9 like Pantry, Closet and
-                  Small Bathroom. The declared size stays the file's real
-                  1600x1600, so the crop is the frame's and never a claim about
-                  the art. */}
+              {/* The 250px band in the room page's 1600px column (owner sizing
+                  audit, 2026-12-30), the same band /self-care-gifts carries.
+                  The declared size stays the file's real 1600x1600, so the crop
+                  is the frame's and never a claim about the art. */}
               <source srcSet={HERO_WEBP} type="image/webp" />
               <img
                 src={HERO_JPG}
@@ -289,17 +290,19 @@ function GiftsForHerPage() {
                 height={1600}
                 loading="eager"
                 decoding="async"
-                className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
+                className="mt-8 h-[250px] w-full rounded-2xl object-cover"
               />
             </picture>
-            {copy.intro.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="mt-7 text-lg leading-relaxed text-warm-gray"
-              >
-                {paragraph}
-              </p>
-            ))}
+            <div className="mx-auto max-w-5xl">
+              {copy.intro.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="mt-7 text-lg leading-relaxed text-warm-gray"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </header>
 
           {/* The gift edit: nine pieces while the three Christmas cards are held. */}

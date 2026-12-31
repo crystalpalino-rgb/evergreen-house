@@ -1,4 +1,5 @@
 import type { EditProduct } from "~/lib/edits";
+import { ROOM_GRID, ROOM_GRID_CELL } from "~/lib/room-grid";
 import { SHOP_THE_LOOK, type HomepageSection } from "~/lib/homepage-sections";
 import { AnalyticsList } from "./AnalyticsList";
 import { EditProductCard } from "./EditProductCard";
@@ -133,10 +134,14 @@ export function ShopTheLook({
             context={section.key}
             items={analyticsItems}
           >
-            {/* Six pieces fill one row at xl; below that they step 2, 3, 3. */}
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-5 xl:grid-cols-6">
+            {/* The room grid (owner sizing audit, 2026-12-30): the same card
+                size and column count as /room/office, in the same 1600px
+                column. */}
+            <div className={`mt-5 sm:mt-6 ${ROOM_GRID}`}>
               {products.map((product) => (
-                <EditProductCard key={product.id} product={product} fill />
+                <div key={product.id} className={ROOM_GRID_CELL}>
+                  <EditProductCard product={product} />
+                </div>
               ))}
             </div>
           </AnalyticsList>
