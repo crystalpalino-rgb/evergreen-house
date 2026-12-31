@@ -385,12 +385,9 @@ function RatingStars({ rating }: { rating: number }) {
 function FindCard({
   find,
   index,
-  wide = false,
 }: {
   find: ResetFind;
   index?: number;
-  /** The odd card in a section: it takes the full row, photo beside the text. */
-  wide?: boolean;
 }) {
   const amazonUrl = `https://www.amazon.com/dp/${find.asin}?tag=crystalcost09-20`;
   const priceLabel = formatPrice(find.price);
@@ -398,17 +395,9 @@ function FindCard({
   return (
     <div
       id={`find-${find.asin}`}
-      className={`flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10 ${
-        wide ? "sm:col-span-2 sm:flex-row" : ""
-      }`}
+      className="flex h-full flex-col overflow-hidden rounded-2xl border border-beige/20 bg-white shadow-sm ring-1 ring-beige/10"
     >
-      <div
-        className={`shrink-0 bg-soft-white ${
-          wide
-            ? "aspect-square w-full sm:aspect-auto sm:w-64 lg:w-72"
-            : "aspect-square w-full"
-        }`}
-      >
+      <div className="aspect-square w-full shrink-0 bg-soft-white">
         <img
           src={RESET_IMAGES[find.asin]}
           alt={find.title}
@@ -537,11 +526,18 @@ function BlogPost() {
             <StorefrontListCard list={RESET_LIST} level={2} />
           </div>
 
-          {/* The board the Kitchen Reset pin promises, ahead of the sections. */}
-          <div className="mt-10">
-            <FindCard find={LEAD_FIND} index={1} wide />
           </div>
 
+          {/* The board the Kitchen Reset pin promises, ahead of the sections.
+              A standard room card in the room grid (owner queue, 2026-12-30):
+              it used to run the full row at 1024px. */}
+          <div className={`${ROOM_GRID} mt-10`}>
+            <div className={ROOM_GRID_CELL}>
+              <FindCard find={LEAD_FIND} index={1} />
+            </div>
+          </div>
+
+          <div className="mx-auto max-w-5xl">
           {/* Chip row over the sections, the room pages' chip (owner, 2026-12-25),
               each chip a jump to its section and carrying that section's own
               card count. */}

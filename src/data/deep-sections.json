@@ -543,6 +543,7 @@
       {
         "id": "where-each-one-earns-its-keep",
         "heading": "Where each one earns its keep",
+        "off_page": true,
         "paragraphs": [
           "Here is the honest version of what the twelve do in a real closet, in the order they appear on the page."
         ],
@@ -623,6 +624,7 @@
       {
         "id": "where-each-one-earns-its-keep",
         "heading": "Where each one earns its keep",
+        "off_page": true,
         "paragraphs": [
           "Here is what each piece does in a real pantry, in the order they appear on the page."
         ],
