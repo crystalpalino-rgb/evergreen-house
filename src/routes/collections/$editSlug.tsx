@@ -67,6 +67,27 @@ type EditLoaderData = {
   related: EditSummary[];
 };
 
+/* The hero copy split (owner sizing follow-up, 2027-01-02): the same recipe the
+   room hero uses. The band has an explicit height at sm and up, the hero carries
+   the first two sentences of the edit's intro at the room hero's 13px, and the
+   remaining sentences print under the "In this edit" heading, so the intro copy
+   can never stretch the band. Sentences are read from the intro as written. */
+function splitSentences(text: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    current += ch;
+    const next = text[i + 1];
+    if ((ch === "." || ch === "!" || ch === "?") && (next === undefined || next === " ")) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts.length > 0 ? parts : [text.trim()];
+}
+
 /** Meta description: edit title plus the one-line headline, capped at 158. */
 function metaDescription(edit: EditCollection): string {
   const base = `${edit.title}: ${edit.headline}.`;
@@ -154,6 +175,9 @@ function EditPage() {
   const heroLqip = EDIT_HERO_LQIP[edit.hero_image] ?? null;
   const heroSize = EDIT_HERO_SIZE[edit.hero_image] ?? { width: 1600, height: 900 };
   const url = `${SITE_URL}/collections/${edit.slug}`;
+  const introSentences = splitSentences(edit.intro);
+  const heroIntro = introSentences.slice(0, 2).join(" ");
+  const introTail = introSentences.slice(2).join(" ");
 
   const schema = JSON.stringify({
     "@context": "https://schema.org",
@@ -248,12 +272,15 @@ function EditPage() {
           />
         )}
         {/* Slim hero band, the same band the room pages carry (owner sizing
-            audit, 2026-12-30: the edit band matches /room/office). The band has
-            an explicit height so the photograph crops to it (object-cover, the
-            art file is untouched), and the copy stays in the quiet left third
-            of the art. */}
+            audit, 2026-12-30: the edit band matches /room/office). From sm up
+            the band has a fixed 250px height and the intro is capped at two
+            sentences at the room hero's 13px (owner sizing follow-up,
+            2027-01-02), so the intro copy can never stretch the band; the rest
+            of the intro prints under the "In this edit" heading. The
+            photograph crops to the band (object-cover, the art file is
+            untouched), and the copy stays in the quiet left third of the art. */}
         <section
-          className="relative isolate flex min-h-[310px] items-center overflow-hidden bg-midnight py-4 sm:min-h-[250px] sm:py-4"
+          className="relative isolate flex min-h-[310px] items-center overflow-hidden bg-midnight py-4 sm:h-[250px] sm:min-h-0 sm:py-2"
           style={
             heroLqip
               ? {
@@ -287,8 +314,8 @@ function EditPage() {
             <h1 className="mt-2.5 max-w-[26rem] font-serif text-[1.75rem] font-semibold leading-[1.1] text-soft-white sm:mt-3 sm:text-4xl lg:text-[42px]">
               {edit.title}
             </h1>
-            <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-soft-white/85 sm:text-base">
-              {edit.intro}
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-soft-white/85 sm:text-[13px] sm:leading-[1.5] sm:line-clamp-3">
+              {heroIntro}
             </p>
             {/* Affiliate disclosure: small, understated, inside the header.
                 Dated from this page's own cards, so a page that took a later
@@ -323,6 +350,14 @@ function EditPage() {
                 {products.length} pieces
               </p>
             </div>
+            {/* The rest of the edit's intro: whatever the hero's two-sentence
+                cap left out, so no sentence of the copy is lost and the hero
+                band keeps its height (owner sizing follow-up, 2027-01-02). */}
+            {introTail && (
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-warm-gray sm:text-base">
+                {introTail}
+              </p>
+            )}
             {products.length > 0 ? (
               <AnalyticsList
                 id={`edit-${edit.slug}`}
